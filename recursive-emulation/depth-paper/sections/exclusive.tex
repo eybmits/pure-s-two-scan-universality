@@ -1,0 +1,20 @@
+\pg{Excluding instructions everywhere else}\label{sec:exclusive}
+A route to the right instruction would by itself leave a serious ambiguity. Could some discarded arm contain an application of an incorrect instruction? The following theorem quantifies over \emph{all occurrences} in the ordinary unshared tree.
+
+Count every subterm $I(z,k)\,x$ with $z,k$ normal as pending, without imposing any condition on $x$. Count $L(z)\,x$ with normal $z$ as a receipt. Traverse left subtree, node, right subtree, recording $(z,x)$ at either kind of node. Write $S(t)$ for this combined list and $R(t)$ for the receipts alone. Let $t_j$ be the snapshot after $j$ contractions and $a_j=|R(t_j)|$.
+
+\begin{thm}[Exclusive execution]\label{th:exclusive}
+At every $j$, the receipts are the first $a_j$ genuine label and argument pairs in order. There is at most one pending occurrence. If present, it is the entire applied instruction for transition $a_j$, with its exact body and argument, and the next step contracts that occurrence. For each transition $i$ there is exactly one such $j$ with $a_j=i$.
+\end{thm}
+\begin{proof}
+The formal route records a phase, a starting term, a list of commitments, an active endpoint and a cost. In addition to composing routes we verify the following clauses.
+\begin{enumerate}[leftmargin=1.5em]
+\item Ordinary steps start with empty combined list. A descent leaves a sibling with empty list. When descending right we also rule out a badge or instruction as the normal left operand. For a left descent the active left operand is non-normal, which rules out an event at its parent.
+\item A commitment takes exactly one step. The new left child contributes the one receipt $(z,X)$, and the active right child remains preferred. Its ancestors retain their choices because the active subtree continues to contain a redex.
+\end{enumerate}
+Induction on a route with active, receipt-free endpoint gives, at each intermediate step, $R(t_{j+1})=S(t_j)$ and $S(t_j)$ a prefix of $S(t_{j+1})$. The pending list is empty or a singleton struck by this step. This argument counts syntax occurrences even when equal subterms repeat.
+
+Concatenate Proposition~\ref{prop:tick} arbitrarily many times. At each call the combined list equals the prescribed history. Prefix inclusion therefore fixes every intermediate list. Immediately before commitment $i$, the route exhibits the exact redex and increases the count from $i$ to $i+1$. Monotonicity precludes a second such increase. Any pending occurrence at count $i$ forces that increase and so coincides with the exhibited redex.
+\end{proof}
+\checks{\file{DepthSingle}{Honest}, \file{DepthRoute}{Route.timed}, \file{DepthOrbit}{completed},
+\file{DepthExclusive}{exclusive}, \file{DepthExclusive}{exactly_once}.}

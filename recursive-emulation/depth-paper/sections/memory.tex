@@ -1,0 +1,28 @@
+\pg{A tape that retains its past}\label{sec:memory}
+We use a total write-and-move machine with finite state set $Q$, alphabet $\Gamma$ and a distinguished blank. One transition reads a symbol, writes $c$, enters $q'$ and moves one cell in direction $d'$. It can also emit a label. A halted state can be given an output and total continuation.
+
+Orient the tape by the last direction $d$. Write $u$ for the stack starting with the scanned cell and continuing in direction $d$, and $v$ for the stack on the other side, nearest cell first. An empty stack reads as a blank. Its tail is empty. The outgoing stacks are
+\[
+\begin{array}{c|cc}
+     & \text{new focus} & \text{new opposite}\\ \hline
+d'=d  &\tail(u)& c::v \\
+d'\ne d &v & c::\tail(u).
+\end{array}
+\]
+For example, after a rightward step, a turn writes the scanned cell and takes the nearest cell to its left as the next focus. This accounts for the second line even at the end of the stored tape.
+
+\subsection{Persistent stack descriptors}
+An initial stack is a chain of base descriptors ending in a marked empty descriptor. A separate zero descriptor represents a discarded empty tail. The current mark $(q,d)$ lives on the opposite descriptor. To write, form just one new descriptor
+\[
+ w=\xt{grown}(b,(q',d'),c,u,v),\qquad b=[d'\ne d].
+\]
+Here $u,v$ denote descriptors as well as the stacks they represent. The meaning of $w$ is a head $c$ followed by $v$ for a straight move, or by $\tail(u)$ for a turn. In the latter case the old focus cell must be skipped. The next descriptors are $(\tail(u),w)$ or $(v,w)$ as in the table. These equations inductively give the ordinary tape contents. Each opposite descriptor has a chain of old opposites ending at an initial descriptor.
+
+\subsection{Finite information needed for a write}
+The focus key consists of an optional head and a bit saying whether the tail is empty. The opposite key consists of an optional mark and an emptiness bit. They suffice to determine the instruction, the new head, mark and tail-emptiness bit, and any output depending on state and scanned symbol. With one occurrence of each symbol and state in the lists we can use
+\[
+ N=\max\{2(|\Gamma|+1),\,2(2|Q|+1)\}.
+\]
+The two lists may also retain finer information, including the opposite symbol for the output convention of Section~\ref{sec:universal}. The proof requires that replacing either key by its representative preserve the command. No unbounded stack is a lookup key.
+\checks{\file{DirectMemory}{Heap.tapeAdvance}, \file{DirectMemory}{Heap.advance},
+\file{DepthCompile}{Codebook}, \file{DepthCompact}{Machine.capacity}.}

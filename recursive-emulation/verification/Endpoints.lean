@@ -251,6 +251,151 @@ import RecursiveResults
 #check Shield.Switch.stable
 #check Shield.Switch.reachable
 #check Shield.Switch.flip_bit
+#check DepthS.SerialIO.one_way
+#check DepthS.SerialIO.Realizes.domain
+#check DepthS.SerialIO.Realizes.permanent
+#check DepthS.Reference.simulation
+#check DepthS.Reference.replay
+#check DepthS.Reference.agrees_iff
+#check DepthS.Reference.check_iff
+#check DepthS.SerialIO.write_all
+#check DepthS.SerialIO.read_all
+#check DepthS.SerialIO.sufficient
+#check DepthS.Address.postorder
+#check DepthS.Address.first_iff
+#check DepthS.Address.sites
+#check DepthS.Address.total
+#check DepthS.Address.antisymm
+#check DepthS.Address.trans
+#check DepthS.Address.refl
+#check DepthS.Address.First.unique
+#check DepthS.universality
+#check DepthS.Computes.domain
+#check DepthS.Computes.permanent
+#check DepthS.regular_alarm
+#check DepthS.literal
+#check DepthS.slide_code
+#check DepthS.slide_iff
+#check DepthS.lengths
+#check DepthS.parse_iff
+#check DepthS.first_stop
+#check DepthS.fixed_layout
+#check DepthS.Dictionary.linear
+#check DepthS.Dictionary.primitive
+#check DepthS.exact_source
+#check DepthS.complete_at
+#check DepthS.re_complete
+#check DepthS.regular_re
+#check DepthS.innermost
+#check DepthS.Codebook.one
+#check DepthS.Codebook.all_steps
+#check DepthS.Codebook.completed
+#check DepthS.Codebook.checkpoint
+#check DepthS.Codebook.exclusive
+#check DepthS.Codebook.exactly_once
+#check DepthS.Codebook.at_fire
+#check DepthS.Codebook.fire_bounds
+#check DepthS.Codebook.interval
+#check DepthS.Codebook.unbounded_gaps
+#check DepthS.Codebook.fired_iff
+#check DepthS.Codebook.call_timed
+#check DepthS.Codebook.elapsed_bounds
+#check DepthS.triangle_eq
+#check DepthS.Codebook.flat_space
+#check DepthS.Codebook.shared_space
+#check DepthS.Codebook.space_at_call
+#check DepthS.prune_eq
+#check DepthS.Codebook.reader_visits
+#check DepthS.Machine.dimensions
+#check DepthS.Machine.capacity
+#check DepthS.Machine.exact
+#check DepthS.Machine.emits
+#check DepthS.direct_halt
+#check DepthS.post_halt
+#check DepthS.Split.regular
+#check DepthS.Split.bounded
+#check DepthS.Split.separation
+#check DepthS.Split.same_order
+#check DepthS.Control.same_scheduler
+#check DepthS.Control.same_run
+#check DepthS.Control.regular
+#check DepthS.Control.bounded
+#check DepthS.Control.separation
+#check DepthS.Race.inner
+#check DepthS.Branch.Align.sound
+#check DepthS.Branch.Align.lift
+#check DepthS.Branch.Align.exact
+#check DepthS.Branch.Align.visible_iff
+#check DepthS.Branch.Align.unique
+#check DepthS.Branch.Reach.genuine
+#check DepthS.Branch.Twins.simulates
+#check DepthS.Branch.Twins.exact_source
+#check DepthS.Branch.Machine₂.capacity
+#check DepthS.Branch.Machine₂.multiway
+#check DepthS.Branch.Machine₂.every_cut
+#check DepthS.Branch.Machine₂.observes
+#check DepthS.Branch.Machine₂.raw
+#check DepthS.Branch.Machine₂.expose
+#check DepthS.Branch.Machine₂.reach_token
+#check DepthS.Branch.regular_query
+#check DepthS.Branch.regular_history
+#check DepthS.Branch.regular_visible
+#check DepthS.Branch.regular_token
+#check DepthS.Branch.any_token
+#check DepthS.Branch.Fuel.accounting
+#check DepthS.Branch.Align.escape
+#check DepthS.Branch.Align.infinite
+#check DepthS.Branch.Align.stream
+#check DepthS.Branch.Align.realize
+#check DepthS.Branch.Machine₂.infinite_cuts
+#check DepthS.Branch.Machine₂.single_branch
+#check DepthS.Branch.Machine₂.all_branches
+#check DepthS.Branch.Machine₂.may
+#check DepthS.Branch.Machine₂.must
+#check DepthS.Branch.Machine₂.permanent
+#check DepthS.Branch.Line.race
+#check DepthS.Branch.Align.compare
+#check DepthS.Branch.Align.replay
+#check DepthS.Branch.Machine₂.linear_graph
+#check DepthS.Branch.Machine₂.line_total
+#check DepthS.Branch.Machine₂.line_exact
+#check DepthS.Branch.Align.receipts_exact
+#check DepthS.Branch.Machine₂.line_output
+#check DepthS.Branch.Machine₂.literal_history
+#check DepthS.Physical.walk_enc
+#check DepthS.Physical.tape
+#check DepthS.Codebook.physical_history
+#check DepthS.Codebook.at_receipt
+#check DepthS.same_interface
+#check DepthS.Branch.Machine₂.physical_edge
+#check DepthS.Branch.Machine₂.message_contents
+#check DepthS.Branch.Machine₂.projected
+#check DepthS.Branch.Machine₂.beginning
+#check DepthS.Branch.Machine₂.first_tape
+#check DepthS.Branch.Machine₂.last_tape
+#check DepthS.Branch.Machine₂.screen
+#check DepthS.Branch.Machine₂.initial_display
+#check DepthS.Branch.Machine₂.forward
+#check DepthS.Branch.Machine₂.backward
+#check DepthS.Branch.Machine₂.finite_future
+#check DepthS.Branch.Machine₂.reached
+#check DepthS.Branch.Machine₂.outgoing
+#check DepthS.Branch.Machine₂.same_vertex
+#check DepthS.Branch.Machine₂.quotient_graph
+#check DepthS.Branch.Machine₂.all_paths
+#check DepthS.Branch.Machine₂.only_paths
+#check DepthS.Branch.Machine₂.point_step
+#check DepthS.Branch.Machine₂.snapshot_cfg
+#check DepthS.Branch.Machine₂.source_future
+#check DepthS.Branch.Machine₂.single_contraction
+#check DepthS.Branch.Machine₂.first_cfg
+#check DepthS.Branch.Machine₂.realize_from
+#check DepthS.Branch.Machine₂.configuration_graph
+#check DepthS.Branch.Machine₂.configuration_runs
+#check DepthS.Inner.diamond
+#check DepthS.Inner.confluent
+#check DepthS.Limits.unrestricted
+#check DepthS.Limits.ordered
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -503,3 +648,148 @@ import RecursiveResults
 #print axioms Shield.Switch.stable
 #print axioms Shield.Switch.reachable
 #print axioms Shield.Switch.flip_bit
+#print axioms DepthS.SerialIO.one_way
+#print axioms DepthS.SerialIO.Realizes.domain
+#print axioms DepthS.SerialIO.Realizes.permanent
+#print axioms DepthS.Reference.simulation
+#print axioms DepthS.Reference.replay
+#print axioms DepthS.Reference.agrees_iff
+#print axioms DepthS.Reference.check_iff
+#print axioms DepthS.SerialIO.write_all
+#print axioms DepthS.SerialIO.read_all
+#print axioms DepthS.SerialIO.sufficient
+#print axioms DepthS.Address.postorder
+#print axioms DepthS.Address.first_iff
+#print axioms DepthS.Address.sites
+#print axioms DepthS.Address.total
+#print axioms DepthS.Address.antisymm
+#print axioms DepthS.Address.trans
+#print axioms DepthS.Address.refl
+#print axioms DepthS.Address.First.unique
+#print axioms DepthS.universality
+#print axioms DepthS.Computes.domain
+#print axioms DepthS.Computes.permanent
+#print axioms DepthS.regular_alarm
+#print axioms DepthS.literal
+#print axioms DepthS.slide_code
+#print axioms DepthS.slide_iff
+#print axioms DepthS.lengths
+#print axioms DepthS.parse_iff
+#print axioms DepthS.first_stop
+#print axioms DepthS.fixed_layout
+#print axioms DepthS.Dictionary.linear
+#print axioms DepthS.Dictionary.primitive
+#print axioms DepthS.exact_source
+#print axioms DepthS.complete_at
+#print axioms DepthS.re_complete
+#print axioms DepthS.regular_re
+#print axioms DepthS.innermost
+#print axioms DepthS.Codebook.one
+#print axioms DepthS.Codebook.all_steps
+#print axioms DepthS.Codebook.completed
+#print axioms DepthS.Codebook.checkpoint
+#print axioms DepthS.Codebook.exclusive
+#print axioms DepthS.Codebook.exactly_once
+#print axioms DepthS.Codebook.at_fire
+#print axioms DepthS.Codebook.fire_bounds
+#print axioms DepthS.Codebook.interval
+#print axioms DepthS.Codebook.unbounded_gaps
+#print axioms DepthS.Codebook.fired_iff
+#print axioms DepthS.Codebook.call_timed
+#print axioms DepthS.Codebook.elapsed_bounds
+#print axioms DepthS.triangle_eq
+#print axioms DepthS.Codebook.flat_space
+#print axioms DepthS.Codebook.shared_space
+#print axioms DepthS.Codebook.space_at_call
+#print axioms DepthS.prune_eq
+#print axioms DepthS.Codebook.reader_visits
+#print axioms DepthS.Machine.dimensions
+#print axioms DepthS.Machine.capacity
+#print axioms DepthS.Machine.exact
+#print axioms DepthS.Machine.emits
+#print axioms DepthS.direct_halt
+#print axioms DepthS.post_halt
+#print axioms DepthS.Split.regular
+#print axioms DepthS.Split.bounded
+#print axioms DepthS.Split.separation
+#print axioms DepthS.Split.same_order
+#print axioms DepthS.Control.same_scheduler
+#print axioms DepthS.Control.same_run
+#print axioms DepthS.Control.regular
+#print axioms DepthS.Control.bounded
+#print axioms DepthS.Control.separation
+#print axioms DepthS.Race.inner
+#print axioms DepthS.Branch.Align.sound
+#print axioms DepthS.Branch.Align.lift
+#print axioms DepthS.Branch.Align.exact
+#print axioms DepthS.Branch.Align.visible_iff
+#print axioms DepthS.Branch.Align.unique
+#print axioms DepthS.Branch.Reach.genuine
+#print axioms DepthS.Branch.Twins.simulates
+#print axioms DepthS.Branch.Twins.exact_source
+#print axioms DepthS.Branch.Machine₂.capacity
+#print axioms DepthS.Branch.Machine₂.multiway
+#print axioms DepthS.Branch.Machine₂.every_cut
+#print axioms DepthS.Branch.Machine₂.observes
+#print axioms DepthS.Branch.Machine₂.raw
+#print axioms DepthS.Branch.Machine₂.expose
+#print axioms DepthS.Branch.Machine₂.reach_token
+#print axioms DepthS.Branch.regular_query
+#print axioms DepthS.Branch.regular_history
+#print axioms DepthS.Branch.regular_visible
+#print axioms DepthS.Branch.regular_token
+#print axioms DepthS.Branch.any_token
+#print axioms DepthS.Branch.Fuel.accounting
+#print axioms DepthS.Branch.Align.escape
+#print axioms DepthS.Branch.Align.infinite
+#print axioms DepthS.Branch.Align.stream
+#print axioms DepthS.Branch.Align.realize
+#print axioms DepthS.Branch.Machine₂.infinite_cuts
+#print axioms DepthS.Branch.Machine₂.single_branch
+#print axioms DepthS.Branch.Machine₂.all_branches
+#print axioms DepthS.Branch.Machine₂.may
+#print axioms DepthS.Branch.Machine₂.must
+#print axioms DepthS.Branch.Machine₂.permanent
+#print axioms DepthS.Branch.Line.race
+#print axioms DepthS.Branch.Align.compare
+#print axioms DepthS.Branch.Align.replay
+#print axioms DepthS.Branch.Machine₂.linear_graph
+#print axioms DepthS.Branch.Machine₂.line_total
+#print axioms DepthS.Branch.Machine₂.line_exact
+#print axioms DepthS.Branch.Align.receipts_exact
+#print axioms DepthS.Branch.Machine₂.line_output
+#print axioms DepthS.Branch.Machine₂.literal_history
+#print axioms DepthS.Physical.walk_enc
+#print axioms DepthS.Physical.tape
+#print axioms DepthS.Codebook.physical_history
+#print axioms DepthS.Codebook.at_receipt
+#print axioms DepthS.same_interface
+#print axioms DepthS.Branch.Machine₂.physical_edge
+#print axioms DepthS.Branch.Machine₂.message_contents
+#print axioms DepthS.Branch.Machine₂.projected
+#print axioms DepthS.Branch.Machine₂.beginning
+#print axioms DepthS.Branch.Machine₂.first_tape
+#print axioms DepthS.Branch.Machine₂.last_tape
+#print axioms DepthS.Branch.Machine₂.screen
+#print axioms DepthS.Branch.Machine₂.initial_display
+#print axioms DepthS.Branch.Machine₂.forward
+#print axioms DepthS.Branch.Machine₂.backward
+#print axioms DepthS.Branch.Machine₂.finite_future
+#print axioms DepthS.Branch.Machine₂.reached
+#print axioms DepthS.Branch.Machine₂.outgoing
+#print axioms DepthS.Branch.Machine₂.same_vertex
+#print axioms DepthS.Branch.Machine₂.quotient_graph
+#print axioms DepthS.Branch.Machine₂.all_paths
+#print axioms DepthS.Branch.Machine₂.only_paths
+#print axioms DepthS.Branch.Machine₂.point_step
+#print axioms DepthS.Branch.Machine₂.snapshot_cfg
+#print axioms DepthS.Branch.Machine₂.source_future
+#print axioms DepthS.Branch.Machine₂.single_contraction
+#print axioms DepthS.Branch.Machine₂.first_cfg
+#print axioms DepthS.Branch.Machine₂.realize_from
+#print axioms DepthS.Branch.Machine₂.configuration_graph
+#print axioms DepthS.Branch.Machine₂.configuration_runs
+#print axioms DepthS.Inner.diamond
+#print axioms DepthS.Inner.confluent
+#print axioms DepthS.Limits.unrestricted
+#print axioms DepthS.Limits.ordered

@@ -1,0 +1,32 @@
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{navy}
+Serial universality and branching\\[3pt]computation in the pure \(\s\) calculus\par}
+\vspace{11pt}
+{\large Markus Baumann\par}
+\vspace{2pt}
+{\small Chair of Mobile and Distributed Systems, Department of Computer Science\\
+Ludwig-Maximilians-Universität München\\
+\href{mailto:markus.baumann@ifi.lmu.de}{\texttt{markus.baumann@ifi.lmu.de}}\par}
+\vspace{6pt}
+{\small\itshape Preprint, 19 December 2026\par}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+We give a fixed serial innermost order for ground terms over a single combinator. It prefers a child according to the depth of the application modulo a constant. For every partial computable function on binary words there is a program for which the substring \beac\ appears in the ordinary prefix representation exactly on defined inputs. At its first appearance a fixed decoder already returns the value, which persists. Encoding and decoding each admit a one-way finite-state transducer.
+We prove a whole-tree invariant. Each simulated transition creates just one applied instruction, at the site of the next contraction. The retained argument encodes both tape stacks. Two related innermost relations emulate binary nondeterminism. One has a unique action history per reachable term. The other realizes precisely the growing finite cuts of the history tree, including arbitrary interleavings. With additional label fields we recover the exact graph of ordinary Turing configurations, including merges. We prove that allowing all innermost choices precludes this single-valued interpretation in general. The proofs are formalized in Lean~4.
+\end{quotation}
+
+\section{Where is the choice made?}
+The only rewrite rule is
+\[
+  \s\,a\,b\,x \ \longrightarrow\ (a\,x)(b\,x).
+\]
+It looks singularly unhelpful for conditional computation. Both arms receive the argument. Neither disappears. Imagine that the arms contain rival instructions for a tape machine. If both instructions run, what prevents an observer from having to choose the right answer?
+
+Our construction exploits a distinction between \emph{passing an argument to a wrapper} and \emph{applying the instruction inside it}. A tape symbol sets the depth at which reduction enters a list of wrapped rows. A fixed sequence of child preferences takes the argument through the list. Only one wrapper opens. At the very next contraction the exposed instruction writes a permanent record on one side and starts its continuation on the other.
+
+The proof below describes the choice down to the actual combinator terms. A separate observer can ignore the entire implementation and simply slide a window over bits. The two descriptions agree at every single contraction, including intermediate terms.
+\brule
+\noindent\small\textsf{\textbf{\color{navy}Proof and programs}\quad
+\href{https://github.com/eybmits/pure-s-two-scan-universality/tree/main/recursive-emulation}{github.com/eybmits/pure-s-two-scan-universality}}\par

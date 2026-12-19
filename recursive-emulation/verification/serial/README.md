@@ -1,0 +1,108 @@
+# Serial pure S and binary choices
+
+These examples accompany [Serial universality and branching computation in the pure S calculus](../../depth-paper/main.pdf). They run single contractions. The demonstrations use Python 3.10+ and a C++17 compiler, with no external packages. Wolfram Language is optional. Run the commands from this directory.
+
+## Start with an increment
+
+~~~sh
+c++ -O3 -std=c++17 run_s.cpp -o run_s
+python3 -B compile_s.py --machine carry.json -o increment.sdag
+./run_s increment.sdag --slots 18 --limit 20000 --literal --trace
+~~~
+
+The input `110` represents three with the lowest bit first. The answer `0010` represents four with an extra carry place. The ten events `GGGS10100T` occur after 302, 1,340, 2,524, 3,708, 5,038, 6,651, 8,565, 10,625, 12,831 and 15,183 contractions. The letter `S` in this transcript represents the start token.
+
+The reducer [run_s.cpp](run_s.cpp) takes only the file and a fixed order parameter `--slots`. Record i, numbered from one, stores two earlier indices as little-endian unsigned 32-bit integers. Index zero is S. The final index is the root. Repeating an index stands for literal copies in a finite tree. The format has no control fields or program metadata. The executable uses a high bit for cached normality and stops before its internal index space is exhausted.
+
+Use a file from the compiler, with the printed capacity. The reducer keeps the unchanged ancestors of the active occurrence on a stack. They can be reused until that subtree becomes normal because all earlier choices continue to see the same normality bits. The reader never chooses a redex. The driver stops at the first stop token or the limit. Reaching the limit alone says nothing about future output.
+
+| Option | Effect |
+| --- | --- |
+| `--snapshot FILE` | Write the final tree in the same binary format, with all cached bits removed. The file may contain unreachable earlier records. |
+| `--trace` | Include the number of contractions at each receipt. |
+| `--literal` | Independently test the final raw prefix word for `1110101000` by composing summaries of subtrees. Each summary retains at most nine leading and trailing bits, a capped length and a hit bit. |
+| `--exact` | Continue through a stop up to the specified limit. |
+| `--check-each` | After every contraction rescan all non-normal positions. Check the receipt transcript, the visit bound, uniqueness of a pending instruction and that the next contraction uses the same body and argument. Use for small runs. |
+
+All serial runs compare the final pruned traversal with the incremental transcript. The token reader skips initial `G` tokens and reads `S1` followed by the reversed data bits and `T`. A halting-only table can emit `T` without a word frame.
+
+## Machine format
+
+[carry.json](carry.json) and [tiny.json](tiny.json) give complete examples. The fields `state` and `direction` default to 0 and `R`. The list `focus` starts at the current cell and continues in the direction of arrival. The list `opposite` starts at the nearest cell on the other side. Its default is empty. The blank is zero.
+
+`table[q][a]` is `[nextState, writtenSymbol, direction, output]`. Number states and symbols from zero. Use `"L"` or `"R"` and an output in `"stop", "go", "0", "1", "start", "bad"`. Every state and symbol must have an entry. Use `second` with the same dimensions for a second choice. The compiler constructs both finite directories before reduction and does no tape simulation.
+
+## A fixed interpreter across programs
+
+~~~sh
+python3 -B compile_s.py --guest flip.json --input 0 -o flip0.sdag
+./run_s flip0.sdag --slots 162 --limit 6000000 --literal
+python3 -B compile_s.py --guest flip.json --input 1 -o flip1.sdag
+./run_s flip1.sdag --slots 162 --limit 6000000 --literal
+python3 -B compile_s.py --guest flip.json --input 0 --halt-only -o halt.sdag
+./run_s halt.sdag --slots 154 --limit 700000 --literal
+~~~
+
+| Guest | Physical states | Symbols | Period | First stop | Word |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Flip 0 | 40 | 20 | 290 | 949,413 | `1` |
+| Flip 1 | 40 | 20 | 290 | 4,657,635 | `0` |
+| Flip 0, halt only | 38 | 20 | 282 | 630,058 | No frame |
+
+A guest is a list of rows, each giving the two actions on 0 and 1. Each action is `[nextState, bit, direction]`. A null next state halts after the move. A null action halts in place. The guest tape extends in both directions with zeros and the head starts at the first input bit. [flip.json](flip.json) and [reverse.json](reverse.json) are examples.
+
+[universal.py](universal.py) constructs a fixed 38-state physical table before it sees the guest. The 760 entries are listed in [universal.csv](universal.csv). The program is between two sentinels. Stack tops are the outermost bits. Physical blanks differ from both stored bits. Pop on an empty stack returns zero. Each record has an operation and two transfer fields. The interpreter marks the record, operates on a stack and returns to that mark, then selects the field for the result. A jump counts off a unary index while moving a cursor one record per tally. All temporary marks are restored before the next instruction. The paper gives the simulation invariant.
+
+The 40-state variant replaces the halt action by a search for the left sentinel and adds two output states. It emits the **stored guest left stack** bottom first, including stored zeros. Decoding the frame restores nearest-first order. The rest of the tape is outside this output convention. Length-sensitive guest programs should use delimiters. The Lean universal-function theorem uses a different, existential finite machine. The explicit interpreter and implementations here are tested separately.
+
+## Branches, configurations and merges
+
+~~~sh
+python3 -B compile_s.py --machine branches.json -o branches.sdag
+python3 -B run_forks.py branches.sdag --slots 10 --line 010110
+python3 -B run_forks.py branches.sdag --slots 10 --cut 0 1 11 01 00 10
+python3 -B compile_s.py --machine merge.json --vertices -o merge.sdag
+python3 -B run_forks.py merge.sdag --slots 14 --vertices --line 000
+python3 -B run_forks.py merge.sdag --slots 14 --vertices --line 110
+~~~
+
+The supplied bits select among **legal nondeterministic choices**. They never name directory rows. For `--line` a fork remains committed after the first side fires. For `--cut` request one absent child of a visible history at a time. Both modes show the tape before each action as `[state, directionBit, focus, opposite]`. The root is implicit.
+
+`--vertices` uses the extended label and a passive initial field. The reader [run_forks.py](run_forks.py) recovers the *current* configuration as `[state, left, head, right]` with each side nearest first and trailing blanks discarded. Its `current` method receives only the present tree with its fixed capacity. At histories `00` and `11` the merge machine displays the same vertex `[0, [], 0, []]` at different times. The opposite orientations are immaterial. Inspect [the run log](examples.log) for all examples.
+
+## Wolfram Language
+
+[DepthS.wl](DepthS.wl) implements the serial compiler, evaluator, receipt reader, frame decoder and raw substring test. A minimal run in a Wolfram Language session is
+
+~~~wolfram
+Get["DepthS.wl"];
+$IterationLimit = 2000000;
+seed = DepthS`BuildSeed[{{{0,0,0,0}}},{0,1,{},{}}];
+DepthS`RunSeed[seed,278]
+DepthS`WriteDAG["one.sdag",seed]
+~~~
+
+Use integers for direction (left 0, right 1) and token (stop 0, go 1, bit 0 encoded as 2, bit 1 as 3, start 4, bad 5). The minimal run returns `{278,None,{0}}`. [smoke.wls](smoke.wls) also tests the frame and literal marker. Run it from this directory using `wolframscript -file smoke.wls` or `mathics -f smoke.wls`. The recorded test used Mathics3 10.0.1. The minimal seed had 5,101 application records and its exported bytes matched the Python compiler. A proprietary Wolfram kernel was unavailable.
+
+## Compare against Lean
+
+From the project root (two levels above this directory) run
+
+~~~sh
+lake build +DepthBisim +DepthCache
+lake env python3 -B verification/serial/check_seeds.py
+~~~
+
+[check_seeds.py](check_seeds.py) builds six seeds using Python and takes a C++ snapshot after 278 contractions on the one-state example. [CheckSeeds.lean](CheckSeeds.lean) independently specifies the tables and compares every leaf and application against the formal seed definitions. It also checks the entire final tree. A Lean reference evaluator stores a normality bit on applications. The lemma `Reference.check_iff` proves that its comparison succeeds exactly for the result of the formal serial evaluator. The C++ result at step 278 has 46,547,544 leaves. [The log](seeds.log) records the six initial comparisons and the final one.
+
+This exercise compares particular outputs of external programs. Neither those programs nor the file parser are premises of the universality proofs. The correctness proof for the [reference evaluator](../../formal/DepthCache.lean) is part of the Nanoda endpoint export.
+
+## Reproduce the checks
+
+~~~sh
+python3 -B -m unittest -v
+python3 -B examples.py > reproduced.log
+cmp reproduced.log examples.log
+~~~
+
+The [test log](tests.log) covers the serial examples, 63 increments, all 16 one-state binary write-and-move tables, independent interpreter and tape checks, two insertion orders of the 62 edges through depth five, individual histories, loops and merges. [examples.py](examples.py) builds in a temporary directory. The finite tests supplement the [Lean proof replay](../REPLAY.md).

@@ -1,0 +1,25 @@
+\pg{Constructing the next cell by reduction}\label{sec:install}
+The continuation has to surround the argument with a prescribed tree before making the next call. We give its syntax. Write
+\[
+ \feed(g,k)=[\s\,k,g],\qquad
+ M^0 k=k,\qquad M^{i+1}k=\feed(A,M^i k).
+\]
+On a normal $x$, a feed first produces $[k,x]\,(g\,x)$. The left factor is normal. Once $g\,x$ has normalized to $y$, the root contracts to $(k\,y)(x\,y)$. At a left preference the continuation receives $y$ one level deeper. For $g=A$ this builds $\D x$. For $g=\D^i A$, induction shows that $g\,x$ normalizes in $i$ steps to $G_i(x)$. Every feed used below has a left preference at the final fork.
+
+Let $B=\s\,A$ and $J=[[A,B],B]$. Choose $m=24$ for a turn, $m=2$ for a straight move with empty focus tail, and $m=6$ for any other straight move. Set $F=F(\tagg w)$ using the tag computed from the two finite keys. The full continuation can be read from the inside out.
+\[
+\begin{aligned}
+ k_0 &= \feed(\s\,F,\feed(\s,\D^{8+m}J)),\\
+ k_1 &= \feed(\D^n A,M^{20}(\feed(\D^4 A,M^2 k_0))),\\
+ k   &= \D^{61}\bigl(M^{64}(\D^{N+64}(M^{N+30}k_1))\bigr).
+\end{aligned}
+\]
+From phase $3$ the first delays reach phase $64$. The next $64$ feeds build $64$ delays on $X$. Delaying the continuation by $N+64$ returns to phase $64$ modulo $P$. The subsequent $N+30$ feeds finish $\D^{N+94}X$. All these feed positions lie in the left region. From phase $N+94$ through $N+119$, the remaining feeds form $J_n(X)$, attach the header and produce $\s\,E(w)$. The last $8+m$ delays wrap the phase to $m$.
+
+\begin{lem}[Cell construction]
+From $k\,X$ at phase $3$ the order reaches $E(w)\,\C(E(w))$ at phase $m+2$ in $3N+382+n+m$ contractions.
+\end{lem}
+\begin{proof}
+For $d=E(w)$ and $c=\C(d)$, expansion of $J\,(\s\,d)$ gives $(c\,c)(((\s\,d)\,c)\,c)$ in four steps. The preference at $m$ is right, and the next contraction on that side yields $(d\,c)(c\,c)$. Phase $m+1$ prefers left. Summing the feed costs, each two plus the normalization of its argument, the delays and these five steps gives the formula.
+\end{proof}
+\checks{\file{DepthBuild}{prepare}, \file{DepthBuild}{makeCell}, \file{DepthInstall}{install}.}

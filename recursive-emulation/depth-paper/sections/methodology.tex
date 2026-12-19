@@ -1,0 +1,40 @@
+\pg{A switch made of delays}\label{sec:switch}
+The essential mechanism fits on one page. For normal $f$ let
+\[
+  \D^0 f=f,\qquad \D^{k+1}f=[\s,\D^k f].
+\]
+Applied to a normal $x$, a delay takes one step to $(\s\,x)(f\,x)$. The left child is normal. If $f\,x$ continues, it receives the entire reduction one level deeper. Thus $k$ delays shift a call by exactly $k$ levels and cost $k$ contractions.
+
+Given normal rows $r_0,\dots,r_{m-1}$, define a directory
+\[
+  B_m=\s,\qquad B_i=[B_{i+1},\D r_i]\quad(0\leq i<m).
+\]
+The right arm holds the current row under one delay. The left arm holds the remaining directory.
+
+\begin{lem}[Selection]\label{lem:select}
+Let $0\leq j<m\leq N$, with $x$ normal and $r_j\,x$ containing a redex. Start $B_0\,x$ at phase $P-j$ modulo $P$. After $j+2$ contractions, $r_j\,x$ is the active subterm at phase $2$. Every earlier right arm is still $(\D r_i)\,x$ with its delay intact.
+\end{lem}
+\begin{proof}
+At index $i<j$, one contraction produces $(B_{i+1}\,x)((\D r_i)\,x)$. Its phase $P-j+i$ is at least $64$ and less than $P$. The nonempty remaining directory on the left therefore runs first. At index $j$ the phase has wrapped to zero. The right arm runs first, and its single delay at phase $1$ has a normal left child. The exposed call is consequently at phase $2$. The surrounding choices stay fixed for as long as that call remains active.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[selected] (p0) at (0,0) {$B_0\,x$};
+\node[selected] (p1) at (3.4,0) {$B_1\,x$};
+\node[selected] (p2) at (6.8,0) {$B_2\,x$};
+\node[selected] (p3) at (10.45,0) {$(\D r_2)\,x$};
+\node[selected] (p4) at (10.45,-1.45) {$r_2\,x$};
+\draw[flow] (p0)--node[note,above]{$P-2\enspace\LL$}(p1);
+\draw[flow] (p1)--node[note,above]{$P-1\enspace\LL$}(p2);
+\draw[flow] (p2)--node[note,above]{$0\enspace\R$}(p3);
+\draw[flow] (p3)--node[note,right]{delay}(p4);
+\foreach \i/\x/\lab in {0/0/{(\D r_0)\,x},1/3.4/{(\D r_1)\,x},2/6.8/{B_3\,x}}{
+\node[pale,text=muted] (a\i) at (\x,-1.45) {$\lab$};
+\draw[wire,dashed] (p\i)--(a\i);}
+\end{tikzpicture}
+\captionof{figure}{Selecting row two. Solid arrows follow the active call. Each dashed edge leads to an unvisited sibling created by the same contraction.}
+\end{center}
+
+The key to this switch is the phase at entry. The seed contains all rows. No external party supplies $j$. A pulse of delays in the actual tape descriptor sets that phase. Section~\ref{sec:lookup} calculates the pulse length.
+\checks{\file{DepthGates}{delay}, \file{DepthBank}{selectRow}, \file{DepthBank}{transmit}.}

@@ -1,0 +1,35 @@
+\pg{How long it takes and how large it gets}\label{sec:time}
+Let $T_i$ be the time of the $i$th call, starting at $T_0=25$. Let $F_i$ be the time just \emph{before} instruction $i$ fires. There are exactly $i$ links back to the original directory. For the focus $u_i$, let $h_i$ count initial grown turn links followed by one more if a grown straight record is encountered. From Sections~\ref{sec:lookup}--\ref{sec:resume},
+\[
+\begin{aligned}
+ F_i&=T_i+Pi+2N+240,\\
+ T_{i+1}&=F_i+3N+
+ \begin{cases}
+ 407+P&\text{turn},\\
+ 416&\text{straight, empty remaining tail},\\
+ 416+P(h_i+1)&\text{straight, nonempty remaining tail}.
+ \end{cases}
+\end{aligned}
+\]
+The receipt appears at $F_i+1$. Thus $i<a_j$ if and only if $F_i<j$. In particular the gaps between consecutive commitments are unbounded for this compiler.
+
+\begin{prop}[Amortized time]
+Writing $B_i=25+(5N+656)i+Pi(i-1)/2$, we have
+\[
+  B_i\le T_i\le B_i+2Pi .
+\]
+\end{prop}
+\begin{proof}
+A base cell inherits its tail's credit. Empty cells have zero credit. A grown turn receives one plus the old focus credit, a grown straight record one plus the old opposite credit. Induction shows that popping $u_i$ releases exactly $h_i$ credits. If $b_i$ is the sum of the two current credits, the three cases above give
+\[
+  0\le T_{i+1}-T_i-(B_{i+1}-B_i)\le P(2+b_i-b_{i+1}).
+\]
+Sum from zero with $b_0=0$.
+\end{proof}
+
+\lead{Space and reading}
+At call $i$ the expanded tree has at least $30^i$ times the initial opposite descriptor's leaf count. Each saved box contains three copies of $V$ and the two groups of copies contribute factors of at least five and two. Literal expansion quickly becomes prohibitive.
+
+At any time $j$ the number of distinct subterms is at most that of the seed plus $2j$. Initially both operands are normal and freely shareable. Keep a tree of remaining application occurrences over shared normal terms. One innermost step replaces one active application by at most three, reusing normal arguments. This proves the bound by induction. With cached normality, a receipt traversal can skip normal subtrees and visits at most $4j+3$ nodes. These estimates count contractions, distinct subterms and visits separately. They do not bound machine time per contraction.
+\checks{\file{DepthBounds}{elapsed_bounds}, \file{DepthBounds}{fired_iff}, \file{DepthBounds}{unbounded_gaps},
+\file{DepthSpace}{flat_space}, \file{DepthSpace}{shared_space}, \file{DepthCompressed}{reader_visits}.}

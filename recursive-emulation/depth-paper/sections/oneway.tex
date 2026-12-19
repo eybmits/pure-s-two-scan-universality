@@ -1,0 +1,27 @@
+\pg{One pass through each word}\label{sec:io}
+The first version uses reversals at both interfaces. We can move both tasks inside the simulated program. A \emph{subsequential transducer} has finite control and reads from left to right. It emits a fixed initial word, a word at each transition and a word on acceptance. A rejecting final state gives no result. Output already written is never read back.
+
+\begin{cor}[One-way interfaces]\label{th:forward}
+In Theorem~\ref{th:det}, the coded seed can be produced from $x\#p$ by one such transducer. A second one reads the raw prefix word of a snapshot and returns the answer in its usual order. Both are fixed before $f$ is specified. The marker and the order on addresses are unchanged.
+\end{cor}
+\begin{proof}
+Write $\bar u$ for reversal, and $E_0,D_0$ for the interfaces of Sections~\ref{sec:read} and~\ref{sec:universal}. Use
+\[
+  E(p,x)=E_0(\bar p,\bar x),\qquad D(w)=\overline{D_0(w)}
+\]
+with undefined output preserved. Here is how to evaluate each formula without a reversal at the interface.
+
+\lead{Writing}
+Emit $a$, then the data block for each bit of $x$. After the separator, hold one program bit. On receiving the first such bit emit $s$. On receiving another emit the data block for the one held and replace it. At end emit $e_b$ for a held bit $b$, or $e_\bot$ for no program bit. The formula for $E_0$ gives precisely this concatenation. There are five states including the state for malformed input.
+
+\lead{Reading}
+Buffer at most nineteen bits. Whenever a twentieth arrives, test the six patterns at the beginning of the buffer and discard one bit. This settles that position permanently, since every pattern fits. At end test all remaining positions against the available suffix. The five parser states wait for the start, expect the leading one, copy data, accept or reject. The last two states are absorbing. This machine returns the data in encounter order. Its identity with $D$ holds even on malformed binary strings.
+
+\lead{Programming}
+For any partial computable $f$, the function $g(u)=\overline{f(\bar u)}$ is partial computable. If $q$ is its program for the first version, take $p=\bar q$. The orbit on $x$ is exactly the old orbit on $\bar x$ with program $q$. Thus the first marker, stability and completeness all transfer, and $D$ gives $f(x)$.
+\end{proof}
+\lead{Explicit bounds}
+There are $\sum_{i=0}^{19}2^i=2^{20}-1$ possible buffers. Thus $5(2^{20}-1)$ states suffice for the reader, without any minimization. A transition emits at most one bit and a final state supplies at most nineteen more. The marker alone needs only eleven states. Store the length of the longest suffix that is a prefix of \beac, with state ten absorbing.
+
+The writer takes $|x|+|p|+1$ transitions and the reader takes one transition per bit of the snapshot. Their initial and final outputs have fixed bounds. These linear bounds refer to the respective word lengths. The raw snapshot may itself be exponentially large.
+\checks{\file{DepthTransducer}{Transducer.fromState}, \file{DepthTransducer}{sufficient}, \file{DepthTransducer}{read_all}, \file{DepthOneWay}{write_all}, \file{DepthOneWay}{SerialIO.one_way}.}

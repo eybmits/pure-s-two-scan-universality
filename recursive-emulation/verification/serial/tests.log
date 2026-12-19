@@ -1,0 +1,27 @@
+test_all_lines (test_forks.Forks.test_all_lines) ... ok
+test_distinct_labels (test_forks.Forks.test_distinct_labels) ... ok
+test_interleavings (test_forks.Forks.test_interleavings) ... ok
+test_root_restart (test_forks.Forks.test_root_restart) ... ok
+test_single_history (test_forks.Forks.test_single_history) ... ok
+test_fixed_table (test_interpreter.UniversalInterpreter.test_fixed_table) ... ok
+test_malformed (test_interpreter.UniversalInterpreter.test_malformed) ... ok
+test_many_states (test_interpreter.UniversalInterpreter.test_many_states) ... ok
+test_one_state (test_interpreter.UniversalInterpreter.test_one_state) ... ok
+test_binary_tables (test_serial.Serial.test_binary_tables) ... ok
+test_errors (test_serial.Serial.test_errors) ... ok
+test_first_step (test_serial.Serial.test_first_step) ... ok
+test_increment (test_serial.Serial.test_increment) ... ok
+test_loop_prefix (test_serial.Serial.test_loop_prefix) ... ok
+test_mixed (test_serial.Serial.test_mixed) ... ok
+test_separate_interpreter (test_serial.Serial.test_separate_interpreter) ... ok
+test_tiny (test_serial.Serial.test_tiny) ... ok
+test_every_line (test_vertices.Vertices.test_every_line) ... ok
+test_malformed (test_vertices.Vertices.test_malformed) ... ok
+test_merge_and_split (test_vertices.Vertices.test_merge_and_split) ... ok
+test_random_vertices (test_vertices.Vertices.test_random_vertices) ... ok
+test_self_loop (test_vertices.Vertices.test_self_loop) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 8.137s
+
+OK

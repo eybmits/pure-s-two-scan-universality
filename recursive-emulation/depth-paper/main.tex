@@ -1,0 +1,115 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=29.5mm,right=29.5mm,top=27mm,bottom=26mm,headheight=23pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{sourcesanspro}
+\usepackage[scaled=.9]{zi4}
+\usepackage{booktabs,tabularx,microtype,fancyhdr,titlesec,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption,listings,hyperref,bookmark}
+\definecolor{navy}{HTML}{112E40}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{456072}
+\definecolor{oxide}{HTML}{974025}
+\definecolor{rulegray}{HTML}{BCCED2}
+\definecolor{ice}{HTML}{EFF6F5}
+\definecolor{dots}{HTML}{DCE9EA}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Serial universality and branching computation in the pure S calculus},
+  pdfauthor={Markus Baumann},pdfsubject={A periodic innermost order with exact word and tree observations},
+  pdfkeywords={combinatory logic, S combinator, tree automata, universality, Lean}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Markus Baumann}
+\fancyhead[R]{\small\sffamily\color{muted}Serial and branching pure \textsf{S} reduction}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\normalfont\fontsize{17}{20}\selectfont\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{9pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\newtheoremstyle{result}{8pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\renewcommand{\qedsymbol}{\textcolor{teal}{\ensuremath{\square}}}
+\setlist{leftmargin=1.65em,topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.046}
+\setlength{\emergencystretch}{1em}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checks}[1]{\par\smallskip\noindent\begingroup\small\color{muted}\raggedright\textsf{\textbf{\color{teal}Lean}}\enspace #1\par\endgroup}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\T}{\mathcal T}
+\newcommand{\s}{\mathsf{S}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\W}{\{0,1\}^{*}}
+\newcommand{\nf}{\mathsf{nf}}
+\newcommand{\go}{\longrightarrow^{*}}
+\newcommand{\R}{\mathsf R}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\bits}{\operatorname{code}}
+\newcommand{\scan}{\operatorname{scan}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\head}{\operatorname{head}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\feed}{\operatorname{feed}}
+\newcommand{\xt}[1]{\mathsf{#1}}
+\newcommand{\beac}{{\upshape\texttt{1110101000}}}
+\newcommand{\atd}[2]{\langle #1\mid #2\rangle}
+\newcommand{\via}[1]{\mathrel{\xRightarrow{\smash{\scriptstyle #1}}}}
+\newcommand{\ready}{\mathrel{\Rightarrow}}
+\newcommand{\none}{\bot}
+\newcommand{\repo}{https://github.com/eybmits/pure-s-two-scan-universality}
+\newcommand{\file}[2]{\href{https://github.com/eybmits/pure-s-two-scan-universality/blob/main/recursive-emulation/formal/#1.lean}{\lean{#2}}}
+\newcommand{\figtext}[1]{{\sffamily\small\color{muted}#1}}
+\newcommand{\tb}{\small\renewcommand{\arraystretch}{1.2}}
+\newcommand{\brule}{\par\smallskip\noindent\textcolor{rulegray}{\rule{\linewidth}{.65pt}}\par\smallskip}
+\tikzset{flow/.style={-{Stealth[length=2.2mm]},draw=teal,thick},wire/.style={draw=muted,line width=.6pt},
+  pale/.style={draw=rulegray,fill=ice,rounded corners=2pt,inner xsep=7pt,minimum height=7mm},
+  selected/.style={draw=teal,thick,fill=ice,rounded corners=2pt,inner xsep=7pt,minimum height=7mm},
+  note/.style={font=\small\sffamily,text=muted,align=center}}
+\makeatletter
+\let\standardnormal\normalsize
+\renewcommand{\normalsize}{\standardnormal\@setfontsize\normalsize{11.55}{14.65}}
+\makeatother
+\begin{document}
+\normalsize
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/methodology}
+\input{sections/memory}
+\input{sections/lookup}
+\input{sections/gates}
+\input{sections/install}
+\input{sections/proof}
+\input{sections/exclusive}
+\input{sections/readout}
+\input{sections/universal}
+\input{sections/oneway}
+\input{sections/evaluation}
+\input{sections/separation}
+\input{sections/branch}
+\input{sections/line}
+\input{sections/infinite}
+\input{sections/vertices}
+\input{sections/graph}
+\input{sections/limits}
+\input{sections/experiment}
+\input{sections/experimental-section}
+\input{sections/related-work}
+\input{sections/conclusion}
+\input{sections/references}
+\end{document}

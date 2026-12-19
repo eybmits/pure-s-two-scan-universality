@@ -3288,6 +3288,1661 @@ theorem Shield.Switch.flip_bit :
         (Shield.Blind.raw j))) :=
   _
 
+theorem DepthS.SerialIO.one_way :
+  Exists
+    (fun (N : Nat) =>
+    Exists
+      (fun (E : DepthS.Word → DepthS.Word → TwoScans.Term) =>
+      Exists
+        (fun (d : DepthS.Dictionary) =>
+        And
+          (forall (p x : DepthS.Word),
+          Eq (DepthS.SerialIO.Transducer.run (DepthS.SerialIO.writer d) (DepthS.SerialIO.wire p x))
+            (Option.some (Shield.Universal.code (E p x))))
+          (And
+            (forall (p x : DepthS.Word) (j : Nat),
+            DepthS.Address.First N (OfNat.ofNat 0) (DepthS.run N (OfNat.ofNat 0) j (E p x))
+              (DepthS.run N (OfNat.ofNat 0) (HAdd.hAdd j (OfNat.ofNat 1)) (E p x)))
+            (forall (f : PFun DepthS.Word DepthS.Word),
+            Partrec f → Exists
+              (fun (p : DepthS.Word) =>
+              forall (x : DepthS.Word),
+              DepthS.SerialIO.Realizes N (E p x) (f x))))))) :=
+  _
+
+theorem DepthS.SerialIO.Realizes.domain :
+  forall {N : Nat} {t : TwoScans.Term} {a : Part DepthS.Word},
+  DepthS.SerialIO.Realizes N t a → Iff
+    (Exists (fun (j : Nat) => List.IsInfix DepthS.beacon (DepthS.bits N t j))) (Part.Dom a) :=
+  _
+
+theorem DepthS.SerialIO.Realizes.permanent :
+  forall {N : Nat} {t : TwoScans.Term} {a : Part DepthS.Word},
+  DepthS.SerialIO.Realizes N t a → (forall (y : DepthS.Word),
+  Iff
+    (Exists
+      (fun (j : Nat) =>
+      forall (k : Nat),
+      GE.ge k j → Eq (DepthS.SerialIO.output N t k) (Option.some y))) (Membership.mem a y)) :=
+  _
+
+theorem DepthS.Reference.simulation (N d : Nat) (t : TwoScans.Term) :
+  Eq (DepthS.Reference.move N d (DepthS.Reference.store t))
+    (Option.map DepthS.Reference.store (DepthS.Address.visit N d t)) :=
+  _
+
+theorem DepthS.Reference.replay (N d j : Nat) (t : TwoScans.Term) :
+  Eq (DepthS.Reference.many N d j (DepthS.Reference.store t))
+    (DepthS.Reference.store (DepthS.run N d j t)) :=
+  _
+
+theorem DepthS.Reference.agrees_iff (t : DepthS.Reference.Tree) (r : TwoScans.Term) :
+  Iff (Eq (DepthS.Reference.agrees t r) Bool.true) (Eq (DepthS.Reference.erase t) r) :=
+  _
+
+theorem DepthS.Reference.check_iff (N d j : Nat) (t u : TwoScans.Term) :
+  Iff
+    (Eq (DepthS.Reference.agrees (DepthS.Reference.many N d j (DepthS.Reference.store t)) u)
+      Bool.true) (Eq (DepthS.run N d j t) u) :=
+  _
+
+theorem DepthS.SerialIO.write_all (d : DepthS.Dictionary) (p x : DepthS.Word) :
+  Eq (DepthS.SerialIO.Transducer.run (DepthS.SerialIO.writer d) (DepthS.SerialIO.wire p x))
+    (Option.some (DepthS.Dictionary.write d (List.reverse p) (List.reverse x))) :=
+  _
+
+theorem DepthS.SerialIO.read_all (w : DepthS.Word) :
+  Eq (DepthS.SerialIO.Transducer.run DepthS.SerialIO.reader w)
+    (Option.map List.reverse (DepthS.decode w)) :=
+  _
+
+theorem DepthS.SerialIO.sufficient (v w : DepthS.Word)
+  (h : LE.le (OfNat.ofNat 20) (List.length v)) :
+  Eq (DepthS.window (HAppend.hAppend v w)) (DepthS.window v) :=
+  _
+
+theorem DepthS.Address.postorder (N d : Nat) (t : TwoScans.Term) :
+  Eq (DepthS.Address.visit N d t) (DepthS.contract N d t) :=
+  _
+
+theorem DepthS.Address.first_iff :
+  forall {N d : Nat} {t u : TwoScans.Term},
+  Iff (Eq (DepthS.contract N d t) (Option.some u)) (DepthS.Address.First N d t u) :=
+  _
+
+theorem DepthS.Address.sites :
+  forall {t u : TwoScans.Term},
+  Iff (TwoScans.Step t u) (Exists (fun (p : DepthS.Address.Path) => DepthS.Address.Site t p u)) :=
+  _
+
+theorem DepthS.Address.total (N d : Nat) (p q : DepthS.Address.Path) :
+  Or (DepthS.Address.Before N d p q) (DepthS.Address.Before N d q p) :=
+  _
+
+theorem DepthS.Address.antisymm :
+  forall {N d : Nat} {p q : DepthS.Address.Path},
+  DepthS.Address.Before N d p q → DepthS.Address.Before N d q p → Eq p q :=
+  _
+
+theorem DepthS.Address.trans :
+  forall {N d : Nat} {p q w : DepthS.Address.Path},
+  DepthS.Address.Before N d p q → DepthS.Address.Before N d q w → DepthS.Address.Before N d p
+    w :=
+  _
+
+theorem DepthS.Address.refl (N d : Nat) (p : DepthS.Address.Path) : DepthS.Address.Before N d p p :=
+  _
+
+theorem DepthS.Address.First.unique :
+  forall {N d : Nat} {t u v : TwoScans.Term},
+  DepthS.Address.First N d t u → DepthS.Address.First N d t v → Eq u v :=
+  _
+
+theorem DepthS.universality :
+  Exists
+    (fun (N : Nat) =>
+    Exists
+      (fun (E : DepthS.Word → DepthS.Word → TwoScans.Term) =>
+      Exists
+        (fun (d : DepthS.Dictionary) =>
+        And
+          (forall (p x : DepthS.Word),
+          Eq (Shield.Universal.code (E p x)) (DepthS.Dictionary.write d p x))
+          (And
+            (forall (p x : DepthS.Word) (j : Nat),
+            DepthS.Inner (DepthS.run N (OfNat.ofNat 0) j (E p x))
+              (DepthS.run N (OfNat.ofNat 0) (HAdd.hAdd j (OfNat.ofNat 1)) (E p x)))
+            (forall (f : PFun DepthS.Word DepthS.Word),
+            Partrec f → Exists
+              (fun (p : DepthS.Word) =>
+              forall (x : DepthS.Word),
+              DepthS.Computes N (E p x) (f x))))))) :=
+  _
+
+theorem DepthS.Computes.domain :
+  forall {N : Nat} {t : TwoScans.Term} {a : Part DepthS.Word},
+  DepthS.Computes N t a → Iff
+    (Exists (fun (j : Nat) => List.IsInfix DepthS.beacon (DepthS.bits N t j))) (Part.Dom a) :=
+  _
+
+theorem DepthS.Computes.permanent :
+  forall {N : Nat} {t : TwoScans.Term} {a : Part DepthS.Word},
+  DepthS.Computes N t a → (forall (y : DepthS.Word),
+  Iff
+    (Exists
+      (fun (j : Nat) =>
+      forall (k : Nat),
+      GE.ge k j → Eq (DepthS.decode (DepthS.bits N t k)) (Option.some y)))
+    (Membership.mem a y)) :=
+  _
+
+theorem DepthS.regular_alarm : TwoScans.Automata.Regular DepthS.alarm := _
+
+theorem DepthS.literal (t : TwoScans.Term) :
+  Iff (List.IsInfix DepthS.beacon (Shield.Universal.code t)) (DepthS.alarm t) :=
+  _
+
+theorem DepthS.slide_code (t : TwoScans.Term) :
+  Eq (DepthS.slide (Shield.Universal.code t)) (DepthS.text t) :=
+  _
+
+theorem DepthS.slide_iff (a : Live.Stream.Token) (w : DepthS.Word) :
+  Iff (Membership.mem (DepthS.slide w) a) (List.IsInfix (DepthS.mark a) w) :=
+  _
+
+theorem DepthS.lengths (a : Live.Stream.Token) :
+  And (LE.le (OfNat.ofNat 10) (List.length (DepthS.mark a)))
+    (LE.le (List.length (DepthS.mark a)) (OfNat.ofNat 20)) :=
+  _
+
+theorem DepthS.parse_iff :
+  forall {w : List Live.Stream.Token} {y : DepthS.Word},
+  Iff (Eq (DepthS.parse w) (Option.some y))
+    (Exists
+      (fun (i : Nat) =>
+      List.IsPrefix (HAppend.hAppend (List.replicate i Live.Stream.Token.go) (Live.Stream.frame y))
+        w)) :=
+  _
+
+theorem DepthS.first_stop :
+  forall {g : Nat → Live.Stream.Token} {n : Nat} {y : DepthS.Word},
+  Live.Stream.complete y (fun (i : Nat) => Option.some (g i)) → Membership.mem
+      (DepthS.samples g n) Live.Stream.Token.stop →
+  Eq (DepthS.parse (DepthS.samples g n)) (Option.some y) :=
+  _
+
+theorem DepthS.fixed_layout :
+  forall {P : Type 0} [inst._@.DepthInput.2864933987._hygCtx._hyg.11 : Inhabited P]
+    [inst._@.DepthInput.2864933987._hygCtx._hyg.14 : DecidableEq P]
+    [inst._@.DepthInput.2864933987._hygCtx._hyg.17 : TwoScans.Automata.FinStates P]
+    (M : Shield.Universal.TM P),
+  Exists
+    (fun (d : DepthS.Dictionary) =>
+    forall (p x : DepthS.Word),
+    Eq (Shield.Universal.code (DepthS.input M p x)) (DepthS.Dictionary.write d p x)) :=
+  _
+
+theorem DepthS.Dictionary.linear (d : DepthS.Dictionary) (p x : DepthS.Word) :
+  LE.le (List.length (DepthS.Dictionary.write d p x))
+    (HAdd.hAdd (DepthS.Dictionary.fixed d)
+      (HMul.hMul (DepthS.Dictionary.width d) (HAdd.hAdd (List.length p) (List.length x)))) :=
+  _
+
+theorem DepthS.Dictionary.primitive (d : DepthS.Dictionary) (p : DepthS.Word) :
+  Primrec (DepthS.Dictionary.write d p) :=
+  _
+
+theorem DepthS.exact_source :
+  forall {P : Type 0} [inst._@.DepthOutput.4130771651._hygCtx._hyg.3 : Inhabited P]
+    (M : Shield.Universal.TM P) (p x y : DepthS.Word)
+    [inst._@.DepthOutput.4130771651._hygCtx._hyg.11 : TwoScans.Automata.FinStates P]
+    [inst._@.DepthOutput.4130771651._hygCtx._hyg.14 : DecidableEq P],
+  Iff (Exists (fun (j : Nat) => Eq (DepthS.decode (DepthS.rawAt M p x j)) (Option.some y)))
+    (Live.Stream.complete y (Live.Stream.source M (Live.Stream.origin P p x))) :=
+  _
+
+theorem DepthS.complete_at :
+  forall {P : Type 0} [inst._@.DepthUniversal.3801966569._hygCtx._hyg.3 : Inhabited P]
+    (M : Shield.Universal.TM P) (x : DepthS.Word)
+    [inst._@.DepthUniversal.3801966569._hygCtx._hyg.11 : TwoScans.Automata.FinStates P]
+    [inst._@.DepthUniversal.3801966569._hygCtx._hyg.14 : DecidableEq P],
+  (forall (c : DirectOutput.Code) (n : Nat),
+    Iff (Part.Dom (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)))
+      (Part.Dom (Nat.Partrec.Code.eval c n))) →
+  (forall (c : DirectOutput.Code) (n m : Nat) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+    Membership.mem (Nat.Partrec.Code.eval c n) m → Membership.mem
+        (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)) t →
+    TwoScans.UniversalPost.Outputs t m) →
+  (forall {f : PFun DepthS.Word DepthS.Word} (c : DirectOutput.Code),
+  (forall (w : List Bool),
+    Eq (Nat.Partrec.Code.eval c (TwoScans.StringCoding.pack w))
+      (Part.map TwoScans.StringCoding.pack (f w))) →
+  (forall (j : Nat),
+  List.IsInfix DepthS.beacon (DepthS.rawAt M (TwoScans.BinaryInput.program c) x j) → Exists
+    (fun (y : DepthS.Word) =>
+    Eq (DepthS.decode (DepthS.rawAt M (TwoScans.BinaryInput.program c) x j)) (Option.some y)))) :=
+  _
+
+theorem DepthS.re_complete :
+  Exists
+    (fun (N : Nat) =>
+    Exists
+      (fun (d : DepthS.Dictionary) =>
+      And (REPred (DepthS.Hit N))
+        (And (DepthS.Hard N d)
+          (And
+            (forall (R : Nat → Sort 0),
+            REPred R → Exists
+              (fun (g : Nat → DepthS.Word) =>
+              And (Primrec g) (forall (x : Nat), Iff (R x) (DepthS.Hit N (g x)))))
+            (Not (ComputablePred (DepthS.Hit N))))))) :=
+  _
+
+theorem DepthS.regular_re (N : Nat) :
+  forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → REPred (DepthS.problem N L) :=
+  _
+
+theorem DepthS.innermost :
+  forall {d N : Nat} {t u : TwoScans.Term},
+  Eq (DepthS.contract N d t) (Option.some u) → DepthS.Inner t u :=
+  _
+
+theorem DepthS.Codebook.one :
+  forall {Q Γ : Type 0} [inst._@.DepthTape.603995082._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthTape.603995082._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    {h h' : DirectMemory.Heap Q Γ},
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Eq
+      (DirectMemory.Heap.machineStep (Live.delta (DepthS.Codebook.delta e))
+        (DepthS.Codebook.blank e) h) (Option.some h') →
+  DepthS.Route (DepthS.Codebook.slots e) (OfNat.ofNat 25) (DepthS.Codebook.call e h)
+    (List.cons (DepthS.Codebook.emission e h) List.nil) (OfNat.ofNat 25) (DepthS.Codebook.call e h')
+    (DepthS.tickCost (DepthS.Codebook.slots e) h h') :=
+  _
+
+theorem DepthS.Codebook.all_steps :
+  forall {Q Γ : Type 0} [inst._@.DepthOrbit.1918001706._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthOrbit.1918001706._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (x : DirectMemory.Tape Q Γ) (j : Nat),
+  And
+    (Eq (DepthS.contract (DepthS.Codebook.slots e) (OfNat.ofNat 0) (DepthS.Codebook.snapshot e x j))
+      (Option.some (DepthS.Codebook.snapshot e x (HAdd.hAdd j (OfNat.ofNat 1)))))
+    (DepthS.Honest (DepthS.Codebook.slots e) (OfNat.ofNat 0) (DepthS.Codebook.snapshot e x j)
+      (DepthS.Codebook.snapshot e x (HAdd.hAdd j (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Codebook.completed :
+  forall {Q Γ : Type 0} [inst._@.DepthOrbit.4283266997._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthOrbit.4283266997._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (x : DirectMemory.Tape Q Γ) (j : Nat),
+  Eq (DepthS.receipts (DepthS.Codebook.snapshot e x j))
+    (DepthS.Codebook.history e x (DepthS.Codebook.doneCount e x j)) :=
+  _
+
+theorem DepthS.Codebook.checkpoint :
+  forall {Q Γ : Type 0} [inst._@.DepthOrbit.3306729720._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthOrbit.3306729720._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (x : DirectMemory.Tape Q Γ) (i : Nat),
+  Exists
+    (fun (n : Nat) =>
+    And
+      (forall (j : Nat),
+      LE.le j n → Eq (TwoScans.Frames.nf (DepthS.Codebook.snapshot e x j)) Bool.false)
+      (And
+        (forall (j : Nat),
+        LT.lt j n → DepthS.Honest (DepthS.Codebook.slots e) (OfNat.ofNat 0)
+          (DepthS.Codebook.snapshot e x j)
+          (DepthS.Codebook.snapshot e x (HAdd.hAdd j (OfNat.ofNat 1))))
+        (And
+          (TwoScans.Occ (DepthS.Codebook.call e (DepthS.Codebook.heap e x i))
+            (DepthS.Codebook.snapshot e x n))
+          (Eq (DepthS.scan (DepthS.Codebook.snapshot e x n)) (DepthS.Codebook.history e x i))))) :=
+  _
+
+theorem DepthS.Codebook.exclusive :
+  forall {Q Γ : Type 0} [inst._@.DepthExclusive.479715776._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthExclusive.479715776._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) {j : Nat} {z k y : TwoScans.Term},
+  Eq (TwoScans.Frames.nf z) Bool.true → Eq (TwoScans.Frames.nf k) Bool.true → TwoScans.Occ
+      (TwoScans.Term.app (DepthS.entry z k) y) (DepthS.Codebook.snapshot e v j) →
+  (let i : Nat := DepthS.Codebook.doneCount e v j;
+  And (Eq (TwoScans.Term.app (DepthS.entry z k) y) (DepthS.Codebook.applied e v i))
+    (And
+      (Eq (DepthS.pending (DepthS.Codebook.snapshot e v j))
+        (List.cons (DepthS.Codebook.applied e v i) List.nil))
+      (DepthS.Strikes (DepthS.Codebook.slots e) (OfNat.ofNat 0) (DepthS.Codebook.applied e v i)
+        (DepthS.Codebook.snapshot e v j)
+        (DepthS.Codebook.snapshot e v (HAdd.hAdd j (OfNat.ofNat 1)))))) :=
+  _
+
+theorem DepthS.Codebook.exactly_once :
+  forall {Q Γ : Type 0} [inst._@.DepthExclusive.368050314._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthExclusive.368050314._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i : Nat),
+  ExistsUnique
+    (fun (j : Nat) =>
+    And (Eq (DepthS.Codebook.doneCount e v j) i)
+      (Eq (DepthS.pending (DepthS.Codebook.snapshot e v j))
+        (List.cons (DepthS.Codebook.applied e v i) List.nil))) :=
+  _
+
+theorem DepthS.Codebook.at_fire :
+  forall {Q Γ : Type 0} [inst._@.DepthExclusive.321955822._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthExclusive.321955822._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i : Nat),
+  let j : Nat := DepthS.Codebook.fire e v i;
+  And (Eq (DepthS.Codebook.doneCount e v j) i)
+    (And
+      (Eq (DepthS.pending (DepthS.Codebook.snapshot e v j))
+        (List.cons (DepthS.Codebook.applied e v i) List.nil))
+      (Eq (DepthS.Codebook.doneCount e v (HAdd.hAdd j (OfNat.ofNat 1)))
+        (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Codebook.fire_bounds :
+  forall {Q Γ : Type 0} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : Nat),
+  let a : Nat :=
+    HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HMul.hMul (DepthS.period (DepthS.Codebook.slots e)) i)
+          (HMul.hMul (OfNat.ofNat 2) (DepthS.Codebook.slots e))) (OfNat.ofNat 240))
+      (DepthS.floorTime (DepthS.Codebook.slots e) i);
+  And (LE.le a (DepthS.Codebook.fire e v i))
+    (LE.le (DepthS.Codebook.fire e v i)
+      (HAdd.hAdd a
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (DepthS.period (DepthS.Codebook.slots e))) i))) :=
+  _
+
+theorem DepthS.Codebook.interval :
+  forall {Q Γ : Type 0} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : Nat),
+  And
+    (Eq (DepthS.Codebook.fire e v (HAdd.hAdd i (OfNat.ofNat 1)))
+      (HAdd.hAdd (HAdd.hAdd (DepthS.Codebook.fire e v i) (DepthS.period (DepthS.Codebook.slots e)))
+        (DepthS.tickCost (DepthS.Codebook.slots e) (DepthS.Codebook.heap e v i)
+          (DepthS.Codebook.heap e v (HAdd.hAdd i (OfNat.ofNat 1))))))
+    (LE.le
+      (HAdd.hAdd
+        (HAdd.hAdd
+          (HAdd.hAdd (DepthS.Codebook.fire e v i)
+            (HMul.hMul (OfNat.ofNat 5) (DepthS.Codebook.slots e))) (OfNat.ofNat 656))
+        (HMul.hMul (DepthS.period (DepthS.Codebook.slots e)) (HAdd.hAdd i (OfNat.ofNat 1))))
+      (DepthS.Codebook.fire e v (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Codebook.unbounded_gaps :
+  forall {Q Γ : Type 0} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (B i : Nat),
+  GE.ge i B → LT.lt (HAdd.hAdd (DepthS.Codebook.fire e v i) B)
+    (DepthS.Codebook.fire e v (HAdd.hAdd i (OfNat.ofNat 1))) :=
+  _
+
+theorem DepthS.Codebook.fired_iff :
+  forall {Q Γ : Type 0} [inst._@.DepthBounds.1800695128._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBounds.1800695128._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i j : Nat),
+  Iff (LT.lt i (DepthS.Codebook.doneCount e v j)) (LT.lt (DepthS.Codebook.fire e v i) j) :=
+  _
+
+theorem DepthS.Codebook.call_timed :
+  forall {Q Γ : Type 0} [inst._@.DepthBounds.2347976723._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBounds.2347976723._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i : Nat),
+  And
+    (TwoScans.Occ (DepthS.Codebook.call e (DepthS.Codebook.heap e v i))
+      (DepthS.Codebook.snapshot e v (DepthS.Codebook.elapsed e v i)))
+    (Eq (DepthS.scan (DepthS.Codebook.snapshot e v (DepthS.Codebook.elapsed e v i)))
+      (DepthS.Codebook.history e v i)) :=
+  _
+
+theorem DepthS.Codebook.elapsed_bounds :
+  forall {Q Γ : Type 0} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : Nat),
+  And (LE.le (DepthS.floorTime (DepthS.Codebook.slots e) i) (DepthS.Codebook.elapsed e v i))
+    (LE.le (DepthS.Codebook.elapsed e v i)
+      (HAdd.hAdd (DepthS.floorTime (DepthS.Codebook.slots e) i)
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (DepthS.period (DepthS.Codebook.slots e))) i))) :=
+  _
+
+theorem DepthS.triangle_eq (i : Nat) :
+  Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (DepthS.triangle i)) i) (HMul.hMul i i) :=
+  _
+
+theorem DepthS.Codebook.flat_space :
+  forall {Q Γ : Type 0} [inst._@.DepthSpace.4188989062._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthSpace.4188989062._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i : Nat),
+  LE.le
+    (HMul.hMul (HPow.hPow (OfNat.ofNat 30) i)
+      (TwoScans.size
+        (DepthS.Codebook.enc e
+          (DirectMemory.Heap.opposite (DepthS.Codebook.heap e v (OfNat.ofNat 0))))))
+    (TwoScans.size (DepthS.Codebook.snapshot e v (DepthS.Codebook.elapsed e v i))) :=
+  _
+
+theorem DepthS.Codebook.shared_space :
+  forall {Q Γ : Type 0} [inst._@.DepthSpace.351885711._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthSpace.351885711._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (j : Nat),
+  LE.le (Finset.card (DepthS.nodes (DepthS.Codebook.snapshot e v j)))
+    (HAdd.hAdd (Finset.card (DepthS.nodes (DepthS.Codebook.seed e v)))
+      (HMul.hMul (OfNat.ofNat 2) j)) :=
+  _
+
+theorem DepthS.Codebook.space_at_call :
+  forall {Q Γ : Type 0} [inst._@.DepthSpace.3667834930._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthSpace.3667834930._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (i : Nat),
+  LE.le (Finset.card (DepthS.nodes (DepthS.Codebook.snapshot e v (DepthS.Codebook.elapsed e v i))))
+    (HAdd.hAdd (Finset.card (DepthS.nodes (DepthS.Codebook.seed e v)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd (DepthS.floorTime (DepthS.Codebook.slots e) i)
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (DepthS.period (DepthS.Codebook.slots e))) i)))) :=
+  _
+
+theorem DepthS.prune_eq (t : TwoScans.Term) :
+  Eq (DepthS.prune t) (DepthS.slide (Shield.Universal.code t)) :=
+  _
+
+theorem DepthS.Codebook.reader_visits :
+  forall {Q Γ : Type 0} [inst._@.DepthCompressed.1181418713._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthCompressed.1181418713._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (j : Nat),
+  LE.le (DepthS.visits (DepthS.Codebook.snapshot e v j))
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) j) (OfNat.ofNat 3)) :=
+  _
+
+theorem DepthS.Machine.dimensions :
+  forall {Q Γ : Type 0} (m : DepthS.Machine Q Γ),
+  And
+    (Eq
+      (List.length (DepthS.Index.items (DepthS.Codebook.index (DepthS.Machine.table m) Bool.false)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd (List.length (DirectMemory.Alphabet.items (DepthS.Machine.symbols m)))
+          (OfNat.ofNat 1))))
+    (Eq
+      (List.length (DepthS.Index.items (DepthS.Codebook.index (DepthS.Machine.table m) Bool.true)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 2)
+            (List.length (DirectMemory.Alphabet.items (DepthS.Machine.states m))))
+          (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Machine.capacity :
+  forall {Q Γ : Type 0} (m : DepthS.Machine Q Γ),
+  Eq (DepthS.Codebook.slots (DepthS.Machine.table m))
+    (Max.max
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd (List.length (DirectMemory.Alphabet.items (DepthS.Machine.symbols m)))
+          (OfNat.ofNat 1)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 2)
+            (List.length (DirectMemory.Alphabet.items (DepthS.Machine.states m))))
+          (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Machine.exact :
+  forall {Q Γ : Type 0} (m : DepthS.Machine Q Γ) (v : DirectMemory.Tape Q Γ)
+    [inst._@.DepthCompact.2730215329._hygCtx._hyg.10 : DecidableEq Q]
+    [inst._@.DepthCompact.2730215329._hygCtx._hyg.13 : DecidableEq Γ] (j : Nat),
+  Eq (DepthS.slide (Shield.Universal.code (DepthS.Codebook.snapshot (DepthS.Machine.table m) v j)))
+    (DepthS.samples (DepthS.Machine.trace m v)
+      (DepthS.Codebook.doneCount (DepthS.Machine.table m) v j)) :=
+  _
+
+theorem DepthS.Machine.emits :
+  forall {Q Γ : Type 0} (m : DepthS.Machine Q Γ) (v : DirectMemory.Tape Q Γ)
+    [inst._@.DepthCompact.83920612._hygCtx._hyg.10 : DecidableEq Q]
+    [inst._@.DepthCompact.83920612._hygCtx._hyg.13 : DecidableEq Γ] (j : Nat),
+  Iff
+    (List.IsInfix DepthS.beacon
+      (Shield.Universal.code (DepthS.Codebook.snapshot (DepthS.Machine.table m) v j)))
+    (Exists
+      (fun (i : Nat) =>
+      And (LT.lt (DepthS.Codebook.fire (DepthS.Machine.table m) v i) j)
+        (Eq (DepthS.Machine.trace m v i) Live.Stream.Token.stop))) :=
+  _
+
+theorem DepthS.direct_halt :
+  forall {Q Γ : Type 0} (q : DirectMemory.Alphabet Q) (g : DirectMemory.Alphabet Γ)
+    (δ : Q → Γ → Option (DirectMemory.Instruction Q Γ)) (blank : Γ)
+    [inst._@.DepthHalting.1681789357._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.DepthHalting.1681789357._hygCtx._hyg.22 : DecidableEq Γ] (v : DirectMemory.Tape Q Γ),
+  let e : DepthS.Codebook Q Γ := DepthS.Machine.table (DepthS.halter q g δ blank);
+  Iff
+    (Exists
+      (fun (j : Nat) =>
+      List.IsInfix DepthS.beacon (Shield.Universal.code (DepthS.Codebook.snapshot e v j))))
+    (Part.Dom (StateTransition.eval (DirectMemory.Heap.tapeStep δ blank) v)) :=
+  _
+
+theorem DepthS.post_halt :
+  forall {Γ : Type 0} (g : DirectMemory.Alphabet Γ)
+    [inst._@.DepthHalting.2664755223._hygCtx._hyg.22 : DecidableEq Γ] {P : Type 0}
+    [inst._@.DepthHalting.2664755223._hygCtx._hyg.26 : Inhabited P]
+    [inst._@.DepthHalting.2664755223._hygCtx._hyg.29 : Inhabited Γ]
+    [inst._@.DepthHalting.2664755223._hygCtx._hyg.32 : DecidableEq P] (a : DirectMemory.Alphabet P)
+    (M : Turing.TM0.Machine Γ P) (w : List Γ),
+  let e : DepthS.Codebook (Prod P Bool) Γ := DepthS.compileTM g a M;
+  Iff
+    (Exists
+      (fun (j : Nat) =>
+      List.IsInfix DepthS.beacon
+        (Shield.Universal.code
+          (DepthS.run (DepthS.Codebook.slots e) (OfNat.ofNat 0) j
+            (DepthS.Codebook.seed e (DirectPost.start w)))))) (Part.Dom (Turing.TM0.eval M w)) :=
+  _
+
+theorem DepthS.Split.regular :
+  forall {I : Type 0} (R : DepthS.Split.Order I) (g : I → TwoScans.Term)
+    [si : TwoScans.Automata.FinStates I] (i : I) {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → TwoScans.Automata.Regular (DepthS.Split.eventual R g i L) :=
+  _
+
+theorem DepthS.Split.bounded :
+  forall {I : Type 0} [si : TwoScans.Automata.FinStates I] {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → Exists
+    (fun (B : Nat) =>
+    forall (R : DepthS.Split.Order I) (g : I → TwoScans.Term) (i : I) (t : TwoScans.Term),
+    Iff (DepthS.Split.eventual R g i L t)
+      (Exists
+        (fun (n : Nat) => And (LT.lt n B) (L (Nat.iterate (DepthS.Split.step R g i) n t))))) :=
+  _
+
+theorem DepthS.Split.separation :
+  forall {I : Type 0} (R : DepthS.Split.Order I) (g : I → TwoScans.Term)
+    [si : TwoScans.Automata.FinStates I] {N : Nat} {d : DepthS.Dictionary},
+  DepthS.Hard N d → (forall (i : I) {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → Not
+    (ManyOneReducible (DepthS.Hit N)
+      (Shield.Universal.Copier.coded (DepthS.Split.eventual R g i L)))) :=
+  _
+
+theorem DepthS.Split.same_order :
+  Exists
+    (fun (N : Nat) =>
+    And (Not (ComputablePred (DepthS.Hit N)))
+      (forall (L : TwoScans.Term → Sort 0),
+      TwoScans.Automata.Regular L → PrimrecPred
+        (Shield.Universal.Copier.coded
+          (fun (t : TwoScans.Term) =>
+          Exists (fun (j : Nat) => L (Nat.iterate (DepthS.Split.split N) j t)))))) :=
+  _
+
+theorem DepthS.Control.same_scheduler (N d : Nat) (t : TwoScans.Term) :
+  Eq (DepthS.Control.engine DepthS.Control.native N d t) (Option.getD (DepthS.contract N d t) t) :=
+  _
+
+theorem DepthS.Control.same_run (N : Nat) (t : TwoScans.Term) (j : Nat) :
+  Eq (Nat.iterate (DepthS.Control.engine DepthS.Control.native N (OfNat.ofNat 0)) j t)
+    (DepthS.run N (OfNat.ofNat 0) j t) :=
+  _
+
+theorem DepthS.Control.regular (N : Nat) :
+  forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → TwoScans.Automata.Regular (DepthS.Control.eventual N L) :=
+  _
+
+theorem DepthS.Control.bounded (N : Nat) :
+  forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → Exists
+    (fun (B : Nat) =>
+    forall (t : TwoScans.Term),
+    Iff (DepthS.Control.eventual N L t)
+      (Exists
+        (fun (n : Nat) =>
+        And (LT.lt n B)
+          (L (Nat.iterate (DepthS.Control.engine DepthS.Control.copy N (OfNat.ofNat 0)) n t))))) :=
+  _
+
+theorem DepthS.Control.separation :
+  Exists
+    (fun (N : Nat) =>
+    And (REPred (DepthS.Control.event DepthS.Control.native N DepthS.alarm))
+      (And (Not (ComputablePred (DepthS.Control.event DepthS.Control.native N DepthS.alarm)))
+        (forall (L : TwoScans.Term → Sort 0),
+        TwoScans.Automata.Regular L → And
+          (PrimrecPred (DepthS.Control.event DepthS.Control.copy N L))
+          (Not
+            (ManyOneReducible (DepthS.Control.event DepthS.Control.native N DepthS.alarm)
+              (DepthS.Control.event DepthS.Control.copy N L)))))) :=
+  _
+
+theorem DepthS.Race.inner :
+  forall {N p : Nat} {t u : TwoScans.Term}, DepthS.Race N p t u → DepthS.Inner t u :=
+  _
+
+theorem DepthS.Branch.Align.sound :
+  forall {X : Type 0} {N p : Nat} {t u : TwoScans.Term} {C : DepthS.Branch.Cut}
+    {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M s₀ C p t → DepthS.Race N p t
+      u →
+  Exists
+    (fun (D : DepthS.Branch.Cut) =>
+    And (DepthS.Branch.Align M s₀ D p u) (Or (Eq C D) (DepthS.Branch.Cut.grow C D))) :=
+  _
+
+theorem DepthS.Branch.Align.lift :
+  forall {X : Type 0} {N p : Nat} {t : TwoScans.Term} {C D : DepthS.Branch.Cut}
+    {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M s₀ C p t → (forall {w :
+      List Bool},
+  DepthS.Branch.Cut.Add C w D → Exists
+    (fun (u : TwoScans.Term) =>
+    And (DepthS.Branch.Burst M s₀ C p t u) (DepthS.Branch.Align M s₀ D p u))) :=
+  _
+
+theorem DepthS.Branch.Align.exact :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C (OfNat.ofNat 0) t →
+  DepthS.Branch.Protocol.Simulates M → (forall (D : DepthS.Branch.Cut),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Reach N (OfNat.ofNat 0) t u) (DepthS.Branch.shows N u D)))
+    (DepthS.Branch.Cut.Includes C D)) :=
+  _
+
+theorem DepthS.Branch.Align.visible_iff :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C (OfNat.ofNat 0) t → (forall (w :
+      List Bool),
+  Eq (DepthS.Branch.visible N t w) (DepthS.Branch.Cut.contains C w)) :=
+  _
+
+theorem DepthS.Branch.Align.unique :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C (OfNat.ofNat 0) t → DepthS.Branch.Align M
+      (DepthS.Branch.Sector.root h) D (OfNat.ofNat 0) t →
+  Eq C D :=
+  _
+
+theorem DepthS.Branch.Reach.genuine :
+  forall {N p : Nat} {t u : TwoScans.Term},
+  DepthS.Branch.Reach N p t u → Relation.ReflTransGen TwoScans.Step t u :=
+  _
+
+theorem DepthS.Branch.Twins.simulates :
+  forall {Q Γ : Type 0} [inst._@.DepthTwinsRun.852341712._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthTwinsRun.852341712._hygCtx._hyg.19 : DecidableEq Γ]
+    (e : DepthS.Branch.Twins Q Γ),
+  DepthS.Branch.Protocol.Simulates (DepthS.Branch.Twins.protocol e) :=
+  _
+
+theorem DepthS.Branch.Twins.exact_source :
+  forall {Q Γ : Type 0} [inst._@.DepthTwinsRun.4130771651._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthTwinsRun.4130771651._hygCtx._hyg.19 : DecidableEq Γ]
+    (e : DepthS.Branch.Twins Q Γ) (x : DirectMemory.Tape Q Γ) (w : List Bool) (d : Bool),
+  let c : DepthS.Branch.Config Q Γ :=
+    DepthS.Branch.Protocol.follow (DepthS.Branch.Twins.protocol e) (DepthS.Branch.initial x) w;
+  And (DirectMemory.Heap.Represents (DepthS.Branch.Config.heap c) (DepthS.Branch.Twins.steps e x w))
+    (DirectMemory.Heap.Represents (DepthS.Branch.Config.heap (DepthS.Branch.Twins.next e c d))
+      (DepthS.Branch.Twins.steps e x (HAppend.hAppend w (List.cons d List.nil)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.capacity :
+  forall {Q Γ : Type 0} (m : DepthS.Branch.Machine₂ Q Γ),
+  Eq (DepthS.Branch.Machine₂.slots m)
+    (Max.max
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd (List.length (DirectMemory.Alphabet.items (DepthS.Branch.Machine₂.symbols m)))
+          (OfNat.ofNat 1)))
+      (HMul.hMul (OfNat.ofNat 2)
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 2)
+            (List.length (DirectMemory.Alphabet.items (DepthS.Branch.Machine₂.states m))))
+          (OfNat.ofNat 1)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.multiway :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthGraph.887850174._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthGraph.887850174._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  Exists
+    (fun (C : DepthS.Branch.Cut) =>
+    And (DepthS.Branch.shows (DepthS.Branch.Machine₂.slots m) t C)
+      (And (Ne C DepthS.Branch.Cut.empty)
+        (And
+          (forall (u : TwoScans.Term),
+          DepthS.Race (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u → Or
+            (DepthS.Branch.shows (DepthS.Branch.Machine₂.slots m) u C)
+            (Exists
+              (fun (D : DepthS.Branch.Cut) =>
+              Exists
+                (fun (w : List Bool) =>
+                Exists
+                  (fun (d : Bool) =>
+                  And (Eq (DepthS.Branch.Cut.contains C w) Bool.true)
+                    (And (DepthS.Branch.Cut.Add C (HAppend.hAppend w (List.cons d List.nil)) D)
+                      (DepthS.Branch.shows (DepthS.Branch.Machine₂.slots m) u D)))))))
+          (And
+            (forall (w : List Bool) (d : Bool),
+            Eq (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t w) Bool.true → Eq
+                (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t
+                  (HAppend.hAppend w (List.cons d List.nil))) Bool.false →
+            Exists
+              (fun (u : TwoScans.Term) =>
+              And
+                (DepthS.Branch.Burst
+                  (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.compiler m))
+                  (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) C (OfNat.ofNat 0) t u)
+                (And
+                  (forall (v : List Bool),
+                  Eq (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) u v)
+                    (Bool.or (Decidable.decide (Eq (HAppend.hAppend w (List.cons d List.nil)) v))
+                      (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t v)))
+                  (Eq
+                    (List.map Prod.fst
+                      (DepthS.Branch.collect (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) u
+                        (HAppend.hAppend w (List.cons d List.nil))))
+                    (List.cons (DepthS.glyph (DepthS.Branch.Machine₂.token m x w d)) List.nil)))))
+            (forall (D : DepthS.Branch.Cut),
+            Iff
+              (Exists
+                (fun (u : TwoScans.Term) =>
+                And (DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+                  (DepthS.Branch.shows (DepthS.Branch.Machine₂.slots m) u D)))
+              (DepthS.Branch.Cut.Includes C D)))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.every_cut :
+  forall {Q Γ : Type 0} [inst._@.DepthGraph.2011524147._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthGraph.2011524147._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (C : DepthS.Branch.Cut),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And
+        (DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+          (DepthS.Branch.Machine₂.seed m x) t)
+        (DepthS.Branch.shows (DepthS.Branch.Machine₂.slots m) t C)))
+    (Ne C DepthS.Branch.Cut.empty) :=
+  _
+
+theorem DepthS.Branch.Machine₂.observes :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthGraph.2014889011._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthGraph.2014889011._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall (w : List Bool) (d : Bool),
+  Eq
+    (List.map Prod.fst
+      (DepthS.Branch.collect (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t
+        (HAppend.hAppend w (List.cons d List.nil))))
+    (ite
+      (Eq
+        (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t
+          (HAppend.hAppend w (List.cons d List.nil))) Bool.true)
+      (List.cons (DepthS.glyph (DepthS.Branch.Machine₂.token m x w d)) List.nil) List.nil)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.raw :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthAny.1534484357._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthAny.1534484357._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall (a : Live.Stream.Token),
+  Iff (List.IsInfix (DepthS.mark a) (Shield.Universal.code t))
+    (Exists
+      (fun (w : List Bool) =>
+      Exists
+        (fun (d : Bool) =>
+        And
+          (Eq
+            (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t
+              (HAppend.hAppend w (List.cons d List.nil))) Bool.true)
+          (Eq (DepthS.Branch.Machine₂.token m x w d) a))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.expose :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthAny.1520278086._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthAny.1520278086._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall (w : List Bool),
+  Exists
+    (fun (u : TwoScans.Term) =>
+    And (DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+      (Eq (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) u w) Bool.true))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.reach_token :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthAny.1687065044._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthAny.1687065044._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall (a : Live.Stream.Token),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+        (List.IsInfix (DepthS.mark a) (Shield.Universal.code u))))
+    (Exists
+      (fun (w : List Bool) =>
+      Exists (fun (d : Bool) => Eq (DepthS.Branch.Machine₂.token m x w d) a)))) :=
+  _
+
+theorem DepthS.Branch.regular_query :
+  forall {I : Type 0} {P : TwoScans.Term → Sort 0} (A : DepthS.Branch.DFA I)
+    [inst._@.DepthFinite.1383671783._hygCtx._hyg.26 : TwoScans.Automata.FinStates I],
+  TwoScans.Automata.Regular P → (forall (N p : Nat) (i : I),
+  TwoScans.Automata.Regular (DepthS.Branch.query A P N p i)) :=
+  _
+
+theorem DepthS.Branch.regular_history :
+  forall {P : TwoScans.Term → Sort 0} (N p : Nat) (w : List Bool),
+  TwoScans.Automata.Regular P → TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) =>
+    Exists
+      (fun (e : DepthS.Event) =>
+      And (Membership.mem (DepthS.Branch.collect N p t w) e) (P (Prod.fst e)))) :=
+  _
+
+theorem DepthS.Branch.regular_visible (N : Nat) (w : List Bool) :
+  TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) => Eq (DepthS.Branch.visible N t w) Bool.true) :=
+  _
+
+theorem DepthS.Branch.regular_token (N : Nat) (w : List Bool) (a : Live.Stream.Token) :
+  TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) =>
+    Membership.mem (List.map Prod.fst (DepthS.Branch.collect N (OfNat.ofNat 0) t w))
+      (DepthS.glyph a)) :=
+  _
+
+theorem DepthS.Branch.any_token (N : Nat) (t : TwoScans.Term) (a : Live.Stream.Token) :
+  Iff (List.IsInfix (DepthS.mark a) (Shield.Universal.code t))
+    (Exists
+      (fun (w : List Bool) =>
+      Membership.mem (List.map Prod.fst (DepthS.Branch.collect N (OfNat.ofNat 0) t w))
+        (DepthS.glyph a))) :=
+  _
+
+theorem DepthS.Branch.Fuel.accounting :
+  forall {X : Type 0} {N n : Nat} {t : TwoScans.Term} {C : DepthS.Branch.Cut}
+    {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X} {f : X → Bool → Nat}
+    {run₀ : Nat → TwoScans.Term},
+  DepthS.Branch.Protocol.Timed M f → DepthS.Branch.Fuel M s₀ C (OfNat.ofNat 0) t n →
+  DepthS.Branch.Run N t run₀ → (forall (j : Nat),
+  Exists
+    (fun (D : DepthS.Branch.Cut) =>
+    Exists
+      (fun (k : Nat) =>
+      And (DepthS.Branch.Fuel M s₀ D (OfNat.ofNat 0) (run₀ j) k)
+        (Eq (HAdd.hAdd (HAdd.hAdd j k) (DepthS.Branch.cost M f s₀ C))
+          (HAdd.hAdd n (DepthS.Branch.cost M f s₀ D)))))) :=
+  _
+
+theorem DepthS.Branch.Align.escape :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C
+      (OfNat.ofNat 0) t →
+  (forall (D : DepthS.Branch.Cut),
+  Exists
+    (fun (B : Nat) =>
+    forall (run₀ : Nat → TwoScans.Term),
+    DepthS.Branch.Run N t run₀ → (forall (j : Nat),
+    GE.ge j B → Exists
+      (fun (w : List Bool) =>
+      And (Eq (DepthS.Branch.visible N (run₀ j) w) Bool.true)
+        (Eq (DepthS.Branch.Cut.contains D w) Bool.false))))) :=
+  _
+
+theorem DepthS.Branch.Align.infinite :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X} {r₀ : Nat → TwoScans.Term},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C
+      (OfNat.ofNat 0) t →
+  DepthS.Branch.Run N t r₀ → Exists
+    (fun (β : Nat → Bool) =>
+    forall (n : Nat),
+    DepthS.Branch.seen N r₀ (DepthS.Branch.stem β n)) :=
+  _
+
+theorem DepthS.Branch.Align.stream :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h)
+      DepthS.Branch.Cut.bud (OfNat.ofNat 0) t →
+  (forall (β : Nat → Bool),
+  Exists
+    (fun (r : Nat → TwoScans.Term) =>
+    And (DepthS.Branch.Run N t r)
+      (forall (w : List Bool),
+      Iff (DepthS.Branch.seen N r w) (Eq w (DepthS.Branch.stem β (List.length w)))))) :=
+  _
+
+theorem DepthS.Branch.Align.realize :
+  forall {X : Type 0} {N : Nat} {t : TwoScans.Term} {h : X} {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h)
+      DepthS.Branch.Cut.bud (OfNat.ofNat 0) t →
+  (forall (P : List Bool → Sort 0),
+  Iff
+    (Exists
+      (fun (r : Nat → TwoScans.Term) =>
+      And (DepthS.Branch.Run N t r) (forall (w : List Bool), Iff (DepthS.Branch.seen N r w) (P w))))
+    (DepthS.Branch.InfiniteTree P)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.infinite_cuts :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.1286685726._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.1286685726._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (P : List Bool → Sort 0),
+  Iff
+    (Exists
+      (fun (r : Nat → TwoScans.Term) =>
+      And
+        (DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r)
+        (forall (w : List Bool),
+        Iff (DepthS.Branch.seen (DepthS.Branch.Machine₂.slots m) r w) (P w))))
+    (DepthS.Branch.InfiniteTree P) :=
+  _
+
+theorem DepthS.Branch.Machine₂.single_branch :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.2666228573._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.2666228573._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (β : Nat → Bool),
+  Exists
+    (fun (r : Nat → TwoScans.Term) =>
+    And (DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r)
+      (forall (w : List Bool),
+      Iff (DepthS.Branch.seen (DepthS.Branch.Machine₂.slots m) r w)
+        (Eq w (DepthS.Branch.stem β (List.length w))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.all_branches :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.96124250._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.96124250._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  Exists
+    (fun (r : Nat → TwoScans.Term) =>
+    And (DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r)
+      (forall (w : List Bool), DepthS.Branch.seen (DepthS.Branch.Machine₂.slots m) r w)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.may :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.2338881712._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.2338881712._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (a : Live.Stream.Token),
+  Iff
+    (Exists
+      (fun (r : Nat → TwoScans.Term) =>
+      And
+        (DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r)
+        (Exists (fun (j : Nat) => List.IsInfix (DepthS.mark a) (Shield.Universal.code (r j))))))
+    (Exists
+      (fun (w : List Bool) =>
+      Exists (fun (d : Bool) => Eq (DepthS.Branch.Machine₂.token m x w d) a))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.must :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.2646355947._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.2646355947._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (a : Live.Stream.Token),
+  Iff
+    (forall (r : Nat → TwoScans.Term),
+    DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r →
+    Exists (fun (j : Nat) => List.IsInfix (DepthS.mark a) (Shield.Universal.code (r j))))
+    (forall (β : Nat → Bool),
+    Exists
+      (fun (n : Nat) =>
+      Eq (DepthS.Branch.Machine₂.token m x (DepthS.Branch.stem β n) (β n)) a)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.permanent :
+  forall {Q Γ : Type 0} [inst._@.DepthBranches.3725365971._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthBranches.3725365971._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {r : Nat → TwoScans.Term},
+  DepthS.Branch.Run (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x) r →
+  (forall {i j : Nat},
+  LE.le i j → (forall (a : Live.Stream.Token),
+  List.IsInfix (DepthS.mark a) (Shield.Universal.code (r i)) → List.IsInfix (DepthS.mark a)
+    (Shield.Universal.code (r j)))) :=
+  _
+
+theorem DepthS.Branch.Line.race :
+  forall {N p : Nat} {t u : TwoScans.Term}, DepthS.Branch.Line N p t u → DepthS.Race N p t u :=
+  _
+
+theorem DepthS.Branch.Align.compare :
+  forall {X : Type 0} {N : Nat} {t u : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C
+      (OfNat.ofNat 0) t →
+  DepthS.Branch.Thin C → DepthS.Race N (OfNat.ofNat 0) t u → DepthS.Branch.Align M
+      (DepthS.Branch.Sector.root h) D (OfNat.ofNat 0) u →
+  Iff (DepthS.Branch.Line N (OfNat.ofNat 0) t u) (DepthS.Branch.Thin D) :=
+  _
+
+theorem DepthS.Branch.Align.replay :
+  forall {X : Type 0} {N : Nat} {t u : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+    {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Protocol.Simulates M → DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C
+      (OfNat.ofNat 0) t →
+  DepthS.Branch.Reach N (OfNat.ofNat 0) t u → DepthS.Branch.Align M (DepthS.Branch.Sector.root h)
+      D (OfNat.ofNat 0) u →
+  DepthS.Branch.Thin D → DepthS.Branch.Travel N (OfNat.ofNat 0) t u :=
+  _
+
+theorem DepthS.Branch.Machine₂.linear_graph :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthEquivalence.2641074143._hygCtx._hyg.29 : DecidableEq Q]
+    [inst._@.DepthEquivalence.2641074143._hygCtx._hyg.32 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  Exists
+    (fun (w : List Bool) =>
+    And (DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) t w)
+      (And
+        (forall (v : List Bool),
+        DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) t v → Eq v w)
+        (And
+          (forall (u : TwoScans.Term),
+          DepthS.Branch.Line (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u → Or
+            (DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) u w)
+            (Exists
+              (fun (d : Bool) =>
+              DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) u
+                (HAppend.hAppend w (List.cons d List.nil)))))
+          (And
+            (forall (d : Bool),
+            Exists
+              (fun (u : TwoScans.Term) =>
+              And (DepthS.Branch.Jump (DepthS.Branch.Machine₂.slots m) w t u)
+                (DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) u
+                  (HAppend.hAppend w (List.cons d List.nil)))))
+            (forall (v : List Bool),
+            Iff
+              (Exists
+                (fun (u : TwoScans.Term) =>
+                And (DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+                  (DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) u v)))
+              (List.IsPrefix w v)))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.line_total :
+  forall {Q Γ : Type 0} [inst._@.DepthEveryPath.3285433278._hygCtx._hyg.28 : DecidableEq Q]
+    [inst._@.DepthEveryPath.3285433278._hygCtx._hyg.31 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (β : Nat → Bool),
+  Exists
+    (fun (r : Nat → TwoScans.Term) =>
+    And
+      (DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x)
+        r)
+      (forall (w : List Bool),
+      Iff (DepthS.Branch.seen (DepthS.Branch.Machine₂.slots m) r w)
+        (Eq w (DepthS.Branch.stem β (List.length w))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.line_exact :
+  forall {r₀ : Nat → TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthEveryPath.2073194919._hygCtx._hyg.28 : DecidableEq Q]
+    [inst._@.DepthEveryPath.2073194919._hygCtx._hyg.31 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.seed m x)
+      r₀ →
+  ExistsUnique
+    (fun (β : Nat → Bool) =>
+    forall (w : List Bool),
+    Iff (DepthS.Branch.seen (DepthS.Branch.Machine₂.slots m) r₀ w)
+      (Eq w (DepthS.Branch.stem β (List.length w)))) :=
+  _
+
+theorem DepthS.Branch.Align.receipts_exact :
+  forall {X : Type 0} {N p : Nat} {t : TwoScans.Term} {C : DepthS.Branch.Cut}
+    {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X},
+  DepthS.Branch.Align M s₀ C p t → Eq (DepthS.receipts t) (DepthS.Branch.treeEvents M s₀ C) :=
+  _
+
+theorem DepthS.Branch.Machine₂.line_output :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthLineOutput.3155332288._hygCtx._hyg.25 : DecidableEq Q]
+    [inst._@.DepthLineOutput.3155332288._hygCtx._hyg.28 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall {w : List Bool},
+  DepthS.Branch.tip (DepthS.Branch.Machine₂.slots m) t w → Eq
+    (DepthS.slide (Shield.Universal.code t)) (DepthS.Branch.Machine₂.transcript m x w)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.literal_history :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.DepthLineWord.3210464574._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.DepthLineWord.3210464574._hygCtx._hyg.19 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots (DepthS.Branch.Machine₂.report m))
+      (OfNat.ofNat 0) (DepthS.Branch.Machine₂.seed (DepthS.Branch.Machine₂.report m) x) t →
+  Exists
+    (fun (w : List Bool) =>
+    And (DepthS.Branch.tip (DepthS.Branch.Machine₂.slots (DepthS.Branch.Machine₂.report m)) t w)
+      (And (Eq (DepthS.slide (Shield.Universal.code t)) (List.map Live.Stream.Token.bit w))
+        (Eq (DepthS.Branch.Machine₂.path (DepthS.Branch.Machine₂.report m) x w)
+          (DepthS.Branch.Machine₂.path m x w)))) :=
+  _
+
+theorem DepthS.Physical.walk_enc :
+  forall {Q Γ : Type 0} [inst._@.DepthContents.3771325506._hygCtx._hyg.12 : DecidableEq Q]
+    [inst._@.DepthContents.3771325506._hygCtx._hyg.15 : DecidableEq Γ] (e : DepthS.Device Q Γ)
+    (u : DirectMemory.Desc Q Γ) (n : Nat) (drop : Bool),
+  LE.le (TwoScans.size (DepthS.Device.enc e u)) n → Eq
+    (DepthS.Physical.KeyList.walk (DepthS.Physical.keys (DepthS.Device.toCodebook e)) n
+      (DepthS.Device.enc e u) drop)
+    (DepthS.Physical.omitFirst drop (DirectMemory.Desc.contents u)) :=
+  _
+
+theorem DepthS.Physical.tape :
+  forall {Q Γ : Type 0} [inst._@.DepthContents.2029690464._hygCtx._hyg.12 : DecidableEq Q]
+    [inst._@.DepthContents.2029690464._hygCtx._hyg.15 : DecidableEq Γ] (e : DepthS.Device Q Γ)
+    {h : DirectMemory.Heap Q Γ} {v : DirectMemory.Tape Q Γ},
+  DirectMemory.Heap.Represents h v → Eq
+    (DepthS.Physical.KeyList.extract (DepthS.Physical.keys (DepthS.Device.toCodebook e))
+      (DepthS.Device.argument e h)) (Option.some v) :=
+  _
+
+theorem DepthS.Codebook.physical_history :
+  forall {Q Γ : Type 0} [inst._@.DepthLocated.190554594._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthLocated.190554594._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (x : DirectMemory.Tape Q Γ) (j : Nat),
+  Eq (DepthS.Codebook.inspect e (DepthS.Codebook.snapshot e x j))
+    (List.map
+      (fun (i : Nat) =>
+      Option.some
+        (DirectTerminal.clock (Live.tick (DepthS.Codebook.delta e) (DepthS.Codebook.blank e)) i x))
+      (List.range (DepthS.Codebook.doneCount e x j))) :=
+  _
+
+theorem DepthS.Codebook.at_receipt :
+  forall {Q Γ : Type 0} [inst._@.DepthLocated.2722905885._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthLocated.2722905885._hygCtx._hyg.7 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (x : DirectMemory.Tape Q Γ) (i : Nat),
+  Eq
+    (List.getLast?
+      (DepthS.Codebook.inspect e
+        (DepthS.Codebook.snapshot e x (HAdd.hAdd (DepthS.Codebook.fire e x i) (OfNat.ofNat 1)))))
+    (Option.some
+      (Option.some
+        (DirectTerminal.clock (Live.tick (DepthS.Codebook.delta e) (DepthS.Codebook.blank e)) i
+          x))) :=
+  _
+
+theorem DepthS.same_interface :
+  forall {Q Γ : Type 0} (m : DepthS.Machine Q Γ),
+  Eq (DepthS.Physical.keys (DepthS.Machine.table m))
+    (DepthS.interface (DepthS.Machine.states m) (DepthS.Machine.symbols m)
+      (DepthS.Machine.blank m)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.physical_edge :
+  forall {Q Γ : Type 0} [inst._@.DepthLocated.3599748355._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthLocated.3599748355._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {t : TwoScans.Term},
+  DepthS.Branch.Reach (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.seed m x) t →
+  (forall (w : List Bool) (d : Bool),
+  Eq
+    (List.map
+      (fun (event : DepthS.Event) =>
+      DepthS.Physical.KeyList.extract
+        (DepthS.interface (DepthS.Branch.Machine₂.states m) (DepthS.Branch.Machine₂.symbols m)
+          (DepthS.Branch.Machine₂.blank m)) (Prod.snd event))
+      (DepthS.Branch.collect (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t
+        (HAppend.hAppend w (List.cons d List.nil))))
+    (ite
+      (Eq
+        (DepthS.Branch.visible (DepthS.Branch.Machine₂.slots m) t
+          (HAppend.hAppend w (List.cons d List.nil))) Bool.true)
+      (List.cons (Option.some (DepthS.Branch.Machine₂.path m x w)) List.nil) List.nil)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.message_contents :
+  forall {Q Γ : Type 0} [inst._@.DepthNotice.144473823._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthNotice.144473823._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DepthS.Branch.Config Q Γ) (d : Bool),
+  let item : DepthS.Event :=
+    DepthS.Branch.Protocol.item (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.twin m)) x
+      d;
+  And (Eq (DepthS.Branch.Machine₂.branch (Prod.fst item)) d)
+    (And
+      (Eq (DepthS.Branch.Machine₂.turned (Prod.fst item))
+        (DepthS.Branch.Twins.turns (DepthS.Branch.Machine₂.twin m) x d))
+      (And
+        (Eq (DepthS.Branch.Machine₂.value (Prod.fst item))
+          (Option.some (DepthS.Branch.Machine₂.token m (DepthS.Branch.Config.tape x) List.nil d)))
+        (And
+          (Eq
+            (DepthS.Physical.KeyList.control (DepthS.Branch.Machine₂.layout m)
+              (DepthS.Branch.Machine₂.field (Prod.fst item)))
+            (Option.some
+              (DirectMemory.Tape.control
+                (DepthS.Branch.Config.tape
+                  (DepthS.Branch.Twins.next (DepthS.Branch.Machine₂.twin m) x d)))))
+          (Eq
+            (DepthS.Physical.KeyList.head (DepthS.Branch.Machine₂.layout m)
+              (DepthS.Branch.Machine₂.field (Prod.fst item)))
+            (Option.some
+              (DirectMemory.Instruction.write
+                (DepthS.Branch.Twins.instruction (DepthS.Branch.Machine₂.twin m) x d))))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.projected :
+  forall {Q Γ : Type 0} [inst._@.DepthScreen.1531621673._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthScreen.1531621673._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (c : DepthS.Branch.Config Q Γ) (d : Bool),
+  Eq
+    (DepthS.Branch.Machine₂.project (DepthS.Branch.Machine₂.layout m)
+      (DepthS.Branch.Protocol.item (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.twin m))
+        c d))
+    (Option.some
+      (DepthS.Branch.Config.tape
+        (DepthS.Branch.Twins.next (DepthS.Branch.Machine₂.twin m) c d))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.beginning :
+  forall {Q Γ : Type 0} [inst._@.DepthScreen.1409471008._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthScreen.1409471008._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Align (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.twin m))
+    (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) DepthS.Branch.Cut.bud (OfNat.ofNat 0)
+    (DepthS.Branch.Machine₂.framedSeed m x) :=
+  _
+
+theorem DepthS.Branch.Machine₂.first_tape :
+  forall {Q Γ : Type 0} [inst._@.DepthScreen.3673801410._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthScreen.3673801410._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0)
+      (DepthS.Branch.Machine₂.framedSeed m x) t →
+  Eq (DepthS.Physical.KeyList.extract (DepthS.Branch.Machine₂.layout m) (DepthS.Physical.first t))
+    (Option.some x) :=
+  _
+
+theorem DepthS.Branch.Machine₂.last_tape :
+  forall {Q Γ : Type 0} [inst._@.DepthProject.3563865583._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthProject.3563865583._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {w : List Bool},
+  DepthS.Branch.Machine₂.accessible m x t → DepthS.Branch.Align
+      (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.twin m))
+      (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) (DepthS.Branch.chain w) (OfNat.ofNat 0)
+      t →
+  Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t)
+    (Option.some (DepthS.Branch.Machine₂.path m x w)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.screen :
+  forall {Q Γ : Type 0} [inst._@.DepthProject.4020726869._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthProject.4020726869._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Machine₂.accessible m x t → And
+    (DepthS.Branch.Align (DepthS.Branch.Twins.protocol (DepthS.Branch.Machine₂.twin m))
+      (DepthS.Branch.Sector.root (DepthS.Branch.initial x))
+      (DepthS.Branch.chain (DepthS.Branch.Machine₂.choices t)) (OfNat.ofNat 0) t)
+    (And
+      (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t)
+        (Option.some (DepthS.Branch.Machine₂.path m x (DepthS.Branch.Machine₂.choices t))))
+      (Eq (DepthS.Branch.Machine₂.outputs t)
+        (DepthS.Branch.Machine₂.transcript m x (DepthS.Branch.Machine₂.choices t)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.initial_display :
+  forall {Q Γ : Type 0} [inst._@.DepthProject.3046792669._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthProject.3046792669._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  And
+    (Eq
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m)
+        (DepthS.Branch.Machine₂.framedSeed m x)) (Option.some x))
+    (And (Eq (DepthS.Branch.Machine₂.choices (DepthS.Branch.Machine₂.framedSeed m x)) List.nil)
+      (Eq (DepthS.Branch.Machine₂.outputs (DepthS.Branch.Machine₂.framedSeed m x)) List.nil)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.forward :
+  forall {Q Γ : Type 0} [inst._@.DepthProject.17524638._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthProject.17524638._hygCtx._hyg.7 : DecidableEq Γ] {t u : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Machine₂.accessible m x t → (forall {y : DirectMemory.Tape Q Γ},
+  Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  DepthS.Branch.Line (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u → Or
+    (And (Eq (DepthS.Branch.Machine₂.choices u) (DepthS.Branch.Machine₂.choices t))
+      (And
+        (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+          (Option.some y))
+        (Eq (DepthS.Branch.Machine₂.outputs u) (DepthS.Branch.Machine₂.outputs t))))
+    (Exists
+      (fun (d : Bool) =>
+      And
+        (Eq (DepthS.Branch.Machine₂.choices u)
+          (HAppend.hAppend (DepthS.Branch.Machine₂.choices t) (List.cons d List.nil)))
+        (And
+          (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+            (Option.some
+              (Live.tick (DepthS.Branch.Machine₂.delta m d) (DepthS.Branch.Machine₂.blank m)
+                y)))
+          (Eq (DepthS.Branch.Machine₂.outputs u)
+            (HAppend.hAppend (DepthS.Branch.Machine₂.outputs t)
+              (List.cons (DepthS.Branch.Machine₂.token m y List.nil d) List.nil))))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.backward :
+  forall {Q Γ : Type 0} [inst._@.DepthProject.1565577668._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthProject.1565577668._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Machine₂.accessible m x t → (forall (d : Bool),
+  Exists
+    (fun (u : TwoScans.Term) =>
+    DepthS.Branch.Machine₂.action (DepthS.Branch.Machine₂.slots m) t d u)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.finite_future :
+  forall {Q Γ : Type 0} [inst._@.DepthQuotient.648790634._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthQuotient.648790634._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  (forall (w : List Bool),
+  Exists
+    (fun (u : TwoScans.Term) =>
+    And (DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+      (And
+        (Eq (DepthS.Branch.Machine₂.choices u)
+          (HAppend.hAppend (DepthS.Branch.Machine₂.choices t) w))
+        (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+          (Option.some (DepthS.Branch.Machine₂.path m y w)))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.reached :
+  forall {Q Γ : Type 0} [inst._@.DepthQuotient.1084099478._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthQuotient.1084099478._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  (forall (z : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+        (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+          (Option.some z))))
+    (Exists (fun (w : List Bool) => Eq (DepthS.Branch.Machine₂.path m y w) z))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.outgoing :
+  forall {Q Γ : Type 0} [inst._@.DepthQuotient.3114448912._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthQuotient.3114448912._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  (forall (d : Bool) (z : DirectMemory.Tape Q Γ) (o : Live.Stream.Token),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Machine₂.action (DepthS.Branch.Machine₂.slots m) t d u)
+        (And
+          (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+            (Option.some z))
+          (Eq (DepthS.Branch.Machine₂.outputs u)
+            (HAppend.hAppend (DepthS.Branch.Machine₂.outputs t) (List.cons o List.nil))))))
+    (And
+      (Eq z (Live.tick (DepthS.Branch.Machine₂.delta m d) (DepthS.Branch.Machine₂.blank m) y))
+      (Eq o (DepthS.Branch.Machine₂.token m y List.nil d)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.same_vertex :
+  forall {Q Γ : Type 0} [inst._@.DepthQuotient.1811308492._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthQuotient.1811308492._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {s₀ : TwoScans.Term},
+  DepthS.Branch.Machine₂.accessible m x t → DepthS.Branch.Machine₂.accessible m x s₀ → Eq
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) t)
+      (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) s₀) →
+  (forall (d : Bool) (z : DirectMemory.Tape Q Γ) (o : Live.Stream.Token),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Machine₂.action (DepthS.Branch.Machine₂.slots m) t d u)
+        (And
+          (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+            (Option.some z))
+          (Eq (DepthS.Branch.Machine₂.outputs u)
+            (HAppend.hAppend (DepthS.Branch.Machine₂.outputs t) (List.cons o List.nil))))))
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Machine₂.action (DepthS.Branch.Machine₂.slots m) s₀ d u)
+        (And
+          (Eq (DepthS.Branch.Machine₂.display (DepthS.Branch.Machine₂.layout m) u)
+            (Option.some z))
+          (Eq (DepthS.Branch.Machine₂.outputs u)
+            (HAppend.hAppend (DepthS.Branch.Machine₂.outputs s₀) (List.cons o List.nil))))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.quotient_graph :
+  forall {Q Γ : Type 0} [inst._@.DepthQuotient.1764893232._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthQuotient.1764893232._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x y z : DirectMemory.Tape Q Γ) (d : Bool)
+    (o : Live.Stream.Token),
+  Iff
+    (DepthS.Branch.Machine₂.graph (DepthS.Branch.Machine₂.slots m)
+      (DepthS.interface (DepthS.Branch.Machine₂.states m) (DepthS.Branch.Machine₂.symbols m)
+        (DepthS.Branch.Machine₂.blank m)) (DepthS.Branch.Machine₂.framedSeed m x) y d o z)
+    (And (Exists (fun (w : List Bool) => Eq (DepthS.Branch.Machine₂.path m x w) y))
+      (And
+        (Eq z (Live.tick (DepthS.Branch.Machine₂.delta m d) (DepthS.Branch.Machine₂.blank m) y))
+        (Eq o (DepthS.Branch.Machine₂.token m y List.nil d)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.all_paths :
+  forall {Q Γ : Type 0} [inst._@.DepthRuns.3825503156._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRuns.3825503156._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (β : Nat → Bool),
+  Exists
+    (fun (r : Nat → TwoScans.Term) =>
+    And
+      (DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m)
+        (DepthS.Branch.Machine₂.framedSeed m x) r) (DepthS.Branch.Machine₂.follows m x r β)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.only_paths :
+  forall {Q Γ : Type 0} [inst._@.DepthRuns.683135257._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRuns.683135257._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {r : Nat → TwoScans.Term},
+  DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m) (DepthS.Branch.Machine₂.framedSeed m x)
+      r →
+  ExistsUnique (fun (β : Nat → Bool) => DepthS.Branch.Machine₂.follows m x r β) :=
+  _
+
+theorem DepthS.Branch.Machine₂.point_step :
+  forall {Q Γ : Type 0} (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthCanonical.4017536218._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ)
+    (d : Bool),
+  Eq
+    (DepthS.Branch.Machine₂.point
+      (Live.tick (DepthS.Branch.Machine₂.delta m d) (DepthS.Branch.Machine₂.blank m) x))
+    (DepthS.Branch.Machine₂.move m (DepthS.Branch.Machine₂.point x) d)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.snapshot_cfg :
+  forall {Q Γ : Type 0} [inst._@.DepthCanonical.3030131717._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthCanonical.3030131717._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthCanonical.3030131717._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ),
+  DepthS.Branch.Machine₂.accessible m x t → And
+    (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) t)
+      (Option.some
+        (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x)
+          (DepthS.Branch.Machine₂.choices t))))
+    (Eq (DepthS.Branch.Machine₂.outputs t)
+      (DepthS.Branch.Machine₂.streamOut m (DepthS.Branch.Machine₂.point x)
+        (DepthS.Branch.Machine₂.choices t)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.source_future :
+  forall {Q Γ : Type 0} [inst._@.DepthCanonical.3509313573._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthCanonical.3509313573._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthCanonical.3509313573._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ)
+    {y : Turing.TM0.Cfg Γ Q},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  (forall (z : Turing.TM0.Cfg Γ Q),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u)
+        (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) u)
+          (Option.some z))))
+    (Exists (fun (w : List Bool) => Eq (DepthS.Branch.Machine₂.walk m y w) z)))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.single_contraction :
+  forall {Q Γ : Type 0} [inst._@.DepthCanonical.590671407._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthCanonical.590671407._hygCtx._hyg.7 : DecidableEq Γ] {t u : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthCanonical.590671407._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ)
+    {y : Turing.TM0.Cfg Γ Q},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  DepthS.Branch.Line (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t u → Or
+    (And (Eq (DepthS.Branch.Machine₂.choices u) (DepthS.Branch.Machine₂.choices t))
+      (And
+        (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) u)
+          (Option.some y))
+        (Eq (DepthS.Branch.Machine₂.outputs u) (DepthS.Branch.Machine₂.outputs t))))
+    (Exists
+      (fun (d : Bool) =>
+      And
+        (Eq (DepthS.Branch.Machine₂.choices u)
+          (HAppend.hAppend (DepthS.Branch.Machine₂.choices t) (List.cons d List.nil)))
+        (And
+          (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) u)
+            (Option.some (DepthS.Branch.Machine₂.move m y d)))
+          (Eq (DepthS.Branch.Machine₂.outputs u)
+            (HAppend.hAppend (DepthS.Branch.Machine₂.outputs t)
+              (List.cons (DepthS.Branch.Machine₂.emit m y d) List.nil))))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.first_cfg :
+  forall {Q Γ : Type 0} [inst._@.DepthBisim.3274755541._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBisim.3274755541._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthBisim.3274755541._hygCtx._hyg.19 : Inhabited Γ] (x : DirectMemory.Tape Q Γ),
+  Eq
+    (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m)
+      (DepthS.Branch.Machine₂.framedSeed m x)) (Option.some (DepthS.Branch.Machine₂.point x)) :=
+  _
+
+theorem DepthS.Branch.Machine₂.realize_from :
+  forall {Q Γ : Type 0} [inst._@.DepthBisim.2787758256._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBisim.2787758256._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthBisim.2787758256._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ)
+    {y : Turing.TM0.Cfg Γ Q},
+  DepthS.Branch.Machine₂.accessible m x t → Eq
+      (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) t) (Option.some y) →
+  (forall (d : Bool),
+  Exists
+    (fun (v : TwoScans.Term) =>
+    Exists
+      (fun (u : TwoScans.Term) =>
+      And (DepthS.Branch.Travel (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) t v)
+        (And (Eq (DepthS.Branch.Machine₂.choices v) (DepthS.Branch.Machine₂.choices t))
+          (And
+            (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) v)
+              (Option.some y))
+            (And (DepthS.Branch.Line (DepthS.Branch.Machine₂.slots m) (OfNat.ofNat 0) v u)
+              (And
+                (Eq (DepthS.Branch.Machine₂.choices u)
+                  (HAppend.hAppend (DepthS.Branch.Machine₂.choices v) (List.cons d List.nil)))
+                (And
+                  (Eq (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout m) u)
+                    (Option.some (DepthS.Branch.Machine₂.move m y d)))
+                  (Eq (DepthS.Branch.Machine₂.outputs u)
+                    (HAppend.hAppend (DepthS.Branch.Machine₂.outputs v)
+                      (List.cons (DepthS.Branch.Machine₂.emit m y d) List.nil)))))))))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.configuration_graph :
+  forall {Q Γ : Type 0} [inst._@.DepthBisim.3848013153._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBisim.3848013153._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthBisim.3848013153._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ)
+    (y z : Turing.TM0.Cfg Γ Q) (d : Bool) (o : Live.Stream.Token),
+  Iff
+    (DepthS.Branch.Machine₂.edge (DepthS.Branch.Machine₂.slots m)
+      (DepthS.interface (DepthS.Branch.Machine₂.states m) (DepthS.Branch.Machine₂.symbols m)
+        (DepthS.Branch.Machine₂.blank m)) (DepthS.Branch.Machine₂.framedSeed m x) y d o z)
+    (And
+      (Exists
+        (fun (w : List Bool) =>
+        Eq (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x) w) y))
+      (And (Eq z (DepthS.Branch.Machine₂.move m y d))
+        (Eq o (DepthS.Branch.Machine₂.emit m y d))))) :=
+  _
+
+theorem DepthS.Branch.Machine₂.configuration_runs :
+  forall {Q Γ : Type 0} [inst._@.DepthBisim.3862758137._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthBisim.3862758137._hygCtx._hyg.7 : DecidableEq Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ)
+    [inst._@.DepthBisim.3862758137._hygCtx._hyg.19 : Inhabited Γ],
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x : DirectMemory.Tape Q Γ),
+  And
+    (forall (β : Nat → Bool),
+    Exists
+      (fun (r : Nat → TwoScans.Term) =>
+      And
+        (DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m)
+          (DepthS.Branch.Machine₂.framedSeed m x) r)
+        (DepthS.Branch.Machine₂.tracksCfg m x r β)))
+    (forall (r : Nat → TwoScans.Term),
+    DepthS.Branch.LineRun (DepthS.Branch.Machine₂.slots m)
+        (DepthS.Branch.Machine₂.framedSeed m x) r →
+    ExistsUnique (fun (β : Nat → Bool) => DepthS.Branch.Machine₂.tracksCfg m x r β))) :=
+  _
+
+theorem DepthS.Inner.diamond :
+  forall {t u v : TwoScans.Term},
+  DepthS.Inner t u → DepthS.Inner t v → Or (Eq u v)
+    (Exists (fun (w : TwoScans.Term) => And (DepthS.Inner u w) (DepthS.Inner v w))) :=
+  _
+
+theorem DepthS.Inner.confluent :
+  forall {t u v : TwoScans.Term},
+  Relation.ReflTransGen DepthS.Inner t u → Relation.ReflTransGen DepthS.Inner t v → Exists
+    (fun (w : TwoScans.Term) =>
+    And (Relation.ReflTransGen DepthS.Inner u w) (Relation.ReflTransGen DepthS.Inner v w)) :=
+  _
+
+theorem DepthS.Limits.unrestricted (seed : TwoScans.Term)
+  (read : TwoScans.Term → Option DepthS.Limits.V) :
+  And (Not (DepthS.Limits.Faithful TwoScans.Step seed read))
+    (Not (DepthS.Limits.Faithful DepthS.Inner seed read)) :=
+  _
+
+theorem DepthS.Limits.ordered :
+  DepthS.Limits.Faithful
+    (DepthS.Branch.Line (DepthS.Branch.Machine₂.slots DepthS.Limits.latch) (OfNat.ofNat 0))
+    (DepthS.Branch.Machine₂.framedSeed DepthS.Limits.latch DepthS.Limits.startTape)
+    (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout DepthS.Limits.latch)) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

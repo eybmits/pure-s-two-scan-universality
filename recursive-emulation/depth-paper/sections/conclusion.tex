@@ -1,0 +1,19 @@
+\pg{The main statements as checked in Lean}\label{sec:lean}
+These excerpts are read from the proof files during typesetting. In the first two, \lean{Word} is a list of Booleans, $y\in a$ means that the partial value $a$ is defined and equals $y$, and \lean{<:+:} means contiguous substring.
+\lstdefinestyle{leanpaper}{
+basicstyle=\ttfamily\fontsize{8.95}{10.8}\selectfont\color{navy},keywordstyle=\bfseries\color{teal},
+morekeywords={def,abbrev,let,theorem,letI,by,some},keepspaces=true,
+columns=fullflexible,showstringspaces=false,frame=single,framerule=.4pt,
+rulecolor=\color{rulegray},backgroundcolor=\color{ice},framesep=6pt,
+xleftmargin=7pt,xrightmargin=7pt,aboveskip=8pt,belowskip=7pt,
+literate={Γ}{{$\Gamma$}}1 {δ}{{$\delta$}}1 {→.}{{$\rightharpoonup$}}2 {→}{{$\to$}}2 {∧}{{$\land$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {∈}{{$\in$}}1 {↔}{{$\leftrightarrow$}}2 {∨}{{$\lor$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1}
+\lstinputlisting[style=leanpaper,firstline=83,lastline=89]{../formal/DepthOneWay.lean}
+\lstinputlisting[style=leanpaper,firstline=139,lastline=143]{../formal/DepthOneWay.lean}
+In \lean{DepthOneWay.lean} the period, encoder and dictionary precede the arbitrary partial computable function. The input \lean{wire p x} is $x\#p$. The \lean{Address.First} clause requires a contraction at the least redex address at every time. The next excerpt is from \lean{DepthEquivalence.lean}.
+\lstinputlisting[style=leanpaper,firstline=79,lastline=83]{../formal/DepthEquivalence.lean}
+Here \lean{Travel} denotes finite line reduction and \lean{tip} reads the unique longest word. The \lean{Jump} condition preserves the old tip at each source. The endpoint clause gives the extended tip. The symbol \lean{<+:} means prefix. The last line characterizes \emph{all} future reachable tips from the supplied representative.
+
+For comparison, these two excerpts from \lean{DepthBisim.lean} use \lean{Vertex} for the state and ordinary two-sided tape. The blank is the distinguished default symbol. The graph definition on the left of the equivalence takes no transition function.
+\lstinputlisting[style=leanpaper,firstline=24,lastline=27]{../formal/DepthBisim.lean}
+\lstinputlisting[style=leanpaper,firstline=65,lastline=67]{../formal/DepthBisim.lean}
+The edge requires one \lean{Line} contraction from a reachable representative.

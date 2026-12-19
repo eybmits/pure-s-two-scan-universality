@@ -1258,6 +1258,542 @@ Shield.Switch.flip_bit {t u : TwoScans.Term} {n : ℕ} (j : Bool)
   Shield.Switch.readPort u = some (Shield.Blind.targetCtx j) ∧
     (Shield.Switch.readPort u).bind (Shield.decode Shield.Blind.tags) =
       DirectMemory.Heap.tapeStep (Shield.Blind.rules false) false (Shield.Blind.raw j)
+DepthS.SerialIO.one_way :
+  ∃ N E d,
+    (∀ (p x : DepthS.Word),
+        (DepthS.SerialIO.writer d).run (DepthS.SerialIO.wire p x) = some (Shield.Universal.code (E p x))) ∧
+      (∀ (p x : DepthS.Word) (j : ℕ),
+          DepthS.Address.First N 0 (DepthS.run N 0 j (E p x)) (DepthS.run N 0 (j + 1) (E p x))) ∧
+        ∀ (f : DepthS.Word →. DepthS.Word),
+          Partrec f → ∃ p, ∀ (x : DepthS.Word), DepthS.SerialIO.Realizes N (E p x) (f x)
+DepthS.SerialIO.Realizes.domain {N : ℕ} {t : TwoScans.Term} {a : Part DepthS.Word}
+  (h : DepthS.SerialIO.Realizes N t a) : (∃ j, DepthS.beacon <:+: DepthS.bits N t j) ↔ a.Dom
+DepthS.SerialIO.Realizes.permanent {N : ℕ} {t : TwoScans.Term} {a : Part DepthS.Word}
+  (h : DepthS.SerialIO.Realizes N t a) (y : DepthS.Word) : (∃ j, ∀ k ≥ j, DepthS.SerialIO.output N t k = some y) ↔ y ∈ a
+DepthS.Reference.simulation (N d : ℕ) (t : TwoScans.Term) :
+  DepthS.Reference.move N d (DepthS.Reference.store t) = Option.map DepthS.Reference.store (DepthS.Address.visit N d t)
+DepthS.Reference.replay (N d j : ℕ) (t : TwoScans.Term) :
+  DepthS.Reference.many N d j (DepthS.Reference.store t) = DepthS.Reference.store (DepthS.run N d j t)
+DepthS.Reference.agrees_iff (t : DepthS.Reference.Tree) (r : TwoScans.Term) :
+  DepthS.Reference.agrees t r = true ↔ DepthS.Reference.erase t = r
+DepthS.Reference.check_iff (N d j : ℕ) (t u : TwoScans.Term) :
+  DepthS.Reference.agrees (DepthS.Reference.many N d j (DepthS.Reference.store t)) u = true ↔ DepthS.run N d j t = u
+DepthS.SerialIO.write_all (d : DepthS.Dictionary) (p x : DepthS.Word) :
+  (DepthS.SerialIO.writer d).run (DepthS.SerialIO.wire p x) = some (d.write (List.reverse p) (List.reverse x))
+DepthS.SerialIO.read_all (w : DepthS.Word) : DepthS.SerialIO.reader.run w = Option.map List.reverse (DepthS.decode w)
+DepthS.SerialIO.sufficient (v w : DepthS.Word) (h : 20 ≤ List.length v) : DepthS.window (v ++ w) = DepthS.window v
+DepthS.Address.postorder (N d : ℕ) (t : TwoScans.Term) : DepthS.Address.visit N d t = DepthS.contract N d t
+DepthS.Address.first_iff {N d : ℕ} {t u : TwoScans.Term} : DepthS.contract N d t = some u ↔ DepthS.Address.First N d t u
+DepthS.Address.sites {t u : TwoScans.Term} : TwoScans.Step t u ↔ ∃ p, DepthS.Address.Site t p u
+DepthS.Address.total (N d : ℕ) (p q : DepthS.Address.Path) :
+  DepthS.Address.Before N d p q ∨ DepthS.Address.Before N d q p
+DepthS.Address.antisymm {N d : ℕ} {p q : DepthS.Address.Path} (a : DepthS.Address.Before N d p q)
+  (b : DepthS.Address.Before N d q p) : p = q
+DepthS.Address.trans {N d : ℕ} {p q w : DepthS.Address.Path} (a : DepthS.Address.Before N d p q)
+  (b : DepthS.Address.Before N d q w) : DepthS.Address.Before N d p w
+DepthS.Address.refl (N d : ℕ) (p : DepthS.Address.Path) : DepthS.Address.Before N d p p
+DepthS.Address.First.unique {N d : ℕ} {t u v : TwoScans.Term} (h : DepthS.Address.First N d t u)
+  (k : DepthS.Address.First N d t v) : u = v
+DepthS.universality :
+  ∃ N E d,
+    (∀ (p x : DepthS.Word), Shield.Universal.code (E p x) = d.write p x) ∧
+      (∀ (p x : DepthS.Word) (j : ℕ), DepthS.Inner (DepthS.run N 0 j (E p x)) (DepthS.run N 0 (j + 1) (E p x))) ∧
+        ∀ (f : DepthS.Word →. DepthS.Word), Partrec f → ∃ p, ∀ (x : DepthS.Word), DepthS.Computes N (E p x) (f x)
+DepthS.Computes.domain {N : ℕ} {t : TwoScans.Term} {a : Part DepthS.Word} (h : DepthS.Computes N t a) :
+  (∃ j, DepthS.beacon <:+: DepthS.bits N t j) ↔ a.Dom
+DepthS.Computes.permanent {N : ℕ} {t : TwoScans.Term} {a : Part DepthS.Word} (h : DepthS.Computes N t a)
+  (y : DepthS.Word) : (∃ j, ∀ k ≥ j, DepthS.decode (DepthS.bits N t k) = some y) ↔ y ∈ a
+DepthS.regular_alarm : TwoScans.Automata.Regular DepthS.alarm
+DepthS.literal (t : TwoScans.Term) : DepthS.beacon <:+: Shield.Universal.code t ↔ DepthS.alarm t
+DepthS.slide_code (t : TwoScans.Term) : DepthS.slide (Shield.Universal.code t) = DepthS.text t
+DepthS.slide_iff (a : Live.Stream.Token) (w : DepthS.Word) : a ∈ DepthS.slide w ↔ DepthS.mark a <:+: w
+DepthS.lengths (a : Live.Stream.Token) : 10 ≤ List.length (DepthS.mark a) ∧ List.length (DepthS.mark a) ≤ 20
+DepthS.parse_iff {w : List Live.Stream.Token} {y : DepthS.Word} :
+  DepthS.parse w = some y ↔ ∃ i, List.replicate i Live.Stream.Token.go ++ Live.Stream.frame y <+: w
+DepthS.first_stop {g : ℕ → Live.Stream.Token} {n : ℕ} {y : DepthS.Word} (h : Live.Stream.complete y fun i => some (g i))
+  (s : Live.Stream.Token.stop ∈ DepthS.samples g n) : DepthS.parse (DepthS.samples g n) = some y
+DepthS.fixed_layout {P : Type} [Inhabited P] [DecidableEq P] [TwoScans.Automata.FinStates P]
+  (M : Shield.Universal.TM P) : ∃ d, ∀ (p x : DepthS.Word), Shield.Universal.code (DepthS.input M p x) = d.write p x
+DepthS.Dictionary.linear (d : DepthS.Dictionary) (p x : DepthS.Word) :
+  List.length (d.write p x) ≤ d.fixed + d.width * (List.length p + List.length x)
+DepthS.Dictionary.primitive (d : DepthS.Dictionary) (p : DepthS.Word) : Primrec (d.write p)
+DepthS.exact_source {P : Type} [Inhabited P] (M : Shield.Universal.TM P) (p x y : DepthS.Word)
+  [TwoScans.Automata.FinStates P] [DecidableEq P] :
+  (∃ j, DepthS.decode (DepthS.rawAt M p x j) = some y) ↔
+    Live.Stream.complete y (Live.Stream.source M (Live.Stream.origin P p x))
+DepthS.complete_at {P : Type} [Inhabited P] (M : Shield.Universal.TM P) (x : DepthS.Word)
+  [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (dom :
+    ∀ (c : DirectOutput.Code) (n : ℕ),
+      (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)).Dom ↔ (Nat.Partrec.Code.eval c n).Dom)
+  (out :
+    ∀ (c : DirectOutput.Code) (n m : ℕ) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+      m ∈ Nat.Partrec.Code.eval c n →
+        t ∈ Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n) → TwoScans.UniversalPost.Outputs t m)
+  {f : DepthS.Word →. DepthS.Word} (c : DirectOutput.Code)
+  (pg :
+    ∀ (w : List Bool),
+      Nat.Partrec.Code.eval c (TwoScans.StringCoding.pack w) = Part.map TwoScans.StringCoding.pack (f w))
+  (j : ℕ) (r : DepthS.beacon <:+: DepthS.rawAt M (TwoScans.BinaryInput.program c) x j) :
+  ∃ y, DepthS.decode (DepthS.rawAt M (TwoScans.BinaryInput.program c) x j) = some y
+DepthS.re_complete :
+  ∃ N d,
+    REPred (DepthS.Hit N) ∧
+      DepthS.Hard N d ∧
+        (∀ (R : ℕ → Prop), REPred R → ∃ g, Primrec g ∧ ∀ (x : ℕ), R x ↔ DepthS.Hit N (g x)) ∧
+          ¬ComputablePred (DepthS.Hit N)
+DepthS.regular_re (N : ℕ) {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) : REPred (DepthS.problem N L)
+DepthS.innermost {d N : ℕ} {t u : TwoScans.Term} (h : DepthS.contract N d t = some u) : DepthS.Inner t u
+DepthS.Codebook.one {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  {h h' : DirectMemory.Heap Q Γ} (lib : h.opposite.hasLibrary = true)
+  (step : DirectMemory.Heap.machineStep (Live.delta e.delta) e.blank h = some h') :
+  DepthS.Route e.slots 25 (e.call h) [e.emission h] 25 (e.call h') (DepthS.tickCost e.slots h h')
+DepthS.Codebook.all_steps {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (x : DirectMemory.Tape Q Γ) (j : ℕ) :
+  DepthS.contract e.slots 0 (e.snapshot x j) = some (e.snapshot x (j + 1)) ∧
+    DepthS.Honest e.slots 0 (e.snapshot x j) (e.snapshot x (j + 1))
+DepthS.Codebook.completed {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (x : DirectMemory.Tape Q Γ) (j : ℕ) : DepthS.receipts (e.snapshot x j) = e.history x (e.doneCount x j)
+DepthS.Codebook.checkpoint {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (x : DirectMemory.Tape Q Γ) (i : ℕ) :
+  ∃ n,
+    (∀ j ≤ n, TwoScans.Frames.nf (e.snapshot x j) = false) ∧
+      (∀ j < n, DepthS.Honest e.slots 0 (e.snapshot x j) (e.snapshot x (j + 1))) ∧
+        TwoScans.Occ (e.call (e.heap x i)) (e.snapshot x n) ∧ DepthS.scan (e.snapshot x n) = e.history x i
+DepthS.Codebook.exclusive {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) {j : ℕ} {z k y : TwoScans.Term} (hz : TwoScans.Frames.nf z = true)
+  (hk : TwoScans.Frames.nf k = true) (occ : TwoScans.Occ (DepthS.entry z k ⋆ y) (e.snapshot v j)) :
+  have i := e.doneCount v j;
+  DepthS.entry z k ⋆ y = e.applied v i ∧
+    DepthS.pending (e.snapshot v j) = [e.applied v i] ∧
+      DepthS.Strikes e.slots 0 (e.applied v i) (e.snapshot v j) (e.snapshot v (j + 1))
+DepthS.Codebook.exactly_once {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i : ℕ) : ∃! j, e.doneCount v j = i ∧ DepthS.pending (e.snapshot v j) = [e.applied v i]
+DepthS.Codebook.at_fire {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  have j := e.fire v i;
+  e.doneCount v j = i ∧ DepthS.pending (e.snapshot v j) = [e.applied v i] ∧ e.doneCount v (j + 1) = i + 1
+DepthS.Codebook.fire_bounds {Q Γ : Type} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  have a := DepthS.period e.slots * i + 2 * e.slots + 240 + DepthS.floorTime e.slots i;
+  a ≤ e.fire v i ∧ e.fire v i ≤ a + 2 * DepthS.period e.slots * i
+DepthS.Codebook.interval {Q Γ : Type} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  e.fire v (i + 1) = e.fire v i + DepthS.period e.slots + DepthS.tickCost e.slots (e.heap v i) (e.heap v (i + 1)) ∧
+    e.fire v i + 5 * e.slots + 656 + DepthS.period e.slots * (i + 1) ≤ e.fire v (i + 1)
+DepthS.Codebook.unbounded_gaps {Q Γ : Type} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (B i : ℕ) :
+  i ≥ B → e.fire v i + B < e.fire v (i + 1)
+DepthS.Codebook.fired_iff {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i j : ℕ) : i < e.doneCount v j ↔ e.fire v i < j
+DepthS.Codebook.call_timed {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  TwoScans.Occ (e.call (e.heap v i)) (e.snapshot v (e.elapsed v i)) ∧
+    DepthS.scan (e.snapshot v (e.elapsed v i)) = e.history v i
+DepthS.Codebook.elapsed_bounds {Q Γ : Type} (e : DepthS.Codebook Q Γ) (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  DepthS.floorTime e.slots i ≤ e.elapsed v i ∧
+    e.elapsed v i ≤ DepthS.floorTime e.slots i + 2 * DepthS.period e.slots * i
+DepthS.triangle_eq (i : ℕ) : 2 * DepthS.triangle i + i = i * i
+DepthS.Codebook.flat_space {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  30 ^ i * TwoScans.size (e.enc (e.heap v 0).opposite) ≤ TwoScans.size (e.snapshot v (e.elapsed v i))
+DepthS.Codebook.shared_space {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (j : ℕ) : (DepthS.nodes (e.snapshot v j)).card ≤ (DepthS.nodes (e.seed v)).card + 2 * j
+DepthS.Codebook.space_at_call {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (i : ℕ) :
+  (DepthS.nodes (e.snapshot v (e.elapsed v i))).card ≤
+    (DepthS.nodes (e.seed v)).card + 2 * (DepthS.floorTime e.slots i + 2 * DepthS.period e.slots * i)
+DepthS.prune_eq (t : TwoScans.Term) : DepthS.prune t = DepthS.slide (Shield.Universal.code t)
+DepthS.Codebook.reader_visits {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (j : ℕ) : DepthS.visits (e.snapshot v j) ≤ 4 * j + 3
+DepthS.Machine.dimensions {Q Γ : Type} (m : DepthS.Machine Q Γ) :
+  (m.table.index false).items.length = 2 * (m.symbols.items.length + 1) ∧
+    (m.table.index true).items.length = 2 * (2 * m.states.items.length + 1)
+DepthS.Machine.capacity {Q Γ : Type} (m : DepthS.Machine Q Γ) :
+  m.table.slots = max (2 * (m.symbols.items.length + 1)) (2 * (2 * m.states.items.length + 1))
+DepthS.Machine.exact {Q Γ : Type} (m : DepthS.Machine Q Γ) (v : DirectMemory.Tape Q Γ) [DecidableEq Q] [DecidableEq Γ]
+  (j : ℕ) :
+  DepthS.slide (Shield.Universal.code (m.table.snapshot v j)) = DepthS.samples (m.trace v) (m.table.doneCount v j)
+DepthS.Machine.emits {Q Γ : Type} (m : DepthS.Machine Q Γ) (v : DirectMemory.Tape Q Γ) [DecidableEq Q] [DecidableEq Γ]
+  (j : ℕ) :
+  DepthS.beacon <:+: Shield.Universal.code (m.table.snapshot v j) ↔
+    ∃ i, m.table.fire v i < j ∧ m.trace v i = Live.Stream.Token.stop
+DepthS.direct_halt {Q Γ : Type} (q : DirectMemory.Alphabet Q) (g : DirectMemory.Alphabet Γ)
+  (δ : Q → Γ → Option (DirectMemory.Instruction Q Γ)) (blank : Γ) [DecidableEq Q] [DecidableEq Γ]
+  (v : DirectMemory.Tape Q Γ) :
+  have e := (DepthS.halter q g δ blank).table;
+  (∃ j, DepthS.beacon <:+: Shield.Universal.code (e.snapshot v j)) ↔
+    (StateTransition.eval (DirectMemory.Heap.tapeStep δ blank) v).Dom
+DepthS.post_halt {Γ : Type} (g : DirectMemory.Alphabet Γ) [DecidableEq Γ] {P : Type} [Inhabited P] [Inhabited Γ]
+  [DecidableEq P] (a : DirectMemory.Alphabet P) (M : Turing.TM0.Machine Γ P) (w : List Γ) :
+  have e := DepthS.compileTM g a M;
+  (∃ j, DepthS.beacon <:+: Shield.Universal.code (DepthS.run e.slots 0 j (e.seed (DirectPost.start w)))) ↔
+    (Turing.TM0.eval M w).Dom
+DepthS.Split.regular {I : Type} (R : DepthS.Split.Order I) (g : I → TwoScans.Term) [si : TwoScans.Automata.FinStates I]
+  (i : I) {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) :
+  TwoScans.Automata.Regular (DepthS.Split.eventual R g i L)
+DepthS.Split.bounded {I : Type} [si : TwoScans.Automata.FinStates I] {L : TwoScans.Term → Prop}
+  (h : TwoScans.Automata.Regular L) :
+  ∃ B,
+    ∀ (R : DepthS.Split.Order I) (g : I → TwoScans.Term) (i : I) (t : TwoScans.Term),
+      DepthS.Split.eventual R g i L t ↔ ∃ n < B, L ((DepthS.Split.step R g i)^[n] t)
+DepthS.Split.separation {I : Type} (R : DepthS.Split.Order I) (g : I → TwoScans.Term)
+  [si : TwoScans.Automata.FinStates I] {N : ℕ} {d : DepthS.Dictionary} (h : DepthS.Hard N d) (i : I)
+  {L : TwoScans.Term → Prop} (reg : TwoScans.Automata.Regular L) :
+  ¬DepthS.Hit N ≤₀ Shield.Universal.Copier.coded (DepthS.Split.eventual R g i L)
+DepthS.Split.same_order :
+  ∃ N,
+    ¬ComputablePred (DepthS.Hit N) ∧
+      ∀ (L : TwoScans.Term → Prop),
+        TwoScans.Automata.Regular L →
+          PrimrecPred (Shield.Universal.Copier.coded fun t => ∃ j, L ((DepthS.Split.split N)^[j] t))
+DepthS.Control.same_scheduler (N d : ℕ) (t : TwoScans.Term) :
+  DepthS.Control.engine DepthS.Control.native N d t = (DepthS.contract N d t).getD t
+DepthS.Control.same_run (N : ℕ) (t : TwoScans.Term) (j : ℕ) :
+  (DepthS.Control.engine DepthS.Control.native N 0)^[j] t = DepthS.run N 0 j t
+DepthS.Control.regular (N : ℕ) {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) :
+  TwoScans.Automata.Regular (DepthS.Control.eventual N L)
+DepthS.Control.bounded (N : ℕ) {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) :
+  ∃ B,
+    ∀ (t : TwoScans.Term),
+      DepthS.Control.eventual N L t ↔ ∃ n < B, L ((DepthS.Control.engine DepthS.Control.copy N 0)^[n] t)
+DepthS.Control.separation :
+  ∃ N,
+    REPred (DepthS.Control.event DepthS.Control.native N DepthS.alarm) ∧
+      ¬ComputablePred (DepthS.Control.event DepthS.Control.native N DepthS.alarm) ∧
+        ∀ (L : TwoScans.Term → Prop),
+          TwoScans.Automata.Regular L →
+            PrimrecPred (DepthS.Control.event DepthS.Control.copy N L) ∧
+              ¬DepthS.Control.event DepthS.Control.native N DepthS.alarm ≤₀ DepthS.Control.event DepthS.Control.copy N L
+DepthS.Race.inner {N p : ℕ} {t u : TwoScans.Term} (h : DepthS.Race N p t u) : DepthS.Inner t u
+DepthS.Branch.Align.sound {X : Type} {N p : ℕ} {t u : TwoScans.Term} {C : DepthS.Branch.Cut}
+  {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X} (ok : M.Simulates) (z : DepthS.Branch.Align M s₀ C p t)
+  (m : DepthS.Race N p t u) : ∃ D, DepthS.Branch.Align M s₀ D p u ∧ (C = D ∨ C.grow D)
+DepthS.Branch.Align.lift {X : Type} {N p : ℕ} {t : TwoScans.Term} {C D : DepthS.Branch.Cut}
+  {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X} (ok : M.Simulates) (z : DepthS.Branch.Align M s₀ C p t)
+  {w : List Bool} (add : C.Add w D) : ∃ u, DepthS.Branch.Burst M s₀ C p t u ∧ DepthS.Branch.Align M s₀ D p u
+DepthS.Branch.Align.exact {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t) (ok : M.Simulates)
+  (D : DepthS.Branch.Cut) : (∃ u, DepthS.Branch.Reach N 0 t u ∧ DepthS.Branch.shows N u D) ↔ C.Includes D
+DepthS.Branch.Align.visible_iff {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t) (w : List Bool) :
+  DepthS.Branch.visible N t w = C.contains w
+DepthS.Branch.Align.unique {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t)
+  (a : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) D 0 t) : C = D
+DepthS.Branch.Reach.genuine {N p : ℕ} {t u : TwoScans.Term} (m : DepthS.Branch.Reach N p t u) :
+  Relation.ReflTransGen TwoScans.Step t u
+DepthS.Branch.Twins.simulates {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Branch.Twins Q Γ) :
+  e.protocol.Simulates
+DepthS.Branch.Twins.exact_source {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Branch.Twins Q Γ)
+  (x : DirectMemory.Tape Q Γ) (w : List Bool) (d : Bool) :
+  have c := e.protocol.follow (DepthS.Branch.initial x) w;
+  c.heap.Represents (e.steps x w) ∧ (e.next c d).heap.Represents (e.steps x (w ++ [d]))
+DepthS.Branch.Machine₂.capacity {Q Γ : Type} (m : DepthS.Branch.Machine₂ Q Γ) :
+  m.slots = max (2 * (m.symbols.items.length + 1)) (2 * (2 * m.states.items.length + 1))
+DepthS.Branch.Machine₂.multiway {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (m₀ : DepthS.Branch.Reach m.slots 0 (m.seed x) t) :
+  ∃ C,
+    DepthS.Branch.shows m.slots t C ∧
+      C ≠ DepthS.Branch.Cut.empty ∧
+        (∀ (u : TwoScans.Term),
+            DepthS.Race m.slots 0 t u →
+              DepthS.Branch.shows m.slots u C ∨
+                ∃ D w d, C.contains w = true ∧ C.Add (w ++ [d]) D ∧ DepthS.Branch.shows m.slots u D) ∧
+          (∀ (w : List Bool) (d : Bool),
+              DepthS.Branch.visible m.slots t w = true →
+                DepthS.Branch.visible m.slots t (w ++ [d]) = false →
+                  ∃ u,
+                    DepthS.Branch.Burst m.compiler.protocol (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) C 0 t
+                        u ∧
+                      (∀ (v : List Bool),
+                          DepthS.Branch.visible m.slots u v =
+                            (decide (w ++ [d] = v) || DepthS.Branch.visible m.slots t v)) ∧
+                        List.map Prod.fst (DepthS.Branch.collect m.slots 0 u (w ++ [d])) =
+                          [DepthS.glyph (m.token x w d)]) ∧
+            ∀ (D : DepthS.Branch.Cut),
+              (∃ u, DepthS.Branch.Reach m.slots 0 t u ∧ DepthS.Branch.shows m.slots u D) ↔ C.Includes D
+DepthS.Branch.Machine₂.every_cut {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (C : DepthS.Branch.Cut) :
+  (∃ t, DepthS.Branch.Reach m.slots 0 (m.seed x) t ∧ DepthS.Branch.shows m.slots t C) ↔ C ≠ DepthS.Branch.Cut.empty
+DepthS.Branch.Machine₂.observes {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (m₀ : DepthS.Branch.Reach m.slots 0 (m.seed x) t)
+  (w : List Bool) (d : Bool) :
+  List.map Prod.fst (DepthS.Branch.collect m.slots 0 t (w ++ [d])) =
+    if DepthS.Branch.visible m.slots t (w ++ [d]) = true then [DepthS.glyph (m.token x w d)] else []
+DepthS.Branch.Machine₂.raw {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (path₀ : DepthS.Branch.Reach m.slots 0 (m.seed x) t)
+  (a : Live.Stream.Token) :
+  DepthS.mark a <:+: Shield.Universal.code t ↔
+    ∃ w d, DepthS.Branch.visible m.slots t (w ++ [d]) = true ∧ m.token x w d = a
+DepthS.Branch.Machine₂.expose {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (path₀ : DepthS.Branch.Reach m.slots 0 (m.seed x) t)
+  (w : List Bool) : ∃ u, DepthS.Branch.Reach m.slots 0 t u ∧ DepthS.Branch.visible m.slots u w = true
+DepthS.Branch.Machine₂.reach_token {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (path₀ : DepthS.Branch.Reach m.slots 0 (m.seed x) t)
+  (a : Live.Stream.Token) :
+  (∃ u, DepthS.Branch.Reach m.slots 0 t u ∧ DepthS.mark a <:+: Shield.Universal.code u) ↔ ∃ w d, m.token x w d = a
+DepthS.Branch.regular_query {I : Type} {P : TwoScans.Term → Prop} (A : DepthS.Branch.DFA I)
+  [TwoScans.Automata.FinStates I] (reg : TwoScans.Automata.Regular P) (N p : ℕ) (i : I) :
+  TwoScans.Automata.Regular (DepthS.Branch.query A P N p i)
+DepthS.Branch.regular_history {P : TwoScans.Term → Prop} (N p : ℕ) (w : List Bool) (reg : TwoScans.Automata.Regular P) :
+  TwoScans.Automata.Regular fun t => ∃ e ∈ DepthS.Branch.collect N p t w, P e.1
+DepthS.Branch.regular_visible (N : ℕ) (w : List Bool) :
+  TwoScans.Automata.Regular fun t => DepthS.Branch.visible N t w = true
+DepthS.Branch.regular_token (N : ℕ) (w : List Bool) (a : Live.Stream.Token) :
+  TwoScans.Automata.Regular fun t => DepthS.glyph a ∈ List.map Prod.fst (DepthS.Branch.collect N 0 t w)
+DepthS.Branch.any_token (N : ℕ) (t : TwoScans.Term) (a : Live.Stream.Token) :
+  DepthS.mark a <:+: Shield.Universal.code t ↔ ∃ w, DepthS.glyph a ∈ List.map Prod.fst (DepthS.Branch.collect N 0 t w)
+DepthS.Branch.Fuel.accounting {X : Type} {N n : ℕ} {t : TwoScans.Term} {C : DepthS.Branch.Cut}
+  {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X} {f : X → Bool → ℕ} {run₀ : ℕ → TwoScans.Term}
+  (ok : M.Timed f) (z : DepthS.Branch.Fuel M s₀ C 0 t n) (path : DepthS.Branch.Run N t run₀) (j : ℕ) :
+  ∃ D k, DepthS.Branch.Fuel M s₀ D 0 (run₀ j) k ∧ j + k + DepthS.Branch.cost M f s₀ C = n + DepthS.Branch.cost M f s₀ D
+DepthS.Branch.Align.escape {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (ok : M.Simulates) (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t)
+  (D : DepthS.Branch.Cut) :
+  ∃ B,
+    ∀ (run₀ : ℕ → TwoScans.Term),
+      DepthS.Branch.Run N t run₀ → ∀ j ≥ B, ∃ w, DepthS.Branch.visible N (run₀ j) w = true ∧ D.contains w = false
+DepthS.Branch.Align.infinite {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {C : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} {r₀ : ℕ → TwoScans.Term} (ok : M.Simulates)
+  (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t) (path : DepthS.Branch.Run N t r₀) :
+  ∃ β, ∀ (n : ℕ), DepthS.Branch.seen N r₀ (DepthS.Branch.stem β n)
+DepthS.Branch.Align.stream {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {M : DepthS.Branch.Protocol N X}
+  (ok : M.Simulates) (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) DepthS.Branch.Cut.bud 0 t)
+  (β : ℕ → Bool) :
+  ∃ r, DepthS.Branch.Run N t r ∧ ∀ (w : List Bool), DepthS.Branch.seen N r w ↔ w = DepthS.Branch.stem β w.length
+DepthS.Branch.Align.realize {X : Type} {N : ℕ} {t : TwoScans.Term} {h : X} {M : DepthS.Branch.Protocol N X}
+  (ok : M.Simulates) (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) DepthS.Branch.Cut.bud 0 t)
+  (P : List Bool → Prop) :
+  (∃ r, DepthS.Branch.Run N t r ∧ ∀ (w : List Bool), DepthS.Branch.seen N r w ↔ P w) ↔ DepthS.Branch.InfiniteTree P
+DepthS.Branch.Machine₂.infinite_cuts {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (P : List Bool → Prop) :
+  (∃ r, DepthS.Branch.Run m.slots (m.seed x) r ∧ ∀ (w : List Bool), DepthS.Branch.seen m.slots r w ↔ P w) ↔
+    DepthS.Branch.InfiniteTree P
+DepthS.Branch.Machine₂.single_branch {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (β : ℕ → Bool) :
+  ∃ r,
+    DepthS.Branch.Run m.slots (m.seed x) r ∧
+      ∀ (w : List Bool), DepthS.Branch.seen m.slots r w ↔ w = DepthS.Branch.stem β w.length
+DepthS.Branch.Machine₂.all_branches {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) :
+  ∃ r, DepthS.Branch.Run m.slots (m.seed x) r ∧ ∀ (w : List Bool), DepthS.Branch.seen m.slots r w
+DepthS.Branch.Machine₂.may {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (a : Live.Stream.Token) :
+  (∃ r, DepthS.Branch.Run m.slots (m.seed x) r ∧ ∃ j, DepthS.mark a <:+: Shield.Universal.code (r j)) ↔
+    ∃ w d, m.token x w d = a
+DepthS.Branch.Machine₂.must {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (a : Live.Stream.Token) :
+  (∀ (r : ℕ → TwoScans.Term),
+      DepthS.Branch.Run m.slots (m.seed x) r → ∃ j, DepthS.mark a <:+: Shield.Universal.code (r j)) ↔
+    ∀ (β : ℕ → Bool), ∃ n, m.token x (DepthS.Branch.stem β n) (β n) = a
+DepthS.Branch.Machine₂.permanent {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) {r : ℕ → TwoScans.Term} (k : DepthS.Branch.Run m.slots (m.seed x) r) {i j : ℕ}
+  (le : i ≤ j) (a : Live.Stream.Token) (g : DepthS.mark a <:+: Shield.Universal.code (r i)) :
+  DepthS.mark a <:+: Shield.Universal.code (r j)
+DepthS.Branch.Line.race {N p : ℕ} {t u : TwoScans.Term} (m : DepthS.Branch.Line N p t u) : DepthS.Race N p t u
+DepthS.Branch.Align.compare {X : Type} {N : ℕ} {t u : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (ok : M.Simulates) (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t)
+  (thin : DepthS.Branch.Thin C) (k : DepthS.Race N 0 t u)
+  (y : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) D 0 u) : DepthS.Branch.Line N 0 t u ↔ DepthS.Branch.Thin D
+DepthS.Branch.Align.replay {X : Type} {N : ℕ} {t u : TwoScans.Term} {h : X} {C D : DepthS.Branch.Cut}
+  {M : DepthS.Branch.Protocol N X} (ok : M.Simulates) (z : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) C 0 t)
+  (m : DepthS.Branch.Reach N 0 t u) (y : DepthS.Branch.Align M (DepthS.Branch.Sector.root h) D 0 u)
+  (thin : DepthS.Branch.Thin D) : DepthS.Branch.Travel N 0 t u
+DepthS.Branch.Machine₂.linear_graph {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (p : DepthS.Branch.Travel m.slots 0 (m.seed x) t) :
+  ∃ w,
+    DepthS.Branch.tip m.slots t w ∧
+      (∀ (v : List Bool), DepthS.Branch.tip m.slots t v → v = w) ∧
+        (∀ (u : TwoScans.Term),
+            DepthS.Branch.Line m.slots 0 t u →
+              DepthS.Branch.tip m.slots u w ∨ ∃ d, DepthS.Branch.tip m.slots u (w ++ [d])) ∧
+          (∀ (d : Bool), ∃ u, DepthS.Branch.Jump m.slots w t u ∧ DepthS.Branch.tip m.slots u (w ++ [d])) ∧
+            ∀ (v : List Bool), (∃ u, DepthS.Branch.Travel m.slots 0 t u ∧ DepthS.Branch.tip m.slots u v) ↔ w <+: v
+DepthS.Branch.Machine₂.line_total {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (β : ℕ → Bool) :
+  ∃ r,
+    DepthS.Branch.LineRun m.slots (m.seed x) r ∧
+      ∀ (w : List Bool), DepthS.Branch.seen m.slots r w ↔ w = DepthS.Branch.stem β w.length
+DepthS.Branch.Machine₂.line_exact {r₀ : ℕ → TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (k : DepthS.Branch.LineRun m.slots (m.seed x) r₀) :
+  ∃! β, ∀ (w : List Bool), DepthS.Branch.seen m.slots r₀ w ↔ w = DepthS.Branch.stem β w.length
+DepthS.Branch.Align.receipts_exact {X : Type} {N p : ℕ} {t : TwoScans.Term} {C : DepthS.Branch.Cut}
+  {s₀ : DepthS.Branch.Sector X} {M : DepthS.Branch.Protocol N X} (z : DepthS.Branch.Align M s₀ C p t) :
+  DepthS.receipts t = DepthS.Branch.treeEvents M s₀ C
+DepthS.Branch.Machine₂.line_output {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (p : DepthS.Branch.Travel m.slots 0 (m.seed x) t)
+  {w : List Bool} (k : DepthS.Branch.tip m.slots t w) : DepthS.slide (Shield.Universal.code t) = m.transcript x w
+DepthS.Branch.Machine₂.literal_history {t : TwoScans.Term} {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ]
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ)
+  (p : DepthS.Branch.Travel m.report.slots 0 (m.report.seed x) t) :
+  ∃ w,
+    DepthS.Branch.tip m.report.slots t w ∧
+      DepthS.slide (Shield.Universal.code t) = List.map Live.Stream.Token.bit w ∧ m.report.path x w = m.path x w
+DepthS.Physical.walk_enc {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Device Q Γ)
+  (u : DirectMemory.Desc Q Γ) (n : ℕ) (drop : Bool) (le : TwoScans.size (e.enc u) ≤ n) :
+  (DepthS.Physical.keys e.toCodebook).walk n (e.enc u) drop = DepthS.Physical.omitFirst drop u.contents
+DepthS.Physical.tape {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Device Q Γ) {h : DirectMemory.Heap Q Γ}
+  {v : DirectMemory.Tape Q Γ} (z : h.Represents v) : (DepthS.Physical.keys e.toCodebook).extract (e.argument h) = some v
+DepthS.Codebook.physical_history {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (x : DirectMemory.Tape Q Γ) (j : ℕ) :
+  e.inspect (e.snapshot x j) =
+    List.map (fun i => some (DirectTerminal.clock (Live.tick e.delta e.blank) i x)) (List.range (e.doneCount x j))
+DepthS.Codebook.at_receipt {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (x : DirectMemory.Tape Q Γ) (i : ℕ) :
+  (e.inspect (e.snapshot x (e.fire x i + 1))).getLast? =
+    some (some (DirectTerminal.clock (Live.tick e.delta e.blank) i x))
+DepthS.same_interface {Q Γ : Type} (m : DepthS.Machine Q Γ) :
+  DepthS.Physical.keys m.table = DepthS.interface m.states m.symbols m.blank
+DepthS.Branch.Machine₂.physical_edge {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) {t : TwoScans.Term} (p : DepthS.Branch.Reach m.slots 0 (m.seed x) t) (w : List Bool)
+  (d : Bool) :
+  List.map (fun event => (DepthS.interface m.states m.symbols m.blank).extract event.2)
+      (DepthS.Branch.collect m.slots 0 t (w ++ [d])) =
+    if DepthS.Branch.visible m.slots t (w ++ [d]) = true then [some (m.path x w)] else []
+DepthS.Branch.Machine₂.message_contents {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DepthS.Branch.Config Q Γ) (d : Bool) :
+  have item := m.twin.protocol.item x d;
+  DepthS.Branch.Machine₂.branch item.1 = d ∧
+    DepthS.Branch.Machine₂.turned item.1 = m.twin.turns x d ∧
+      DepthS.Branch.Machine₂.value item.1 = some (m.token x.tape [] d) ∧
+        m.layout.control (DepthS.Branch.Machine₂.field item.1) = some (m.twin.next x d).tape.control ∧
+          m.layout.head (DepthS.Branch.Machine₂.field item.1) = some (m.twin.instruction x d).write
+DepthS.Branch.Machine₂.projected {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (c : DepthS.Branch.Config Q Γ) (d : Bool) :
+  DepthS.Branch.Machine₂.project m.layout (m.twin.protocol.item c d) = some (m.twin.next c d).tape
+DepthS.Branch.Machine₂.beginning {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) :
+  DepthS.Branch.Align m.twin.protocol (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) DepthS.Branch.Cut.bud 0
+    (m.framedSeed x)
+DepthS.Branch.Machine₂.first_tape {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (k : DepthS.Branch.Travel m.slots 0 (m.framedSeed x) t) :
+  m.layout.extract (DepthS.Physical.first t) = some x
+DepthS.Branch.Machine₂.last_tape {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {w : List Bool} (p : m.accessible x t)
+  (z :
+    DepthS.Branch.Align m.twin.protocol (DepthS.Branch.Sector.root (DepthS.Branch.initial x)) (DepthS.Branch.chain w) 0
+      t) :
+  DepthS.Branch.Machine₂.display m.layout t = some (m.path x w)
+DepthS.Branch.Machine₂.screen {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (p : m.accessible x t) :
+  DepthS.Branch.Align m.twin.protocol (DepthS.Branch.Sector.root (DepthS.Branch.initial x))
+      (DepthS.Branch.chain (DepthS.Branch.Machine₂.choices t)) 0 t ∧
+    DepthS.Branch.Machine₂.display m.layout t = some (m.path x (DepthS.Branch.Machine₂.choices t)) ∧
+      DepthS.Branch.Machine₂.outputs t = m.transcript x (DepthS.Branch.Machine₂.choices t)
+DepthS.Branch.Machine₂.initial_display {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) :
+  DepthS.Branch.Machine₂.display m.layout (m.framedSeed x) = some x ∧
+    DepthS.Branch.Machine₂.choices (m.framedSeed x) = [] ∧ DepthS.Branch.Machine₂.outputs (m.framedSeed x) = []
+DepthS.Branch.Machine₂.forward {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t u : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (p : m.accessible x t) {y : DirectMemory.Tape Q Γ}
+  (k : DepthS.Branch.Machine₂.display m.layout t = some y) (g : DepthS.Branch.Line m.slots 0 t u) :
+  DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices t ∧
+      DepthS.Branch.Machine₂.display m.layout u = some y ∧
+        DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ∨
+    ∃ d,
+      DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices t ++ [d] ∧
+        DepthS.Branch.Machine₂.display m.layout u = some (Live.tick (m.delta d) m.blank y) ∧
+          DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ++ [m.token y [] d]
+DepthS.Branch.Machine₂.backward {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) (p : m.accessible x t) (d : Bool) :
+  ∃ u, DepthS.Branch.Machine₂.action m.slots t d u
+DepthS.Branch.Machine₂.finite_future {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ} (p : m.accessible x t)
+  (k : DepthS.Branch.Machine₂.display m.layout t = some y) (w : List Bool) :
+  ∃ u,
+    DepthS.Branch.Travel m.slots 0 t u ∧
+      DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices t ++ w ∧
+        DepthS.Branch.Machine₂.display m.layout u = some (m.path y w)
+DepthS.Branch.Machine₂.reached {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ} (p : m.accessible x t)
+  (k : DepthS.Branch.Machine₂.display m.layout t = some y) (z : DirectMemory.Tape Q Γ) :
+  (∃ u, DepthS.Branch.Travel m.slots 0 t u ∧ DepthS.Branch.Machine₂.display m.layout u = some z) ↔ ∃ w, m.path y w = z
+DepthS.Branch.Machine₂.outgoing {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {y : DirectMemory.Tape Q Γ} (p : m.accessible x t)
+  (k : DepthS.Branch.Machine₂.display m.layout t = some y) (d : Bool) (z : DirectMemory.Tape Q Γ)
+  (o : Live.Stream.Token) :
+  (∃ u,
+      DepthS.Branch.Machine₂.action m.slots t d u ∧
+        DepthS.Branch.Machine₂.display m.layout u = some z ∧
+          DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ++ [o]) ↔
+    z = Live.tick (m.delta d) m.blank y ∧ o = m.token y [] d
+DepthS.Branch.Machine₂.same_vertex {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) (x : DirectMemory.Tape Q Γ) {s₀ : TwoScans.Term} (p : m.accessible x t)
+  (q : m.accessible x s₀) (h : DepthS.Branch.Machine₂.display m.layout t = DepthS.Branch.Machine₂.display m.layout s₀)
+  (d : Bool) (z : DirectMemory.Tape Q Γ) (o : Live.Stream.Token) :
+  (∃ u,
+      DepthS.Branch.Machine₂.action m.slots t d u ∧
+        DepthS.Branch.Machine₂.display m.layout u = some z ∧
+          DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ++ [o]) ↔
+    ∃ u,
+      DepthS.Branch.Machine₂.action m.slots s₀ d u ∧
+        DepthS.Branch.Machine₂.display m.layout u = some z ∧
+          DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs s₀ ++ [o]
+DepthS.Branch.Machine₂.quotient_graph {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x y z : DirectMemory.Tape Q Γ) (d : Bool) (o : Live.Stream.Token) :
+  DepthS.Branch.Machine₂.graph m.slots (DepthS.interface m.states m.symbols m.blank) (m.framedSeed x) y d o z ↔
+    (∃ w, m.path x w = y) ∧ z = Live.tick (m.delta d) m.blank y ∧ o = m.token y [] d
+DepthS.Branch.Machine₂.all_paths {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) (β : ℕ → Bool) : ∃ r, DepthS.Branch.LineRun m.slots (m.framedSeed x) r ∧ m.follows x r β
+DepthS.Branch.Machine₂.only_paths {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  (x : DirectMemory.Tape Q Γ) {r : ℕ → TwoScans.Term} (g : DepthS.Branch.LineRun m.slots (m.framedSeed x) r) :
+  ∃! β, m.follows x r β
+DepthS.Branch.Machine₂.point_step {Q Γ : Type} (m : DepthS.Branch.Machine₂ Q Γ) [Inhabited Γ]
+  (blank : m.blank = default) (x : DirectMemory.Tape Q Γ) (d : Bool) :
+  DepthS.Branch.Machine₂.point (Live.tick (m.delta d) m.blank x) = m.move (DepthS.Branch.Machine₂.point x) d
+DepthS.Branch.Machine₂.snapshot_cfg {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ)
+  (p : m.accessible x t) :
+  DepthS.Branch.Machine₂.readCfg m.layout t =
+      some (m.walk (DepthS.Branch.Machine₂.point x) (DepthS.Branch.Machine₂.choices t)) ∧
+    DepthS.Branch.Machine₂.outputs t = m.streamOut (DepthS.Branch.Machine₂.point x) (DepthS.Branch.Machine₂.choices t)
+DepthS.Branch.Machine₂.source_future {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ)
+  {y : Turing.TM0.Cfg Γ Q} (p : m.accessible x t) (k : DepthS.Branch.Machine₂.readCfg m.layout t = some y)
+  (z : Turing.TM0.Cfg Γ Q) :
+  (∃ u, DepthS.Branch.Travel m.slots 0 t u ∧ DepthS.Branch.Machine₂.readCfg m.layout u = some z) ↔ ∃ w, m.walk y w = z
+DepthS.Branch.Machine₂.single_contraction {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t u : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ)
+  {y : Turing.TM0.Cfg Γ Q} (p : m.accessible x t) (k : DepthS.Branch.Machine₂.readCfg m.layout t = some y)
+  (g : DepthS.Branch.Line m.slots 0 t u) :
+  DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices t ∧
+      DepthS.Branch.Machine₂.readCfg m.layout u = some y ∧
+        DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ∨
+    ∃ d,
+      DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices t ++ [d] ∧
+        DepthS.Branch.Machine₂.readCfg m.layout u = some (m.move y d) ∧
+          DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs t ++ [m.emit y d]
+DepthS.Branch.Machine₂.first_cfg {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  [Inhabited Γ] (x : DirectMemory.Tape Q Γ) :
+  DepthS.Branch.Machine₂.readCfg m.layout (m.framedSeed x) = some (DepthS.Branch.Machine₂.point x)
+DepthS.Branch.Machine₂.realize_from {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ Q Γ) [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ)
+  {y : Turing.TM0.Cfg Γ Q} (p : m.accessible x t) (k : DepthS.Branch.Machine₂.readCfg m.layout t = some y) (d : Bool) :
+  ∃ v u,
+    DepthS.Branch.Travel m.slots 0 t v ∧
+      DepthS.Branch.Machine₂.choices v = DepthS.Branch.Machine₂.choices t ∧
+        DepthS.Branch.Machine₂.readCfg m.layout v = some y ∧
+          DepthS.Branch.Line m.slots 0 v u ∧
+            DepthS.Branch.Machine₂.choices u = DepthS.Branch.Machine₂.choices v ++ [d] ∧
+              DepthS.Branch.Machine₂.readCfg m.layout u = some (m.move y d) ∧
+                DepthS.Branch.Machine₂.outputs u = DepthS.Branch.Machine₂.outputs v ++ [m.emit y d]
+DepthS.Branch.Machine₂.configuration_graph {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ) (y z : Turing.TM0.Cfg Γ Q) (d : Bool)
+  (o : Live.Stream.Token) :
+  DepthS.Branch.Machine₂.edge m.slots (DepthS.interface m.states m.symbols m.blank) (m.framedSeed x) y d o z ↔
+    (∃ w, m.walk (DepthS.Branch.Machine₂.point x) w = y) ∧ z = m.move y d ∧ o = m.emit y d
+DepthS.Branch.Machine₂.configuration_runs {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (m : DepthS.Branch.Machine₂ Q Γ)
+  [Inhabited Γ] (blank : m.blank = default) (x : DirectMemory.Tape Q Γ) :
+  (∀ (β : ℕ → Bool), ∃ r, DepthS.Branch.LineRun m.slots (m.framedSeed x) r ∧ m.tracksCfg x r β) ∧
+    ∀ (r : ℕ → TwoScans.Term), DepthS.Branch.LineRun m.slots (m.framedSeed x) r → ∃! β, m.tracksCfg x r β
+DepthS.Inner.diamond {t u v : TwoScans.Term} (a : DepthS.Inner t u) (b : DepthS.Inner t v) :
+  u = v ∨ ∃ w, DepthS.Inner u w ∧ DepthS.Inner v w
+DepthS.Inner.confluent {t u v : TwoScans.Term} (a : Relation.ReflTransGen DepthS.Inner t u)
+  (b : Relation.ReflTransGen DepthS.Inner t v) :
+  ∃ w, Relation.ReflTransGen DepthS.Inner u w ∧ Relation.ReflTransGen DepthS.Inner v w
+DepthS.Limits.unrestricted (seed : TwoScans.Term) (read : TwoScans.Term → Option DepthS.Limits.V) :
+  ¬DepthS.Limits.Faithful TwoScans.Step seed read ∧ ¬DepthS.Limits.Faithful DepthS.Inner seed read
+DepthS.Limits.ordered :
+  DepthS.Limits.Faithful (DepthS.Branch.Line DepthS.Limits.latch.slots 0)
+    (DepthS.Limits.latch.framedSeed DepthS.Limits.startTape) (DepthS.Branch.Machine₂.readCfg DepthS.Limits.latch.layout)
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1509,3 +2045,148 @@ Shield.Switch.flip_bit {t u : TwoScans.Term} {n : ℕ} (j : Bool)
 'Shield.Switch.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shield.Switch.reachable' depends on axioms: [propext, Quot.sound]
 'Shield.Switch.flip_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.SerialIO.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.SerialIO.Realizes.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.SerialIO.Realizes.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Reference.simulation' depends on axioms: [propext]
+'DepthS.Reference.replay' depends on axioms: [propext]
+'DepthS.Reference.agrees_iff' depends on axioms: [propext]
+'DepthS.Reference.check_iff' depends on axioms: [propext]
+'DepthS.SerialIO.write_all' depends on axioms: [propext]
+'DepthS.SerialIO.read_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.SerialIO.sufficient' depends on axioms: [propext, Quot.sound]
+'DepthS.Address.postorder' depends on axioms: [propext]
+'DepthS.Address.first_iff' depends on axioms: [propext, Quot.sound]
+'DepthS.Address.sites' does not depend on any axioms
+'DepthS.Address.total' depends on axioms: [propext]
+'DepthS.Address.antisymm' depends on axioms: [propext]
+'DepthS.Address.trans' depends on axioms: [propext]
+'DepthS.Address.refl' depends on axioms: [propext]
+'DepthS.Address.First.unique' depends on axioms: [propext]
+'DepthS.universality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Computes.domain' depends on axioms: [propext, Quot.sound]
+'DepthS.Computes.permanent' depends on axioms: [propext, Quot.sound]
+'DepthS.regular_alarm' depends on axioms: [propext, Quot.sound]
+'DepthS.literal' depends on axioms: [propext, Quot.sound]
+'DepthS.slide_code' depends on axioms: [propext, Quot.sound]
+'DepthS.slide_iff' depends on axioms: [propext, Quot.sound]
+'DepthS.lengths' does not depend on any axioms
+'DepthS.parse_iff' depends on axioms: [propext, Quot.sound]
+'DepthS.first_stop' depends on axioms: [propext, Quot.sound]
+'DepthS.fixed_layout' depends on axioms: [propext, Quot.sound]
+'DepthS.Dictionary.linear' depends on axioms: [propext, Quot.sound]
+'DepthS.Dictionary.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.exact_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.complete_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.re_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.regular_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.innermost' depends on axioms: [propext, Quot.sound]
+'DepthS.Codebook.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.all_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.checkpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.exactly_once' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.at_fire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.fire_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.interval' depends on axioms: [propext, Quot.sound]
+'DepthS.Codebook.unbounded_gaps' depends on axioms: [propext, Quot.sound]
+'DepthS.Codebook.fired_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.call_timed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.elapsed_bounds' depends on axioms: [propext, Quot.sound]
+'DepthS.triangle_eq' depends on axioms: [propext, Quot.sound]
+'DepthS.Codebook.flat_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.shared_space' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.space_at_call' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.prune_eq' depends on axioms: [propext, Quot.sound]
+'DepthS.Codebook.reader_visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Machine.dimensions' depends on axioms: [propext, Quot.sound]
+'DepthS.Machine.capacity' depends on axioms: [propext, Quot.sound]
+'DepthS.Machine.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Machine.emits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.direct_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.post_halt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Split.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Split.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Split.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Split.same_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Control.same_scheduler' depends on axioms: [propext]
+'DepthS.Control.same_run' depends on axioms: [propext]
+'DepthS.Control.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Control.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Control.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Race.inner' depends on axioms: [propext]
+'DepthS.Branch.Align.sound' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Align.lift' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Align.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Reach.genuine' depends on axioms: [propext]
+'DepthS.Branch.Twins.simulates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Twins.exact_source' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Machine₂.capacity' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Machine₂.multiway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.every_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.observes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.reach_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.regular_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.regular_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.regular_visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.regular_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.any_token' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Fuel.accounting' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Align.escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.infinite_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.single_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.all_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.may' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.must' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Line.race' depends on axioms: [propext]
+'DepthS.Branch.Align.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.replay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.linear_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.line_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.line_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Align.receipts_exact' depends on axioms: [propext]
+'DepthS.Branch.Machine₂.line_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.literal_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Physical.walk_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Physical.tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.physical_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Codebook.at_receipt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.same_interface' depends on axioms: [propext, Quot.sound]
+'DepthS.Branch.Machine₂.physical_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.message_contents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.beginning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.first_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.last_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.screen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.initial_display' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.backward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.finite_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.reached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.outgoing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.same_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.quotient_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.all_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.only_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.point_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.snapshot_cfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.source_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.single_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.first_cfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.realize_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.configuration_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Branch.Machine₂.configuration_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Inner.diamond' depends on axioms: [propext]
+'DepthS.Inner.confluent' depends on axioms: [propext]
+'DepthS.Limits.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Limits.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]

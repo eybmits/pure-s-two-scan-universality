@@ -1,0 +1,31 @@
+\pg{The normal forms for data and instructions}\label{sec:data}
+All the following expressions abbreviate ground $\s$ trees. In particular a stored directory is a normal form. It cannot issue an instruction until an argument enters it.
+
+\subsection{Base and empty descriptors}
+Let $T(a)$ be the pair of pulses for the two ranks of tag $a$, focus first. For the zero tag $a_0$, the zero descriptor and ordinary header are
+\[
+ Z=[[\s,T(a_0)],\s],\qquad F(a)=[\D^{19}\C(Z),T(a)].
+\]
+A base descriptor with tag $a$ and encoded tail $Y$ is
+\[
+ [F(a),[\D^{27}\C(K),\D^7\C(Y)]].
+\]
+Use $Y=Z$ for the marked empty end. The construction is finite, since $Z$ contains no directory. In every case a read follows left, right, and then the side of $T$ for the desired rank. At phase $30$ a base descriptor follows right and left instead, exposing the directory at $32$. At $16$ it follows right twice and sends a nonempty tail to phase $25$.
+
+\subsection{New descriptors}
+Define $G_0(x)=[\s,x]$ and $G_{k+1}(x)=[x,G_k(x)]$. In $G_k(x)\,y$ with $k>0$, a left preference at the first fork exposes $x\,y$ after one contraction. A string of $k$ right preferences passes all $k$ copies and reaches the same call after $k+1$ contractions. The last delay has a normal left child.
+
+For the saved argument $X$ of Section~\ref{sec:lookup} put
+\[
+ J_n(X)=\D^2 G_4\bigl(\D^{20}G_n(\D^{N+94}X)\bigr),\qquad
+ E(w)=[F(\tagg w),J_n(X)].
+\]
+Take $n=1$ for a turn and $n=10$ for a straight move. The two values encode which old stack supplies the new tail. Both retain $X$ literally. Their different delays will recover the correct operand at the next call.
+
+\subsection{Issuing an instruction}
+For a normal label $z$, define the badge and instruction by
+\[
+ L(z)=[\s\,(\s\,z),\s],\qquad I(z,k)=[L(z),k].
+\]
+The inner row is $I(z,k)$ with continuation $k$ given on the next page. At phase $2$ the redex $I(z,k)\,X$ contracts to $(L(z)\,X)(k\,X)$. The right arm at phase $3$ builds the new descriptor. The left arm $L(z)\,X$ is the \emph{receipt}. It contains the entire argument, including both pre-action stacks.
+\checks{\file{DepthCompile}{Device.enc}, \file{DepthInstall}{record}, \file{DepthGates}{fanLast}, \file{DepthGates}{enter}.}

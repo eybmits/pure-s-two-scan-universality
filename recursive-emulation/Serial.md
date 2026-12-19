@@ -1,0 +1,41 @@
+# Proof map for serial and branching pure S reduction
+
+[Paper](depth-paper/main.pdf) · [Lean sources](formal/) · [Types of checked statements](checks/endpoint-types.log) · [Verification](verification/REPLAY.md) · [Executable guide](verification/serial/README.md)
+
+## Read the claims in this order
+
+1. [DepthOrder.lean](formal/DepthOrder.lean) defines the deterministic step on all ground S trees. Every successful step is a single ordinary innermost contraction. The only parameter is a period `N+128`. [DepthAddress.lean](formal/DepthAddress.lean) proves that the rule chooses the least of all redex addresses in a fixed total order. A postorder traversal can do this with ordinary root matching alone.
+2. [DepthUniversal.lean](formal/DepthUniversal.lean) defines `Computes` and proves `DepthS.universality`. [DepthOneWay.lean](formal/DepthOneWay.lean) strengthens it to `DepthS.SerialIO.one_way`. One capacity, encoder and dictionary precede the quantifier over partial computable functions. The result is a value at the first literal mark and at every later snapshot on that order.
+3. [DepthExclusive.lean](formal/DepthExclusive.lean) quantifies over every literal occurrence of an applied instruction with normal label and body. Both the exact redex and its next contraction are identified. [DepthSingle.lean](formal/DepthSingle.lean) counts positions, including repeated identical subterms. This is the change from the [parallel construction](paper/main.pdf), where off-position alternatives were possible.
+4. [DepthBisim.lean](formal/DepthBisim.lean) defines an edge on observed configurations of a second compiler. The left side of `configuration_graph` uses a seed, alphabet interface, innermost relation and actual observations. The right side uses the source machine. [DepthLimits.lean](formal/DepthLimits.lean) shows why the same single-valued claim for **all** innermost contractions is impossible in general.
+
+## Trace the deterministic proof
+
+| Purpose | Definitions and lemmas |
+| --- | --- |
+| Finite keys and compiled tree | [DepthCompile](formal/DepthCompile.lean), [DepthCompact](formal/DepthCompact.lean). The compact machine uses two different lists for its two lookups. |
+| Select one row | [DepthGates](formal/DepthGates.lean), [DepthBank](formal/DepthBank.lean), [DepthLookup](formal/DepthLookup.lean). The length of the pulse and the number of skipped rows cancel exactly. |
+| Construct the next descriptor | [DepthBuild](formal/DepthBuild.lean), [DepthInstall](formal/DepthInstall.lean), [DepthModes](formal/DepthModes.lean), [DepthPaths](formal/DepthPaths.lean), [DepthTape](formal/DepthTape.lean). |
+| Every intermediate term | [DepthRoute](formal/DepthRoute.lean) and [DepthOrbit](formal/DepthOrbit.lean). The surrounding syntactic context is retained. The scan lists every pending command and every committed receipt. |
+| Observe the prefix syntax | [DepthWord](formal/DepthWord.lean), [DepthWindow](formal/DepthWindow.lean), [DepthParser](formal/DepthParser.lean). Every bit offset is tested, even offsets inside the compiled libraries. |
+| One-way finite-state interfaces | [DepthTransducer](formal/DepthTransducer.lean) proves equality on all binary strings. [DepthOneWay](formal/DepthOneWay.lean) reads `input#program` left to right and outputs a tree in prefix syntax. To remove both reversals from the interfaces, the simulated program computes the reversed value on the reversed input. |
+| Universal computation | [DepthInput](formal/DepthInput.lean), [DepthOutput](formal/DepthOutput.lean) and [StreamTheorem](formal/StreamTheorem.lean). The earlier finite-machine output theorem is reused. |
+| Halting and enumerability | [DepthHalting](formal/DepthHalting.lean) for an arbitrary partial table or TM0 machine. [DepthComplete](formal/DepthComplete.lean) for a fixed order and a fixed ten-bit literal, including the treatment of invalid input words. |
+| Cost and sharing | [DepthBounds](formal/DepthBounds.lean), [DepthSpace](formal/DepthSpace.lean), [DepthCompressed](formal/DepthCompressed.lean). The gaps between events grow. Full expansion is exponentially large at the calls. |
+| Same scheduler with a different edit | [DepthChooser](formal/DepthChooser.lean), [DepthControl](formal/DepthControl.lean). Replacing a selected redex by two copies keeps the choice algorithm identical. Every regular eventual query for that edit has a uniformly bounded witness. [DepthSplit](formal/DepthSplit.lean) treats a separate class of leaf replacements. |
+
+## Three observations of nondeterminism
+
+All use a total binary write-and-move table. The choice at a fork is an allowed S contraction. A machine presenting a terminal action can be totalized with a marked continuing state. A terminal machine state need not be an S normal form.
+
+**Interleaving.** [DepthRace](formal/DepthRace.lean) allows either busy child at phase one. [DepthGraph](formal/DepthGraph.lean) and [DepthObservation](formal/DepthObservation.lean) give the exact finite prefix-closed sets of visible histories. Each allowed missing edge can be added by itself from each reachable representative. [DepthFinite](formal/DepthFinite.lean) gives regular path and label queries. [DepthBranches](formal/DepthBranches.lean) covers infinite executions, including unfair ones.
+
+**One history.** [DepthLine](formal/DepthLine.lean) prefers a child with a proper descendant redex at the same tie. [DepthCompare](formal/DepthCompare.lean) and [DepthEquivalence](formal/DepthEquivalence.lean) identify exactly the steps preserving a single chain. [DepthEveryPath](formal/DepthEveryPath.lean) and [DepthLineOutput](formal/DepthLineOutput.lean) give the infinite paths and the literal transcript. [DepthLocated](formal/DepthLocated.lean) recovers each pre-action tape.
+
+**One ordinary configuration.** This variant uses extended labels and a passive initial field. [DepthNotice](formal/DepthNotice.lean) and [DepthScreen](formal/DepthScreen.lean) give the reader. [DepthProject](formal/DepthProject.lean) proves current tape recovery. [DepthQuotient](formal/DepthQuotient.lean) identifies equal oriented tapes. [DepthCanonical](formal/DepthCanonical.lean) forgets orientation and unused blank suffixes. [DepthBisim](formal/DepthBisim.lean) proves the exact reachable labelled graph, availability from each representative and both directions for infinite executions. Distinct S terms can represent the same vertex. The graph result does not use a raw ten-bit marker as a complete tape decoder.
+
+## Boundaries
+
+The serial theorem concerns one specified order. The branching theorems use two specified subrelations. The obstruction for all contractions assumes a live single-valued display and two source states with disjoint futures. A set of simultaneous histories avoids that obstruction. See also the [earlier multiway result](Branching.md) for a different compiler under unrestricted reduction.
+
+The [tests](verification/serial/tests.log) concern finite examples. [CheckSeeds](verification/serial/CheckSeeds.lean) compares six individual compiler outputs with the formal seed definitions and the final one-state example with Lean after 278 contractions. [DepthCache](formal/DepthCache.lean) verifies the Lean evaluator used for that comparison. The concrete interpreter, C++ implementation and Wolfram Language package have no Lean equivalence certificate. The formal theorem, runnable examples and prize adjudication are separate matters.

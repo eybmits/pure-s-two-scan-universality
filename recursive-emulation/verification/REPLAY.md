@@ -9,9 +9,10 @@ For a normal build and the exact theorem types, run these commands from the extr
 ```sh
 lake --reconfigure build
 lake env lean verification/Endpoints.lean
+lake env python3 -B verification/serial/check_seeds.py
 ```
 
-For the full check, use the following command. The first run may need to download the pinned packages.
+The last command checks the example compilers on six fixed seeds and compares the full result of 278 C++ steps with a Lean evaluation. The reference evaluator and `DepthS.Reference.check_iff` are included in the exported proof. File reading, input tables and comparisons on the samples are executable tests. For the full proof check, use the following command. The first run may need to download the pinned packages.
 
 ```sh
 python3 verify.py
@@ -23,9 +24,21 @@ For offline replay with an existing checkout of the pinned dependencies use the 
 python3 verify.py --packages /absolute/path/to/.lake/packages --lean-bin /absolute/path/to/lean/bin
 ```
 
-Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 143 local modules were built from source and 251 endpoints were selected for export.
+Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 221 local modules were built from source and 396 endpoints were selected for export. The 143-module, 251-endpoint figures in the earlier parallel paper describe the archived version of that paper.
 
 The script checks the named theorem types and axiom lists. It replays the imports of `RecursiveResults` using `leanchecker --fresh --verbose`. It then exports the named declarations and dependencies for Nanoda. Only `propext`, `Classical.choice` and `Quot.sound` are permitted as axioms. The Nanoda step checks that each requested theorem was printed. Fresh logs go in `replay-checks/` by default.
+
+The new serial and branching paper is in [depth-paper](../depth-paper/main.pdf). The [executable guide](serial/README.md) includes the machine format, the fixed interpreter, single-contraction runs and the configuration graph example. From the package root the following commands run the tests and independently regenerate the published examples.
+
+```sh
+cd verification/serial
+python3 -B -m unittest -v
+python3 -B examples.py > reproduced.log
+cmp reproduced.log examples.log
+cd ../..
+```
+
+These tests use Python 3.10+ and a C++17 compiler. The optional Wolfram Language check has its own instructions in the same guide.
 
 The S equation is verified inside Lean. As a separate diagnostic, `python3 verification/check_matrix.py` compares the supplied matrix with the finite functions in `StarlingAlgebra.lean` and tests all triples. The matrix text is explanatory material. The Lean proof relies on its own definitions.
 

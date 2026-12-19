@@ -1,0 +1,28 @@
+\pg{A ten-bit test and a reader for a whole tape}\label{sec:read}
+The prefix code is $\bits(\s)=0$ and $\bits(a\,b)=1\,\bits(a)\,\bits(b)$. Assign the tokens
+\[
+  \xt{stop},\quad\xt{go},\quad\xt{bit}(0),\quad\xt{bit}(1),\quad\xt{start},\quad\xt{bad}
+\]
+the integers $0$ through $5$. Set $g_0=\s$ and $g_{k+1}=\s\,g_k$. To emit token $k$ use label $g_k$. Test every bit position of the word for the six patterns
+\[
+  1\,\bits(L(g_k)),\qquad 0\le k\le 5.
+\]
+Write down the matching tokens in order. The shortest pattern is \beac, the stop token. The longest has twenty bits. The test advances by one bit even after a match.
+
+\begin{lem}[Word observation]
+On every term this test returns the recognized glyph labels of its receipts in order, omitting other labels. In particular \beac\ is present if and only if $L(\s)\,x$ occurs for some $x$.
+\end{lem}
+\begin{proof}
+Every bit is the start of exactly one node in the preorder traversal. An initial $1$ starts an application, and the next bit starts its left subtree. Complete tree codes are prefix-free. Consequently a match forces that entire left subtree to be the indicated badge, even when the tested window extends across several subtrees. Conversely every such node matches. The receipt traversal visits the left child before the node, but a matching left child is normal and contributes nothing. The two orders therefore agree.
+\end{proof}
+The output reader skips initial \textsf{go} tokens and requires
+\[
+  \xt{start}\quad \xt{bit}(1)\quad
+  \xt{bit}(b_1)\cdots\xt{bit}(b_k)\quad \xt{stop}.
+\]
+It returns $b_k\cdots b_1$ and ignores subsequent tokens. If no such prefix exists it returns no answer. This is a fixed finite-window scan, a finite-state frame test and a reversal. It terminates on arbitrary finite words, including malformed ones. The stop test alone is regular.
+
+\lead{Independent inspection of a receipt}
+Four right children of $X$ recover $H$, hence $U$ and $V$. Reading pulse lengths recovers keys. At base cells take the stored tail. In $J_n(X)$, after removing the delays and taking the first copy of $G_4$, the two shapes $G_1$ and $G_{10}$ distinguish the tail rules. Recurse on a proper subterm, skipping the old head on a turn. Induction gives exactly the tape \emph{before} this action. The reader uses both key lists and $N$. The ordered alphabets and blank determine them in the compact construction at minimum capacity. No transition table is needed.
+\checks{\file{DepthWindow}{slide_code}, \file{DepthWord}{text_eq}, \file{DepthWindow}{literal},
+\file{DepthParser}{parse_iff}, \file{DepthContents}{walk_enc}, \file{DepthLocated}{physical_history}.}

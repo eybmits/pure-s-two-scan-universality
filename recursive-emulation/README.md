@@ -1,4 +1,17 @@
-# Universal computation by pure S reduction with a regular detector
+# Pure S computation with serial and parallel orders
+
+The [serial and branching paper](depth-paper/main.pdf) presents a compiler using one innermost S contraction per step. The [one-way theorem](formal/DepthOneWay.lean) orders redexes by address and uses finite-state transducers at both ends. The [formal proof map](Serial.md) links the mechanism, whole-tree exclusivity, literal detector, time bounds, finite and infinite branches, exact configuration quotient and the confluence obstruction. [Run the new examples](verification/serial/README.md) with Python 3 and C++17 or inspect the [Wolfram Language package](verification/serial/DepthS.wl).
+
+The [combined proof archive](Pure_S_Universality_with_Lean.zip) includes the two papers, source, check logs and diagnostics in this directory. The [replay guide](verification/REPLAY.md) describes the pinned build and independent checking. To typeset the serial paper, keep the Lean sources in place and run the following from the project root.
+
+~~~sh
+cd depth-paper
+latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex
+~~~
+
+The remainder of this guide describes the earlier **parallel** compiler. It has a different observation rule. The off-position alternatives described below concern that compiler. Section 10 of the new paper proves whole-tree exclusivity for the new serial construction.
+
+## Earlier paper — Universal computation by pure S reduction with a regular detector
 
 [Read the paper](paper/main.pdf) · [Inspect the reader theorem](formal/ReaderCertificate.lean) · [Review the verification log](checks/audit.log)
 

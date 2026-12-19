@@ -147,7 +147,7 @@ def verify(root, packages, lean_bin, exporter, nanoda, checks, base_build=None):
         (checks / "nanoda-endpoints.log").write_text(statements)
         (checks / "nanoda.log").write_text(response + "\n")
         status.append(response)
-        status.extend(f"{name}: {', '.join(sorted(usage[name]))}" for name in names)
+        status.extend(f"{name}: {', '.join(sorted(usage[name]))}".rstrip() for name in names)
         (checks / "audit.log").write_text("\n".join(status) + "\n")
         print("\n".join(status))
 

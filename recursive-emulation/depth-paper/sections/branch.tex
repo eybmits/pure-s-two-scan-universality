@@ -1,0 +1,28 @@
+\pg{One permitted fork and a tree of choices}\label{sec:branch}
+We turn to Theorem~\ref{th:branch}. For each state and scanned symbol give the source two total transitions indexed by $0,1$. They may coincide. A history $w$ determines a tape by following its choices from the initial tape. This is the \emph{unfolding} of the computation. Even when two paths reach the same tape we retain their two histories.
+
+\lead{The change to the compiler}
+Make the two tables use the same coordinates. Change only the inner row, from a single command to
+\[
+  \D^{P-1}[I_0,I_1].
+\]
+Starting at phase $2$ the delays put the paired row at phase $1$. A forced contraction there yields
+\[
+           (I_0\,X)(I_1\,X).
+\]
+Each arm is now a root redex at phase $2$ with normal children. In the interleaving relation either arm may fire. After it fires, its left child is the receipt and its right child builds the next call for that choice. That call produces a fresh fork. All paths leading to a fork are forced within their own subtree. In particular a passage through phase $1$ in a delay has a normal sibling and gives no extra choice.
+
+\begin{defn}[Cut]
+A cut is a finite prefix-closed set of binary words. Its root, when present, is the empty history $\epsilon$. A growth step adds exactly one missing child of a word already in the cut. For a subtree we also allow the empty cut, representing a choice that has yet to fire.
+\end{defn}
+
+\begin{lem}[Local correspondence]\label{lem:cut}
+Every reachable tree in the interleaving relation represents a nonempty cut. A step preserves it or makes one growth step. From \emph{every} representative, each specified growth step can be realized by finitely many contractions, with the old cut until the last contraction.
+\end{lem}
+\begin{proof}
+Relate a fresh arm to the empty cut. Relate a committed arm to the cut of its continuation, with the receipt fixed on the left. Relate a fork to the root with its two arm cuts as children. Extend the relation through forced silent preparation of a fork and through the preferred contexts used in the serial proof. All related subtrees remain non-normal.
+
+Induct on this relation. A fresh arm has exactly the root step that creates its receipt. A committed arm can step only in its continuation. A fork allows a step in either arm, preserving the other. The remaining cases propagate a step or consume a forced preparation step. For the converse, follow the requested word to its missing child, completing any remaining forced preparation on the way. Only the final commitment changes the cut.
+\end{proof}
+\checks{\file{DepthTwins}{Twins.row}, \file{DepthAlign}{Align.sound},
+\file{DepthLift}{Align.lift}, \file{DepthGraph}{multiway}, \file{DepthGraph}{every_cut}.}

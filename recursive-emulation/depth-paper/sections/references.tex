@@ -1,0 +1,43 @@
+\pg{Reproducing the verification}\label{sec:replay}
+The \href{\repo/tree/main/recursive-emulation}{project archive} contains the proof sources, dependency pins, papers, example code and logs. Start in its root with the tools listed in \lean{verification/REPLAY.md}. For proof replay and the separate executable tests run
+\begin{quote}\small\ttfamily
+python3 verify.py\\
+cd verification/serial\\
+python3 -B -m unittest -v
+\end{quote}
+\noindent The accompanying check used Lean 4.35.0 and Nanoda 0.4.19. All 221 local modules were built from source with the pinned dependencies. The endpoint file selects 396 statements across the combined development. The fresh Lean kernel replay of \lean{RecursiveResults} passed. Nanoda checked 14,355 exported declarations without errors. The axioms for \lean{DepthS.SerialIO.one_way} are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The project includes the exact types in \lean{checks/endpoint-types.log} and the verification record in \lean{checks/audit.log}.
+
+\lead{Disclosure}
+AI assistance was used extensively to develop the construction, write and check the Lean proofs, implement the examples and prepare this manuscript. Kernel checking establishes the formal statements. The interpretation of the observation model and the correspondence of external code with those statements require separate review.
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2.2pt}
+\bibitem{previous} M. Baumann.
+\href{https://github.com/eybmits/pure-s-two-scan-universality/blob/c205328dde8217d257bd5bbc2bb51f477ec8bdd1/recursive-emulation/paper/main.pdf}{Universal computation by pure S reduction with a regular detector}.
+Preprint and Lean sources, 2026, revision \lean{c205328d}.
+\bibitem{wen} Wen and contributors.
+\href{https://community.wolfram.com/t/pure-s-combinator-challenge-constructive-lean-4-proofs-package-open-questions-5-7-10-31-and-catalan-phase-transitions/28682}{Pure S combinator challenge, constructive Lean 4 proofs and discussion of leaf splitting}. Wolfram Community, November 2026.
+\bibitem{dance} H. Barendregt, J. Endrullis, J. W. Klop and J. Waldmann.
+\href{https://doi.org/10.1007/978-3-319-68732-2_5}{Dance of the Starlings}.
+In \emph{Raymond Smullyan on Self Reference}, Outstanding Contributions to Logic 14, Springer, 2018, pp.~67--111.
+\bibitem{direct} M. Baumann.
+\href{https://github.com/eybmits/pure-s-two-scan-universality/blob/b332301505a7f26c6226568beca7cc260dfc7291/direct-emulation/Direct_S_Emulation.pdf}{Direct Simulation of Turing Machines by Parallel Innermost S-Reduction}.
+Manuscript and accompanying Lean development, 2026.
+\bibitem{carneiro} M. Carneiro.
+\href{https://doi.org/10.4230/LIPIcs.ITP.2019.12}{Formalizing Computability Theory via Partial Recursive Functions}.
+In \emph{ITP 2019}, LIPIcs 141, article 12, 2019.
+\bibitem{filin} A. Filin (project coordinator).
+\href{https://github.com/cstrawberry/predictive-universe/tree/85a867988442fc423279341200f81634a1e65582/docs/paper/related/pure_s_universality}{Pure S Is Computationally Universal Under a Fixed Root-Restarted Finite Controller}.
+Preprint and formalization, 2026, revision \lean{85a86798}.
+\bibitem{mathlib} The Mathlib Community.
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Computability/TuringMachine/ToPartrec.lean}{\lean{Mathlib.Computability.TuringMachine.ToPartrec}}.
+Mathlib 4, revision \lean{56a00585}. See also the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/ToPartrec.html}{module documentation}.
+\bibitem{waldmann} J. Waldmann.
+\href{https://doi.org/10.1006/inco.2000.2874}{The Combinator S}.
+\emph{Information and Computation} 159 (2000), 2--21.
+\bibitem{wolfram} S. Wolfram.
+\href{https://writings.stephenwolfram.com/2021/06/1920-2020-and-a-20000-prize-announcing-the-s-combinator-challenge/}{1920, 2020 and a \$20,000 Prize: Announcing the S Combinator Challenge}.
+Stephen Wolfram Writings, 8 June 2021. DOI 10.31855/7709b85c-8e6.
+\end{thebibliography}
+\endgroup

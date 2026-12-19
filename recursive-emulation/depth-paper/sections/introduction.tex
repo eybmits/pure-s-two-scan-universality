@@ -1,0 +1,29 @@
+\pg{The results and their scope}\label{sec:theorems}
+Let $\T$ be the finite binary trees with leaf $\s$. Application associates to the left. If $t$ is a tree, write $[t]_{\rm bin}$ for its prefix word, with $0$ for a leaf and $1$ for an application. A redex is \emph{innermost} when it has no redex strictly below it. All times in this paper count individual contractions.
+
+\begin{thm}[Deterministic universality]\label{th:det}
+There are a fixed periodic innermost order, a fixed encoder $E$ and a fixed partial readout $D$ with the following property. For every partial computable $f:\W\rightharpoonup\W$ there is $p\in\W$ such that, for every $x\in\W$, the orbit $t_0=E(p,x),t_1,\ldots$ is infinite and
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $D([t_j]_{\rm bin})$ returns a word exactly when \beac\ occurs in $[t_j]_{\rm bin}$.
+\item Whenever it returns $y$, we have $f(x)=y$, and the same $y$ is returned at all later times.
+\item If $f(x)=y$, some $j$ returns $y$.
+\end{enumerate}
+The encoder uses fixed blocks. The reader tests six fixed bit patterns of lengths ten through twenty. Both interfaces admit one-way finite-state implementations (Section~\ref{sec:io}).
+\end{thm}
+
+In particular one fixed substring has a computably enumerable complete occurrence problem. Termination plays no role. Even a computation that answers immediately goes on rewriting.
+
+\begin{thm}[Two branching interpretations]\label{th:branch}
+For any finite total binary-choice write-and-move machine there is a pure $\s$ seed and there are two periodic innermost relations, specified in Section~\ref{sec:order}.
+\begin{enumerate}[leftmargin=1.6em]
+\item In the \emph{line} relation each reachable tree has a unique observed action word $w$. One step preserves $w$ or appends one bit. From \emph{every} such tree, either bit can be appended by a finite sequence with no earlier change. The infinite runs realize precisely the infinite action streams.
+\item In the \emph{interleaving} relation the observations are finite, nonempty, prefix-closed sets of action words. Any missing child of a visible word can be added alone. The visible sets along infinite runs have exactly the unbounded prefix-closed sets as their unions.
+\end{enumerate}
+The output at a visible edge is the actual machine output at that edge. The two relations use the same seed. The output of a line can be read in order from its raw prefix word.
+\end{thm}
+
+Section~\ref{sec:graph} strengthens the line result. An extended label gives the current configuration at every snapshot. Identifying equal configurations and retaining the visible single contractions gives exactly the reachable labelled machine graph, including merges and cycles. The reader needs the alphabets and blank, with no transition table.
+
+The specified orders matter. Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. The usual leftmost-outermost order is a separate question.
+\checks{\file{DepthUniversal}{DepthS.universality}, \file{DepthGraph}{multiway},
+\file{DepthEquivalence}{linear_graph}, \file{DepthBranches}{infinite_cuts}.}

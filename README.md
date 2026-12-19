@@ -1,4 +1,39 @@
-# Universal computation by pure S reduction with a regular detector
+# Serial universality and branching computation in the pure S calculus
+
+**Markus Baumann** · [Read the 26-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+
+The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
+
+**One fixed serial innermost order suffices.** At each fork it prefers a child according to the depth modulo a constant, falling back when that child is normal. Equivalently, contract the [first redex in a fixed order on addresses](recursive-emulation/formal/DepthAddress.lean). The period is fixed before the program and input. For every partial computable function on binary words there is a program for which the substring `1110101000` in prefix syntax occurs exactly on defined inputs. At the first appearance a fixed sliding-window decoder already returns the value. It stays correct forever on this orbit. [The stronger theorem](recursive-emulation/formal/DepthOneWay.lean) gives one-way finite-state encoding and decoding.
+
+**Where the choice occurs.** Delays in the stored symbols determine which directory row reduction enters. The [exclusivity theorem](recursive-emulation/formal/DepthExclusive.lean) counts applied instructions throughout the tree. Each transition has exactly one such occurrence, contracted on the next step. The other rows remain wrapped. The test for completion and the decoder have no role in selecting that step.
+
+| Question | Formal result |
+| --- | --- |
+| Is the order fixed across all programs? | [Universal function theorem](recursive-emulation/formal/DepthUniversal.lean), [fixed-block encoder](recursive-emulation/formal/DepthInput.lean), [word reader](recursive-emulation/formal/DepthWindow.lean) |
+| How much work do the interfaces do? | [One pass from left to right](recursive-emulation/formal/DepthOneWay.lean) through `input#program` and [one pass](recursive-emulation/formal/DepthTransducer.lean) through the raw prefix word. The latter buffers at most nineteen prior bits. |
+| How hard is eventual detection? | [Computably enumerable completeness](recursive-emulation/formal/DepthComplete.lean) and [comparison with copying under the same scheduler](recursive-emulation/formal/DepthControl.lean) |
+| Can a single tree retain multiple futures? | [Exact finite cuts](recursive-emulation/formal/DepthGraph.lean) and [infinite runs](recursive-emulation/formal/DepthBranches.lean) under a specified interleaving relation |
+| What if different paths merge? | [Exact configuration graph](recursive-emulation/formal/DepthBisim.lean) for the line relation, with a reader independent of the transition table |
+| Why restrict the available steps? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
+| How large and how slow? | [Quadratic serial timing and unbounded step gaps](recursive-emulation/formal/DepthBounds.lean), [expanded and shared space](recursive-emulation/formal/DepthSpace.lean) |
+
+Both branching relations use ordinary innermost S contractions. They restrict the permitted choices. The graph theorem identifies terms by their observed machine configuration, with silent steps allowed. It makes no claim of a raw graph isomorphism, universality under leftmost-outermost reduction, prize acceptance or priority.
+
+### Run a computation
+
+~~~sh
+cd recursive-emulation/verification/serial
+c++ -O3 -std=c++17 run_s.cpp -o run_s
+python3 -B compile_s.py --machine carry.json -o increment.sdag
+./run_s increment.sdag --slots 18 --limit 20000 --literal --trace
+~~~
+
+The example increments three to four, printed lowest bit first as `110` and `0010`. It uses 15,183 individual S contractions. The [executable guide](recursive-emulation/verification/serial/README.md) includes an explicit fixed interpreter, a [Wolfram Language implementation](recursive-emulation/verification/serial/DepthS.wl) and a binary machine with merging paths. The executable interpreter is separate from the existential finite machine in the Lean universality proof.
+
+[Proof map](recursive-emulation/Serial.md) · [Checked theorem statements](recursive-emulation/checks/endpoint-types.log) · [Audit log](recursive-emulation/checks/audit.log) · [Executable tests](recursive-emulation/verification/serial/tests.log)
+
+## Earlier parallel result — Universal computation by pure S reduction with a regular detector
 
 **Markus Baumann** · [Read the 29-page preprint](recursive-emulation/paper/main.pdf) · [Download the paper, Lean sources and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Inspect the reader theorem](recursive-emulation/formal/ReaderCertificate.lean)
 
@@ -10,14 +45,14 @@ $$
 
 For every partial computable function on binary words, one program works for all inputs. One fixed reader works across all programs. Every answer it returns on a reachable tree is correct and survives every further contraction. Parallel innermost and parallel outermost reduction both eventually reveal the answer whenever one exists.
 
-## What the proof establishes
+### What the parallel proof establishes
 
 - **Input and output.** Each input bit contributes one of two fixed blocks to the seed, in reverse order. A finite tree automaton can recognize completion. The new word reader marks a single tree from the bottom up, follows one descending path and reverses the collected bits. Its cost is at most $4L-2$ units for a tree with $L$ leaves under the paper’s counting convention. No transition table, elapsed time or answer length is supplied at readout.
 - **Time.** For a fixed table, a quadratic number of parallel rounds suffices to expose the first $k$ physical machine ticks. Counting rounds leaves the size of the tree unrestricted.
 - **Branching.** A separate construction stores binary choices as histories in disjoint subtrees. From a designated representative, one can expose either next choice on its own. [The precise statement](recursive-emulation/Branching.md) distinguishes visible histories from individual S contractions.
 - **Limits.** Only the matching row answers at the common probe. A focused lookup can leave alternatives untouched. Unrestricted reduction can still build every table candidate away from that probe. Single-step leftmost-outermost reduction starves the output on these seeds.
 
-## Read and verify
+### Read and verify the parallel result
 
 | Start here | What to look for |
 | --- | --- |
@@ -26,7 +61,7 @@ For every partial computable function on binary words, one program works for all
 | [Fixed regular target](recursive-emulation/formal/LiveRegularTarget.lean) | Computably enumerable completeness on raw S syntax without a word decoder. |
 | [Binary histories](recursive-emulation/formal/BranchExact.lean) | Exact reachability between the chosen representatives. |
 | [Source and build guide](recursive-emulation/README.md) | Paper sources, module index and executable examples. |
-| [Verification log](recursive-emulation/checks/audit.log) | Clean build of 143 local Lean modules, fresh kernel replay and 12,341 declarations checked by Nanoda. |
+| [Verification log](recursive-emulation/checks/audit.log) | Combined development, including the serial proof and earlier papers. |
 
 Run the two-state carry machine from the repository root with Python 3.10 or later.
 

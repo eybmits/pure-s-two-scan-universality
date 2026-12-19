@@ -1,0 +1,19 @@
+\pg{Reading a cut and following a single history}\label{sec:line}
+An abstract cut would be of limited use if identifying it required the simulated computation. A reader can recover the cut from the current tree alone. Call a node a junction when it has phase $1$ and both children contain redexes. For each receipt, record the path to it, keeping a bit only at a junction, with $0$ for left and $1$ for right. Include the empty word by convention.
+
+\begin{lem}[Reading]
+The resulting set is exactly the cut of Lemma~\ref{lem:cut}. For each nonempty word $wd$ in the cut there is exactly one receipt with that path. Its label is the output for choosing $d$ after $w$. Its argument contains the tape reached by $w$.
+\end{lem}
+\begin{proof}
+Use the same induction. A junction contributes a bit for each arm. At that node the left child is non-normal, so the node itself cannot be a receipt. A committed arm contributes precisely its root choice's receipt and descends into its continuation without adding a bit. Other contexts on the way to a receipt have a normal sibling at phase $1$ or are at a different phase. Their discarded siblings contain no receipts. The tape assertion follows by the inspection of Section~\ref{sec:read}.
+\end{proof}
+Uniqueness of the observed cut follows immediately. To test a regular condition on the retained path and a regular predicate on the label, a bottom-up automaton stores an answer for each incoming phase and each state of a path automaton, together with the normality and label tests. Thus each fixed such query is regular. An unqualified token query reduces to the literal word pattern.
+
+\subsection{Local commitment in the line relation}
+A cut is \emph{thin} if its words are pairwise comparable by prefix. A fresh arm has no redex below its root. A committed arm always does, since its continuation stays active. The line rule therefore permits either choice at a fresh fork, then insists on the committed side whenever the other side is still fresh.
+
+More precisely, starting at a thin cut, an interleaving step is a line step if and only if its target cut is thin. At a fork with one committed arm, taking the other would immediately create two incomparable words. At a fork with both arms fresh either first step preserves thinness. These are all cases at a junction. Induction lifts the equivalence through the other contexts.
+
+Every reachable line tree consequently has a unique longest word. The lifting in Lemma~\ref{lem:cut} appends either next bit while staying thin. The ordinary word scan lists exactly the transcript, since each earlier receipt lies to the left of the continuation. If the two choices emit their own bits, this scan returns the history itself.
+\checks{\file{DepthObservation}{Align.read}, \file{DepthFinite}{regular_query}, \file{DepthLocated}{physical_edge},
+\file{DepthCompare}{Align.compare}, \file{DepthEquivalence}{linear_graph}, \file{DepthLineOutput}{line_output}.}

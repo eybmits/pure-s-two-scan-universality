@@ -1,0 +1,37 @@
+\pg{Replaying individual contractions}\label{sec:examples}
+The compiler writes a binary file of pairs of earlier node indices, with zero denoting $\s$ and the final record denoting the root. Reused nodes stand for literal copies in a finite tree. The serial reducer receives these pairs and the capacity. It has no access to the source machine. An occurrence is changed by rebuilding its path, so other copies remain intact.
+
+\begin{center}
+\tb\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+Example & $N$ & Seed pairs & Receipts & Contractions & Word\\
+\midrule
+Five-state read &22&31,545&5&5,447&\texttt{01}\\
+Increment \texttt{110} &18&41,180&10&15,183&\texttt{0010}\\
+Guest flip \texttt{0} &162&3,179,225&75&949,413&\texttt{1}\\
+Guest flip \texttt{1} &162&3,179,225&173&4,657,635&\texttt{0}\\
+Halt only, flip \texttt{0} &154&2,949,335&61&630,058&---\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Serial runs through the first stop. The last row emits only a halting signal. Pairs count file records, including any equal records stored separately.}
+\end{center}
+The increment example uses least significant bit first. The ten receipts spell \texttt{GGGS10100T} where \texttt{G}, \texttt{S} and \texttt{T} stand for go, start and stop. Removing the frame and reversing the four data bits gives $0010$, representing four. The $i=0$ formula gives the first receipt at $25+2\cdot18+240+1=302$. The last is at $15{,}183$.
+
+\subsection{Two experiments with one branching seed}
+With two states, two symbols and $N=10$, the same $30{,}195$-pair tree supports the following runs. Each displayed time is cumulative.
+\begin{center}
+\tb\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Line, new history &0&01&010&0101&01011&010110\\
+Contractions &424&1,544&2,802&4,060&5,456&6,990\\
+\midrule
+Interleaving, new history &0&1&11&01&00&10\\
+Contractions &424&425&1,536&2,656&2,657&2,658\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second arm of a prepared fork needs just one contraction. The second row of histories fills both levels, retaining the tapes of all six edges.
+
+The optional exhaustive scan in \lean{run_s.cpp} traverses the full tree beyond all preferred paths, pruning only normal subtrees. It counts every pending instruction with a normal label and body, and compares the operands of the next contraction with the unique pending instruction when present. This scan was run after every step of the five-state example. In the one-state stop example, time $277$ has one pending instruction and no receipt. Time $278$ has one receipt and no pending instruction.
+
+The tests include all $63$ binary increments through length five. A second detector checks the ten-bit predicate by composing subterm summaries. A Lean executable compared all nodes of six Python seeds with the formal definitions. Its cached evaluator is verified in \file{DepthCache}{Reference.check_iff}. On the one-state example the entire C++ tree after $278$ steps agreed with Lean, including $46{,}547{,}544$ leaves. These are instance checks. Wolfram Language code run under Mathics3 gave identical seed bytes to Python on that example. We did not run a proprietary Wolfram kernel.

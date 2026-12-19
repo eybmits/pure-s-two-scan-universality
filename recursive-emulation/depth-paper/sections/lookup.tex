@@ -1,0 +1,35 @@
+\pg{Two directory reads from one call}\label{sec:lookup}
+For normal $a$ put $A=\s\,\s$ and $\C(a)=[A,\s\,a]$. In describing a computation we display only the subterm into which the order descends. For instance
+\[
+ \C(a)\,x\ \longrightarrow\ [\s,x]\,[a,x]\
+ \longrightarrow\ (\s\,[a,x])\,(x\,[a,x]).
+\]
+The first factor of the last application is normal. We write
+$\C(a)\,x\via{2} x\,[a,x]$ for this passage to the right child. It costs two contractions and increases the depth by one. The omitted context stays in the tree.
+
+Let $U,V$ encode the two descriptors. Write $K$ for the outer directory. Its row $j$ is $\D^{44}\C(K_j)$, where $K_j$ is the inner directory of instructions for opposite key $j$. Set
+\[
+ H=[V,[V,[U,\C(V)]]],\qquad W(k,x)=[\s,[k,x]],\qquad
+ X=W(K_j,W(K,H)).
+\]
+Starting with $(\D^{25}\C(U))\,\C(V)$ gives the first call at phase $25$. For each subsequent call the following table shows the selected subterms.
+\begin{center}
+\tb\begin{tabularx}{\linewidth}{@{}rllX@{}}
+\toprule
+Phase & Active application & Cost to next & Reason\\
+\midrule
+25 & $\C(U)\,\C(V)$ & $8$ & Three uses of $\C$ and two choices.\\
+30 & $V\,H$ & $P\ell+2$ & Follow $\ell$ old opposites to the directory.\\
+32 & $(\D^{27}\C(K))\,H$ & $30$ & $27$ delays, a send, then left.\\
+61 & $V\,[K,H]$ & $N+70$ & Opposite key picks row $j$.\\
+2 & $(\D^{44}\C(K_j))\,W(K,H)$ & $51$ & Send, unpack, follow $H$ to $U$.\\
+52 & $U\,[K_j,W(K,H)]$ & $N+79$ & Focus key picks row $i$.\\
+2 & $\xt{row}_{i,j}\,X$ & & Unique selected instruction in serial mode.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+For the first line the first two sends reach $[U,\C(V)]\,[V,[U,\C(V)]]$. Taking the right arm, sending once more and taking the left arm gives $V\,H$.
+
+\lead{How a read works}
+At phase $p=61$ or $52$ the descriptor takes three steps to a pulse. Its length for key rank $r$ is $L=N+123-p-r$. The pulse $\D^L\C(\s)$ sends $[k,x]$ its argument $W(k,x)$ at phase $P-r-1$. The left arm gives $k\,W(k,x)$ at $P-r$. Lemma~\ref{lem:select} now costs $r+2$. Thus the read costs $3+L+3+r+2$, independent of the key.
+\checks{\file{DepthPaths}{launch}, \file{DepthBank}{transmit}, \file{DepthLookup}{Device.dispatch}.}

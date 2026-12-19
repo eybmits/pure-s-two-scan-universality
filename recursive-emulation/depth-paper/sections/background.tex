@@ -1,0 +1,42 @@
+\pg{Three orders on exactly the same redexes}\label{sec:order}
+Write $[a,b]=\s\,a\,b$ and $\nf(t)$ for absence of a redex anywhere inside $t$, including at its root. The normal forms are precisely $\s$, $\s\,a$ and $[a,b]$ with normal arguments. This gives a four-state bottom-up test, with a fourth state for a tree containing a redex.
+
+Fix a capacity $N$ and put $P=N+128$. The root has depth zero. For an application at depth $d$, call $d\bmod P$ its \emph{phase}. Prefer the right child at the following phases, and the left child everywhere else.
+\[
+\begin{gathered}
+  0,\ 2,\ 6,\ 8,\ 10,\ 12\text{--}14,\ 16,\ 17,\ 19,\ 21\text{--}24,\\
+  26\text{--}28,\ 30,\ 32\text{--}50,\ 53,\ 62,\ 63 .
+\end{gathered}
+\]
+A range includes both endpoints. In particular every phase from $64$ to $P-1$ prefers the left child.
+
+\begin{defn}[Serial step]\label{def:step}
+Starting at the root, descend into the preferred child if it contains a redex. Otherwise descend into the other child if it contains one. If both children are normal, contract the root when possible. A normal tree has no step. Start again at the root after a contraction.
+\end{defn}
+
+\noindent Equivalently, fix a total order on all finite addresses. Proper extensions precede their prefix. At the first differing direction, prefer the one prescribed at that depth. This is lexicographic comparison with an end symbol ordered last. Every finite nonempty set of redexes has a least address. By induction on the tree, the serial step takes precisely this redex. One can simply visit children in the prescribed order, then test the root, stopping at the first match.
+
+The other orders change only the case at phase $1$ where \emph{both} children contain redexes.
+\begin{center}
+\tb\begin{tabularx}{.97\linewidth}{@{}lX@{}}
+\toprule
+Order & Permission at this one kind of fork\\
+\midrule
+Serial & Only the left child.\\
+Interleaving & Either child.\\
+Line & Prefer a child with a redex strictly below its own root. If both children have that property or neither has it, allow either.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The line test uses the normality bits of the grandchildren. No rule reads a machine state, instruction label, output record or step counter.
+
+The capacity $N$ bounds two list lengths. In Theorem~\ref{th:det} the interpreter and hence the order are fixed for \emph{all} programs and inputs.
+
+\begin{lem}
+Each permitted step is an ordinary innermost $\s$ contraction. A non-normal tree admits a step in each order.
+\end{lem}
+\begin{proof}
+Every descent shortens the remaining path and preserves the presence of a redex. At the final application both children are normal. The only possible redex there is $[a,b]\,x$ with all three arguments normal.
+\end{proof}
+\checks{\file{DepthAddress}{Address.first_iff}, \file{DepthAddress}{postorder}, \file{DepthOrder}{innermost}, \file{DepthRace}{Race.inner},
+\file{DepthLine}{Line.race}, \file{DepthLine}{Race.available}.}

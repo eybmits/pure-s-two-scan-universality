@@ -26,6 +26,12 @@ jobs:
           unzip -q Pure_S_Universality_with_Lean.zip -d "$RUNNER_TEMP/recursive"
           cd "$RUNNER_TEMP/recursive/Pure_S_Paper"
           sha256sum --check "$GITHUB_WORKSPACE/recursive-emulation/SHA256SUMS.txt"
+      - name: Check serial S, the fixed interpreter and both branching relations
+        working-directory: recursive-emulation/verification/serial
+        run: |
+          python3 -B -m unittest -v
+          python3 -B examples.py > "$RUNNER_TEMP/serial.log"
+          cmp examples.log "$RUNNER_TEMP/serial.log"
       - name: Check the finite algebra, routing, carry example and timings
         run: |
           python3 verification/check_matrix.py
@@ -55,6 +61,11 @@ jobs:
           Mathlib.Data.Fintype.EquivFin
           Mathlib.Data.Nat.Find
           Mathlib.Logic.Relation
+      - name: Compare six seeds and a complete serial snapshot against Lean
+        run: |
+          lake build +DepthBisim +DepthCache
+          lake env python3 -B verification/serial/check_seeds.py > "$RUNNER_TEMP/seeds.log"
+          cmp verification/serial/seeds.log "$RUNNER_TEMP/seeds.log"
       - name: Rebuild the recursive proof and replay Lean and Nanoda
         run: lake env python3 -u verify.py --packages .lake/packages
 

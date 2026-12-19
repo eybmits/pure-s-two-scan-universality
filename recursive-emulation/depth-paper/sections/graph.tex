@@ -1,0 +1,28 @@
+\pg{The graph on ordinary Turing configurations}\label{sec:graph}
+Use the two-sided tape of Mathlib. Its two sides are finite lists modulo trailing blanks, in order away from the head. The vertex is the control state, the scanned symbol and the two sides. In particular the direction of arrival is forgotten. Denote by $D(t)$ this projection of Section~\ref{sec:vertices}. The decoder takes only the ordered state and symbol alphabets and the blank. The same decoder works for all tables on those alphabets.
+
+Give the source edge out of $y$ for choice $d$ the label $(d,o)$ and target $z$, with $o$ the emitted token and $z$ obtained by writing and moving once. In the $\s$ graph keep an edge when \emph{one} line contraction appends $d$ to the observed choice sequence and $o$ to the output. Project its endpoints by $D$. This convention keeps a genuine self-loop even if $D$ does not change.
+
+\begin{thm}[Exact configuration graph]\label{th:graph}
+The resulting labelled edge relation is exactly the source graph restricted to reachable vertices. Every other line contraction preserves the displayed vertex and both sequences. From every representative of a vertex, either outgoing action can be taken after finitely many silent contractions. Infinite runs give exactly the infinite source runs, counting the choice labels.
+\end{thm}
+\begin{proof}
+Projection of a tape update is a write followed by the specified move. To check this, split on the old and new directions and on empty stacks, identifying trailing blanks. The previous lemma and the line theorem prove soundness for each contraction. For completeness, choose an arbitrary representative and lift the requested bit using Lemma~\ref{lem:cut} within thin cuts. Up to the last contraction the tape stays fixed. The last contraction gives exactly the required edge. Induct on a finite path for reachability in both directions. The infinite-run result follows from Section~\ref{sec:infinite}, since each finite prefix is attained and every snapshot reads its corresponding vertex.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[selected] (v) at (0,0) {$q_0$};
+\node[pale] (l) at (-4.65,0) {$q_1$};
+\node[pale] (r) at (4.65,0) {$q_2$};
+\draw[flow] (v) to[bend right=22] node[note,above]{$0$} (l);
+\draw[flow] (l) to[bend right=22] node[note,below]{$0,1$} (v);
+\draw[flow] (v) to[bend left=22] node[note,above]{$1$} (r);
+\draw[flow] (r) to[bend left=22] node[note,below]{$0,1$} (v);
+\end{tikzpicture}
+\captionof{figure}{A one-symbol tape, with choice labels only. Histories \texttt{00} and \texttt{11} return to $q_0$ after $1{,}579$ and $1{,}446$ contractions. The stored orientations differ. Both have the same two successors.}
+\end{center}
+\lead{What merges}
+The machine in Figure~2 has a blank tape. From $q_0$, the left choice moves left into $q_1$, the right choice moves right into $q_2$. From either of those states, choice $0$ moves right and choice $1$ moves left, returning to $q_0$ in both cases. After \texttt{00} the last move was right, after \texttt{11} it was left. The receipt lists and arrival times still distinguish the two reductions. Their projected tapes and control states coincide. Choosing $0$ from either representative gives the same target $q_1$ with a blank tape, at total times $2{,}864$ and $2{,}731$ respectively. The file \lean{merge.json} gives the two tables.
+\checks{\file{DepthCanonical}{single_contraction}, \file{DepthCanonical}{source_future},
+\file{DepthBisim}{realize_from}, \file{DepthBisim}{configuration_graph}, \file{DepthBisim}{configuration_runs}.}

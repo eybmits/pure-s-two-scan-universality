@@ -1,0 +1,26 @@
+\pg{Infinite runs without a fairness assumption}\label{sec:infinite}
+It remains to exclude endless silent rewriting and to show that the finite correspondences extend to entire infinite runs. No assumption compels a scheduler to return to a neglected arm.
+
+\begin{lem}[Progress]\label{lem:progress}
+For any finite cut $D$ there is a bound $B$ such that every interleaving run from the seed has made some word outside $D$ visible by time $B$.
+\end{lem}
+\begin{proof}
+Before the first fork, let $r_0$ be the length of the forced preparation. For each nonempty history $w$ give the incoming edge a price $1+c(w)$, where $c(w)$ is the length of the forced preparation from its commitment to its next fork. All prices are finite by the single-transition construction.
+
+Sum the remaining preparation lengths over active branches, counting a fresh arm as zero. Write $r_j$ for this sum at time $j$ and $C_j$ for the current cut. Induction gives
+\[
+  j+r_j=r_0+\sum_{w\in C_j\setminus\{\epsilon\}}(1+c(w)).
+\]
+A silent step consumes one unit, and a commitment creates exactly the new preparation of cost $c(w)$. Interleaving leaves the other summands unchanged. If $C_j\subseteq D$, the right side is bounded by the same sum over $D$. One more step than that bound suffices.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:branch}]
+The union of the visible sets is prefix-closed. It has unbounded depth by Lemma~\ref{lem:progress} applied to each full finite level. Conversely let $H$ be any prefix-closed set of unbounded depth. Repeatedly request a shortest missing word of $H$. Its parent is present, so Lemma~\ref{lem:cut} supplies a finite extension. After concatenation, every word of $H$ eventually appears, since there are only finitely many words up to its length. This proves an existence statement even for a noncomputable $H$.
+
+For a line run the union is also thin, hence the prefixes of a unique infinite stream. For any specified stream the construction using just its prefixes stays thin, so each contraction is allowed by the line rule. This proves both infinite correspondences.
+\end{proof}
+
+\lead{May and must}
+A token appears on some run precisely if some source edge emits it. It appears on every interleaving run precisely if every infinite source path emits it at least once. Indeed every unbounded binary prefix tree has an infinite branch, and any single branch can occur on its own. The same statements hold with the literal bit patterns of Section~\ref{sec:read}.
+\checks{\file{DepthBudget}{Fuel.accounting}, \file{DepthBudget}{Align.escape}, \file{DepthBranches}{infinite_cuts},
+\file{DepthBranches}{must}, \file{DepthEveryPath}{line_exact}, \file{DepthEveryPath}{line_total}.}

@@ -1,0 +1,6 @@
+OK {0, 1}
+OK True
+OK False
+OK {6, 5101}
+OK {278, None, {0}}
+Completed serial S smoke test.

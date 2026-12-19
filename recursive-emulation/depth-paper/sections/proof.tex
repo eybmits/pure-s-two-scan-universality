@@ -1,0 +1,36 @@
+\pg{Why the continuation reaches the right stack}\label{sec:resume}
+Consider a stored argument $X=W(K_j,W(K,H))$. Applied to a normal $y$, it can expose three different applications. Opening one $W$ takes a delay and a right choice. Two such openings leave $H\,y$ four levels deeper. Read the indicated preferences from Section~\ref{sec:order}.
+\begin{center}
+\tb\begin{tabular}{@{}rclcr@{}}
+\toprule
+$X\,y$ at & $H\,y$ at & Choices inside $H$ & Destination & Phase\\
+\midrule
+25&29&$\LL$&$V\,y$&30\\
+9 &13&$\R\R\LL$&$U\,y$&16\\
+18&22&$\R\R\R$&$\C(V)\,y$&25\\
+\bottomrule
+\end{tabular}
+\end{center}
+Which row is reached depends on the way we enter the descriptor. In the next table $G_4$ and $G_n$ list the phases at which the two groups of copies receive $y$. The last column follows by adding the final $N+94$ delays modulo $P$.
+\begin{center}
+\tb\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Use of $E(w)\,y$ & Start & $G_4$ & $G_n$ & After $G_n$ & $X\,y$\\
+\midrule
+Find directory &30&33&58&59&25\\
+Tail of a turn &16&19&41&43&9\\
+Tail of a straight move &16&19&41&52&18\\
+Continue after turn &26&29&50&52&18\\
+Continue straight with tail &8&11&32&43&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, when looking for a directory, the four right choices at $33$ through $36$ and the final delay reach $38$. The next twenty delays reach $58$, where the first copy suffices. When finding a tail, phase $19$ goes right and $20$ left, so the twenty delays now reach $41$.
+
+\begin{prop}[One transition]\label{prop:tick}
+The serial orbit passes from a call to a nested call for the next tape, making exactly one instruction commitment along this route.
+\end{prop}
+\begin{proof}
+The first rows of both tables reduce a directory search to the previous opposite, at cost $P$, until the base case. For a nonempty tail sought at $16$, a turn repeats that request on the older focus, and a straight record returns the older opposite cell. Induction on the descriptor proves the tail rule. The last two rows now give the required next focus with $y=\C(E(w))$. For an exhausted straight move the start is $4$, so two left choices and the header's nineteen delays give $\C(Z)\,y$ at $25$. Combine with the directory reads and the single contraction of $I(z,k)\,X$.
+\end{proof}
+\checks{\file{DepthModes}{libraryMode}, \file{DepthPaths}{oldFocus}, \file{DepthTape}{Device.pop}, \file{DepthTape}{Codebook.submit}.}

@@ -1,0 +1,26 @@
+\pg{Reading the current configuration}\label{sec:vertices}
+What if two different histories reach exactly the same tape and state? Their choice words differ even when their output transcripts coincide. To recover the configuration graph, we now define an observation that forgets the history. This version uses the same line relation, with an extra field on each label and a fixed context around the seed. It applies to arbitrary finite binary tables, including those with loops and merges.
+
+\lead{Initial observation}
+Write $X_0$ for the saved argument of the initial descriptors and $t$ for the seed made with the labels below. Put $R_0(t)=t$, $R_{n+1}(t)=\s\,R_n(t)$ and use the framed seed
+\[
+                        [X_0,R_{P-1}(t)].
+\]
+At every wrapper the left operand is normal and the right one is active. Thus $t$ still starts at phase zero. The initial field stays fixed and contributes no receipt. Before the first commitment, read its tape as in Section~\ref{sec:read}. The reader receives no separate input.
+
+\lead{Subsequent observations}
+Write $b_0=\s$ and $b_1=\s\,\s$. In the table, replace the label for action $d$ by
+\[
+                 [b_d,[b_{\rm turn},[F(a'),g_k]]],
+\]
+where $a'$ is the new descriptor tag, $k$ is the output token and the turn flag says which stack receives the write. These are normal fields already determined by the two finite keys. The ordinary ten-bit word convention belongs to the original token version. This extended version reads the fields of a badge.
+
+Read the last receipt of a line tree. Its header gives the new mark and the written symbol $c$ from the two pulse lengths. Its saved argument supplies the old stacks. Write $l$ for the old focus without its head and $r$ for the old opposite. The observed stacks are $(r,c::l)$ when the turn flag is set and $(l,c::r)$ otherwise. This only copies the indicated strings and attaches one stored symbol. Neither the old state nor the scanned symbol is needed to choose the action.
+
+\begin{lem}
+At every reachable snapshot of the framed construction, reading the initial field or the last receipt gives exactly the current oriented tape.
+\end{lem}
+\begin{proof}
+The first mark and symbol of a newly built descriptor depend only on its header. Its copy in the badge has identical ports. Apply the stack inspection lemma to the saved argument. The two concatenations above are precisely the two equations of Section~\ref{sec:memory}. The list of receipts along a line is its sequence of commitments, including on intermediate trees. Hence the last one determines the current tape as soon as its action fires.
+\end{proof}
+\checks{\file{DepthNotice}{message_contents}, \file{DepthScreen}{projected}, \file{DepthProject}{screen}, \file{DepthProject}{forward}.}

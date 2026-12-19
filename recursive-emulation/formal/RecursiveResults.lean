@@ -5,3 +5,8 @@ import PaperTheorem
 import ReaderCertificate
 import DemandOrbit
 import BranchExact
+import DepthHalting
+import DepthControl
+import DepthLimits
+import DepthOneWay
+import DepthCache

@@ -1,0 +1,16 @@
+\pg{A fixed interpreter one can actually run}\label{sec:interpreter}
+The witness in Theorem~\ref{th:det} is obtained by existence. To make the construction reproducible on small examples we give a separate, explicit one-tape interpreter. Its $38$ states and $20$ symbols give $760$ actions, listed in \lean{universal.csv}. A $40$-state version adds word output. Both run binary write-and-move programs supplied entirely as tape data.
+
+\lead{The simulated machine}
+Represent a tape by a left stack and a right stack starting at the head. Popping an empty stack returns zero. The first instruction for a guest state pops the right stack and branches on the resulting bit. A right move writing $c$ pushes $c$ onto the left stack. A left move pushes $c$ onto the right stack, pops the left and pushes that bit onto the right. A halt in place restores the initial popped bit. Each guest instruction uses two or four stack operations. The two stacks again describe the guest tape, up to infinite zero tails.
+
+\lead{The physical tape}
+Between sentinels \texttt{\$} and \texttt{\#} the interpreter keeps a sequence of records. Each starts with a dot followed by an operation and two transfer fields. Stacks extend outward on either side, tops farthest from the sentinels. The physical blank differs from both data bits. At instruction entry the head is on an operation and no temporary marks are present.
+\begin{enumerate}[leftmargin=1.5em]
+\item Mark the preceding dot. Scan to the first blank on the requested side. Write a bit for a push or step inward and erase a bit for a pop. An empty pop preserves the sentinel. Return to the marked dot with the result in finite control. Restore the dot and select a field.
+\item A field can halt, advance to the following record or jump to index $j$ in unary. For a jump, mark the field and the first record's dot. After $k$ tally marks are crossed off, the distinguished dot is at record $k$. Move it one record per tally, then restore the field and tallies and enter the marked record, restoring its dot.
+\end{enumerate}
+Each scan is finite by the valid-target and finite-stack invariants. The program and inactive stack are preserved. Induction therefore gives the simulation and reflection of halting. Binary guests suffice via fixed-width alphabet blocks with the all-zero blank and a finite offset in control.
+
+On halt the output version returns to the left sentinel. It emits the stored left stack from bottom to top. Reversing the data gives nearest-first order and retains stored zeros. A guest requiring length-sensitive input or output should delimit it. The simulation argument here and the executables are separate from the formal proof for the existential witness.
+\checks{\file{DepthCompact}{Machine.exact} covers arbitrary finite tables. The concrete interpreter and the Python, C++ and Wolfram Language implementations are external to this theorem.}

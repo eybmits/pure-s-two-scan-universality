@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-143 local Lean sources
+221 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 4ad6168b08e28cd7d84ef0f4f0502e610c9925250332cbc25812e0998d38f0de  export.ndjson (74386205 bytes)
-Checked 12341 declarations with no errors
+SHA-256 8e840529e77d9d640cbf2677cdaa12c975e47e5dcd1bac8db09325d0e2d937c9  export.ndjson (93896521 bytes)
+Checked 14355 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -169,7 +169,7 @@ Shield.fair_progress: Classical.choice, Quot.sound, propext
 Shield.canonical_progress: Classical.choice, Quot.sound, propext
 Shield.avoidance: Classical.choice, Quot.sound, propext
 Shield.avoid_right: Classical.choice, Quot.sound, propext
-Shield.run_unique: 
+Shield.run_unique:
 Shield.query_iff: Classical.choice, Quot.sound, propext
 Shield.query_legal: Classical.choice, Quot.sound, propext
 Shield.query_fair: Classical.choice, Quot.sound, propext
@@ -203,7 +203,7 @@ DirectCertified.universality: Classical.choice, Quot.sound, propext
 DirectNesting.checkpoint_off_root: Quot.sound, propext
 DirectNesting.strict_ancestry: Classical.choice, Quot.sound, propext
 MultiwayGhost.scan_all_unsound: Classical.choice, Quot.sound, propext
-OffRouteSignal.always_live: 
+OffRouteSignal.always_live:
 OffRouteSignal.scan_any_subtree_fails: Classical.choice, Quot.sound, propext
 OffRouteSignal.concrete: Classical.choice, Quot.sound, propext
 Shield.DecodedGraph.vertex_exact: Classical.choice, Quot.sound, propext
@@ -239,11 +239,11 @@ Shield.Universal.Copier.no_valid_reduction: Classical.choice, Quot.sound, propex
 Shield.Universal.Copier.splitting_regular: Classical.choice, Quot.sound, propext
 Shield.Universal.Copier.no_splitting: Classical.choice, Quot.sound, propext
 Shield.Universal.Copier.separation: Classical.choice, Quot.sound, propext
-Shield.Blind.At.step: 
-Shield.Blind.locate: 
+Shield.Blind.At.step:
+Shield.Blind.locate:
 Shield.Blind.Link.activity: Quot.sound, propext
 Shield.Blind.Link.replay: Quot.sound, propext
-Shield.Blind.correct: 
+Shield.Blind.correct:
 Shield.Blind.activities: Quot.sound, propext
 Shield.Blind.no_common_marker: Quot.sound, propext
 Shield.Blind.no_common_record: Quot.sound, propext
@@ -257,3 +257,148 @@ Shield.Switch.unique_port: Classical.choice, Quot.sound, propext
 Shield.Switch.stable: Classical.choice, Quot.sound, propext
 Shield.Switch.reachable: Quot.sound, propext
 Shield.Switch.flip_bit: Classical.choice, Quot.sound, propext
+DepthS.SerialIO.one_way: Classical.choice, Quot.sound, propext
+DepthS.SerialIO.Realizes.domain: Classical.choice, Quot.sound, propext
+DepthS.SerialIO.Realizes.permanent: Classical.choice, Quot.sound, propext
+DepthS.Reference.simulation: propext
+DepthS.Reference.replay: propext
+DepthS.Reference.agrees_iff: propext
+DepthS.Reference.check_iff: propext
+DepthS.SerialIO.write_all: propext
+DepthS.SerialIO.read_all: Classical.choice, Quot.sound, propext
+DepthS.SerialIO.sufficient: Quot.sound, propext
+DepthS.Address.postorder: propext
+DepthS.Address.first_iff: Quot.sound, propext
+DepthS.Address.sites:
+DepthS.Address.total: propext
+DepthS.Address.antisymm: propext
+DepthS.Address.trans: propext
+DepthS.Address.refl: propext
+DepthS.Address.First.unique: propext
+DepthS.universality: Classical.choice, Quot.sound, propext
+DepthS.Computes.domain: Quot.sound, propext
+DepthS.Computes.permanent: Quot.sound, propext
+DepthS.regular_alarm: Quot.sound, propext
+DepthS.literal: Quot.sound, propext
+DepthS.slide_code: Quot.sound, propext
+DepthS.slide_iff: Quot.sound, propext
+DepthS.lengths:
+DepthS.parse_iff: Quot.sound, propext
+DepthS.first_stop: Quot.sound, propext
+DepthS.fixed_layout: Quot.sound, propext
+DepthS.Dictionary.linear: Quot.sound, propext
+DepthS.Dictionary.primitive: Classical.choice, Quot.sound, propext
+DepthS.exact_source: Classical.choice, Quot.sound, propext
+DepthS.complete_at: Classical.choice, Quot.sound, propext
+DepthS.re_complete: Classical.choice, Quot.sound, propext
+DepthS.regular_re: Classical.choice, Quot.sound, propext
+DepthS.innermost: Quot.sound, propext
+DepthS.Codebook.one: Classical.choice, Quot.sound, propext
+DepthS.Codebook.all_steps: Classical.choice, Quot.sound, propext
+DepthS.Codebook.completed: Classical.choice, Quot.sound, propext
+DepthS.Codebook.checkpoint: Classical.choice, Quot.sound, propext
+DepthS.Codebook.exclusive: Classical.choice, Quot.sound, propext
+DepthS.Codebook.exactly_once: Classical.choice, Quot.sound, propext
+DepthS.Codebook.at_fire: Classical.choice, Quot.sound, propext
+DepthS.Codebook.fire_bounds: Classical.choice, Quot.sound, propext
+DepthS.Codebook.interval: Quot.sound, propext
+DepthS.Codebook.unbounded_gaps: Quot.sound, propext
+DepthS.Codebook.fired_iff: Classical.choice, Quot.sound, propext
+DepthS.Codebook.call_timed: Classical.choice, Quot.sound, propext
+DepthS.Codebook.elapsed_bounds: Quot.sound, propext
+DepthS.triangle_eq: Quot.sound, propext
+DepthS.Codebook.flat_space: Classical.choice, Quot.sound, propext
+DepthS.Codebook.shared_space: Classical.choice, Quot.sound, propext
+DepthS.Codebook.space_at_call: Classical.choice, Quot.sound, propext
+DepthS.prune_eq: Quot.sound, propext
+DepthS.Codebook.reader_visits: Classical.choice, Quot.sound, propext
+DepthS.Machine.dimensions: Quot.sound, propext
+DepthS.Machine.capacity: Quot.sound, propext
+DepthS.Machine.exact: Classical.choice, Quot.sound, propext
+DepthS.Machine.emits: Classical.choice, Quot.sound, propext
+DepthS.direct_halt: Classical.choice, Quot.sound, propext
+DepthS.post_halt: Classical.choice, Quot.sound, propext
+DepthS.Split.regular: Classical.choice, Quot.sound, propext
+DepthS.Split.bounded: Classical.choice, Quot.sound, propext
+DepthS.Split.separation: Classical.choice, Quot.sound, propext
+DepthS.Split.same_order: Classical.choice, Quot.sound, propext
+DepthS.Control.same_scheduler: propext
+DepthS.Control.same_run: propext
+DepthS.Control.regular: Classical.choice, Quot.sound, propext
+DepthS.Control.bounded: Classical.choice, Quot.sound, propext
+DepthS.Control.separation: Classical.choice, Quot.sound, propext
+DepthS.Race.inner: propext
+DepthS.Branch.Align.sound: Quot.sound, propext
+DepthS.Branch.Align.lift: Quot.sound, propext
+DepthS.Branch.Align.exact: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.visible_iff: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.unique: Classical.choice, Quot.sound, propext
+DepthS.Branch.Reach.genuine: propext
+DepthS.Branch.Twins.simulates: Classical.choice, Quot.sound, propext
+DepthS.Branch.Twins.exact_source: Quot.sound, propext
+DepthS.Branch.Machine₂.capacity: Quot.sound, propext
+DepthS.Branch.Machine₂.multiway: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.every_cut: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.observes: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.raw: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.expose: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.reach_token: Classical.choice, Quot.sound, propext
+DepthS.Branch.regular_query: Classical.choice, Quot.sound, propext
+DepthS.Branch.regular_history: Classical.choice, Quot.sound, propext
+DepthS.Branch.regular_visible: Classical.choice, Quot.sound, propext
+DepthS.Branch.regular_token: Classical.choice, Quot.sound, propext
+DepthS.Branch.any_token: Classical.choice, Quot.sound, propext
+DepthS.Branch.Fuel.accounting: Quot.sound, propext
+DepthS.Branch.Align.escape: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.infinite: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.stream: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.realize: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.infinite_cuts: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.single_branch: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.all_branches: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.may: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.must: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.permanent: Classical.choice, Quot.sound, propext
+DepthS.Branch.Line.race: propext
+DepthS.Branch.Align.compare: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.replay: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.linear_graph: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.line_total: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.line_exact: Classical.choice, Quot.sound, propext
+DepthS.Branch.Align.receipts_exact: propext
+DepthS.Branch.Machine₂.line_output: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.literal_history: Classical.choice, Quot.sound, propext
+DepthS.Physical.walk_enc: Classical.choice, Quot.sound, propext
+DepthS.Physical.tape: Classical.choice, Quot.sound, propext
+DepthS.Codebook.physical_history: Classical.choice, Quot.sound, propext
+DepthS.Codebook.at_receipt: Classical.choice, Quot.sound, propext
+DepthS.same_interface: Quot.sound, propext
+DepthS.Branch.Machine₂.physical_edge: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.message_contents: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.projected: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.beginning: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.first_tape: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.last_tape: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.screen: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.initial_display: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.forward: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.backward: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.finite_future: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.reached: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.outgoing: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.same_vertex: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.quotient_graph: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.all_paths: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.only_paths: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.point_step: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.snapshot_cfg: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.source_future: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.single_contraction: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.first_cfg: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.realize_from: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.configuration_graph: Classical.choice, Quot.sound, propext
+DepthS.Branch.Machine₂.configuration_runs: Classical.choice, Quot.sound, propext
+DepthS.Inner.diamond: propext
+DepthS.Inner.confluent: propext
+DepthS.Limits.unrestricted: Classical.choice, Quot.sound, propext
+DepthS.Limits.ordered: Classical.choice, Quot.sound, propext

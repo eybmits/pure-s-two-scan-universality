@@ -1,0 +1,24 @@
+\pg{From a finite machine to all partial functions}\label{sec:universal}
+Two independent applications of the compiler are useful. First, for a partial write-and-move table, emit \textsf{go} on every defined entry. On an undefined entry emit \textsf{stop} and perform a fixed total continuation. The first stop occurs exactly when the partial table would halt. A move-or-write machine can also be used. Simulate a stationary write by writing and moving out, then preserving the neighboring symbol and moving back in a return state. This gives a direct halting reduction without first choosing a universal table.
+
+\begin{proof}[Proof of Theorem~\ref{th:det}]
+For output, fix the finite universal machine obtained from the Mathlib computability development~\cite{mathlib,carneiro}. We use the formal interface of~\cite{previous}. Given a partial recursive binary word function $f$, the numerical program on packed words has a code $c$ with
+\[
+ c(\xt{pack}(x))=\xt{pack}(f(x))
+\]
+as partial values. Here an undefined right side is undefined on both sides. The source machine simulates this code and on termination enters an output phase. Its stream begins with some number of \textsf{go} tokens followed by the frame of Section~\ref{sec:read} for $y$ exactly when $f(x)=y$. A stop requires actual termination. These are the source facts \lean{source_exact} and \lean{stop_halted}. The source uses a mark and the opposite cell to emit, so we keep full keys here.
+
+By Theorem~\ref{th:exclusive} and word observation the entire sliding-window output at time $j$ is the prefix of this stream of length $a_j$. The lengths are unbounded. If a stop is seen, termination supplies the value and hence a complete frame. No earlier token of that frame or its initial run is a stop, so the first stop already suffices. A complete prefix persists under extension. Conversely every defined result has a finite frame, eventually seen in full. Every finite prefix of the reduction extends to a later active call.
+
+For clarity, write $B(w)$ for concatenating a fixed block for each bit of $w$ in reverse order. There are fixed words $a,s,e_\bot,e_0,e_1$ such that
+\[
+  \bits(E(p,x))=a\,B(x)
+   \begin{cases}
+     e_\bot & p=\epsilon,\\
+     s\,B(p')\,e_b & p=bp'.
+   \end{cases}
+\]
+This follows by expanding the initial descriptor chain. A final cell needs a distinct block because its tail is empty. The same two interior blocks work for data and program. All constants, including the period, were fixed before choosing $f$. Only $p$ encodes its program.
+\end{proof}
+\checks{\file{DepthHalting}{direct_halt}, \file{DepthHalting}{post_halt}, \file{StreamTheorem}{source_exact},
+\file{DepthInput}{fixed_layout}, \file{DepthOutput}{slide_all}, \file{DepthParser}{first_stop}, \file{DepthUniversal}{universality}.}

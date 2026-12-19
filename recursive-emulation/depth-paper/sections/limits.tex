@@ -1,0 +1,25 @@
+\pg{Why all orders cannot give this same theorem}\label{sec:limits}
+Consider a machine with just one tape symbol and states $q_*,q_0,q_1$. On its first move it enters the state named by its choice bit. Thereafter it remains in that state, regardless of the choice. Every move writes the blank and moves right. The two first successors have no common future configuration.
+
+\begin{defn}[A live single-valued observation]
+Let $R$ be a relation on terms and $s_0$ a seed. A partial function $D$ from terms to configurations is required to satisfy three conditions for this machine.
+\begin{enumerate}[leftmargin=1.6em]
+\item Each first successor is displayed at some term reachable from $s_0$.
+\item From every reachable term some further reachable term has a display. Zero further steps are allowed.
+\item If displayed terms $a,b$ lie on a path from $s_0$ in this order, the configuration at $b$ is reachable from that at $a$.
+\end{enumerate}
+\end{defn}
+This condition permits arbitrary computational effort in the reader, unbounded intervening silence and stuttering observations. The line construction satisfies it for this machine.
+
+\begin{thm}[Obstruction]\label{th:limit}
+No seed and partial function meet these three conditions if $R$ is all ordinary $\s$ contractions. The same impossibility holds if $R$ consists of exactly the innermost contractions.
+\end{thm}
+\begin{proof}
+Both relations are confluent. For unrestricted reduction one can use parallel development~\cite{previous}. Briefly, develop every original redex, including those in its operands. Any partial simultaneous development can be followed by a parallel development to that same tree, by structural induction. A parallel step expands to a sequence of ordinary contractions, giving confluence of the closure. For innermost reduction the proof is shorter. Two distinct innermost sites are disjoint, since one cannot contain the other. The contractions therefore commute in one step and the diamond property gives confluence.
+
+Choose terms displaying the two first successors. Confluence gives a common reduct. By liveness it has a further reduct with a display. Soundness along each of the two paths forces this display to belong to both disjoint futures, a contradiction.
+\end{proof}
+
+This explains why the distinction between observations matters. A set of simultaneous histories can contain both futures. A decoder confined to a selected subrelation can also avoid the common reduct. The obstruction says nothing against either possibility or against deterministic computation. In particular it does not decide the general challenge under an unspecified observation rule.
+\checks{\file{MultiwayObstruction}{confluent}, \file{DepthLimits}{Inner.diamond}, \file{DepthLimits}{Inner.confluent},
+\file{DepthLimits}{Limits.unrestricted}, \file{DepthLimits}{Limits.ordered}.}
