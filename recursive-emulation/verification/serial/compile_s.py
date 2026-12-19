@@ -198,11 +198,16 @@ def save(path, edges):
 def interpreter(machine, word, report=True):
     """Use one fixed physical table and write the guest and bits on its tape."""
     import universal as u
-    config = u.encode(u.program(machine), word)
+    return physical_table(report), u.encode(u.program(machine), word)
+
+
+def physical_table(report=True):
+    """Fixed transition and output table, independent of both input words."""
+    import universal as u
     tbl = [[(*tr, STOP if q == u.HALT else GO) for tr in row]
            for q, row in enumerate(u.TABLE)]
     if not report:
-        return tbl, config
+        return tbl
     # After the interpreter halts, output the guest's left stack, nearest
     # cell first. Walk to $, mark the start at the next cell, then emit the
     # framing 1 at $ and the stored bits in farthest-to-nearest order.
@@ -212,7 +217,38 @@ def interpreter(machine, word, report=True):
     tbl.append([(emit, a, 0, START) for a in range(len(u.SYMBOLS))])
     tbl.append([(emit, a, 0, {"$": BIT1, "0": BIT0, "1": BIT1}.get(c, STOP))
                 for a, c in enumerate(u.SYMBOLS)])
-    return tbl, config
+    return tbl
+
+
+def pack(symbols):
+    """Encode physical symbols as the binary program of InterpLoader.lean."""
+    from tape_view import G
+    return "".join("1"*G[a]+"0" for a in symbols)
+
+
+def binary_config(p, x):
+    """The total binary loader from the closed period-290 theorem."""
+    from tape_view import G, FETCH
+    if any(b not in "01" for b in p+x):
+        raise ValueError("the program and input must be binary")
+    focus = []
+    i = 0
+    for b in p:
+        if b == "0":
+            focus.append(i)
+            i = 0
+        else:
+            i = (i+1) % 20
+    # At the separator, discard any unfinished group. The final eight bits
+    # are the same for every program, including the empty program.
+    for b in x:
+        focus.extend(G[s] for s in ("01" if b == "0" else "011"))
+    focus.extend(G[s] for s in "01101111")
+    return FETCH, 1, tuple(focus), (G["."], G["$"])
+
+
+def binary(p, x):
+    return physical_table(), binary_config(p, x)
 
 
 def direct(spec):
@@ -228,6 +264,7 @@ if __name__ == "__main__":
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--machine", type=Path)
     source.add_argument("--guest", type=Path)
+    source.add_argument("--program", help="binary program for the fixed 21-state loader")
     parser.add_argument("--input", default="")
     parser.add_argument("--halt-only", action="store_true")
     parser.add_argument("--slots", type=int)
@@ -236,11 +273,15 @@ if __name__ == "__main__":
     parser.add_argument("-o", type=Path, required=True)
     args = parser.parse_args()
     other = None
-    if args.guest:
+    if args.program is not None:
+        if args.halt_only or args.vertices or args.slots not in (None, 162):
+            parser.error("--program requires the 40-state serial machine with 162 slots")
+        tab, cfg = binary(args.program, args.input)
+    elif args.guest:
         tab, cfg = interpreter(json.loads(args.guest.read_text()), args.input, not args.halt_only)
     else:
         if args.halt_only or args.input:
-            parser.error("--input and --halt-only require --guest")
+            parser.error("--input requires --guest or --program and --halt-only requires --guest")
         spec = json.loads(args.machine.read_text())
         tab, cfg = direct(spec)
         if "second" in spec:

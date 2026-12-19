@@ -31,6 +31,11 @@ def main():
             print(tag)
             python("compile_s.py", *source, "-o", seed)
             run(prog, seed, "--slots", str(n), "--limit", str(limit), "--literal", "--trace")
+        print("fixed binary loader")
+        python("compile_s.py", "--program",
+               "11111111111111110111111111011111111011111011111111111111111011111111011111111011110",
+               "--input", "101", "-o", seed)
+        run(prog, seed, "--slots", "162", "--limit", "360000", "--literal", "--forward")
         print("binary branching")
         python("compile_s.py", "--machine", "branches.json", "-o", seed)
         python("run_forks.py", seed, "--slots", "10", "--line", "010110")

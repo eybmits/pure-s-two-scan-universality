@@ -5,3 +5,8 @@ branches matches Lean, 30195 records, 1010682 leaves
 vertices matches Lean, 30814 records, 3697779 leaves
 merge matches Lean, 24382 records, 1942329 leaves
 The C++ tree after 278 contractions matches Lean.
+800 word entries, 760 halt entries and 415 initial tapes match Lean.
+flip0 matches Lean, 3179225 records.
+flip1 matches Lean, 3179225 records.
+halt0 matches Lean, 2949335 records.
+loader matches Lean, 3179338 records.

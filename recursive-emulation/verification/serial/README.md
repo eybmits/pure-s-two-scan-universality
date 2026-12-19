@@ -19,6 +19,7 @@ Use a file from the compiler, with the printed capacity. The reducer keeps the u
 | Option | Effect |
 | --- | --- |
 | `--snapshot FILE` | Write the final tree in the same binary format, with all cached bits removed. The file may contain unreachable earlier records. |
+| `--forward` | Read the frame data in encounter order as in `Explicit.universal`. The default reverses them to recover a guest stack nearest bit first. |
 | `--trace` | Include the number of contractions at each receipt. |
 | `--literal` | Independently test the final raw prefix word for `1110101000` by composing summaries of subtrees. Each summary retains at most nine leading and trailing bits, a capped length and a hit bit. |
 | `--exact` | Continue through a stop up to the specified limit. |
@@ -53,7 +54,28 @@ A guest is a list of rows, each giving the two actions on 0 and 1. Each action i
 
 [universal.py](universal.py) constructs a fixed 38-state physical table before it sees the guest. The 760 entries are listed in [universal.csv](universal.csv). The program is between two sentinels. Stack tops are the outermost bits. Physical blanks differ from both stored bits. Pop on an empty stack returns zero. Each record has an operation and two transfer fields. The interpreter marks the record, operates on a stack and returns to that mark, then selects the field for the result. A jump counts off a unary index while moving a cursor one record per tally. All temporary marks are restored before the next instruction. The paper gives the simulation invariant.
 
-The 40-state variant replaces the halt action by a search for the left sentinel and adds two output states. It emits the **stored guest left stack** bottom first, including stored zeros. Decoding the frame restores nearest-first order. The rest of the tape is outside this output convention. Length-sensitive guest programs should use delimiters. The Lean universal-function theorem uses a different, existential finite machine. The explicit interpreter and implementations here are tested separately.
+The [40-state table](universal-word.csv) replaces the halt action by a search for the left sentinel and adds two output states. It emits the **stored guest left stack** bottom first, including stored zeros. Decoding the frame restores nearest-first order. The rest of the tape is outside this output convention. Length-sensitive guest programs should use delimiters. The [Lean binary guest theorem](../../formal/InterpSerial.lean) covers the stored left stack. The [full function theorem](../../formal/InterpExplicit.lean) uses the same physical table with a separate encoding and forward reading.
+
+## The binary loader
+
+Use the following example from the paper to run the closed 21-state encoder. The program writes zero, then one, to the left stack and halts. It works independently of the input.
+
+~~~sh
+p=11111111111111110111111111011111111011111011111111111111111011111111011111111011110
+python3 -B compile_s.py --program "$p" --input 101 -o loader.sdag
+./run_s loader.sdag --slots 162 --limit 360000 --literal --forward
+~~~
+
+The compiler writes 3,179,338 pairs. After 329,173 contractions the token string ends in `S101T`. The forward decoder returns `01`. The default stack decoder would give `10`.
+
+To assemble a program, use the twenty symbols in [tape_view.py](tape_view.py) in the order shown there. Write symbol number `i` as `i` ones followed by a zero. The example uses indices `16 9 8 5 17 8 8 4`. The leading dollar and dot already occupy the opposite list. This Python expression produces the same 83 bits.
+
+~~~python
+from compile_s import pack
+p = pack(["pushL0", "^", "!", ".", "pushL1", "!", "!", "#"])
+~~~
+
+On arbitrary program strings the counter wraps after twenty ones and any unfinished final count is discarded. Data bits produce cells `01` and `011`, followed by the fixed suffix `01101111`. The assembler for `--guest` uses its own initial tape, with unframed guest input. See [the writer](../../formal/InterpLoader.lean) and [the theorem](../../formal/InterpExplicit.lean). Existence of suitable program bits for every partial computable function uses a universal source machine supplied by the proof.
 
 ## Branches, configurations and merges
 
@@ -89,11 +111,11 @@ Use integers for direction (left 0, right 1) and token (stop 0, go 1, bit 0 enco
 From the project root (two levels above this directory) run
 
 ~~~sh
-lake build +DepthBisim +DepthCache
+lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpExplicit
 lake env python3 -B verification/serial/check_seeds.py
 ~~~
 
-[check_seeds.py](check_seeds.py) builds six seeds using Python and takes a C++ snapshot after 278 contractions on the one-state example. [CheckSeeds.lean](CheckSeeds.lean) independently specifies the tables and compares every leaf and application against the formal seed definitions. It also checks the entire final tree. A Lean reference evaluator stores a normality bit on applications. The lemma `Reference.check_iff` proves that its comparison succeeds exactly for the result of the formal serial evaluator. The C++ result at step 278 has 46,547,544 leaves. [The log](seeds.log) records the six initial comparisons and the final one.
+[check_seeds.py](check_seeds.py) builds ten seeds using Python and takes a C++ snapshot after 278 contractions on the one-state example. [CheckSeeds.lean](CheckSeeds.lean) independently specifies the tables and compares every leaf and application against the formal seed definitions. It checks 800 word transitions, 760 halting transitions and 415 assembled tapes. [Shared.check_iff](../../formal/InterpShared.lean) proves the comparison for the shared library. The test also checks the entire final tree of the one-state example. A Lean reference evaluator stores a normality bit on applications. The lemma `Reference.check_iff` proves that its comparison succeeds exactly for the result of the formal serial evaluator. The C++ result at step 278 has 46,547,544 leaves. [The log](seeds.log) records the ten initial comparisons and the final one.
 
 This exercise compares particular outputs of external programs. Neither those programs nor the file parser are premises of the universality proofs. The correctness proof for the [reference evaluator](../../formal/DepthCache.lean) is part of the Nanoda endpoint export.
 

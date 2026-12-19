@@ -1258,6 +1258,319 @@ Shield.Switch.flip_bit {t u : TwoScans.Term} {n : ℕ} (j : Bool)
   Shield.Switch.readPort u = some (Shield.Blind.targetCtx j) ∧
     (Shield.Switch.readPort u).bind (Shield.decode Shield.Blind.tags) =
       DirectMemory.Heap.tapeStep (Shield.Blind.rules false) false (Shield.Blind.raw j)
+DepthS.Interpreter.Explicit.universal :
+  (∀ (p x : DepthS.Interpreter.Bits),
+      DepthS.Interpreter.Explicit.writer.run (DepthS.Interpreter.Post.input p x) =
+        some (Shield.Universal.code (DepthS.Interpreter.Explicit.seed p x))) ∧
+    (∀ (p x : DepthS.Interpreter.Bits) (j : ℕ),
+        DepthS.Address.First 162 0 (DepthS.run 162 0 j (DepthS.Interpreter.Explicit.seed p x))
+          (DepthS.run 162 0 (j + 1) (DepthS.Interpreter.Explicit.seed p x))) ∧
+      ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+        Partrec f →
+          ∃ p,
+            ∀ (x : DepthS.Interpreter.Bits), DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Explicit.seed p x) (f x)
+DepthS.Interpreter.Explicit.functions (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits) (hf : Partrec f) :
+  ∃ p,
+    DepthS.Interpreter.Post.Limited (DepthS.Interpreter.Explicit.seed p) ∧
+      ∀ (x : DepthS.Interpreter.Bits), DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Explicit.seed p x) (f x)
+DepthS.Interpreter.Explicit.languages (R : DepthS.Interpreter.Bits → Prop) (h : REPred R) :
+  ∃ p,
+    DepthS.Interpreter.Post.Limited (DepthS.Interpreter.Explicit.seed p) ∧
+      ∀ (x : DepthS.Interpreter.Bits),
+        R x ↔ ∃ j, DepthS.beacon <:+: DepthS.bits 162 (DepthS.Interpreter.Explicit.seed p x) j
+DepthS.Interpreter.Explicit.first (p x : DepthS.Interpreter.Bits) (j : ℕ) :
+  DepthS.Address.First 162 0 (DepthS.run 162 0 j (DepthS.Interpreter.Explicit.seed p x))
+    (DepthS.run 162 0 (j + 1) (DepthS.Interpreter.Explicit.seed p x))
+DepthS.Interpreter.Explicit.load_program {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P) (p x : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Explicit.seed (DepthS.Interpreter.Explicit.program M p) x = DepthS.Interpreter.Post.seed M p x
+DepthS.Interpreter.Explicit.writes (p x : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Explicit.writer.run (DepthS.Interpreter.Post.input p x) =
+    some (Shield.Universal.code (DepthS.Interpreter.Explicit.seed p x))
+DepthS.Interpreter.Explicit.unpack_pack (w : DepthS.Interpreter.W) :
+  DepthS.Interpreter.Explicit.unpack 0 (DepthS.Interpreter.Explicit.pack w) = w
+DepthS.Interpreter.Shared.check_iff {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (t : DirectMemory.Tape Q Γ) (lib actual : TwoScans.Term) :
+  DepthS.Interpreter.Shared.check e t lib actual = true ↔ lib = DepthS.library e.outer ∧ actual = e.seed t
+DepthS.Interpreter.Shared.builds {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (t : DirectMemory.Tape Q Γ) : DepthS.Interpreter.Shared.build e (DepthS.library e.outer) t = e.seed t
+DepthS.Interpreter.Decision.size :
+  DepthS.Interpreter.Decision.names.items.length = 38 ∧
+    DepthS.Interpreter.Decision.small.table.slots = 154 ∧ DepthS.period 154 = 282
+DepthS.Interpreter.Decision.trace (t : DepthS.Interpreter.Config) (i : ℕ) :
+  (DirectTerminal.clock DepthS.Interpreter.Decision.tick i (DepthS.Interpreter.Decision.project t)).control.state =
+      DepthS.Interpreter.Decision.stop ↔
+    DepthS.Interpreter.Decision.End (DirectTerminal.clock DepthS.Interpreter.step i t)
+DepthS.Interpreter.Decision.detects (t : DepthS.Interpreter.Config) :
+  (∃ j, DepthS.beacon <:+: DepthS.bits 154 (DepthS.Interpreter.Decision.seed t) j) ↔
+    ∃ i, DepthS.Interpreter.Decision.End (DirectTerminal.clock DepthS.Interpreter.step i t)
+DepthS.Interpreter.Decision.halts {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs : DepthS.Interpreter.Bits) :
+  (∃ j, DepthS.beacon <:+: DepthS.bits 154 (DepthS.Interpreter.Decision.seed (DepthS.Interpreter.initial g xs)) j) ↔
+    ∃ y, DepthS.Interpreter.Result g 0 (DepthS.Interpreter.load xs) y
+DepthS.Interpreter.Decision.post {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ] [DecidableEq Q] [Inhabited Q]
+  (states : DirectMemory.Alphabet Q) (symbols : DirectMemory.Alphabet Γ) (M : Turing.TM0.Machine Γ Q) (xs : List Γ) :
+  (∃ j,
+      DepthS.beacon <:+:
+        DepthS.bits 154
+          (DepthS.Interpreter.Decision.seed ((DepthS.Interpreter.Decision.fromPost states symbols M).init xs)) j) ↔
+    (Turing.TM0.eval M xs).Dom
+DepthS.Interpreter.Decision.layout {P : Type} [Inhabited P] [DecidableEq P] [TwoScans.Automata.FinStates P]
+  (M : Shield.Universal.TM P) (p x : DepthS.Interpreter.Bits) :
+  Shield.Universal.code (DepthS.Interpreter.Decision.seed (DepthS.Interpreter.Decision.tape M p x)) =
+    DepthS.Interpreter.Decision.spell (DepthS.Interpreter.Decision.startCode M p) x
+DepthS.Interpreter.Decision.complete :
+  REPred (DepthS.Hit 154) ∧
+    (∀ (R : ℕ → Prop), REPred R → ∃ g, Primrec g ∧ ∀ (x : ℕ), R x ↔ DepthS.Hit 154 (g x)) ∧
+      ¬ComputablePred (DepthS.Hit 154)
+DepthS.Interpreter.Decision.hard (R : DepthS.Interpreter.Bits → Prop) (hr : REPred R) :
+  ∃ a, ∀ (x : DepthS.Interpreter.Bits), R x ↔ DepthS.Hit 154 (DepthS.Interpreter.Decision.spell a x)
+DepthS.Interpreter.Post.universal :
+  ∃ h E,
+    (∀ (p x : DepthS.Interpreter.Bits),
+        (DepthS.Interpreter.Post.writer h).run (DepthS.Interpreter.Post.input p x) =
+          some (Shield.Universal.code (E p x))) ∧
+      (∀ (p x : DepthS.Interpreter.Bits) (j : ℕ),
+          DepthS.Address.First 162 0 (DepthS.run 162 0 j (E p x)) (DepthS.run 162 0 (j + 1) (E p x))) ∧
+        ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+          Partrec f → ∃ p, ∀ (x : DepthS.Interpreter.Bits), DepthS.SerialIO.Realizes 162 (E p x) (f x)
+DepthS.Interpreter.Post.complete :
+  REPred (DepthS.Hit 162) ∧
+    (∀ (R : ℕ → Prop), REPred R → ∃ g, Primrec g ∧ ∀ (x : ℕ), R x ↔ DepthS.Hit 162 (g x)) ∧
+      ¬ComputablePred (DepthS.Hit 162)
+DepthS.Interpreter.Post.comparison :
+  ∃ h E,
+    (∀ (p x : DepthS.Interpreter.Bits), Shield.Universal.code (E p x) = DepthS.Interpreter.Post.spelled h p x) ∧
+      (∀ (p : DepthS.Interpreter.Bits), DepthS.Interpreter.Post.Limited (E p)) ∧
+        ∀ (R : DepthS.Interpreter.Bits → Prop),
+          REPred R → ∃ p, ∀ (x : DepthS.Interpreter.Bits), R x ↔ ∃ j, DepthS.beacon <:+: DepthS.bits 162 (E p x) j
+DepthS.Interpreter.Post.unary {R : ℕ → Prop} (hr : REPred R) :
+  ∃ a, ∀ (n : ℕ), R n ↔ DepthS.Hit 162 (DepthS.Interpreter.Post.repeated a n)
+DepthS.Interpreter.Post.substitution (h p x : DepthS.Interpreter.Bits) :
+  (DepthS.Interpreter.Post.writer h).run (DepthS.Interpreter.Post.input p x) =
+    some (DepthS.Interpreter.Post.spelled h p x)
+DepthS.Interpreter.Post.layout {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P) (p x : DepthS.Interpreter.Bits) :
+  Shield.Universal.code (DepthS.Interpreter.Post.seed M p x) =
+    DepthS.Interpreter.Post.front M ++ List.flatMap DepthS.Interpreter.Post.bitCode p ++
+          DepthS.Interpreter.Post.sepCode ++
+        List.flatMap DepthS.Interpreter.Post.bitCode x ++
+      DepthS.Interpreter.Post.back
+DepthS.Interpreter.Post.constants :
+  DepthS.period 162 = 290 ∧ DepthS.beacon = [true, true, true, false, true, false, true, false, false, false]
+DepthS.Interpreter.Post.all {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P)
+  (dom :
+    ∀ (c : Nat.Partrec.Code) (n : ℕ), (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)).Dom ↔ (c.eval n).Dom)
+  (output :
+    ∀ (c : Nat.Partrec.Code) (n m : ℕ) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+      m ∈ c.eval n → t ∈ Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n) → TwoScans.UniversalPost.Outputs t m)
+  (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits) (hf : Partrec f) :
+  ∃ p, ∀ (x : DepthS.Interpreter.Bits), DepthS.Computes 162 (DepthS.Interpreter.Post.seed M p x) (f x)
+DepthS.Interpreter.Post.oneWay {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P)
+  (dom :
+    ∀ (c : Nat.Partrec.Code) (n : ℕ), (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)).Dom ↔ (c.eval n).Dom)
+  (output :
+    ∀ (c : Nat.Partrec.Code) (n m : ℕ) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+      m ∈ c.eval n → t ∈ Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n) → TwoScans.UniversalPost.Outputs t m)
+  (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits) (hf : Partrec f) :
+  ∃ p, ∀ (x : DepthS.Interpreter.Bits), DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Post.seed M p x) (f x)
+DepthS.Interpreter.Post.simulate {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P)
+  (dom :
+    ∀ (c : Nat.Partrec.Code) (n : ℕ), (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)).Dom ↔ (c.eval n).Dom)
+  (output :
+    ∀ (c : Nat.Partrec.Code) (n m : ℕ) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+      m ∈ c.eval n → t ∈ Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n) → TwoScans.UniversalPost.Outputs t m)
+  {f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits} (c : Nat.Partrec.Code)
+  (pg : ∀ (w : List Bool), c.eval (TwoScans.StringCoding.pack w) = Part.map TwoScans.StringCoding.pack (f w))
+  (x : DepthS.Interpreter.Bits) :
+  DepthS.Computes 162 (DepthS.Interpreter.Post.seed M (TwoScans.BinaryInput.program c) x) (f x)
+DepthS.Interpreter.Post.report {P : Type} [Inhabited P] (M : Shield.Universal.TM P) [TwoScans.Automata.FinStates P]
+  [DecidableEq P] {v : DirectMemory.Tape (DirectPost.Control P) TwoScans.UniversalPost.Cell}
+  {t : DepthS.Interpreter.Config} {y : DepthS.Interpreter.Bits}
+  (f :
+    (DepthS.Interpreter.Post.compile M).net.At DepthS.Interpreter.Macro.Label.erase
+      ((DepthS.Interpreter.Post.compile M).trimmed v) t)
+  (h : TwoScans.UniversalPost.Outputs (DirectPost.view v).right₀ (TwoScans.StringCoding.pack y)) :
+  DepthS.Interpreter.Gives t y
+DepthS.Interpreter.Post.limited {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P) (p : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Post.Limited (DepthS.Interpreter.Post.seed M p)
+DepthS.Interpreter.Post.pullback {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P) (p : DepthS.Interpreter.Bits) {L : TwoScans.Term → Prop}
+  (h : TwoScans.Automata.Regular L) :
+  DepthS.Interpreter.Post.RegularWord fun x => L (DepthS.Interpreter.Post.seed M p x)
+DepthS.Interpreter.Post.hardness :
+  ∃ h,
+    ∀ (R : DepthS.Interpreter.Bits → Prop),
+      REPred R → ∃ p, ∀ (x : DepthS.Interpreter.Bits), R x ↔ DepthS.Hit 162 (DepthS.Interpreter.Post.spelled h p x)
+DepthS.Interpreter.Post.physical_tape (p x : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Post.physical (TwoScans.BinaryInput.tape p x) =
+    List.flatMap DepthS.Interpreter.Post.data p ++ DepthS.Interpreter.Post.gapWord ++
+        List.flatMap DepthS.Interpreter.Post.data x ++
+      DepthS.Interpreter.Post.endWord
+DepthS.Interpreter.Macro.Source.advance {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ]
+  (m : DepthS.Interpreter.Macro.Source Q Γ) (v : DirectMemory.Tape Q Γ) (i : DirectMemory.Instruction Q Γ)
+  (e : m.delta v.control.state (DepthS.Interpreter.Macro.Source.current v) = some i) :
+  DepthS.Interpreter.Macro.Runs (m.body (DepthS.Interpreter.Macro.Source.pos v)) (m.enc v)
+    (some (DepthS.Interpreter.Macro.Source.pos (DirectMemory.Heap.tapeAdvance v i)))
+    (m.enc (DirectMemory.Heap.tapeAdvance v i))
+DepthS.Interpreter.Macro.Source.stopped {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ]
+  (m : DepthS.Interpreter.Macro.Source Q Γ) (v : DirectMemory.Tape Q Γ)
+  (e : m.delta v.control.state (DepthS.Interpreter.Macro.Source.current v) = none) :
+  DepthS.Interpreter.Macro.Runs (m.body (DepthS.Interpreter.Macro.Source.pos v)) (m.enc v)
+    (some DepthS.Interpreter.Macro.Label.erase) (m.trimmed v)
+DepthS.Interpreter.Macro.Source.atEnd {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ]
+  (m : DepthS.Interpreter.Macro.Source Q Γ) [DecidableEq Q] {v w : DirectMemory.Tape Q Γ}
+  {t : DepthS.Interpreter.Config} (f : m.At v t) (h : w ∈ StateTransition.eval m.δ v) :
+  ∃ z, DepthS.Interpreter.Quiet t z ∧ m.net.At DepthS.Interpreter.Macro.Label.erase (m.trimmed w) z
+DepthS.Interpreter.Macro.Source.reflect {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ]
+  (m : DepthS.Interpreter.Macro.Source Q Γ) [DecidableEq Q] {v : DirectMemory.Tape Q Γ} {t : DepthS.Interpreter.Config}
+  {i : ℕ} (f : m.At v t)
+  (s : DepthS.Interpreter.out (DirectTerminal.clock DepthS.Interpreter.step i t) = Live.Stream.Token.stop) :
+  ∃ w, w ∈ StateTransition.eval m.δ v
+DepthS.Interpreter.Macro.Source.erase {Q Γ : Type} [Inhabited Γ] [DecidableEq Γ]
+  (m : DepthS.Interpreter.Macro.Source Q Γ) [DecidableEq Q] {t : DepthS.Interpreter.Config} {l r : List Γ}
+  (f :
+    m.net.At DepthS.Interpreter.Macro.Label.erase
+      { l := DepthS.Interpreter.Macro.store m.alpha l, r := DepthS.Interpreter.Macro.store m.alpha r } t) :
+  ∃ z,
+    DepthS.Interpreter.Quiet t z ∧
+      m.net.At DepthS.Interpreter.Macro.Label.copy { l := [], r := DepthS.Interpreter.Macro.store m.alpha r.tail } z
+DepthS.Interpreter.Macro.Net.proceed {Q : Type} (m : DepthS.Interpreter.Macro.Net Q) [DecidableEq Q] {q : Q}
+  {x y : DepthS.Interpreter.Stacks} {d : Option Q} {t : DepthS.Interpreter.Config}
+  (a : DepthS.Interpreter.Macro.Runs (m.body q) x d y) (f : m.At q x t) :
+  ∃ v, DepthS.Interpreter.Later t v ∧ DepthS.Interpreter.Resume m.code y (Option.map m.addr d) v
+DepthS.Interpreter.Macro.perform {Q : Type} {p : List DepthS.Interpreter.Ins} {loc : Q → ℕ} {k : ℕ}
+  {u : DepthS.Interpreter.Macro.Tree Q} {x z : DepthS.Interpreter.Stacks} {t : DepthS.Interpreter.Config}
+  {dest : Option Q} (all : ∀ (q : Q), DepthS.Interpreter.Valid p (some (loc q)))
+  (a : DepthS.Interpreter.Macro.Runs u x dest z)
+  (s : DepthS.Interpreter.Block p k (DepthS.Interpreter.Macro.Tree.assemble loc k u))
+  (h : DepthS.Interpreter.Resume p x (DepthS.Interpreter.Macro.Tree.entry loc k u) t) :
+  ∃ v,
+    DepthS.Interpreter.Quiet t v ∧
+      (0 < u.count → DepthS.Interpreter.Later t v) ∧ DepthS.Interpreter.Resume p z (Option.map loc dest) v
+DepthS.Interpreter.Macro.readOk {Q : Type} {d : Bool} {y : DepthS.Interpreter.Bits} {z : DepthS.Interpreter.Stacks}
+  {q : Option Q} {Γ : Type} [DecidableEq Γ] [Inhabited Γ] {a : DirectMemory.Alphabet Γ} {l : List Γ}
+  {f : Γ → DepthS.Interpreter.Macro.Tree Q}
+  (h :
+    DepthS.Interpreter.Macro.Runs (f (l.head?.getD default))
+      (DepthS.Interpreter.Macro.pair d (DepthS.Interpreter.Macro.store a l.tail) y) q z) :
+  DepthS.Interpreter.Macro.Runs (DepthS.Interpreter.Macro.read a d f)
+    (DepthS.Interpreter.Macro.pair d (DepthS.Interpreter.Macro.store a l) y) q z
+DepthS.Interpreter.Macro.writeOk {Q : Type} {d : Bool} {y : DepthS.Interpreter.Bits} {z : DepthS.Interpreter.Stacks}
+  {u : DepthS.Interpreter.Macro.Tree Q} {q : Option Q} {Γ : Type} [DecidableEq Γ] {a : DirectMemory.Alphabet Γ} {c : Γ}
+  {l : List Γ}
+  (h :
+    DepthS.Interpreter.Macro.Runs u (DepthS.Interpreter.Macro.pair d (DepthS.Interpreter.Macro.store a (c :: l)) y) q
+      z) :
+  DepthS.Interpreter.Macro.Runs (DepthS.Interpreter.Macro.write a d c u)
+    (DepthS.Interpreter.Macro.pair d (DepthS.Interpreter.Macro.store a l) y) q z
+DepthS.Interpreter.dimensions :
+  DepthS.Interpreter.states.items.length = 40 ∧
+    DepthS.Interpreter.symbols.items.length = 20 ∧ DepthS.Interpreter.machine.table.slots = 162
+DepthS.Interpreter.serial {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs : DepthS.Interpreter.Bits) :
+  DepthS.Computes 162 (DepthS.Interpreter.seed g xs) (DepthS.Interpreter.answer g 0 (DepthS.Interpreter.load xs))
+DepthS.Interpreter.first {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs : DepthS.Interpreter.Bits) (j : ℕ) :
+  DepthS.Address.First 162 0 (DepthS.run 162 0 j (DepthS.Interpreter.seed g xs))
+    (DepthS.run 162 0 (j + 1) (DepthS.Interpreter.seed g xs))
+DepthS.Interpreter.halts {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs : DepthS.Interpreter.Bits) :
+  (∃ j, DepthS.beacon <:+: DepthS.bits 162 (DepthS.Interpreter.seed g xs) j) ↔
+    ∃ y, DepthS.Interpreter.Result g 0 (DepthS.Interpreter.load xs) y
+DepthS.Interpreter.returns {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs y : DepthS.Interpreter.Bits) :
+  (∃ j, ∀ k ≥ j, DepthS.decode (DepthS.bits 162 (DepthS.Interpreter.seed g xs) k) = some y) ↔
+    DepthS.Interpreter.Result g 0 (DepthS.Interpreter.load xs) y
+DepthS.Interpreter.computes {n : ℕ} {g : DepthS.Interpreter.Guest n} {q : Fin n} {x : DepthS.Interpreter.Stacks}
+  {t : DepthS.Interpreter.Config} (f : DepthS.Interpreter.Represents g q x t) :
+  DepthS.Computes DepthS.Interpreter.machine.table.slots (DepthS.Interpreter.machine.table.seed t)
+    (DepthS.Interpreter.answer g q x)
+DepthS.Interpreter.from_table {A : Part DepthS.Interpreter.Bits} {t : DepthS.Interpreter.Config}
+  (pr : ∀ y ∈ A, DepthS.Interpreter.Gives t y)
+  (rf :
+    ∀ (i : ℕ),
+      DepthS.Interpreter.out (DirectTerminal.clock DepthS.Interpreter.step i t) = Live.Stream.Token.stop → A.Dom) :
+  DepthS.Computes DepthS.Interpreter.machine.table.slots (DepthS.Interpreter.machine.table.seed t) A
+DepthS.Interpreter.ordered (t : DepthS.Interpreter.Config) (j : ℕ) :
+  DepthS.Address.First 162 0 (DepthS.run 162 0 j (DepthS.Interpreter.machine.table.seed t))
+    (DepthS.run 162 0 (j + 1) (DepthS.Interpreter.machine.table.seed t))
+DepthS.Interpreter.initial_ok {n : ℕ} (g : DepthS.Interpreter.Guest (n + 1)) (xs : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Represents g 0 (DepthS.Interpreter.load xs) (DepthS.Interpreter.initial g xs)
+DepthS.Interpreter.deterministic {n : ℕ} {g : DepthS.Interpreter.Guest n} {q : Fin n} {x : DepthS.Interpreter.Stacks}
+  {y : DepthS.Interpreter.Bits} (h : DepthS.Interpreter.Result g q x y) {y' : DepthS.Interpreter.Bits}
+  (h' : DepthS.Interpreter.Result g q x y') : y = y'
+DepthS.Interpreter.simulate {n : ℕ} {t : DepthS.Interpreter.Config} {g : DepthS.Interpreter.Guest n} {q : Fin n}
+  {x : DepthS.Interpreter.Stacks} (f : DepthS.Interpreter.Represents g q x t) :
+  ∃ z,
+    DepthS.Interpreter.Later t z ∧
+      DepthS.Interpreter.Resume (DepthS.Interpreter.program g) (DepthS.Interpreter.move g q x).2
+        (Option.map (DepthS.Interpreter.offset g) (DepthS.Interpreter.move g q x).1) z
+DepthS.Interpreter.produce {n : ℕ} {t : DepthS.Interpreter.Config} {g : DepthS.Interpreter.Guest n} {q : Fin n}
+  {x : DepthS.Interpreter.Stacks} {y : DepthS.Interpreter.Bits} (h : DepthS.Interpreter.Result g q x y)
+  (f : DepthS.Interpreter.Represents g q x t) : DepthS.Interpreter.Gives t y
+DepthS.Interpreter.reflects {n : ℕ} {t : DepthS.Interpreter.Config} {i : ℕ} {g : DepthS.Interpreter.Guest n} {q : Fin n}
+  {x : DepthS.Interpreter.Stacks} (f : DepthS.Interpreter.Represents g q x t)
+  (s : DepthS.Interpreter.out (DirectTerminal.clock DepthS.Interpreter.step i t) = Live.Stream.Token.stop) :
+  ∃ y, DepthS.Interpreter.Result g q x y
+DepthS.Interpreter.locateRow {n : ℕ} (g : DepthS.Interpreter.Guest n) (q : Fin n) :
+  DepthS.Interpreter.Block (DepthS.Interpreter.program g) (DepthS.Interpreter.offset g q)
+    (DepthS.Interpreter.row g (DepthS.Interpreter.offset g) q)
+DepthS.Interpreter.leftMove {n : ℕ} {t : DepthS.Interpreter.Config} {l r : DepthS.Interpreter.Bits} {k : ℕ}
+  {g : DepthS.Interpreter.Guest n} (q : Option (Fin n)) (c b : Bool)
+  (seg :
+    DepthS.Interpreter.Block (DepthS.Interpreter.program g) k
+      (DepthS.Interpreter.fragment (DepthS.Interpreter.offset g) k b
+        (some { nextState := q, write := c, moveRight := false })))
+  (f : DepthS.Interpreter.Fetch (DepthS.Interpreter.program g) k { l := l, r := r } t) :
+  ∃ z,
+    DepthS.Interpreter.Later t z ∧
+      DepthS.Interpreter.Resume (DepthS.Interpreter.program g)
+        { l := List.tail l, r := DepthS.Interpreter.top l :: c :: r } (Option.map (DepthS.Interpreter.offset g) q) z
+DepthS.Interpreter.execute {p : List DepthS.Interpreter.Ins} {k : ℕ} {x x' : DepthS.Interpreter.Stacks} {bit : Bool}
+  {i : DepthS.Interpreter.Ins} {d : Option ℕ} {t : DepthS.Interpreter.Config} (h : DepthS.Interpreter.Fetch p k x t)
+  (read : p[k]? = some i) (actEq : x.update i.op = (bit, x'))
+  (destEq : DepthS.Interpreter.Target.dest k (i.pick bit) = d) (ok : DepthS.Interpreter.Valid p d) :
+  ∃ z, DepthS.Interpreter.Later t z ∧ DepthS.Interpreter.Resume p x' d z
+DepthS.Interpreter.dispatch (pre : List DepthS.Interpreter.Ins) (i : DepthS.Interpreter.Ins)
+  (post : List DepthS.Interpreter.Ins) (x : DepthS.Interpreter.Stacks) (n m : ℕ) (b : Bool)
+  (f : DepthS.Interpreter.Target) (u w : DepthS.Interpreter.W) (hu : DepthS.Interpreter.Neat u)
+  (hw : DepthS.Interpreter.Neat w) (hs : ∃ t, u = DepthS.Interpreter.Sym.dot :: t) (d : DepthS.Interpreter.dots w = 0)
+  (e : DepthS.Interpreter.endsField (w ++ (DepthS.Interpreter.script post ++ DepthS.Interpreter.rhs x.r m)))
+  (eq : u ++ f.write ++ w = DepthS.Interpreter.script (pre ++ [i]))
+  (ok : DepthS.Interpreter.Valid (pre ++ i :: post) (DepthS.Interpreter.Target.dest pre.length f)) :
+  ∃ t,
+    DepthS.Interpreter.Quiet
+        (DepthS.Interpreter.rt (DepthS.Interpreter.field b) (DepthS.Interpreter.lhs x.l n ++ u)
+          (f.write ++ (w ++ (DepthS.Interpreter.script post ++ DepthS.Interpreter.rhs x.r m))))
+        t ∧
+      DepthS.Interpreter.Resume (pre ++ i :: post) x (DepthS.Interpreter.Target.dest pre.length f) t
+DepthS.Interpreter.jumpTo {u v : DepthS.Interpreter.W} (xs : DepthS.Interpreter.Bits) (n k : ℕ)
+  (a : DepthS.Interpreter.Neat u) (b : DepthS.Interpreter.Neat v) (e : DepthS.Interpreter.endsField v)
+  (start : ∃ t, u = DepthS.Interpreter.Sym.dot :: t) (l r : DepthS.Interpreter.W)
+  (target : u ++ DepthS.Interpreter.address k ++ v = l ++ DepthS.Interpreter.Sym.dot :: r)
+  (rank : DepthS.Interpreter.dots l = k) :
+  DepthS.Interpreter.Quiet
+    (DepthS.Interpreter.lt DepthS.Interpreter.State.origin (DepthS.Interpreter.lhs xs n ++ u)
+      (DepthS.Interpreter.Sym.mark :: (DepthS.Interpreter.tally k ++ v)))
+    (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch
+      (DepthS.Interpreter.lhs xs n ++ l ++ [DepthS.Interpreter.Sym.dot]) r)
+DepthS.Interpreter.jumpLoop {u v : DepthS.Interpreter.W} (xs : DepthS.Interpreter.Bits) (n i j : ℕ)
+  (a : DepthS.Interpreter.Neat u) (b : DepthS.Interpreter.Neat v) (e : DepthS.Interpreter.endsField v)
+  (len : i + j < DepthS.Interpreter.dots u + DepthS.Interpreter.dots v) :
+  DepthS.Interpreter.Quiet
+    (DepthS.Interpreter.rt DepthS.Interpreter.State.findMark (DepthS.Interpreter.lhs xs n)
+      (DepthS.Interpreter.pin i (u ++ DepthS.Interpreter.active i j ++ v)))
+    (DepthS.Interpreter.rt DepthS.Interpreter.State.enter (DepthS.Interpreter.lhs xs n)
+      (DepthS.Interpreter.pin (i + j) (u ++ DepthS.Interpreter.address (i + j) ++ v)))
+DepthS.Interpreter.roundTrip (o : DepthS.Interpreter.Op) (u v : DepthS.Interpreter.W) (x : DepthS.Interpreter.Stacks)
+  (n m : ℕ) (hu : DepthS.Interpreter.clean u) (hv : DepthS.Interpreter.clean v) :
+  ∃ n' m',
+    DepthS.Interpreter.Quiet (DepthS.Interpreter.before o u v x n m)
+      (DepthS.Interpreter.after (x.update o).1 u v (x.update o).2 n' m')
+DepthS.Interpreter.finished {t : DepthS.Interpreter.Config} {x : DepthS.Interpreter.Stacks}
+  (f : DepthS.Interpreter.Finish x t) : DepthS.Interpreter.Gives t x.l
+DepthS.Control.trace_regular {Q : Type} [TwoScans.Automata.FinStates Q] (A : TwoScans.Automata.Fold Q) (N : ℕ)
+  (test : (ℕ → Q) → Prop) : TwoScans.Automata.Regular fun t => test (DepthS.Control.trace A N t)
 DepthS.SerialIO.one_way :
   ∃ N E d,
     (∀ (p x : DepthS.Word),
@@ -2093,6 +2406,69 @@ DepthS.Head.separation :
 'Shield.Switch.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Shield.Switch.reachable' depends on axioms: [propext, Quot.sound]
 'Shield.Switch.flip_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.languages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.load_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.writes' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Explicit.unpack_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Shared.check_iff' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Shared.builds' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Decision.size' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Decision.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Decision.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Decision.halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Decision.post' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Decision.layout' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Decision.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Decision.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.unary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.substitution' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Post.layout' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Post.constants' does not depend on any axioms
+'DepthS.Interpreter.Post.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.oneWay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.report' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.limited' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.pullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.hardness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Post.physical_tape' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Macro.Source.advance' depends on axioms: [propext]
+'DepthS.Interpreter.Macro.Source.stopped' depends on axioms: [propext]
+'DepthS.Interpreter.Macro.Source.atEnd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Macro.Source.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Macro.Source.erase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Macro.Net.proceed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Macro.perform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Macro.readOk' depends on axioms: [propext]
+'DepthS.Interpreter.Macro.writeOk' depends on axioms: [propext]
+'DepthS.Interpreter.dimensions' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.serial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.halts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.computes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.from_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.initial_ok' depends on axioms: [propext]
+'DepthS.Interpreter.deterministic' does not depend on any axioms
+'DepthS.Interpreter.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.produce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.locateRow' depends on axioms: [propext]
+'DepthS.Interpreter.leftMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.execute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.jumpTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.jumpLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.roundTrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.finished' depends on axioms: [propext]
+'DepthS.Control.trace_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.SerialIO.one_way' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.SerialIO.Realizes.domain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.SerialIO.Realizes.permanent' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,19 @@
+\pg{A separation on the original input words}\label{sec:comparison}
+A consequence of Theorem~\ref{th:fixed} is a language comparison with exactly the same program and data format in all three experiments. In each case start from $E(p,x)$. A trace means the sequence of states returned by a fixed bottom-up tree automaton on the successive whole trees.
+
+\begin{thm}[Languages of inputs]\label{th:comparison}
+There is a choice of $E$ in Theorem~\ref{th:fixed} with both properties below.
+\begin{enumerate}[leftmargin=1.6em]
+\item Using period $290$ and the $\s$ rule, the input languages obtained by eventual occurrence of \beac, as $p$ varies, are precisely the computably enumerable languages.
+\item Fix any $p$, tree automaton and property of its entire infinite trace. The inputs satisfying that property form a regular word language under either of the following changes. Use leftmost-outermost reduction, or keep the periodic order and replace the selected redex $r$ by $r\,r$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Every computably enumerable language is the domain of a partial computable function. Conversely, simulate the first $j$ contractions for increasing $j$ and accept on seeing the marker.
+
+For the other processes, each property agrees on the seeds with a regular test of the initial tree. For the head order use Section~\ref{sec:headproof}. In the copying process the finite record of Section~\ref{sec:separation} determines the next record and the automaton output. It therefore determines the entire trace. The initial record is a finite bottom-up computation. Select the records whose traces have the property. This is a finite set even when no effective description of the property is given.
+
+It remains to pull a regular tree test back through $x\mapsto E(p,x)$. Let its state set be $Q$. Every interior cell acts by a fixed function $Q\to Q$ on the state of its tail, since the rest of the cell is constant. Compose these functions for the cell sequence of each bit. A word automaton reading $x$ stores the composition for the prefix so far, initialized with the program and separator. On a new bit it composes on the right. At the end it applies that function to the state of the fixed suffix and evaluates the remaining fixed context. There are at most $|Q|^{|Q|}$ possible functions.
+\end{proof}
+Even unary data suffice for the first assertion over natural numbers. For every computably enumerable set $A\subseteq\mathbb N$, choose a program for the words whose lengths belong to $A$. For a fixed preamble $a$ depending on $A$, the seed code $a B_0^n e$ eventually shows the marker exactly for $n\in A$.
+\checks{\file{InterpCompare}{Post.comparison}, \file{InterpCompare}{Control.trace_regular}, \file{InterpFold}{Post.pullback}, \file{InterpIndex}{Post.unary}.}

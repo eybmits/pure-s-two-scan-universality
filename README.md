@@ -1,22 +1,24 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 28-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 34-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
-**One fixed serial innermost order suffices.** At each fork it prefers a child according to the depth modulo a constant, falling back when that child is normal. Equivalently, contract the [first redex in a fixed order on addresses](recursive-emulation/formal/DepthAddress.lean). The period is fixed before the program and input. For every partial computable function on binary words there is a program for which the substring `1110101000` in prefix syntax occurs exactly on defined inputs. At the first appearance a fixed sliding-window decoder already returns the value. It stays correct forever on this orbit. [The stronger theorem](recursive-emulation/formal/DepthOneWay.lean) gives one-way finite-state encoding and decoding.
+**One fixed serial innermost order suffices.** At each fork it prefers a child according to the depth modulo 290, falling back when that child is normal. Equivalently, contract the [first redex in a fixed order on addresses](recursive-emulation/formal/DepthAddress.lean). The period is fixed before the program and input. For every partial computable function on binary words there is a program for which the substring `1110101000` in prefix syntax occurs exactly on defined inputs. At the first appearance a fixed sliding-window decoder already returns the value. It stays correct forever on this orbit. The [formal theorem](recursive-emulation/formal/InterpExplicit.lean) specifies a 21-state encoder and a one-pass decoder.
+
+The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fixed. Its [800 transitions](recursive-emulation/verification/serial/universal-word.csv) are available as a table. Only the binary words `program#input` vary. The proof that every partial computable function has a suitable program uses the existence of a finite universal source machine. That choice occurs entirely in the program bits.
 
 **Where the choice occurs.** Delays in the stored symbols determine which directory row reduction enters. The [exclusivity theorem](recursive-emulation/formal/DepthExclusive.lean) counts applied instructions throughout the tree. Each transition has exactly one such occurrence, contracted on the next step. The other rows remain wrapped. The test for completion and the decoder have no role in selecting that step.
 
 | Question | Formal result |
 | --- | --- |
-| Is the order fixed across all programs? | [Universal function theorem](recursive-emulation/formal/DepthUniversal.lean), [fixed-block encoder](recursive-emulation/formal/DepthInput.lean), [word reader](recursive-emulation/formal/DepthWindow.lean) |
-| How much work do the interfaces do? | [One pass from left to right](recursive-emulation/formal/DepthOneWay.lean) through `input#program` and [one pass](recursive-emulation/formal/DepthTransducer.lean) through the raw prefix word. The latter buffers at most nineteen prior bits. |
-| How hard is eventual detection? | [Computably enumerable completeness](recursive-emulation/formal/DepthComplete.lean) and [comparison with copying under the same scheduler](recursive-emulation/formal/DepthControl.lean) |
+| Is the order fixed across all programs? | [Closed period-290 theorem](recursive-emulation/formal/InterpExplicit.lean), [one-state variant with a fixed existential preamble](recursive-emulation/formal/InterpFixed.lean) |
+| How much work do the interfaces do? | [One pass from left to right](recursive-emulation/formal/InterpLoader.lean) through `program#input` and [one pass](recursive-emulation/formal/DepthTransducer.lean) through the raw prefix word. The latter buffers at most nineteen prior bits. |
+| How hard is eventual detection? | [Computably enumerable completeness at periods 290](recursive-emulation/formal/InterpIndex.lean) and [282](recursive-emulation/formal/InterpHaltWord.lean) and [comparison with copying under the same scheduler](recursive-emulation/formal/DepthControl.lean) |
 | Can a single tree retain multiple futures? | [Exact finite cuts](recursive-emulation/formal/DepthGraph.lean) and [infinite runs](recursive-emulation/formal/DepthBranches.lean) under a specified interleaving relation |
 | What if different paths merge? | [Exact configuration graph](recursive-emulation/formal/DepthBisim.lean) for the line relation, with a reader independent of the transition table |
 | Why restrict the available steps? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
-| Does leftmost-outermost work? | [Order separation](recursive-emulation/formal/DepthOrderGap.lean). On these same seeds no token appears and eventual detection by each regular observer becomes primitive recursive. |
+| Does leftmost-outermost work? | [Order separation](recursive-emulation/formal/DepthOrderGap.lean). On these seeds no token appears. For each fixed program, [any property of the entire finite-state trace](recursive-emulation/formal/InterpCompare.lean) gives a regular input language for the comparison family. |
 | How large and how slow? | [Quadratic serial timing and unbounded step gaps](recursive-emulation/formal/DepthBounds.lean), [expanded and shared space](recursive-emulation/formal/DepthSpace.lean) |
 
 Both branching relations use ordinary innermost S contractions. They restrict the permitted choices. The graph theorem identifies terms by their observed machine configuration, with silent steps allowed. The general leftmost-outermost problem for other seeds remains open here. We make no claim of raw graph isomorphism, prize acceptance or priority.
@@ -30,7 +32,7 @@ python3 -B compile_s.py --machine carry.json -o increment.sdag
 ./run_s increment.sdag --slots 18 --limit 20000 --literal --trace
 ~~~
 
-The example increments three to four, printed lowest bit first as `110` and `0010`. It uses 15,183 individual S contractions. The [executable guide](recursive-emulation/verification/serial/README.md) includes an explicit fixed interpreter, a [Wolfram Language implementation](recursive-emulation/verification/serial/DepthS.wl) and a binary machine with merging paths. The executable interpreter is separate from the existential finite machine in the Lean universality proof.
+The example increments three to four, printed lowest bit first as `110` and `0010`. It uses 15,183 individual S contractions. The [executable guide](recursive-emulation/verification/serial/README.md) includes an explicit fixed interpreter, a [Wolfram Language implementation](recursive-emulation/verification/serial/DepthS.wl) and a binary machine with merging paths. For a direct run of the explicit theorem, try [the 83-bit program](recursive-emulation/verification/serial/README.md#the-binary-loader). [Lean comparisons](recursive-emulation/verification/serial/seeds.log) cover both tables and ten example seeds.
 
 [Proof map](recursive-emulation/Serial.md) · [Checked theorem statements](recursive-emulation/checks/endpoint-types.log) · [Audit log](recursive-emulation/checks/audit.log) · [Executable tests](recursive-emulation/verification/serial/tests.log)
 

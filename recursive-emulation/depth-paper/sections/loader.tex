@@ -1,0 +1,28 @@
+\pg{A binary interface with every constant specified}\label{sec:loader}
+Can we write down the encoder before choosing any universal source machine? Move the preamble of Theorem~\ref{th:fixed} onto the program tape. The resulting writer uses twenty counter states and one data state. The period and the decoder are unchanged.
+
+\begin{thm}[Explicit interface]\label{th:explicit}
+The following single writer, the order of period $290$ and the forward decoder of Section~\ref{sec:io} satisfy Theorem~\ref{th:det}. Every pair of binary words $p,x$ gives a pure $\s$ seed with a redex at every time, including when $p$ encodes no well-formed stack program.
+\end{thm}
+\lead{The writer}
+Number the twenty physical symbols from zero, in the order shown.
+\begin{center}
+\tb\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+$0$&$1$&$2$&$3$&$4$&$5$&$6$&$7$&$8$&$9$\\
+$\square$&\texttt{0}&\texttt{1}&\texttt{\$}&\texttt{\#}&\texttt{.}&\texttt{A}&\texttt{|}&\texttt{!}&\texttt{\^{}}\\
+\midrule
+$10$&$11$&$12$&$13$&$14$&$15$&$16$&$17$&$18$&$19$\\
+\texttt{+}&\texttt{M}&\texttt{x}&\texttt{@}&\texttt{popL}&\texttt{popR}&\texttt{pushL0}&\texttt{pushL1}&\texttt{pushR0}&\texttt{pushR1}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Start at count zero. While reading $p$, a one increments the count modulo twenty. A zero writes the cell block for that count and resets it to zero. The separator discards any residual count and enters the data state. For $x$, a zero writes the two cells $01$ and a one writes $011$. Finish with $01101111$. The opposite list is dot, dollar. All output uses the fixed blocks of Section~\ref{sec:fixed}. The initial application, twenty-five delays and cell opening are fixed as well. The separator on the input wire is distinct from a tape symbol written by the counter.
+
+\begin{proof}
+Encode a physical symbol of index $i$ by $1^i0$. As $i<20$, the writer emits precisely that symbol and returns to zero. Induction gives this for any physical word. For a program $q$ from Theorem~\ref{th:fixed}, pack the fixed physical program header, the cells for $q$ and the separator cells $0111$ in this way. For every $x$ the resulting seed is literally the previous seed. This gives the full output assertion. For arbitrary $p,x$ the two descriptors still encode a physical tape, and the total forty-state table still makes a transition. The serial invariant therefore supplies the first redex at every step.
+\end{proof}
+
+\lead{A complete example}
+Pack $16,9,8,5,17,8,8,4$. These $83$ bits encode a push of zero, a transfer to the next record, a push of one and a halt. On $x=101$ the first marker appears after $329{,}173$ contractions. The frame \texttt{S101T} gives $01$ in forward order. This example ignores the data. The guest in Section~\ref{sec:guest} branches on it.
+\checks{\file{InterpLoader}{Explicit.writer}, \file{InterpLoader}{Explicit.unpack_pack}, \file{InterpExplicit}{Explicit.load_program}, \file{InterpExplicit}{Explicit.universal}.}

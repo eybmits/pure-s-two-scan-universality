@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-227 local Lean sources
+267 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 093dd4cc68409150dc19e135680abd466e2734d1cb88b581d8decf790ee4d4c3  export.ndjson (95082075 bytes)
-Checked 14606 declarations with no errors
+SHA-256 638e726c20c0d40532065fa263c9b2c849f180b7337ddbf563296d99666ea797  export.ndjson (100720334 bytes)
+Checked 15403 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -257,6 +257,69 @@ Shield.Switch.unique_port: Classical.choice, Quot.sound, propext
 Shield.Switch.stable: Classical.choice, Quot.sound, propext
 Shield.Switch.reachable: Quot.sound, propext
 Shield.Switch.flip_bit: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.universal: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.functions: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.languages: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.first: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.load_program: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.writes: Quot.sound, propext
+DepthS.Interpreter.Explicit.unpack_pack: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Shared.check_iff: Quot.sound, propext
+DepthS.Interpreter.Shared.builds: Quot.sound, propext
+DepthS.Interpreter.Decision.size: Quot.sound, propext
+DepthS.Interpreter.Decision.trace: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Decision.detects: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Decision.halts: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Decision.post: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Decision.layout: Quot.sound, propext
+DepthS.Interpreter.Decision.complete: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Decision.hard: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.universal: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.complete: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.comparison: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.unary: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.substitution: Quot.sound, propext
+DepthS.Interpreter.Post.layout: Quot.sound, propext
+DepthS.Interpreter.Post.constants:
+DepthS.Interpreter.Post.all: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.oneWay: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.simulate: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.report: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.limited: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.pullback: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.hardness: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Post.physical_tape: Quot.sound, propext
+DepthS.Interpreter.Macro.Source.advance: propext
+DepthS.Interpreter.Macro.Source.stopped: propext
+DepthS.Interpreter.Macro.Source.atEnd: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Macro.Source.reflect: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Macro.Source.erase: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Macro.Net.proceed: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Macro.perform: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Macro.readOk: propext
+DepthS.Interpreter.Macro.writeOk: propext
+DepthS.Interpreter.dimensions: Quot.sound, propext
+DepthS.Interpreter.serial: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.first: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.halts: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.returns: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.computes: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.from_table: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ordered: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.initial_ok: propext
+DepthS.Interpreter.deterministic:
+DepthS.Interpreter.simulate: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.produce: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.reflects: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.locateRow: propext
+DepthS.Interpreter.leftMove: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.execute: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.dispatch: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.jumpTo: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.jumpLoop: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.roundTrip: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.finished: propext
+DepthS.Control.trace_regular: Classical.choice, Quot.sound, propext
 DepthS.SerialIO.one_way: Classical.choice, Quot.sound, propext
 DepthS.SerialIO.Realizes.domain: Classical.choice, Quot.sound, propext
 DepthS.SerialIO.Realizes.permanent: Classical.choice, Quot.sound, propext

@@ -1,16 +1,29 @@
-\pg{A fixed interpreter one can actually run}\label{sec:interpreter}
-The witness in Theorem~\ref{th:det} is obtained by existence. To make the construction reproducible on small examples we give a separate, explicit one-tape interpreter. Its $38$ states and $20$ symbols give $760$ actions, listed in \lean{universal.csv}. A $40$-state version adds word output. Both run binary write-and-move programs supplied entirely as tape data.
+\pg{A fixed table with forty states}\label{sec:interpreter}
+The proof in Section~\ref{sec:universal} allows the order parameter to depend on a finite universal machine obtained by existence. We now fix every physical transition and the period. The same table runs the small examples in Section~\ref{sec:examples} and supports the full word theorem. The extra layer is a program on two binary stacks.
 
-\lead{The simulated machine}
-Represent a tape by a left stack and a right stack starting at the head. Popping an empty stack returns zero. The first instruction for a guest state pops the right stack and branches on the resulting bit. A right move writing $c$ pushes $c$ onto the left stack. A left move pushes $c$ onto the right stack, pops the left and pushes that bit onto the right. A halt in place restores the initial popped bit. Each guest instruction uses two or four stack operations. The two stacks again describe the guest tape, up to infinite zero tails.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[pale] (l) at (-5.15,0) {$\cdots\ \square\ \mathbf 1\ 0\ 0$};
+\node[selected] (d) at (-3.64,0) {\texttt{\$}};
+\node[pale] (c) at (0,0) {\texttt{.}\,$o_0\ t_0^0\ t_0^1\quad \cdots \quad$\texttt{.}\,$o_j\ t_j^0\ t_j^1\quad\cdots$};
+\node[selected] (e) at (3.64,0) {\texttt{\#}};
+\node[pale] (r) at (5.15,0) {$0\ 1\ \mathbf 0\ \square\ \cdots$};
+\draw[wire] (l)--(d)--(c)--(e)--(r);
+\node[note] at (-5.15,.75) {left stack};
+\node[note] at (0,.75) {program};
+\node[note] at (5.15,.75) {right stack};
+\end{tikzpicture}
+\captionof{figure}{The two bold bits are the stack tops. Blanks $\square$ are distinct from stored zeros. A record begins with a dot followed by an operation and two targets.}
+\end{center}
 
-\lead{The physical tape}
-Between sentinels \texttt{\$} and \texttt{\#} the interpreter keeps a sequence of records. Each starts with a dot followed by an operation and two transfer fields. Stacks extend outward on either side, tops farthest from the sentinels. The physical blank differs from both data bits. At instruction entry the head is on an operation and no temporary marks are present.
-\begin{enumerate}[leftmargin=1.5em]
-\item Mark the preceding dot. Scan to the first blank on the requested side. Write a bit for a push or step inward and erase a bit for a pop. An empty pop preserves the sentinel. Return to the marked dot with the result in finite control. Restore the dot and select a field.
-\item A field can halt, advance to the following record or jump to index $j$ in unary. For a jump, mark the field and the first record's dot. After $k$ tally marks are crossed off, the distinguished dot is at record $k$. Move it one record per tally, then restore the field and tallies and enter the marked record, restoring its dot.
-\end{enumerate}
-Each scan is finite by the valid-target and finite-stack invariants. The program and inactive stack are preserved. Induction therefore gives the simulation and reflection of halting. Binary guests suffice via fixed-width alphabet blocks with the all-zero blank and a finite offset in control.
+\lead{Syntax}
+The operation $o$ is a pop or a push of a specified bit on one specified stack. Each of the six possibilities has its own symbol. A push returns bit zero. A pop returns the removed bit, or zero on an empty stack, leaving it empty. Target $t^b$ is selected by the returned bit $b$. There are three forms, \texttt{!} for halt, \texttt{\^{}} for the following record and a vertical bar followed by $j$ plus signs for record $j$, counted from zero. The full alphabet has twenty symbols.
 
-On halt the output version returns to the left sentinel. It emits the stored left stack from bottom to top. Reversing the data gives nearest-first order and retains stored zeros. A guest requiring length-sensitive input or output should delimit it. The simulation argument here and the executables are separate from the formal proof for the existential witness.
-\checks{\file{DepthCompact}{Machine.exact} covers arbitrary finite tables. The concrete interpreter and the Python, C++ and Wolfram Language implementations are external to this theorem.}
+\lead{The table}
+There are eighteen states for fetching, transfer and related scans, two for selecting a field, two for a pop, four for returning with a bit and six each for marking and seeking. Two final states format the answer. The full definition is \file{InterpTable}{Interpreter.rule}. The table of Section~\ref{sec:lookup} needs $2(20+1)=42$ focus keys and $2(2\cdot40+1)=162$ opposite keys. Thus $N=162$ and $P=290$.
+
+\lead{Invariant at entry}
+At a fetch the head is on the operation, facing right. The program is exactly as written. The left stack reads top first from left to right, the right stack top first from right to left. Outside each stack one may retain an arbitrary finite number of explicit blank cells. There are no temporary marks.
+
+Mark the record's dot and seek the first blank on the requested side. Write a bit there for a push. For a pop step back inward, erase the bit if present and preserve the sentinel otherwise. Return with the result to the unique mark and restore its dot. Each scan is across a finite list, with the marked position or the blank as endpoint. The invariant is restored with the updated stack, the other stack unchanged and control at selection.
+\checks{\file{InterpTable}{dimensions}, \file{InterpWalk}{Quiet}, \file{InterpStack}{operate}, \file{InterpReturn}{roundTrip}, \file{InterpSelect}{afterSelect}.}

@@ -212,14 +212,14 @@ static bool literal(const Tree& t, Ref root) {
     return summaries.back().found;
 }
 
-static std::string decode(const std::string& w) {
+static std::string decode(const std::string& w, bool forward) {
     auto i = w.find_first_not_of('G');
     if (i == std::string::npos || w.compare(i,2,"S1")) return "null";
     i += 2;
     auto stop = w.find_first_not_of("01",i);
     if (stop == std::string::npos || w[stop] != 'T') return "null";
     std::string answer = w.substr(i,stop-i);
-    std::reverse(answer.begin(),answer.end());
+    if (!forward) std::reverse(answer.begin(),answer.end());
     return "\"" + answer + "\"";
 }
 
@@ -231,10 +231,10 @@ static Count number(const std::string& s) {
 
 int main(int argc, char** argv) try {
     if (argc < 2) throw std::runtime_error(
-        "usage: run_s FILE --slots N [--limit N] [--exact] [--check-each] [--literal] [--trace] [--snapshot FILE]");
+        "usage: run_s FILE --slots N [--limit N] [--exact] [--check-each] [--literal] [--trace] [--forward] [--snapshot FILE]");
     Count slots = 0, limit = 2000000;
     std::string snapshot;
-    bool exact = false, each = false, bits = false, trace = false, supplied = false;
+    bool exact = false, each = false, bits = false, trace = false, forward = false, supplied = false;
     for (int i=2; i<argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--slots" && i+1 < argc) { slots = number(argv[++i]); supplied = true; }
@@ -244,6 +244,7 @@ int main(int argc, char** argv) try {
         else if (arg == "--check-each") each = true;
         else if (arg == "--literal") bits = true;
         else if (arg == "--trace") trace = true;
+        else if (arg == "--forward") forward = true;
         else throw std::runtime_error("unknown or incomplete argument: " + arg);
     }
     if (!supplied || slots > std::numeric_limits<std::size_t>::max() - 128)
@@ -297,7 +298,7 @@ int main(int argc, char** argv) try {
         throw std::runtime_error("ten-bit substring and tree detector disagree");
     std::cout << "{\"steps\":" << steps << ",\"tokens\":\"" << out.tokens
               << "\",\"beacon\":" << (out.tokens.find('T') == std::string::npos ? "false" : "true")
-              << ",\"answer\":" << decode(out.tokens) << ",\"visits\":" << out.visits
+              << ",\"answer\":" << decode(out.tokens,forward) << ",\"visits\":" << out.visits
               << ",\"pending\":" << (out.pending ? 1 : 0)
               << ",\"depth\":" << r.depth() << ",\"allocated\":" << t.length();
     if (trace) {

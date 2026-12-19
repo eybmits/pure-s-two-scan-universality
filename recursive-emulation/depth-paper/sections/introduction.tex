@@ -8,7 +8,7 @@ There are a fixed periodic innermost order, a fixed encoder $E$ and a fixed part
 \item Whenever it returns $y$, we have $f(x)=y$, and the same $y$ is returned at all later times.
 \item If $f(x)=y$, some $j$ returns $y$.
 \end{enumerate}
-The encoder uses fixed blocks. The reader tests six fixed bit patterns of lengths ten through twenty. Both interfaces admit one-way finite-state implementations (Section~\ref{sec:io}).
+The encoder uses fixed blocks. The reader tests six fixed bit patterns of lengths ten through twenty. Both interfaces are one-way finite-state. At period $290$ we give a one-state writer with an existential preamble and a fully specified 21-state writer (Sections~\ref{sec:fixed}--\ref{sec:loader}).
 \end{thm}
 
 In particular one fixed substring has a computably enumerable complete occurrence problem. Termination plays no role. Even a computation that answers immediately goes on rewriting.
@@ -24,6 +24,6 @@ The output at a visible edge is the actual machine output at that edge. The two 
 
 Section~\ref{sec:graph} strengthens the line result. An extended label gives the current configuration at every snapshot. Identifying equal configurations and retaining the visible single contractions gives exactly the reachable labelled machine graph, including merges and cycles. The reader needs the alphabets and blank, with no transition table.
 
-The specified orders matter. Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. Theorem~\ref{th:gap} proves a separation from leftmost-outermost on these seeds.
-\checks{\file{DepthUniversal}{DepthS.universality}, \file{DepthGraph}{multiway},
+The specified orders matter. Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. Theorem~\ref{th:comparison} compares input languages when we change the order or the edit.
+\checks{\file{InterpExplicit}{Explicit.universal}, \file{DepthGraph}{multiway},
 \file{DepthEquivalence}{linear_graph}, \file{DepthBranches}{infinite_cuts}.}

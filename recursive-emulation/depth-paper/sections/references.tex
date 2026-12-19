@@ -5,7 +5,7 @@ python3 verify.py\\
 cd verification/serial\\
 python3 -B -m unittest -v
 \end{quote}
-\noindent The accompanying check used Lean 4.35.0 and Nanoda 0.4.19. All 227 local modules were built from source with the pinned dependencies. The endpoint file selects 406 statements across the combined development. The fresh Lean kernel replay of \lean{RecursiveResults} passed. Nanoda checked 14,606 exported declarations without errors. The axioms for \lean{DepthS.SerialIO.one_way} are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The project includes the exact types in \lean{checks/endpoint-types.log} and the verification record in \lean{checks/audit.log}.
+\noindent The accompanying check used Lean 4.35.0 and Nanoda 0.4.19. All 267 local modules were built from source with the pinned dependencies. The endpoint file selects 469 statements across the combined development. The fresh Lean kernel replay of \lean{RecursiveResults} passed. Nanoda checked 15,403 exported declarations without errors. The axioms for \lean{DepthS.Interpreter.Explicit.universal} are \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The project includes the exact types in \lean{checks/endpoint-types.log} and the verification record in \lean{checks/audit.log}.
 
 \lead{Disclosure}
 AI assistance was used extensively to develop the construction, write and check the Lean proofs, implement the examples and prepare this manuscript. Kernel checking establishes the formal statements. The interpretation of the observation model and the correspondence of external code with those statements require separate review.

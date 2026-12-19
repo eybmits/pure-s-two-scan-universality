@@ -11,3 +11,7 @@ import DepthLimits
 import DepthOneWay
 import DepthCache
 import DepthOrderGap
+import InterpCompare
+import InterpHaltWord
+import InterpShared
+import InterpExplicit

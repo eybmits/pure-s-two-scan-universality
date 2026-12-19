@@ -1,0 +1,27 @@
+\pg{Compiling a binary tape program}\label{sec:guest}
+A guest has finitely many states. On reading a bit it may halt in place, or write a bit $c$ and move one cell. The move can enter another state or halt. A tape consists of two lists $L,R$ with nearest cells first. The first element of $R$ is the head. Missing cells read as zero. Let $a$ be the bit read, $r$ the tail of $R$, $b$ the top of $L$ and $\ell$ its tail. The tail of an empty list is empty.
+
+\begin{center}
+\tb\begin{tabular}{@{}lll@{}}
+\toprule
+Guest action & Records after popping $R$ & New stacks\\
+\midrule
+Halt in place & push $a$ onto $R$ & $L,\ ar$\\
+Write $c$, move right & push $c$ onto $L$ & $cL,\ r$\\
+Write $c$, move left & push $c$ onto $R$, pop $L$, push $b$ onto $R$ & $\ell,\ bcr$\\
+\bottomrule
+\end{tabular}
+\captionof{table}{The operations in the middle column occur on the actual path. The last row has two alternative final push records, of which just one executes.}
+\end{center}
+
+\begin{prop}[Binary guests]\label{th:binary}
+For every such guest with a nonempty state set and every input $x$, start in state zero with stacks $\epsilon,x$. On the order of period $290$ the marker occurs exactly if the guest halts. Its first occurrence gives the final stored $L$ in nearest-first order under the decoder of Section~\ref{sec:read}. This answer persists.
+\end{prop}
+\begin{proof}
+A state row begins with a pop of $R$, followed by both possible action fragments. The fragment widths are $1,1,4$ in table order. Thus all row offsets can be calculated before filling any target. The two targets of the initial pop select the first or second fragment. When a left move pops $L$, its two targets select the corresponding final push. Lemma~\ref{lem:record} proves the update, including empty pops.
+
+A terminating computation therefore leads to the halt state. Return to the left sentinel and emit a start, a leading one at the sentinel, then the stored left bits from bottom to top, then a stop on the first physical blank. Stored zeros count even at the boundary. Conversely suppose a stop is seen after $n$ physical steps. In a nonterminal guest step the entire segment to the next state is silent and has positive length. The stop must then lie at a strictly smaller remaining time. Induction on $n$ forces a terminating guest step. Word observation now gives the assertion at every contraction.
+\end{proof}
+
+For the example \lean{flip.json}, the first pop selects a push of $1-a$ onto $L$ followed by a halt. Both paths use two records, but reaching the second push requires a longer transfer. This accounts for the unequal times in Section~\ref{sec:examples}.
+\checks{\file{InterpLocation}{locateRow}, \file{InterpSimulate}{simulate}, \file{InterpPrint}{finished}, \file{InterpAdequate}{reflects}, \file{InterpSerial}{serial}, \file{InterpSerial}{returns}.}

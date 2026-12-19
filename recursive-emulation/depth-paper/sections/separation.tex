@@ -2,10 +2,10 @@
 For a binary word $w$, let $\mathsf{Hit}_N(w)$ mean that $w$ codes a tree whose serial orbit contains \beac\ at some time, including time zero. Invalid encodings are outside the language.
 
 \begin{thm}[Occurrence and a comparison with copying]
-For some fixed $N$, $\mathsf{Hit}_N$ is computably enumerable complete. Keep the same redex test, priority, fallback and restart, and replace the edit of the selected redex $r$ by $r\mapsto r\,r$. For this second process, at \emph{every} $N$, eventual membership in any regular tree language is regular in the starting tree, with a uniform finite bound on the time of a first hit. The coded predicate is primitive recursive.
+For $N\in\{154,162\}$, $\mathsf{Hit}_N$ is computably enumerable complete. Keep the same redex test, priority, fallback and restart, and replace the edit of the selected redex $r$ by $r\mapsto r\,r$. For this second process, at \emph{every} $N$, eventual membership in any regular tree language is regular in the starting tree, with a uniform finite bound on the time of a first hit. The coded predicate is primitive recursive.
 \end{thm}
 \begin{proof}
-For hardness use the domain of a partial computable function and Theorem~\ref{th:det}. Each computably enumerable language on binary words reduces using a choice of $p$ in the same fixed dictionary. For enumerability the formal proof generates increasingly large finite sets of certificates. They record encodings, normality and detector states, with a phase for a single step. The rules build trees, recognize a root step, lift it through a parent with the required preference or normal sibling, and compose steps at the root. Induction on generation gives soundness. Induction on the tree, contraction and run gives completeness. Each stage is primitive recursive.
+For hardness use Theorem~\ref{th:fixed} and the shorter halting test. Each computably enumerable language reduces by a fixed prefix, two bit blocks and a fixed suffix. For enumerability the formal proof generates increasingly large finite sets of certificates. They record encodings, normality and detector states, with a phase for a single step. The rules build trees, recognize a root step, lift it through a parent with the required preference or normal sibling, and compose steps at the root. Induction on generation gives soundness. Induction on the tree, contraction and run gives completeness. Each stage is primitive recursive.
 
 For copying, let a bottom-up detector use states $Q$ and combination $\mu$. At a selected redex remember the phase, its detector state $q$ and the function $f:Q\to Q$ supplied by the surrounding one-hole context. The observed root state is $f(q)$. After copying, both copies still contain the original redex. The enclosing path therefore remains eligible with unchanged sibling tests. The next selected redex has phase one greater modulo $P$, state $q$, and new context function
 \[
@@ -18,5 +18,5 @@ For copying, let a bottom-up detector use states $Q$ and combination $\mu$. At a
 Normal trees stay fixed. These records are finite. A bottom-up automaton computes the initial record for each possible incoming phase. Iteration on a finite set gives a uniform bound, hence a regular acceptance test on the starting tree. Standard prefix parsing gives the coded predicate.
 \end{proof}
 A related finite-context argument works for replacing a chosen leaf by a fixed tree depending on a finite address state. These tests rule out two specific explanations based on passive growth. They leave open how other rewrite rules interact with this scheduler.
-\checks{\file{DepthComplete}{re_complete}, \file{DepthRE}{regular_re}, \file{DepthChooser}{same_scheduler},
+\checks{\file{InterpIndex}{Post.complete}, \file{InterpHaltWord}{Decision.complete}, \file{DepthRE}{regular_re}, \file{DepthChooser}{same_scheduler},
 \file{DepthControl}{Control.separation}, \file{DepthSplit}{Split.regular}.}

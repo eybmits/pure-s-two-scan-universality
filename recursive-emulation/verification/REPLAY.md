@@ -12,7 +12,7 @@ lake env lean verification/Endpoints.lean
 lake env python3 -B verification/serial/check_seeds.py
 ```
 
-The last command checks the example compilers on six fixed seeds and compares the full result of 278 C++ steps with a Lean evaluation. The reference evaluator and `DepthS.Reference.check_iff` are included in the exported proof. File reading, input tables and comparisons on the samples are executable tests. For the full proof check, use the following command. The first run may need to download the pinned packages.
+The last command checks the example compilers on ten fixed seeds, both interpreter tables (800 word entries and 760 halting entries) and 415 initial tapes and compares the full result of 278 C++ steps with a Lean evaluation. The reference evaluator, `DepthS.Reference.check_iff` and `DepthS.Interpreter.Shared.check_iff` are included in the exported proof. File reading, input tables and comparisons on the samples are executable tests. For the full proof check, use the following command. The first run may need to download the pinned packages.
 
 ```sh
 python3 verify.py
@@ -24,7 +24,7 @@ For offline replay with an existing checkout of the pinned dependencies use the 
 python3 verify.py --packages /absolute/path/to/.lake/packages --lean-bin /absolute/path/to/lean/bin
 ```
 
-Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 227 local modules were built from source and 406 endpoints were selected for export. The 143-module, 251-endpoint figures in the earlier parallel paper describe the archived version of that paper.
+Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 267 local modules were built from source and 469 endpoints were selected for export. The 143-module, 251-endpoint figures in the earlier parallel paper describe the archived version of that paper.
 
 The script checks the named theorem types and axiom lists. It replays the imports of `RecursiveResults` using `leanchecker --fresh --verbose`. It then exports the named declarations and dependencies for Nanoda. Only `propext`, `Classical.choice` and `Quot.sound` are permitted as axioms. The Nanoda step checks that each requested theorem was printed. Fresh logs go in `replay-checks/` by default.
 

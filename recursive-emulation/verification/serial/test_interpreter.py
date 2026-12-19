@@ -1,4 +1,4 @@
-"""Finite checks for the fixed 38-state physical interpreter and its guest assembler."""
+"""Finite checks for both physical interpreters and the guest assembler."""
 import csv
 import itertools
 import json
@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from compile_s import TOKENS, physical_table
 from universal import FETCH, G, HALT, STATES, SYMBOLS, TABLE, TRAP, encode, layout, program, stacks, step
 
 
@@ -16,6 +17,16 @@ def export_table(path):
         for q, row in enumerate(TABLE):
             for x, (n, c, r) in enumerate(row):
                 writer.writerow((STATES[q], SYMBOLS[x], STATES[n], SYMBOLS[c], "LR"[r]))
+
+
+def export_word_table(path):
+    names = STATES + ("start", "emit")
+    with open(path, "w", encoding="ascii", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(("state", "read", "next", "write", "move", "output"))
+        for q, row in enumerate(physical_table()):
+            for x, (n, c, r, token) in enumerate(row):
+                writer.writerow((names[q], SYMBOLS[x], names[n], SYMBOLS[c], "LR"[r], TOKENS[token]))
 
 
 HERE = Path(__file__).parent
@@ -90,6 +101,14 @@ class UniversalInterpreter(unittest.TestCase):
                 program(bad)
         with self.assertRaises(ValueError):
             encode(program(FLIP), "120")
+
+    def test_word_table(self):
+        table = physical_table()
+        self.assertEqual((len(table), {len(r) for r in table}), (40, {20}))
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)/"table.csv"
+            export_word_table(out)
+            self.assertEqual(out.read_bytes(), (HERE/"universal-word.csv").read_bytes())
 
     def test_fixed_table(self):
         self.assertEqual((len(TABLE), {len(r) for r in TABLE}), (38, {20}))

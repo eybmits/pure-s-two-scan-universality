@@ -1,0 +1,22 @@
+\pg{How the head finds the next instruction}\label{sec:jump}
+A frequent source of error in a stored program is a second visit to the record that is being executed. For example, when record $2$ jumps to record $3$, the cursor passes through record $2$ while that record still contains the unfinished jump. We spell out the invariant.
+
+\begin{lem}[One record]\label{lem:record}
+Suppose the fetch invariant holds and the selected destination, if present, lies in the program. A positive finite number of steps of the physical machine, each emitting \textsf{go}, leads to the prescribed fetch or to the halt state. The updated stacks are those of the selected operation, and the whole program is restored.
+\end{lem}
+\begin{proof}
+After the stack operation, a zero selects the first field. A one skips its initial symbol and any following plus signs. A halt can now be entered directly. A transfer to the next record scans to the next dot and steps across it. There are no dots in a field. In the remaining case let the chosen address be $j$ and write $u\,\texttt{|}\,\texttt{+}^{j}v$ for the text. Here $u$ starts with the first dot, and $v$ begins with a field, a dot or the right sentinel.
+
+Change the bar to a unique mark $M$. Return to the left sentinel, change dot zero to a cursor, and return to the left sentinel again. Write $\pi_i$ for replacing dot $i$ by the cursor in an otherwise cursor-free word. At the start of the $i$th search for $M$ the text is
+\[
+  \pi_i\bigl(u\,M\,\texttt{x}^{i}\,\texttt{+}^{j-i}v\bigr),
+  \qquad 0\le i\le j .
+\]
+When $i<j$, cross out the first remaining plus sign. Return left, find the cursor, restore its dot and replace the immediately following dot in the list of dots by the new cursor. It exists since $j$ is a valid index. Return left to begin the next search.
+
+These two edits commute. The interval beginning at $M$ contains no dots, so replacing its contents by another field without dots leaves the cursor on the same side of the interval. If the cursor is immediately after the field it still counts as a field boundary. This covers self jumps and passage through the marked record.
+
+At $i=j$ restore all crosses and the bar in a single leftward pass. Return to the cursor, replace it by its dot and fetch the next symbol. The case $j=0$ uses no tally step. Positivity holds even for an immediate halt because fetching the operation took a step.
+\end{proof}
+The reader never follows this cursor. All these scans are ordinary transitions of the fixed table. Every such transition in turn uses the single applied instruction of Theorem~\ref{th:exclusive}.
+\checks{\file{InterpCursor}{field_pin}, \file{InterpRewind}{cursor_step}, \file{InterpTally}{exitField}, \file{InterpJump}{jumpLoop}, \file{InterpJump}{jumpTo}, \file{InterpTransfer}{dispatch}, \file{InterpExecute}{execute}.}

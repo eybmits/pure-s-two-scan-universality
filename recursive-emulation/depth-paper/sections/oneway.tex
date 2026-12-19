@@ -2,7 +2,7 @@
 The first version uses reversals at both interfaces. We can move both tasks inside the simulated program. A \emph{subsequential transducer} has finite control and reads from left to right. It emits a fixed initial word, a word at each transition and a word on acceptance. A rejecting final state gives no result. Output already written is never read back.
 
 \begin{cor}[One-way interfaces]\label{th:forward}
-In Theorem~\ref{th:det}, the coded seed can be produced from $x\#p$ by one such transducer. A second one reads the raw prefix word of a snapshot and returns the answer in its usual order. Both are fixed before $f$ is specified. The marker and the order on addresses are unchanged.
+For the construction of Section~\ref{sec:universal}, the coded seed can be produced from $x\#p$ by one such transducer. A second one reads the raw prefix word of a snapshot and returns the answer in its usual order. Both are fixed before $f$ is specified. The marker and the order on addresses are unchanged.
 \end{cor}
 \begin{proof}
 Write $\bar u$ for reversal, and $E_0,D_0$ for the interfaces of Sections~\ref{sec:read} and~\ref{sec:universal}. Use

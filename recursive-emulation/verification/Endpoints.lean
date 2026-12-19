@@ -251,6 +251,69 @@ import RecursiveResults
 #check Shield.Switch.stable
 #check Shield.Switch.reachable
 #check Shield.Switch.flip_bit
+#check DepthS.Interpreter.Explicit.universal
+#check DepthS.Interpreter.Explicit.functions
+#check DepthS.Interpreter.Explicit.languages
+#check DepthS.Interpreter.Explicit.first
+#check DepthS.Interpreter.Explicit.load_program
+#check DepthS.Interpreter.Explicit.writes
+#check DepthS.Interpreter.Explicit.unpack_pack
+#check DepthS.Interpreter.Shared.check_iff
+#check DepthS.Interpreter.Shared.builds
+#check DepthS.Interpreter.Decision.size
+#check DepthS.Interpreter.Decision.trace
+#check DepthS.Interpreter.Decision.detects
+#check DepthS.Interpreter.Decision.halts
+#check DepthS.Interpreter.Decision.post
+#check DepthS.Interpreter.Decision.layout
+#check DepthS.Interpreter.Decision.complete
+#check DepthS.Interpreter.Decision.hard
+#check DepthS.Interpreter.Post.universal
+#check DepthS.Interpreter.Post.complete
+#check DepthS.Interpreter.Post.comparison
+#check DepthS.Interpreter.Post.unary
+#check DepthS.Interpreter.Post.substitution
+#check DepthS.Interpreter.Post.layout
+#check DepthS.Interpreter.Post.constants
+#check DepthS.Interpreter.Post.all
+#check DepthS.Interpreter.Post.oneWay
+#check DepthS.Interpreter.Post.simulate
+#check DepthS.Interpreter.Post.report
+#check DepthS.Interpreter.Post.limited
+#check DepthS.Interpreter.Post.pullback
+#check DepthS.Interpreter.Post.hardness
+#check DepthS.Interpreter.Post.physical_tape
+#check DepthS.Interpreter.Macro.Source.advance
+#check DepthS.Interpreter.Macro.Source.stopped
+#check DepthS.Interpreter.Macro.Source.atEnd
+#check DepthS.Interpreter.Macro.Source.reflect
+#check DepthS.Interpreter.Macro.Source.erase
+#check DepthS.Interpreter.Macro.Net.proceed
+#check DepthS.Interpreter.Macro.perform
+#check DepthS.Interpreter.Macro.readOk
+#check DepthS.Interpreter.Macro.writeOk
+#check DepthS.Interpreter.dimensions
+#check DepthS.Interpreter.serial
+#check DepthS.Interpreter.first
+#check DepthS.Interpreter.halts
+#check DepthS.Interpreter.returns
+#check DepthS.Interpreter.computes
+#check DepthS.Interpreter.from_table
+#check DepthS.Interpreter.ordered
+#check DepthS.Interpreter.initial_ok
+#check DepthS.Interpreter.deterministic
+#check DepthS.Interpreter.simulate
+#check DepthS.Interpreter.produce
+#check DepthS.Interpreter.reflects
+#check DepthS.Interpreter.locateRow
+#check DepthS.Interpreter.leftMove
+#check DepthS.Interpreter.execute
+#check DepthS.Interpreter.dispatch
+#check DepthS.Interpreter.jumpTo
+#check DepthS.Interpreter.jumpLoop
+#check DepthS.Interpreter.roundTrip
+#check DepthS.Interpreter.finished
+#check DepthS.Control.trace_regular
 #check DepthS.SerialIO.one_way
 #check DepthS.SerialIO.Realizes.domain
 #check DepthS.SerialIO.Realizes.permanent
@@ -658,6 +721,69 @@ import RecursiveResults
 #print axioms Shield.Switch.stable
 #print axioms Shield.Switch.reachable
 #print axioms Shield.Switch.flip_bit
+#print axioms DepthS.Interpreter.Explicit.universal
+#print axioms DepthS.Interpreter.Explicit.functions
+#print axioms DepthS.Interpreter.Explicit.languages
+#print axioms DepthS.Interpreter.Explicit.first
+#print axioms DepthS.Interpreter.Explicit.load_program
+#print axioms DepthS.Interpreter.Explicit.writes
+#print axioms DepthS.Interpreter.Explicit.unpack_pack
+#print axioms DepthS.Interpreter.Shared.check_iff
+#print axioms DepthS.Interpreter.Shared.builds
+#print axioms DepthS.Interpreter.Decision.size
+#print axioms DepthS.Interpreter.Decision.trace
+#print axioms DepthS.Interpreter.Decision.detects
+#print axioms DepthS.Interpreter.Decision.halts
+#print axioms DepthS.Interpreter.Decision.post
+#print axioms DepthS.Interpreter.Decision.layout
+#print axioms DepthS.Interpreter.Decision.complete
+#print axioms DepthS.Interpreter.Decision.hard
+#print axioms DepthS.Interpreter.Post.universal
+#print axioms DepthS.Interpreter.Post.complete
+#print axioms DepthS.Interpreter.Post.comparison
+#print axioms DepthS.Interpreter.Post.unary
+#print axioms DepthS.Interpreter.Post.substitution
+#print axioms DepthS.Interpreter.Post.layout
+#print axioms DepthS.Interpreter.Post.constants
+#print axioms DepthS.Interpreter.Post.all
+#print axioms DepthS.Interpreter.Post.oneWay
+#print axioms DepthS.Interpreter.Post.simulate
+#print axioms DepthS.Interpreter.Post.report
+#print axioms DepthS.Interpreter.Post.limited
+#print axioms DepthS.Interpreter.Post.pullback
+#print axioms DepthS.Interpreter.Post.hardness
+#print axioms DepthS.Interpreter.Post.physical_tape
+#print axioms DepthS.Interpreter.Macro.Source.advance
+#print axioms DepthS.Interpreter.Macro.Source.stopped
+#print axioms DepthS.Interpreter.Macro.Source.atEnd
+#print axioms DepthS.Interpreter.Macro.Source.reflect
+#print axioms DepthS.Interpreter.Macro.Source.erase
+#print axioms DepthS.Interpreter.Macro.Net.proceed
+#print axioms DepthS.Interpreter.Macro.perform
+#print axioms DepthS.Interpreter.Macro.readOk
+#print axioms DepthS.Interpreter.Macro.writeOk
+#print axioms DepthS.Interpreter.dimensions
+#print axioms DepthS.Interpreter.serial
+#print axioms DepthS.Interpreter.first
+#print axioms DepthS.Interpreter.halts
+#print axioms DepthS.Interpreter.returns
+#print axioms DepthS.Interpreter.computes
+#print axioms DepthS.Interpreter.from_table
+#print axioms DepthS.Interpreter.ordered
+#print axioms DepthS.Interpreter.initial_ok
+#print axioms DepthS.Interpreter.deterministic
+#print axioms DepthS.Interpreter.simulate
+#print axioms DepthS.Interpreter.produce
+#print axioms DepthS.Interpreter.reflects
+#print axioms DepthS.Interpreter.locateRow
+#print axioms DepthS.Interpreter.leftMove
+#print axioms DepthS.Interpreter.execute
+#print axioms DepthS.Interpreter.dispatch
+#print axioms DepthS.Interpreter.jumpTo
+#print axioms DepthS.Interpreter.jumpLoop
+#print axioms DepthS.Interpreter.roundTrip
+#print axioms DepthS.Interpreter.finished
+#print axioms DepthS.Control.trace_regular
 #print axioms DepthS.SerialIO.one_way
 #print axioms DepthS.SerialIO.Realizes.domain
 #print axioms DepthS.SerialIO.Realizes.permanent

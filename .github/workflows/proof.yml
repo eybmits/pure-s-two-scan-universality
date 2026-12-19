@@ -61,9 +61,9 @@ jobs:
           Mathlib.Data.Fintype.EquivFin
           Mathlib.Data.Nat.Find
           Mathlib.Logic.Relation
-      - name: Compare six seeds and a complete serial snapshot against Lean
+      - name: Compare ten seeds, both interpreter tables and a serial snapshot against Lean
         run: |
-          lake build +DepthBisim +DepthCache
+          lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpExplicit
           lake env python3 -B verification/serial/check_seeds.py > "$RUNNER_TEMP/seeds.log"
           cmp verification/serial/seeds.log "$RUNNER_TEMP/seeds.log"
       - name: Rebuild the recursive proof and replay Lean and Nanoda

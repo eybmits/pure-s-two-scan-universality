@@ -1,0 +1,23 @@
+\pg{Period 290 and a one-state encoder}\label{sec:fixed}
+\begin{thm}[Numerical form of Theorem~\ref{th:det}]\label{th:fixed}
+Take $N=162$ in Definition~\ref{def:step}. There are five fixed binary words $h,B_0,B_1,B_{\#},e$ such that the encoder has the form
+\[
+  \bits(E(p,x))=h\,B(p)\,B_{\#}\,B(x)\,e,
+  \qquad B(w_1\cdots w_n)=B_{w_1}\cdots B_{w_n}.
+\]
+It reads $p\#x$ in order and has one state. The decoder is the one-way transducer from Section~\ref{sec:io}.
+\end{thm}
+\begin{proof}
+Use the forty-state table and the program of Section~\ref{sec:macro}. At the source level, the tape begins with two fixed header letters, followed by $\bar x$, a separator and $\bar p$. List the digit-zero, digit-one, ordinary separator and initial separator letters first, in that order. On the physical tape the right stack is written in reverse order. Thus data zero, data one and separator become the following runs of physical cells, read from left to right.
+\[
+  01,\qquad 011,\qquad 0111 .
+\]
+They occur in program order and then in input order. The reversed source header supplies a fixed nonempty suffix $01101111$, even for two empty words.
+
+A physical cell with a nonempty tail has one fixed prefix block in the coded descriptor. Concatenating those blocks for each run gives $B_0,B_1,B_{\#}$. The suffix absorbs the special last cell and the entire opposite descriptor. The preamble contains the fixed stack program. No boundary bit need be retained between transitions. For the one-way output convention use a program for $x\mapsto\overline{f(x)}$. The terminal sweep of Section~\ref{sec:macro} and the reader then give $f(x)$ in forward order. The first-marker and persistence assertions follow from the same prefix argument as before.
+\end{proof}
+The physical table, period and substitution outside the preamble are explicit. The choice of the universal source fixes $h$ by existence. The executable binary compiler needs no expansion of that large universal program.
+
+\lead{A shorter halting test}
+Remove the two formatting states and emit stop in the halt state. The two tables agree up to that state. All subsequent output states project to halt. With $38$ states the capacity is $154$, so the period is $282$. For any finite Post machine the same alphabet construction, using an immediate stop in the copy routine, gives the exact halting predicate. At both periods the marker problem is computably enumerable complete.
+\checks{\file{InterpFixed}{Post.universal}, \file{InterpWire}{layout}, \file{InterpIndex}{Post.complete}, \file{InterpHalt}{Decision.halts}, \file{InterpHaltPost}{Decision.post}, \file{InterpHaltWord}{Decision.complete}.}

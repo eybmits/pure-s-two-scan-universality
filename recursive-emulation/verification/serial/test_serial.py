@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 import unittest
 
-from compile_s import compile_s, direct, interpreter, save, STOP
+from compile_s import binary, binary_config, compile_s, direct, interpreter, pack, save, STOP
 
 HERE = Path(__file__).parent.resolve()
 FLIP = json.loads((HERE / "flip.json").read_text())
@@ -67,7 +67,7 @@ class Serial(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def inspect(self, source, limit, exact=False, each=False, slots=None):
+    def inspect(self, source, limit, exact=False, each=False, slots=None, forward=False):
         table, config = source
         n, edges = compile_s(table, config, slots=slots)
         save(self.file, edges)
@@ -77,6 +77,8 @@ class Serial(unittest.TestCase):
             args.append("--exact")
         if each:
             args.append("--check-each")
+        if forward:
+            args.append("--forward")
         actual = json.loads(subprocess.check_output(args))
         # Only after running the S file do we calculate the external references.
         times, tokens = predicted(table, config, n, limit, exact)
@@ -149,6 +151,25 @@ class Serial(unittest.TestCase):
         job = self.inspect(interpreter(loop, "0"), 1250000)
         self.assertFalse(job["beacon"])
         self.assertIsNone(job["answer"])
+
+    def test_fixed_binary_loader(self):
+        p = pack(("pushL0", "^", "!", ".", "pushL1", "!", "!", "#"))
+        self.assertEqual(p, "11111111111111110111111111011111111011111011111111111111111011111111011111111011110")
+        source = binary(p, "101")
+        report = self.inspect(source, 360000, forward=True)
+        self.assertEqual(report["answer"], "01")
+        self.assertEqual(report["steps"], 329173)
+        self.assertEqual(self.inspect(source, 360000)["answer"], "10")
+        self.assertEqual(binary_config("1"*20+p+"111", "101"), source[1])
+
+    def test_binary_loader_symbols(self):
+        from tape_view import SYMBOLS
+        cfg = binary_config(pack(SYMBOLS), "01")
+        self.assertEqual(cfg[2][:20], tuple(range(20)))
+        self.assertEqual(cfg[2][20:], tuple(1+int(b) for b in "0101101101111"))
+        self.assertEqual(len(binary_config("", "")[2]), 8)
+        with self.assertRaises(ValueError):
+            binary_config("10X", "0")
 
     def test_errors(self):
         self.file.write_bytes(b"bad")
