@@ -4943,6 +4943,124 @@ theorem DepthS.Limits.ordered :
     (DepthS.Branch.Machine₂.readCfg (DepthS.Branch.Machine₂.layout DepthS.Limits.latch)) :=
   _
 
+theorem DepthS.Head.Spine.advance :
+  forall {t : DepthS.Head.Expr},
+  DepthS.Head.Spine t → Exists
+    (fun (v : DepthS.Head.Expr) => And (DepthS.Head.HeadStep t v) (DepthS.Head.Spine v)) :=
+  _
+
+theorem DepthS.Head.uniform (i : Nat) :
+  Exists
+    (fun (t : DepthS.Head.Expr) =>
+    And (DepthS.Head.Moving t)
+      (forall (σ : DepthS.Head.Val),
+      DepthS.Head.Valid σ → Eq (Live.HeadOrder.run (DepthS.Head.ev σ DepthS.Head.start) i)
+        (DepthS.Head.ev σ t))) :=
+  _
+
+theorem DepthS.Head.same_trace :
+  forall {A : Type 0} (f : TwoScans.Automata.Fold A) {σ τ : DepthS.Head.Val},
+  DepthS.Head.Valid σ → DepthS.Head.Valid τ → Eq (DepthS.Head.summary f σ)
+      (DepthS.Head.summary f τ) →
+  (forall (i : Nat),
+  Eq (TwoScans.Automata.Fold.run f (Live.HeadOrder.run (DepthS.Head.ev σ DepthS.Head.start) i))
+    (TwoScans.Automata.Fold.run f (Live.HeadOrder.run (DepthS.Head.ev τ DepthS.Head.start) i))) :=
+  _
+
+theorem DepthS.Head.representation :
+  forall {α β : Type 0} [inst._@.DepthOutermost.810394246._hygCtx._hyg.4 : DecidableEq α]
+    [inst._@.DepthOutermost.810394246._hygCtx._hyg.7 : DecidableEq β] (d : DepthS.Device α β)
+    (x : DirectMemory.Tape α β),
+  Exists
+    (fun (σ : DepthS.Head.Val) =>
+    And (DepthS.Head.Valid σ)
+      (Eq (DepthS.Device.seed d x) (DepthS.Head.ev σ DepthS.Head.start))) :=
+  _
+
+theorem DepthS.Head.silent :
+  forall {α β : Type 0} [inst._@.DepthOutermost.1174844385._hygCtx._hyg.4 : DecidableEq α]
+    [inst._@.DepthOutermost.1174844385._hygCtx._hyg.7 : DecidableEq β] (d : DepthS.Device α β)
+    (x : DirectMemory.Tape α β) (i : Nat),
+  And
+    (Eq (Live.HeadOrder.contract (Live.HeadOrder.run (DepthS.Device.seed d x) i))
+      (Option.some (Live.HeadOrder.run (DepthS.Device.seed d x) (HAdd.hAdd i (OfNat.ofNat 1)))))
+    (And
+      (Eq (DepthS.slide (Shield.Universal.code (Live.HeadOrder.run (DepthS.Device.seed d x) i)))
+        List.nil)
+      (Not
+        (List.IsInfix DepthS.beacon
+          (Shield.Universal.code (Live.HeadOrder.run (DepthS.Device.seed d x) i))))) :=
+  _
+
+theorem DepthS.Head.bounded :
+  forall {P : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular P → Exists
+    (fun (B : Nat) =>
+    forall {α β : Type 0} [inst._@.DepthOutermost.2980847219._hygCtx._hyg.28 : DecidableEq α]
+      [inst._@.DepthOutermost.2980847219._hygCtx._hyg.31 : DecidableEq β] (d : DepthS.Device α β)
+      (x : DirectMemory.Tape α β),
+    Exists (fun (i : Nat) => P (Live.HeadOrder.run (DepthS.Device.seed d x) i)) → Exists
+      (fun (i : Nat) => And (LE.le i B) (P (Live.HeadOrder.run (DepthS.Device.seed d x) i)))) :=
+  _
+
+theorem DepthS.Head.trace_regular :
+  forall {A : Type 0} (f : TwoScans.Automata.Fold A)
+    [inst._@.DepthHeadRegular.1114150886._hygCtx._hyg.9 : TwoScans.Automata.FinStates A]
+    (P : (Nat → A) → Sort 0),
+  Exists
+    (fun (L : TwoScans.Term → Sort 0) =>
+    And (TwoScans.Automata.Regular L)
+      (forall {α β : Type 0}
+        [inst._@.DepthHeadRegular.1114150886._hygCtx._hyg.34 : DecidableEq α]
+        [inst._@.DepthHeadRegular.1114150886._hygCtx._hyg.37 : DecidableEq β]
+        (d : DepthS.Device α β) (x : DirectMemory.Tape α β),
+      Iff (L (DepthS.Device.seed d x)) (P (DepthS.Head.trace f (DepthS.Device.seed d x))))) :=
+  _
+
+theorem DepthS.Head.eventual_regular :
+  forall {P : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular P → Exists
+    (fun (L : TwoScans.Term → Sort 0) =>
+    And (TwoScans.Automata.Regular L)
+      (forall {α β : Type 0} [inst._@.DepthHeadRegular.365579947._hygCtx._hyg.29 : DecidableEq α]
+        [inst._@.DepthHeadRegular.365579947._hygCtx._hyg.32 : DecidableEq β]
+        (d : DepthS.Device α β) (x : DirectMemory.Tape α β),
+      Iff (L (DepthS.Device.seed d x))
+        (Exists (fun (i : Nat) => P (Live.HeadOrder.run (DepthS.Device.seed d x) i))))) :=
+  _
+
+theorem DepthS.Head.primitive :
+  forall {I : Type 0} [inst._@.DepthOrderGap.2728923297._hygCtx._hyg.3 : Primcodable I]
+    (E : I → TwoScans.Term),
+  (forall (i : I), DepthS.Head.Compiled (E i)) → Primrec
+      (fun (i : I) => Shield.Universal.code (E i)) →
+  (forall {P : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular P → PrimrecPred (fun (i : I) => DepthS.Head.test P (E i))) :=
+  _
+
+theorem DepthS.Head.separation :
+  Exists
+    (fun (N : Nat) =>
+    Exists
+      (fun (E : DepthS.Head.Program → TwoScans.Term) =>
+      And (Primrec (fun (c : DepthS.Head.Program) => Shield.Universal.code (E c)))
+        (And (forall (c : DepthS.Head.Program), DepthS.Head.Compiled (E c))
+          (And
+            (forall (c : DepthS.Head.Program),
+            Iff (Exists (fun (i : Nat) => List.IsInfix DepthS.beacon (DepthS.bits N (E c) i)))
+              (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0))))
+            (And
+              (forall (c : DepthS.Head.Program) (i : Nat),
+              Eq (DepthS.slide (Shield.Universal.code (Live.HeadOrder.run (E c) i))) List.nil)
+              (forall (P : TwoScans.Term → Sort 0),
+              TwoScans.Automata.Regular P → And
+                (PrimrecPred (fun (c : DepthS.Head.Program) => DepthS.Head.test P (E c)))
+                (Not
+                  (forall (c : DepthS.Head.Program),
+                  Iff (DepthS.Head.test P (E c))
+                    (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0))))))))))) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

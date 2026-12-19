@@ -7,6 +7,7 @@ test_fixed_table (test_interpreter.UniversalInterpreter.test_fixed_table) ... ok
 test_malformed (test_interpreter.UniversalInterpreter.test_malformed) ... ok
 test_many_states (test_interpreter.UniversalInterpreter.test_many_states) ... ok
 test_one_state (test_interpreter.UniversalInterpreter.test_one_state) ... ok
+test_silence (test_outermost.Outermost.test_silence) ... ok
 test_binary_tables (test_serial.Serial.test_binary_tables) ... ok
 test_errors (test_serial.Serial.test_errors) ... ok
 test_first_step (test_serial.Serial.test_first_step) ... ok
@@ -22,6 +23,6 @@ test_random_vertices (test_vertices.Vertices.test_random_vertices) ... ok
 test_self_loop (test_vertices.Vertices.test_self_loop) ... ok
 
 ----------------------------------------------------------------------
-Ran 22 tests in 8.137s
+Ran 23 tests in 9.029s
 
 OK

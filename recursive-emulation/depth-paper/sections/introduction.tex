@@ -24,6 +24,6 @@ The output at a visible edge is the actual machine output at that edge. The two 
 
 Section~\ref{sec:graph} strengthens the line result. An extended label gives the current configuration at every snapshot. Identifying equal configurations and retaining the visible single contractions gives exactly the reachable labelled machine graph, including merges and cycles. The reader needs the alphabets and blank, with no transition table.
 
-The specified orders matter. Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. The usual leftmost-outermost order is a separate question.
+The specified orders matter. Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. Theorem~\ref{th:gap} proves a separation from leftmost-outermost on these seeds.
 \checks{\file{DepthUniversal}{DepthS.universality}, \file{DepthGraph}{multiway},
 \file{DepthEquivalence}{linear_graph}, \file{DepthBranches}{infinite_cuts}.}

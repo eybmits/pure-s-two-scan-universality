@@ -396,6 +396,16 @@ import RecursiveResults
 #check DepthS.Inner.confluent
 #check DepthS.Limits.unrestricted
 #check DepthS.Limits.ordered
+#check DepthS.Head.Spine.advance
+#check DepthS.Head.uniform
+#check DepthS.Head.same_trace
+#check DepthS.Head.representation
+#check DepthS.Head.silent
+#check DepthS.Head.bounded
+#check DepthS.Head.trace_regular
+#check DepthS.Head.eventual_regular
+#check DepthS.Head.primitive
+#check DepthS.Head.separation
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -793,3 +803,13 @@ import RecursiveResults
 #print axioms DepthS.Inner.confluent
 #print axioms DepthS.Limits.unrestricted
 #print axioms DepthS.Limits.ordered
+#print axioms DepthS.Head.Spine.advance
+#print axioms DepthS.Head.uniform
+#print axioms DepthS.Head.same_trace
+#print axioms DepthS.Head.representation
+#print axioms DepthS.Head.silent
+#print axioms DepthS.Head.bounded
+#print axioms DepthS.Head.trace_regular
+#print axioms DepthS.Head.eventual_regular
+#print axioms DepthS.Head.primitive
+#print axioms DepthS.Head.separation

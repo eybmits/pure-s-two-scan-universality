@@ -1,6 +1,6 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 26-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 28-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
@@ -16,9 +16,10 @@ The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computa
 | Can a single tree retain multiple futures? | [Exact finite cuts](recursive-emulation/formal/DepthGraph.lean) and [infinite runs](recursive-emulation/formal/DepthBranches.lean) under a specified interleaving relation |
 | What if different paths merge? | [Exact configuration graph](recursive-emulation/formal/DepthBisim.lean) for the line relation, with a reader independent of the transition table |
 | Why restrict the available steps? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
+| Does leftmost-outermost work? | [Order separation](recursive-emulation/formal/DepthOrderGap.lean). On these same seeds no token appears and eventual detection by each regular observer becomes primitive recursive. |
 | How large and how slow? | [Quadratic serial timing and unbounded step gaps](recursive-emulation/formal/DepthBounds.lean), [expanded and shared space](recursive-emulation/formal/DepthSpace.lean) |
 
-Both branching relations use ordinary innermost S contractions. They restrict the permitted choices. The graph theorem identifies terms by their observed machine configuration, with silent steps allowed. It makes no claim of a raw graph isomorphism, universality under leftmost-outermost reduction, prize acceptance or priority.
+Both branching relations use ordinary innermost S contractions. They restrict the permitted choices. The graph theorem identifies terms by their observed machine configuration, with silent steps allowed. The general leftmost-outermost problem for other seeds remains open here. We make no claim of raw graph isomorphism, prize acceptance or priority.
 
 ### Run a computation
 

@@ -24,6 +24,14 @@
 | Cost and sharing | [DepthBounds](formal/DepthBounds.lean), [DepthSpace](formal/DepthSpace.lean), [DepthCompressed](formal/DepthCompressed.lean). The gaps between events grow. Full expansion is exponentially large at the calls. |
 | Same scheduler with a different edit | [DepthChooser](formal/DepthChooser.lean), [DepthControl](formal/DepthControl.lean). Replacing a selected redex by two copies keeps the choice algorithm identical. Every regular eventual query for that edit has a uniformly bounded witness. [DepthSplit](formal/DepthSplit.lean) treats a separate class of leaf replacements. |
 
+## What changes under leftmost-outermost reduction
+
+The [ordinary root, left, right strategy](formal/HeadOrder.lean) has a different outcome for these same unframed seeds. [DepthSpine](formal/DepthSpine.lean) and [DepthHead](formal/DepthHead.lean) give one symbolic trajectory over seven parameters. [DepthOutermost](formal/DepthOutermost.lean) proves that every step exists and the entire token scan is always empty.
+
+The stronger [trace theorem](formal/DepthHeadRegular.lean) applies to any fixed finite bottom-up observer. Its initial states on the seven parameters determine its entire infinite trace. Any property of that trace therefore agrees on this family with a regular predicate on the initial tree. First hits have [a uniform bound](formal/DepthHeadBound.lean) for each fixed test. The proof does not compute a bound from an arbitrary test.
+
+[DepthOrderGap](formal/DepthOrderGap.lean) gives one primitive recursive family indexed by programs. With the periodic order the ten-bit marker occurs exactly on halting programs. With the other order even changing the regular test cannot recover this undecidable event on that family. The [example check](verification/serial/test_outermost.py) compares the first 512 selected depths on four seeds. Other choices of seed lie outside the negative theorem.
+
 ## Three observations of nondeterminism
 
 All use a total binary write-and-move table. The choice at a fork is an allowed S contraction. A machine presenting a terminal action can be totalized with a marked continuing state. A terminal machine state need not be an S normal form.

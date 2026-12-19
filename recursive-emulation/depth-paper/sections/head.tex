@@ -1,0 +1,25 @@
+\pg{Changing only the evaluation order}\label{sec:head}
+Consider ordinary leftmost-outermost reduction. Test the root first, then search the left subtree, then the right, contracting one redex and restarting. In this section all seeds have their original syntax, without the passive frame of Section~\ref{sec:vertices}.
+
+\begin{thm}[Order separation]\label{th:gap}
+There is a primitive recursive family of coded seeds indexed by numerical programs $c$. On the periodic order the word \beac\ appears exactly when $c$ halts on zero. On the leftmost-outermost order no output token ever appears. Even if we replace the detector by \emph{any} fixed regular tree test, eventual detection on this same family is primitive recursive in $c$.
+\end{thm}
+
+\lead{Seven parameters}
+Here is why the head reduction misses the computation. Write $U_0=U$ and $U_1=V$ for the two initial descriptors. By Sections~\ref{sec:lookup} and~\ref{sec:data} they have the common form
+\[
+  B_i=[\D P_i,\D G_i],\qquad F_i=[\D O,B_i],\qquad U_i=[F_i,L_i].
+\]
+The shared $O$ is $\D^{18}\C(Z)$. Remove one delay from each pulse to get $P_i,G_i$, and let $L_i$ contain the directory and tail. These seven terms are normal, distinct from $\s$, and none is a badge. Both pulse lengths exceed one since their ranks are strictly below $N$.
+
+Put $C_1=\C(U_1)$, $H=[U_0,C_1]$, $\Omega=[U_1,H]$, and $R(a,b,c)=[a,b]\,c$. The first $25$ steps remove the initial delays, always leaving a passive normal left arm. Each of the next two sends takes two steps. The active subterm is now $R(U_0,C_1,\Omega)$. For any $y,z$, four head contractions give
+\[
+\begin{aligned}
+ R(U_i,y,z)&\longrightarrow R(F_i,L_i,z)\,(y\,z)\\
+ &\longrightarrow R(\D O,B_i,z)\,(L_i\,z)(y\,z)\\
+ &\longrightarrow R(\s,O,z)\,(B_i\,z)(L_i\,z)(y\,z)\\
+ &\longrightarrow R(z,O\,z,B_i\,z)\,(L_i\,z)(y\,z).
+\end{aligned}
+\]
+Extra arguments on the right do not affect these steps. The left spine already has a redex, and each extension of a saturated spine places it to the left of the added argument. The new first and third arguments are therefore $\Omega$ and $B_0\,\Omega$. The next page shows that these two positions sustain the entire infinite reduction.
+\checks{\file{HeadOrder}{Live.HeadOrder.contract}, \file{DepthSpine}{beginBlock}, \file{DepthHead}{infinite}, \file{DepthOutermost}{representation}.}

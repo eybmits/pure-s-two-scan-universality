@@ -105,4 +105,6 @@ python3 -B examples.py > reproduced.log
 cmp reproduced.log examples.log
 ~~~
 
+The [leftmost-outermost test](test_outermost.py) uses the same four unframed example trees. It checks every snapshot through 512 steps for silence and compares the selected depths. The [Lean proof](../../formal/DepthOutermost.lean) applies at every time.
+
 The [test log](tests.log) covers the serial examples, 63 increments, all 16 one-state binary write-and-move tables, independent interpreter and tape checks, two insertion orders of the 62 edges through depth five, individual histories, loops and merges. [examples.py](examples.py) builds in a temporary directory. The finite tests supplement the [Lean proof replay](../REPLAY.md).

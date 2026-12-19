@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-221 local Lean sources
+227 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 8e840529e77d9d640cbf2677cdaa12c975e47e5dcd1bac8db09325d0e2d937c9  export.ndjson (93896521 bytes)
-Checked 14355 declarations with no errors
+SHA-256 093dd4cc68409150dc19e135680abd466e2734d1cb88b581d8decf790ee4d4c3  export.ndjson (95082075 bytes)
+Checked 14606 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -402,3 +402,13 @@ DepthS.Inner.diamond: propext
 DepthS.Inner.confluent: propext
 DepthS.Limits.unrestricted: Classical.choice, Quot.sound, propext
 DepthS.Limits.ordered: Classical.choice, Quot.sound, propext
+DepthS.Head.Spine.advance: Quot.sound, propext
+DepthS.Head.uniform: Quot.sound, propext
+DepthS.Head.same_trace: Quot.sound, propext
+DepthS.Head.representation: Classical.choice, Quot.sound, propext
+DepthS.Head.silent: Classical.choice, Quot.sound, propext
+DepthS.Head.bounded: Classical.choice, Quot.sound, propext
+DepthS.Head.trace_regular: Classical.choice, Quot.sound, propext
+DepthS.Head.eventual_regular: Classical.choice, Quot.sound, propext
+DepthS.Head.primitive: Classical.choice, Quot.sound, propext
+DepthS.Head.separation: Classical.choice, Quot.sound, propext

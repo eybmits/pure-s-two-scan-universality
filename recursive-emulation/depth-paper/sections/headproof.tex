@@ -1,0 +1,20 @@
+\pg{What a finite observer can see at the head}\label{sec:headproof}
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Let $\mathcal H$ be the least set containing $\Omega$ and closed under $a\mapsto B_i\,a$ and $a\mapsto (\D G_i)\,a$ for $i=0,1$. Suppose the first and third arguments of $R$ belong to $\mathcal H$. Suppressing any common trailing arguments, we have
+\[
+\begin{aligned}
+R(\Omega,y,z)&\xrightarrow{5} R(z,O\,z,B_1\,z)\,(L_1\,z)(H\,z)(y\,z),\\
+R(B_i\,a,y,z)&\xrightarrow{3} R(a,P_i\,a,(\D G_i)\,a)\,z\,(y\,z),\\
+R((\D G_i)\,a,y,z)&\xrightarrow{2} R(a,G_i\,a,z)\,(y\,z).
+\end{aligned}
+\]
+For the first line expose $U_1$ and apply the preceding four steps. For the second, the first step yields $R(\D P_i,\D G_i,a)\,z\,(y\,z)$. The delay exposes $\s$ and the next step finishes the line. The last line passes through $R(\s,G_i,a)\,z\,(y\,z)$. The first and third arguments stay in $\mathcal H$ after each displayed passage. This proves infinitude.
+
+Call a term safe if it contains no token receipt, is no glyph badge and differs from $\s$. Applying one safe term to another preserves safety. The left one cannot issue a token, and a badge would have to end in $\s$. Also $\s\,\s$ and $\s\,x$ for safe $x$ are safe. The seven parameters are safe by normality and their outer shapes. These rules cover the initial contexts and each intermediate term above. The scan therefore remains empty.
+
+\lead{Finite observations}
+At time $j$ the term is a single expression in seven variables, the same expression for every admissible substitution. Indeed every displayed contraction is at a position independent of the parameters. A tree automaton with $m$ states sees at most $m^7$ distinct \emph{infinite traces} over all these substitutions. Its states on the seven parameters determine every later state by composition. The parameters lie at fixed positions in the seed. Hence any property of the trace agrees on the seeds with a regular tree test, by taking a finite union of the corresponding assignments. First hits, when present, are uniformly bounded. This argument gives no procedure to extract the bound from the automaton.
+
+Finally choose the universal program that halts precisely when the index supplied in unary halts on zero. The dictionary makes the seed code primitive recursive. Theorem~\ref{th:det} gives the claimed occurrence on the serial order. On the other order apply the regular test just obtained to the seed. A finite tree automaton on a coded tree is primitive recursive, proving the separation.
+\end{proof}
+\checks{\file{DepthSpine}{Spine.advance}, \file{DepthHead}{uniform}, \file{DepthOutermost}{silent}, \file{DepthOutermost}{bounded}, \file{DepthHeadRegular}{trace_regular}, \file{DepthOrderGap}{Head.separation}.}

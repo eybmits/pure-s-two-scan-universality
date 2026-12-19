@@ -1794,6 +1794,54 @@ DepthS.Limits.unrestricted (seed : TwoScans.Term) (read : TwoScans.Term → Opti
 DepthS.Limits.ordered :
   DepthS.Limits.Faithful (DepthS.Branch.Line DepthS.Limits.latch.slots 0)
     (DepthS.Limits.latch.framedSeed DepthS.Limits.startTape) (DepthS.Branch.Machine₂.readCfg DepthS.Limits.latch.layout)
+DepthS.Head.Spine.advance {t : DepthS.Head.Expr} (h : DepthS.Head.Spine t) :
+  ∃ v, DepthS.Head.HeadStep t v ∧ DepthS.Head.Spine v
+DepthS.Head.uniform (i : ℕ) :
+  ∃ t,
+    DepthS.Head.Moving t ∧
+      ∀ (σ : DepthS.Head.Val),
+        DepthS.Head.Valid σ → Live.HeadOrder.run (DepthS.Head.ev σ DepthS.Head.start) i = DepthS.Head.ev σ t
+DepthS.Head.same_trace {A : Type} (f : TwoScans.Automata.Fold A) {σ τ : DepthS.Head.Val} (hs : DepthS.Head.Valid σ)
+  (ht : DepthS.Head.Valid τ) (e : DepthS.Head.summary f σ = DepthS.Head.summary f τ) (i : ℕ) :
+  f.run (Live.HeadOrder.run (DepthS.Head.ev σ DepthS.Head.start) i) =
+    f.run (Live.HeadOrder.run (DepthS.Head.ev τ DepthS.Head.start) i)
+DepthS.Head.representation {α β : Type} [DecidableEq α] [DecidableEq β] (d : DepthS.Device α β)
+  (x : DirectMemory.Tape α β) : ∃ σ, DepthS.Head.Valid σ ∧ d.seed x = DepthS.Head.ev σ DepthS.Head.start
+DepthS.Head.silent {α β : Type} [DecidableEq α] [DecidableEq β] (d : DepthS.Device α β) (x : DirectMemory.Tape α β)
+  (i : ℕ) :
+  Live.HeadOrder.contract (Live.HeadOrder.run (d.seed x) i) = some (Live.HeadOrder.run (d.seed x) (i + 1)) ∧
+    DepthS.slide (Shield.Universal.code (Live.HeadOrder.run (d.seed x) i)) = [] ∧
+      ¬DepthS.beacon <:+: Shield.Universal.code (Live.HeadOrder.run (d.seed x) i)
+DepthS.Head.bounded {P : TwoScans.Term → Prop} (hp : TwoScans.Automata.Regular P) :
+  ∃ B,
+    ∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] (d : DepthS.Device α β) (x : DirectMemory.Tape α β),
+      (∃ i, P (Live.HeadOrder.run (d.seed x) i)) → ∃ i ≤ B, P (Live.HeadOrder.run (d.seed x) i)
+DepthS.Head.trace_regular {A : Type} (f : TwoScans.Automata.Fold A) [TwoScans.Automata.FinStates A]
+  (P : (ℕ → A) → Prop) :
+  ∃ L,
+    TwoScans.Automata.Regular L ∧
+      ∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] (d : DepthS.Device α β)
+        (x : DirectMemory.Tape α β), L (d.seed x) ↔ P (DepthS.Head.trace f (d.seed x))
+DepthS.Head.eventual_regular {P : TwoScans.Term → Prop} (hp : TwoScans.Automata.Regular P) :
+  ∃ L,
+    TwoScans.Automata.Regular L ∧
+      ∀ {α β : Type} [inst : DecidableEq α] [inst_1 : DecidableEq β] (d : DepthS.Device α β)
+        (x : DirectMemory.Tape α β), L (d.seed x) ↔ ∃ i, P (Live.HeadOrder.run (d.seed x) i)
+DepthS.Head.primitive {I : Type} [Primcodable I] (E : I → TwoScans.Term) (dom : ∀ (i : I), DepthS.Head.Compiled (E i))
+  (w : Primrec fun i => Shield.Universal.code (E i)) {P : TwoScans.Term → Prop} (hp : TwoScans.Automata.Regular P) :
+  PrimrecPred fun i => DepthS.Head.test P (E i)
+DepthS.Head.separation :
+  ∃ N E,
+    (Primrec fun c => Shield.Universal.code (E c)) ∧
+      (∀ (c : DepthS.Head.Program), DepthS.Head.Compiled (E c)) ∧
+        (∀ (c : DepthS.Head.Program),
+            (∃ i, DepthS.beacon <:+: DepthS.bits N (E c) i) ↔ (Nat.Partrec.Code.eval c 0).Dom) ∧
+          (∀ (c : DepthS.Head.Program) (i : ℕ),
+              DepthS.slide (Shield.Universal.code (Live.HeadOrder.run (E c) i)) = []) ∧
+            ∀ (P : TwoScans.Term → Prop),
+              TwoScans.Automata.Regular P →
+                (PrimrecPred fun c => DepthS.Head.test P (E c)) ∧
+                  ¬∀ (c : DepthS.Head.Program), DepthS.Head.test P (E c) ↔ (Nat.Partrec.Code.eval c 0).Dom
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2190,3 +2238,13 @@ DepthS.Limits.ordered :
 'DepthS.Inner.confluent' depends on axioms: [propext]
 'DepthS.Limits.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.Limits.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.Spine.advance' depends on axioms: [propext, Quot.sound]
+'DepthS.Head.uniform' depends on axioms: [propext, Quot.sound]
+'DepthS.Head.same_trace' depends on axioms: [propext, Quot.sound]
+'DepthS.Head.representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.silent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.trace_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.eventual_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Head.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
