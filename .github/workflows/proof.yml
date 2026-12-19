@@ -26,10 +26,13 @@ jobs:
           unzip -q Pure_S_Universality_with_Lean.zip -d "$RUNNER_TEMP/recursive"
           cd "$RUNNER_TEMP/recursive/Pure_S_Paper"
           sha256sum --check "$GITHUB_WORKSPACE/recursive-emulation/SHA256SUMS.txt"
-      - name: Check the finite algebra and six routing cases
+      - name: Check the finite algebra, routing, carry example and timings
         run: |
           python3 verification/check_matrix.py
           python3 verification/port_demo.py
+          python3 verification/live_demo.py 110
+          python3 verification/test_live_demo.py
+          python3 verification/check_sweep_bound.py
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false

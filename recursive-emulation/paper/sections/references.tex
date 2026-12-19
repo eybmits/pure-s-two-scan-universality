@@ -1,5 +1,5 @@
 \pg{Reproducing the verification}\label{app:replay}
-The accompanying source archive includes the LaTeX files, all 116 local Lean modules, the pinned Lake manifest and the verification logs. The designated root is \lean{RecursiveResults}. The file \lean{verification/Endpoints.lean} selects 193 statements, including the paper's main theorem and the limitation in Proposition~\ref{prop:limits}.
+The accompanying source archive includes the LaTeX files, all 143 local Lean modules, the pinned Lake manifest and the verification logs. The designated root is \lean{RecursiveResults}. The file \lean{verification/Endpoints.lean} selects 251 statements, including the paper's main theorem and the limitation in Proposition~\ref{prop:limits}.
 
 \begin{center}
 \small
@@ -10,19 +10,21 @@ Check & Recorded result\\
 \midrule
 Lean 4.35.0 & Source build passed. Dependencies matched the manifest.\\
 Fresh kernel replay & \lean{leanchecker --fresh --verbose RecursiveResults} passed.\\
-Nanoda 0.4.19 & 11,729 exported declarations checked without errors.\\
-Axioms of \lean{Paper.main} & \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}.\\
+Nanoda 0.4.19 & 12,341 exported declarations checked without errors.\\
+Axioms of \lean{Live.Reader.certificate} & \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}.\\
 Router diagnostic & Three keys under each of two schedules, six cases passed.\\
 \bottomrule
 \end{tabularx}
 \end{center}
-The recorded build reused cached unchanged base modules. The new \lean{Live} modules and the paper theorem were rebuilt. Kernel replay starts with an empty environment. The independent export check covers the selected declarations and their dependencies. These checks certify the formal statements. The interpretation of the observation criterion remains a mathematical question.
+The recorded build compiled all local modules afresh with pinned dependencies. Kernel replay starts with an empty environment. The independent export check covers the selected declarations and their dependencies. These checks certify the formal statements. The interpretation of the observation criterion remains a mathematical question.
 
-With the toolchain described in \lean{verification/REPLAY.md}, run the following from the archive root. The first command builds and checks the proofs. The other two are separate executable diagnostics.
+With the toolchain described in \lean{verification/REPLAY.md}, run the following from the archive root. The first command builds and checks the proofs. The remaining commands run the diagnostics.
 \begin{quote}\small\ttfamily
 python3 verify.py\\
 python3 verification/check\_matrix.py\\
-python3 verification/port\_demo.py
+python3 verification/port\_demo.py\\
+python3 verification/test\_live\_demo.py\\
+python3 verification/check\_sweep\_bound.py
 \end{quote}
 
 \begingroup\small

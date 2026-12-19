@@ -1,0 +1,25 @@
+\pg{One fixed target, two input blocks}\label{sec:target}
+Suppose we remove the output word entirely and ask only whether any finite reduction reaches the original regular signal language $A$. How much work could the input encoder be doing? We can constrain its action on the raw binary syntax of the initial tree.
+
+Write $\mathrm{code}(\s)=0$ and $\mathrm{code}(u\,v)=1\,\mathrm{code}(u)\,\mathrm{code}(v)$. Consider
+\[
+  U_A=\{\,\mathrm{code}(s): \exists t,\ s\go t \ \land\ t\in A\,\}.
+\]
+A string that does not encode exactly one whole tree is outside this language.
+
+\begin{thm}[Uniform input blocks]\label{th:target}
+There are a fixed regular $A$ and three words $a,d_0,d_1$ such that for every computably enumerable $R\subseteq W$ some suffix $b_R$ satisfies, for all $x=x_1\cdots x_l$,
+\[
+   x\in R\quad\Longleftrightarrow\quad
+   a\,d_{x_l}\cdots d_{x_1}\,b_R\in U_A.
+\]
+The right-hand word is the exact code of the seed for one program for $R$. In particular, $U_A$ is computably enumerable complete.
+\end{thm}
+\begin{proof}
+Use the partial function returning the empty word on $R$ and undefined elsewhere. Theorem~\ref{th:main} supplies a program and gives the equivalence with reachability. It remains to justify the uniform layout.
+
+Every initial input cell has a nonempty suffix of tape because a separator follows the data even when the program is empty. Consequently the tail flag at each such cell is fixed. In prefix syntax its header, library and cell wrapper contribute a fixed block before the encoding of its tail. That block depends only on the digit. Induction over the reversed input gives the displayed concatenation. The first two tape cells and the outer wrapper give $a$. The separator, program and remaining structure give $b_R$. The transformation is primitive recursive. Enumerating all finite reductions and testing the regular predicate proves enumerability.
+\end{proof}
+\lead{Two comparisons}
+Iterating a fixed tree context with any number of copies of its argument induces a finite orbit on the states of a target automaton. Allowing arbitrary leaf splits $\s\toS\s\,\s$ instead gives a finite saturation of the possible states at each leaf, followed by a bottom-up pass. Both reachability questions are decidable for every fixed regular target. Thus neither admits a computable many-one reduction \emph{from} $U_A$. These two separations do not classify all possible copying systems.
+\checks{\lean{LiveRegularTarget.layout}, \lean{LiveRegularTarget.main}, \lean{Shield.Universal.Copier.no_wrapper}, \lean{Shield.Universal.Copier.no_splitting}.}

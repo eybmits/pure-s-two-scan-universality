@@ -1,6 +1,64 @@
 import RecursiveResults
 
 #check Paper.main
+#check Live.Reader.certificate
+#check Live.Reader.main
+#check Live.Reader.by_deadline
+#check Live.Reader.trace_prune
+#check Live.Reader.compile
+#check Live.Reader.regular_domain
+#check Live.Reader.regular_inverse
+#check Live.Reader.linear
+#check Live.Reader.scan_correct
+#check Live.Reader.scan_bound
+#check Live.Reader.marked
+#check Live.Reader.commands
+#check Live.Reader.lamp_table
+#check Live.Downward.walk_successor
+#check Live.Stream.universality
+#check Live.Stream.source_exact
+#check Live.Stream.stable
+#check Live.Stream.frame_unique
+#check Live.Stream.signal_matches
+#check Live.Stream.at_sound
+#check Live.Stream.at_sweep
+#check LiveRegularTarget.main
+#check LiveRegularTarget.layout
+#check LiveRegularTarget.Uniform.hard
+#check Live.Timing.stream
+#check Live.Timing.queries
+#check Live.Timing.calls
+#check Live.Timing.one
+#check Live.Timing.depth_at
+#check Live.Timing.dispatch
+#check Live.Timing.alarm_on
+#check Live.Timing.seek
+#check Live.Timing.continuation
+#check Live.HeadOrder.sound
+#check Live.HeadOrder.stop_iff
+#check Live.HeadOrder.split_run
+#check Live.HeadOrder.starvation
+#check Live.HeadOrder.not_fair
+#check Live.LazyTable.Lane.unique
+#check Live.LazyTable.align_lane
+#check Live.LazyTable.Search.sound
+#check Live.LazyTable.Search.unique
+#check Live.LazyTable.search_bank
+#check Live.LazyTable.Round.keeps
+#check Live.LazyTable.one
+#check Live.LazyTable.orbit
+#check Live.LazyTable.unrestricted
+#check Live.Branch.simple
+#check Live.Branch.walk_tracks
+#check Live.Branch.one_step
+#check Live.Branch.physical
+#check Live.Branch.regular
+#check Live.Branch.visibility_prune
+#check Live.Branch.sweep_family
+#check Live.Branch.fair_family
+#check Live.Branch.edge
+#check Live.Branch.local_extension
+#check Live.Branch.exact_cuts
 #check Live.gate_on
 #check Live.gate_off
 #check Live.strip_at
@@ -195,6 +253,64 @@ import RecursiveResults
 #check Shield.Switch.flip_bit
 
 #print axioms Paper.main
+#print axioms Live.Reader.certificate
+#print axioms Live.Reader.main
+#print axioms Live.Reader.by_deadline
+#print axioms Live.Reader.trace_prune
+#print axioms Live.Reader.compile
+#print axioms Live.Reader.regular_domain
+#print axioms Live.Reader.regular_inverse
+#print axioms Live.Reader.linear
+#print axioms Live.Reader.scan_correct
+#print axioms Live.Reader.scan_bound
+#print axioms Live.Reader.marked
+#print axioms Live.Reader.commands
+#print axioms Live.Reader.lamp_table
+#print axioms Live.Downward.walk_successor
+#print axioms Live.Stream.universality
+#print axioms Live.Stream.source_exact
+#print axioms Live.Stream.stable
+#print axioms Live.Stream.frame_unique
+#print axioms Live.Stream.signal_matches
+#print axioms Live.Stream.at_sound
+#print axioms Live.Stream.at_sweep
+#print axioms LiveRegularTarget.main
+#print axioms LiveRegularTarget.layout
+#print axioms LiveRegularTarget.Uniform.hard
+#print axioms Live.Timing.stream
+#print axioms Live.Timing.queries
+#print axioms Live.Timing.calls
+#print axioms Live.Timing.one
+#print axioms Live.Timing.depth_at
+#print axioms Live.Timing.dispatch
+#print axioms Live.Timing.alarm_on
+#print axioms Live.Timing.seek
+#print axioms Live.Timing.continuation
+#print axioms Live.HeadOrder.sound
+#print axioms Live.HeadOrder.stop_iff
+#print axioms Live.HeadOrder.split_run
+#print axioms Live.HeadOrder.starvation
+#print axioms Live.HeadOrder.not_fair
+#print axioms Live.LazyTable.Lane.unique
+#print axioms Live.LazyTable.align_lane
+#print axioms Live.LazyTable.Search.sound
+#print axioms Live.LazyTable.Search.unique
+#print axioms Live.LazyTable.search_bank
+#print axioms Live.LazyTable.Round.keeps
+#print axioms Live.LazyTable.one
+#print axioms Live.LazyTable.orbit
+#print axioms Live.LazyTable.unrestricted
+#print axioms Live.Branch.simple
+#print axioms Live.Branch.walk_tracks
+#print axioms Live.Branch.one_step
+#print axioms Live.Branch.physical
+#print axioms Live.Branch.regular
+#print axioms Live.Branch.visibility_prune
+#print axioms Live.Branch.sweep_family
+#print axioms Live.Branch.fair_family
+#print axioms Live.Branch.edge
+#print axioms Live.Branch.local_extension
+#print axioms Live.Branch.exact_cuts
 #print axioms Live.gate_on
 #print axioms Live.gate_off
 #print axioms Live.strip_at

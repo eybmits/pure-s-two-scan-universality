@@ -10,13 +10,13 @@ For scale, the universal cell type has a bottom bit and four optional tracks, ea
 \[
  m=5(4r+5)(1250+1)\cdot 2 =12510(4r+5)
 \]
-distinct tags. This count follows from the types. The nested table contains $m^2$ pairs, including combinations never reached by the source. It explains why Section~\ref{sec:bank} tests a small instance of the mechanism. The universal machine is obtained by an existence proof. No small executable universal table or simulation-time estimate is supplied.
+distinct tags. This count follows from the types. The nested table contains $m^2$ pairs, including combinations never reached by the source. It explains why Section~\ref{sec:bank} tests a small instance of the mechanism. The universal machine is obtained by an existence proof. Theorem~\ref{th:time} counts physical sweeps. It gives no practical bound on expanded tree size.
 
 \subsection{Changing stored markers preserves navigation}
-There is a useful test of the separation between data and navigation. Replace guarded unary decoder markers by other normal terms, leaving the executable strips fixed. The relation \lean{Live.Flow.Twin} pairs the old and new trees and their residual forms. A case analysis on a contraction shows that its address can be replayed on the paired tree. In the marker case the surrounding strip has color 23, and the marker remains protected. Induction on the address trace gives equal visible trees. Hence the iterated locator admits matching addresses, even though the decoded words may change.
+There is a useful test of the separation between data and navigation. Replace guarded unary decoder markers by other normal terms, leaving the executable strips fixed. The relation \lean{Live.Flow.Twin} pairs the old and new trees and their residual forms. A case analysis on a contraction shows that its address can be replayed on the paired tree. In the marker case the surrounding strip has color 23, and the marker remains protected. Induction on the address trace gives equal visible trees. Hence the iterated locator admits matching addresses, even when stored marker values change. The new reader $D_*$ also preserves the entire output.
 
 This is stronger than observing that normal markers disappear under $\pru$. A substitution into an arbitrary context can change an ancestor's color. Guarding the marker is essential.
 
 \subsection{Conclusion}
-A pure S tree can retain enough of its own history for a fixed regular detector to recognize each completed deterministic computation. The remaining distinction is physical. Could an encoding prevent incorrect instructions from assembling candidate records anywhere in the first place? Proposition~\ref{prop:limits} shows why changing the reader alone cannot do this for the present table.
+A pure S tree can retain enough of its own history for a fixed regular detector to recognize each completed deterministic computation. The reader can use one descending path after finite-state marking. A physical question remains. Could an encoding prevent incorrect instructions from assembling candidate records anywhere in the first place? Proposition~\ref{prop:limits} shows why changing the reader alone cannot do this for the present table.
 \checks{\lean{Live.call_explicit}, \lean{Live.Flow.replace_head_marker}, \lean{Live.Flow.marker_independence}.}

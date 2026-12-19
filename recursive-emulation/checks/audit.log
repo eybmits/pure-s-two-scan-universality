@@ -1,12 +1,70 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-116 local Lean sources
-Lake used a previous build cache for unchanged base modules. All Live modules, PaperTheorem and RecursiveResults rebuilt.
+143 local Lean sources
+Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 0e53609132a92e0d4be92f690eecb6134494284d0344a79c3655c697409f0099  export.ndjson (66832885 bytes)
-Checked 11729 declarations with no errors
+SHA-256 4ad6168b08e28cd7d84ef0f4f0502e610c9925250332cbc25812e0998d38f0de  export.ndjson (74386205 bytes)
+Checked 12341 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
+Live.Reader.certificate: Classical.choice, Quot.sound, propext
+Live.Reader.main: Classical.choice, Quot.sound, propext
+Live.Reader.by_deadline: Classical.choice, Quot.sound, propext
+Live.Reader.trace_prune: Quot.sound, propext
+Live.Reader.compile: Classical.choice, Quot.sound, propext
+Live.Reader.regular_domain: Classical.choice, Quot.sound, propext
+Live.Reader.regular_inverse: Classical.choice, Quot.sound, propext
+Live.Reader.linear: Classical.choice, Quot.sound, propext
+Live.Reader.scan_correct: Quot.sound, propext
+Live.Reader.scan_bound: Classical.choice, Quot.sound, propext
+Live.Reader.marked: Quot.sound, propext
+Live.Reader.commands: Classical.choice, Quot.sound, propext
+Live.Reader.lamp_table: Quot.sound, propext
+Live.Downward.walk_successor: Quot.sound, propext
+Live.Stream.universality: Classical.choice, Quot.sound, propext
+Live.Stream.source_exact: Classical.choice, Quot.sound, propext
+Live.Stream.stable: Classical.choice, Quot.sound, propext
+Live.Stream.frame_unique: propext
+Live.Stream.signal_matches: Classical.choice, Quot.sound, propext
+Live.Stream.at_sound: Classical.choice, Quot.sound, propext
+Live.Stream.at_sweep: Classical.choice, Quot.sound, propext
+LiveRegularTarget.main: Classical.choice, Quot.sound, propext
+LiveRegularTarget.layout: Quot.sound, propext
+LiveRegularTarget.Uniform.hard: Classical.choice, Quot.sound, propext
+Live.Timing.stream: Classical.choice, Quot.sound, propext
+Live.Timing.queries: Classical.choice, Quot.sound, propext
+Live.Timing.calls: Classical.choice, Quot.sound, propext
+Live.Timing.one: Classical.choice, Quot.sound, propext
+Live.Timing.depth_at: Classical.choice, Quot.sound, propext
+Live.Timing.dispatch: Classical.choice, Quot.sound, propext
+Live.Timing.alarm_on: Classical.choice, Quot.sound, propext
+Live.Timing.seek: Quot.sound, propext
+Live.Timing.continuation: Quot.sound, propext
+Live.HeadOrder.sound: Quot.sound, propext
+Live.HeadOrder.stop_iff: propext
+Live.HeadOrder.split_run: Classical.choice, Quot.sound, propext
+Live.HeadOrder.starvation: Classical.choice, Quot.sound, propext
+Live.HeadOrder.not_fair: Classical.choice, Quot.sound, propext
+Live.LazyTable.Lane.unique: propext
+Live.LazyTable.align_lane: Classical.choice, Quot.sound, propext
+Live.LazyTable.Search.sound: Classical.choice, Quot.sound, propext
+Live.LazyTable.Search.unique: propext
+Live.LazyTable.search_bank: Classical.choice, Quot.sound, propext
+Live.LazyTable.Round.keeps: Classical.choice, Quot.sound, propext
+Live.LazyTable.one: Classical.choice, Quot.sound, propext
+Live.LazyTable.orbit: Classical.choice, Quot.sound, propext
+Live.LazyTable.unrestricted: Classical.choice, Quot.sound, propext
+Live.Branch.simple: Quot.sound, propext
+Live.Branch.walk_tracks: Quot.sound, propext
+Live.Branch.one_step: Classical.choice, Quot.sound, propext
+Live.Branch.physical: Classical.choice, Quot.sound, propext
+Live.Branch.regular: Quot.sound, propext
+Live.Branch.visibility_prune: Quot.sound, propext
+Live.Branch.sweep_family: Classical.choice, Quot.sound, propext
+Live.Branch.fair_family: Classical.choice, Quot.sound, propext
+Live.Branch.edge: Classical.choice, Quot.sound, propext
+Live.Branch.local_extension: Classical.choice, Quot.sound, propext
+Live.Branch.exact_cuts: Classical.choice, Quot.sound, propext
 Live.gate_on: Quot.sound, propext
 Live.gate_off: propext
 Live.strip_at: Quot.sound, propext

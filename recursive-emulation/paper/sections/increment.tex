@@ -1,0 +1,27 @@
+\pg{A complete finite computation}\label{sec:increment}
+We tested the recursive construction on an incrementer. Write bits in least-significant-first order, so $110$ represents three. The machine starts with a carry. On a one it writes zero and keeps the carry. On a zero it writes one and clears the carry. Once clear, it copies the scanned bit. Every transition moves right and the blank denotes zero. The opposite stack therefore exposes the most recent write.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrrrl@{}}
+\toprule
+Tick & First tape query & First lit port & Carry & Written prefix\\
+\midrule
+0 & 0 & 186 & 1 & $\epsilon$\\
+1 & 2,134 & 2,560 & 1 & $0$\\
+2 & 4,328 & 4,750 & 1 & $00$\\
+3 & 6,534 & 7,015 & 0 & $001$\\
+4 & 8,695 & 9,168 & 0 & $0010$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent Both parallel orders gave these first visible rounds. Waiting for the first clear carry needs no input length. It gives the changed prefix $001$ in this example. Asking for four writes gives $0010$, the four-bit representation of four. In general the fixed-width query uses the input length plus one. The concrete incrementer continues copying. Its carry test differs from the terminal frame of the universal construction.
+
+\subsection{Representing the whole tree}
+With two states and two symbols the compiler builds 150 tags and all 22,500 table entries. The seed above has 4,111,162,493 leaves. Sharing equal subtrees requires 79,690 distinct application nodes. We serialize and reload these nodes before evaluation. The only other node denotes $\s$.
+
+At a protected fork, $F^j(l\,r)=(F^j l)(F^j r)$. We may therefore retain both children with the same pending sweep count and evaluate each on demand. This preserves the ability to inspect a different address later. The program also inspects a rejected row away from the common port and finds a candidate there, as predicted by Proposition~\ref{prop:limits}.
+
+\subsection{Checks}
+The lazy and eager reductions agreed on the whole example through round 22 under both schedules. We tested all eight three-bit inputs, the empty tape and a separate reversing machine. All 94 sampled tape configurations agreed with a separate interpreter. A control machine that never clears the carry gave no completion signal at round 10,000. These finite checks use a separate Python implementation. The universal machine in the existence proof has no executable table in this experiment.
+\lead{Reproduction} Run \lean{verification/live_demo.py 110} with Python 3. The tests and first-visible-round checks are listed in Appendix~\ref{app:replay}.

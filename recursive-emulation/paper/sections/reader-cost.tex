@@ -1,0 +1,20 @@
+\pg{Compiling the reader to finite tables}\label{sec:linear}
+\begin{proof}[Proof of Theorem~\ref{th:stream}, continued]
+It remains to justify the two passes. Knowing that a selector has a regular domain alone would not give the claimed bound on finding its destination.
+
+\lead{One edge at a time}
+Use a finite list of residual selectors as control states. At a node a state either fails or names one child and an optional next state. Omitting the next state means that the child is the destination. A bottom-up automaton determines the command for each state. For a single protected edge the automaton needs only the color of the left child. The following operations preserve the description.
+\begin{itemize}
+\item For $P$ followed by $Q$, attach the instruction to start $Q$ to every successful exit of $P$. The residuals inside $P$ carry this same continuation.
+\item For a guarded choice, the domain test from Lemma~\ref{lem:simple} chooses which first command to issue. Failure of an earlier alternative is decided before any descent.
+\item For the loop with finish $P$ and continuation $Q$, route successful exits of $Q$ back to the loop state. This adds only finitely many states. Each return has already traversed at least one edge, so the recurrence is well founded.
+\end{itemize}
+These operations give the entire successor locator. The token table is also finite because each port is a fixed guarded path. Take the product of the finitely many lookahead automata. The parser needs three modes, waiting for the start, requiring the leading one, and collecting digits until the stop. Between calls, the residual selector carries the parser mode unchanged. The only operations on the output are to contribute one bit or none and to reverse the final list. The equations for each mode are precisely those for~\eqref{eq:frame}.
+
+\lead{Cost}
+On a tree with $L$ leaves the fold visits $2L-1$ nodes. The descent visits at most $L$ nodes since each step loses a nonempty sibling. Reversal costs at most $L-1$ bit visits. Thus the charge is at most $4L-2$, even on malformed trees. This counts a fixed-table transition and its optional bit as one visit. It allows storage of the labelled tree. Table sizes are fixed before the input is given and can be large.
+
+\lead{Regular inverse images}
+For any deterministic word automaton, store at each node, for each reader state, either failure or the automaton state on the final word from that subtree. At a move the child's word is processed first, then the optional bit of the parent, exactly the order after reversal. This is a finite bottom-up computation. Accepting every word gives the domain test.
+\end{proof}
+\checks{\lean{Live.Downward.walk_successor}, \lean{Live.Reader.compile}, \lean{Live.Reader.linear}, \lean{Live.Reader.regular_inverse}, \lean{Live.Reader.certificate}.}

@@ -1,34 +1,41 @@
 # Universal computation by pure S reduction with a regular detector
 
-**Markus Baumann** · [Read the preprint (PDF)](recursive-emulation/paper/main.pdf) · [Download the paper and Lean project (ZIP)](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Inspect the main theorem](recursive-emulation/formal/PaperTheorem.lean)
+**Markus Baumann** · [Read the 29-page preprint](recursive-emulation/paper/main.pdf) · [Download the paper, Lean sources and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Inspect the reader theorem](recursive-emulation/formal/ReaderCertificate.lean)
 
-Can we recognize a completed computation in a tree that keeps rewriting? The only rule is
+Can a tree that keeps rewriting give a permanent answer? The only rule is
 
 $$
 S\,a\,b\,x \longrightarrow (a\,x)(b\,x).
 $$
 
-For every partial computable function on binary words, one program works for all inputs. A fixed finite tree automaton detects completion. On every reachable tree it accepts, a separate reader recovers the correct word. Further reductions preserve that answer. Both parallel innermost and parallel outermost reduction eventually expose every finite prefix of the simulated deterministic computation.
+For every partial computable function on binary words, one program works for all inputs. One fixed reader works across all programs. Every answer it returns on a reachable tree is correct and survives every further contraction. Parallel innermost and parallel outermost reduction both eventually reveal the answer whenever one exists.
 
-**What the observer does.** Figure 1 on page 6 shows three rows of gates. A fixed probe at depth four succeeds in exactly one row. The same principle locates the next configuration without choosing which S contraction to perform. Proposition 12 explains the limit of this construction. At other positions and times, the applied table can assemble candidates for every row. The theorem concerns deterministic emulation with the specified observer.
+## What the proof establishes
 
-## Read and verify the proof
+- **Input and output.** Each input bit contributes one of two fixed blocks to the seed, in reverse order. A finite tree automaton can recognize completion. The new word reader marks a single tree from the bottom up, follows one descending path and reverses the collected bits. Its cost is at most $4L-2$ units for a tree with $L$ leaves under the paper’s counting convention. No transition table, elapsed time or answer length is supplied at readout.
+- **Time.** For a fixed table, a quadratic number of parallel rounds suffices to expose the first $k$ physical machine ticks. Counting rounds leaves the size of the tree unrestricted.
+- **Branching.** A separate construction stores binary choices as histories in disjoint subtrees. From a designated representative, one can expose either next choice on its own. [The precise statement](recursive-emulation/Branching.md) distinguishes visible histories from individual S contractions.
+- **Limits.** Only the matching row answers at the common probe. A focused lookup can leave alternatives untouched. Unrestricted reduction can still build every table candidate away from that probe. Single-step leftmost-outermost reduction starves the output on these seeds.
+
+## Read and verify
 
 | Start here | What to look for |
 | --- | --- |
-| [Proof guide](recursive-emulation/Proof.md) | How the common probe, two stacks and recursive calls work. |
-| [Theorem 1 in Lean](recursive-emulation/formal/PaperTheorem.lean) | The same machine, input convention, detector and word reader for every program. |
-| [Source and build guide](recursive-emulation/README.md) | The LaTeX source, the Lean modules and how to rebuild the PDF. |
-| [Verification log](recursive-emulation/checks/audit.log) | Lean 4.35.0 kernel replay, axiom reports and the Nanoda check of 11,729 declarations. |
+| [Proof guide](recursive-emulation/Proof.md) | Gates, memory, repetition and the precise role of the observer. |
+| [Original theorem](recursive-emulation/formal/PaperTheorem.lean) and [stronger reader specification](recursive-emulation/formal/LinearUniversality.lean) | Quantifiers over programs, words, reduction paths and the fixed reader. |
+| [Fixed regular target](recursive-emulation/formal/LiveRegularTarget.lean) | Computably enumerable completeness on raw S syntax without a word decoder. |
+| [Binary histories](recursive-emulation/formal/BranchExact.lean) | Exact reachability between the chosen representatives. |
+| [Source and build guide](recursive-emulation/README.md) | Paper sources, module index and executable examples. |
+| [Verification log](recursive-emulation/checks/audit.log) | Clean build of 143 local Lean modules, fresh kernel replay and 12,341 declarations checked by Nanoda. |
 
-Run the three-row example and check the finite algebra from the repository root with Python 3.10 or later.
+Run the two-state carry machine from the repository root with Python 3.10 or later.
 
 ```sh
-python3 recursive-emulation/verification/port_demo.py
-python3 recursive-emulation/verification/check_matrix.py
+python3 recursive-emulation/verification/live_demo.py 110
+python3 recursive-emulation/verification/test_live_demo.py
 ```
 
-The example tests one part of the construction. The universal machine is obtained by an existence proof. For the full Lean and Nanoda replay, follow the [replay instructions](recursive-emulation/verification/REPLAY.md) from inside `recursive-emulation/`. To verify the distributed files from the repository root, run `shasum -a 256 -c SHA256SUMS`.
+With the least significant bit first, `110` represents 3. Both schedules yield `0010`, representing 4 with an extra carry position. The [example](recursive-emulation/verification/LIVE_DEMO.md) uses shared subtrees. The universal machine in the theorem is obtained by an existence proof. For the full Lean and Nanoda checks follow the [replay instructions](recursive-emulation/verification/REPLAY.md). To verify the distributed files run `shasum -a 256 -c SHA256SUMS` from the repository root.
 
 ## Earlier direct emulation
 

@@ -1,0 +1,22 @@
+\pg{A uniform bound on parallel time}\label{sec:time}
+Let $N$ be the length of the enumerated tag list and $m$ its length after removing duplicates. Count one physical tick for a transition of the two-stack machine. In particular a write followed by a return takes two ticks. The cost of the universal interpreter is included in the number of ticks.
+
+\begin{thm}[Sweep bound]\label{th:time}
+Set
+\[
+ H(k)=k(13N+2m+96)+30k^2.
+\]
+On every admissible sweep, all tape queries through tick $k$ succeed from round $H(k)$ onward. All the corresponding token probes succeed by $H(k)+4N+10$. In particular, if the start token is at tick $i$ and the output has length $r$, the complete word is available by $H(i+r+2)+4N+10$.
+\end{thm}
+\begin{proof}
+Charge a link at most $c$ sweeps if on each sweep there exist $d\le c$ and $a\ge0$ such that at every time $d+j$ it returns the destination aged by $a+j$. Costs add under composition, because the second link can absorb the first age into its residual time. We may overcount concurrent work.
+
+A pair takes one forced contraction, a cell and a feed take two each, and the maker takes four. Thus installation costs $2+2+4+1=9$. For a bank of segment width $w$, traversing the row spine takes at most $m$. Padding and strip traversal together use $wN$. Entering the strip costs $w+1$, then the socket, gate and projection cost $2+2+1$. The sum is $m+w(N+1)+6$. With widths four and nine, both banks and installation cost $13N+2m+34$.
+
+The maximum depth of generated records at tick $j$ is at most $j$. Assign zero to an initial list, pass through base cells, and assign one plus the larger child depth to a grown record. A pop cannot increase this measure. Each tick adds one record. The memory probe at slot $a\le7$ costs at most $a+9$ including its sibling projection. Each unwrapping path has at most seven edges. Induction on the search gives bounds $30+30j$ for the search after launch and $60+30j$ for the continuation. Each recursive descent consumes a generated record. Including two launch sweeps yields
+\[
+  13N+2m+126+60j=H(j+1)-H(j).
+\]
+The alarm costs at most $14+4(N-1)$ extra sweeps. The last token of~\eqref{eq:frame} occurs at tick $i+r+2$, giving the result.
+\end{proof}
+\checks{\lean{Live.Timing.dispatch}, \lean{Live.Timing.depth_at}, \lean{Live.Timing.queries}, \lean{Live.Timing.stream}, \lean{Live.Reader.by_deadline}.}

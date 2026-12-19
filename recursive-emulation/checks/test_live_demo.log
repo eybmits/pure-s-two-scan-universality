@@ -1,0 +1,16 @@
+Both schedules agree with literal whole-tree sweeps through round 22.
+Both schedules expose the five alarms at rounds 186, 2560, 4750, 7015, 9168.
+Carry clears at round 7015. No carry-clear signal on the loop test at round 10000.
+Both schedules block row 74 at depth 151 and expose it at depth 153.
+Input and output use least-significant-first order.
+000 -> 1000    0 + 1 = 1
+001 -> 1010    4 + 1 = 5
+010 -> 1100    2 + 1 = 3
+011 -> 1110    6 + 1 = 7
+100 -> 0100    1 + 1 = 2
+101 -> 0110    5 + 1 = 6
+110 -> 0010    3 + 1 = 4
+111 -> 0001    7 + 1 = 8
+Empty tape -> 1
+Direction changes on the second table, writes 0011
+All 94 tape snapshots match the separate interpreter under both schedules.

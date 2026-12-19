@@ -1,4 +1,311 @@
 Paper.main : ∃ P fp dp st M, Paper.Correct (Live.Universal.seed M) (Live.Universal.test P) (Live.Universal.read P)
+Live.Reader.certificate :
+  ∃ P fp dp st M I Q x x m,
+    Live.Reader.Solves m (Live.Universal.seed M) ∧
+      (∀ (t u : TwoScans.Term), Live.prune t = Live.prune u → (m.run t).1 = (m.run u).1) ∧
+        (∃ a d,
+            ∀ (p : Live.Reader.Word),
+              ∃ b,
+                ∀ (x : Live.Reader.Word),
+                  Shield.Universal.code (Live.Universal.seed M p x) = a ++ List.flatMap d (List.reverse x) ++ b) ∧
+          (∀ (p x : Paper.Word) (y : List Bool) (i t : ℕ) (s : Shield.Sweep),
+              Live.Stream.Matches (Live.Stream.source M (Live.Stream.origin P p x))
+                  (List.replicate i Live.Stream.Token.go ++ Live.Stream.frame y) →
+                Live.Timing.deadline P (i + y.length + 2) ≤ t →
+                  (m.run (s.atTime t (Live.Universal.seed M p x))).1 = some y) ∧
+            ∀ (p x : List Bool) (i : ℕ), (m.run (Live.HeadOrder.run (Live.Universal.seed M p x) i)).1 = none
+Live.Reader.main :
+  ∃ P fp dp st M I Q x x m,
+    (∀ (t : TwoScans.Term) (y : Live.Reader.Word), (m.run t).1 = some y ↔ Live.Stream.reports P t y) ∧
+      Live.Reader.Solves m (Live.Universal.seed M)
+Live.Reader.by_deadline {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P] [Inhabited P]
+  (M : Shield.Universal.TM P) (p x y : Live.Reader.Word) (s : Shield.Sweep) (i t : ℕ)
+  (out :
+    Live.Stream.Matches (Live.Stream.source M (Live.Stream.origin P p x))
+      (List.replicate i Live.Stream.Token.go ++ Live.Stream.frame y))
+  (time : Live.Timing.deadline P (i + List.length y + 2) ≤ t) :
+  Live.Stream.reports P (s.atTime t (Live.Universal.seed M p x)) y
+Live.Reader.trace_prune {t u : TwoScans.Term} (P : Type) [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (e : Live.prune t = Live.prune u) : Live.Stream.traceAt P t = Live.Stream.traceAt P u
+Live.Reader.compile (P : Type) [TwoScans.Automata.FinStates P] [DecidableEq P] :
+  ∃ I Q x x m, ∀ (t : TwoScans.Term) (y : Live.Reader.Word), (m.run t).1 = some y ↔ Live.Stream.reports P t y
+Live.Reader.regular_domain {I Q : Type} (m : Live.Reader.Machine I Q) [TwoScans.Automata.FinStates I]
+  [TwoScans.Automata.FinStates Q] : TwoScans.Automata.Regular fun t => (m.run t).1.isSome = true
+Live.Reader.regular_inverse {I Q B : Type} (m : Live.Reader.Machine I Q) (δ : B → Bool → B) (b : B)
+  [TwoScans.Automata.FinStates I] [TwoScans.Automata.FinStates Q] [TwoScans.Automata.FinStates B] (accept : B → Bool) :
+  TwoScans.Automata.Regular fun t => ∃ w, (m.run t).1 = some w ∧ accept (List.foldl δ b w) = true
+Live.Reader.linear {I Q : Type} (m : Live.Reader.Machine I Q) (t : TwoScans.Term) :
+  (m.run t).2 + 2 ≤ 4 * TwoScans.size t
+Live.Reader.scan_correct {I Q : Type} (m : Live.Reader.Machine I Q) (S : I → TwoScans.Term → Live.Reader.Word → Prop)
+  (specification :
+    ∀ (i : I) (t : TwoScans.Term) (w : Live.Reader.Word), S i t w ↔ Live.Reader.Means S t w (m.table i (m.label.run t)))
+  (t : TwoScans.Term) (i : I) (w : Live.Reader.Word) :
+  (Live.Reader.scan m.table (Live.Reader.mark m.label t).1 i).1 = some w ↔ S i t w
+Live.Reader.scan_bound {I Q : Type} (m : Live.Reader.Machine I Q) (t : TwoScans.Term) (i : I) :
+  Live.Reader.Fits (Live.Reader.scan m.table (Live.Reader.mark m.label t).1 i) (TwoScans.size t)
+Live.Reader.marked {Q : Type} (a : TwoScans.Automata.Fold Q) (t : TwoScans.Term) :
+  (Live.Reader.mark a t).1.root = a.run t ∧ (Live.Reader.mark a t).2 + 1 = 2 * TwoScans.size t
+Live.Reader.commands {L : List Live.Sel} (P : Type) [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (init : Live.Downward.One L (Live.Stream.follow P)) (closed : ∀ p ∈ L, Live.Downward.One L p) (i : Live.Reader.Ix L) :
+  ∃ c,
+    Live.Downward.Local c ∧
+      ∀ (t : TwoScans.Term) (w : Live.Reader.Word),
+        Live.Reader.meaning P i t w ↔ Live.Reader.Means (Live.Reader.meaning P) t w (c t)
+Live.Reader.lamp_table (P : Type) [TwoScans.Automata.FinStates P] [DecidableEq P] :
+  Live.Downward.Local (Live.Stream.lamp P)
+Live.Downward.walk_successor (n m : ℕ) : Live.Downward.Walk (Live.successor n m)
+Live.Stream.universality :
+  ∃ P fp dp st M,
+    (∃ a b, ∀ (p x : List Bool), TwoScans.size (Live.Universal.seed M p x) ≤ a + b * (p.length + x.length)) ∧
+      ∀ (f : Paper.Word →. Paper.Word),
+        Partrec f →
+          ∃ p,
+            ∀ (x y : List Bool),
+              ((∃ t, MultiwayObstruction.Reach (Live.Universal.seed M p x) t ∧ Live.Stream.reports P t y) ↔ y ∈ f x) ∧
+                (∀ (t u : TwoScans.Term),
+                    MultiwayObstruction.Reach (Live.Universal.seed M p x) t →
+                      MultiwayObstruction.Reach t u → Live.Stream.reports P t y → Live.Stream.reports P u y) ∧
+                  (∀ (s : Shield.Sweep),
+                      (∃ n, ∀ (k : ℕ), Live.Stream.reports P (s.atTime (n + k) (Live.Universal.seed M p x)) y) ↔
+                        y ∈ f x) ∧
+                    ∀ (g : ℕ → TwoScans.Term),
+                      g 0 = Live.Universal.seed M p x →
+                        (∀ (i : ℕ), MultiwayObstruction.Reach (g i) (g (i + 1))) →
+                          Shield.DevelopmentFair g → ((∃ n, ∀ j ≥ n, Live.Stream.reports P (g j) y) ↔ y ∈ f x)
+Live.Stream.source_exact {P : Type} [Inhabited P] (M : Shield.Universal.TM P) (x y : Paper.Word)
+  (dom :
+    ∀ (c : DirectOutput.Code) (n : ℕ),
+      (Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n)).Dom ↔ (Nat.Partrec.Code.eval c n).Dom)
+  (out :
+    ∀ (c : DirectOutput.Code) (n m : ℕ) (t : Turing.ListBlank TwoScans.UniversalPost.Cell),
+      m ∈ Nat.Partrec.Code.eval c n →
+        t ∈ Turing.TM0.eval M (TwoScans.UniversalPost.tapeInput c n) → TwoScans.UniversalPost.Outputs t m)
+  {f : Paper.Word →. Paper.Word} (c : DirectOutput.Code)
+  (pg :
+    ∀ (w : List Bool),
+      Nat.Partrec.Code.eval c (TwoScans.StringCoding.pack w) = Part.map TwoScans.StringCoding.pack (f w)) :
+  Live.Stream.complete y (Live.Stream.source M (Live.Stream.origin P (TwoScans.BinaryInput.program c) x)) ↔ y ∈ f x
+Live.Stream.stable {P : Type} [Inhabited P] (M : Shield.Universal.TM P) (p x y : Paper.Word)
+  [TwoScans.Automata.FinStates P] [DecidableEq P] {t u : TwoScans.Term}
+  (r : MultiwayObstruction.Reach (Live.Universal.seed M p x) t) (ru : MultiwayObstruction.Reach t u) :
+  Live.Stream.reports P t y → Live.Stream.reports P u y
+Live.Stream.frame_unique {P : Type} [Inhabited P] (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P)
+  {t : DirectOutput.SourceTape P} {x y : List Bool}
+  (h : Live.Stream.Matches (Live.Stream.source M t) (Live.Stream.frame x))
+  (k : Live.Stream.Matches (Live.Stream.source M t) (Live.Stream.frame y)) : x = y
+Live.Stream.signal_matches {P : Type} [Inhabited P] (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P)
+  (v : DirectMemory.Tape (DirectPost.Control P) TwoScans.UniversalPost.Cell) (y : List Bool)
+  (out : TwoScans.UniversalPost.Outputs (DirectPost.view v).right₀ (TwoScans.StringCoding.pack y)) :
+  Live.Stream.Matches (Live.Stream.source M (DirectTerminal.signalTape v)) (Live.Stream.frame y)
+Live.Stream.at_sound {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (δ :
+    DirectOutput.Physical P →
+      TwoScans.UniversalPost.Cell → DirectMemory.Instruction (DirectOutput.Physical P) TwoScans.UniversalPost.Cell)
+  (x : DirectOutput.SourceTape P) {t : TwoScans.Term}
+  (r : MultiwayObstruction.Reach (Live.input (DirectCertified.symbols P) δ default x) t) {i : ℕ} {b : Live.Stream.Token}
+  (hit : Live.Stream.traceAt P t i = some b) :
+  Live.Stream.ideal δ x i = some b ∧
+    ∀ (u : TwoScans.Term), MultiwayObstruction.Reach t u → Live.Stream.traceAt P u i = some b
+Live.Stream.at_sweep {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (δ :
+    DirectOutput.Physical P →
+      TwoScans.UniversalPost.Cell → DirectMemory.Instruction (DirectOutput.Physical P) TwoScans.UniversalPost.Cell)
+  (x : DirectOutput.SourceTape P) (s : Shield.Sweep) (i : ℕ) :
+  ∃ n,
+    ∀ (k : ℕ),
+      Live.Stream.traceAt P (s.atTime (n + k) (Live.input (DirectCertified.symbols P) δ default x)) i =
+        Live.Stream.ideal δ x i
+LiveRegularTarget.main :
+  ∃ P fp dp st M,
+    have A := Live.Universal.test P;
+    TwoScans.Automata.Regular A ∧
+      (∀ (t u : TwoScans.Term), Live.prune t = Live.prune u → (A t ↔ A u)) ∧
+        LiveRegularTarget.Uniform (Live.Universal.seed M) A ∧
+          REPred (Shield.Universal.problem A) ∧
+            ¬ComputablePred (Shield.Universal.problem A) ∧
+              (∀ (C : Shield.Universal.Copier.Context) (D : TwoScans.Term → Prop),
+                  TwoScans.Automata.Regular D →
+                    ¬Shield.Universal.problem A ≤₀ Shield.Universal.Copier.coded (Shield.Universal.Copier.orbit C D)) ∧
+                ∀ (D : TwoScans.Term → Prop),
+                  TwoScans.Automata.Regular D →
+                    ¬Shield.Universal.problem A ≤₀ Shield.Universal.Copier.coded (Shield.Universal.Copier.splitTarget D)
+LiveRegularTarget.layout {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P] [Inhabited P]
+  (M : Shield.Universal.TM P) :
+  ∃ a d,
+    ∀ (p : LiveRegularTarget.Word),
+      ∃ b,
+        ∀ (x : LiveRegularTarget.Word),
+          Shield.Universal.code (Live.Universal.seed M p x) = a ++ List.flatMap d (List.reverse x) ++ b
+LiveRegularTarget.Uniform.hard {E : LiveRegularTarget.Word → LiveRegularTarget.Word → TwoScans.Term}
+  {A : TwoScans.Term → Prop} (h : LiveRegularTarget.Uniform E A) : Shield.Universal.SimpleHard A
+Live.Timing.stream {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (δ :
+    DirectOutput.Physical P →
+      TwoScans.UniversalPost.Cell → DirectMemory.Instruction (DirectOutput.Physical P) TwoScans.UniversalPost.Cell)
+  (x : DirectOutput.SourceTape P) (s : Shield.Sweep) (k t : ℕ) (time : Live.Timing.deadline P k ≤ t) (i : ℕ)
+  (hi : i ≤ k) :
+  Live.Stream.traceAt P (s.atTime t (Live.input (DirectCertified.symbols P) δ default x)) i = Live.Stream.ideal δ x i
+Live.Timing.queries {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) (s : Shield.Sweep) (k t : ℕ)
+  (time : Live.Timing.budget tags.items.length (Live.width tags) k ≤ t) (i : ℕ) (hi : i ≤ k) :
+  Live.query tags (s.atTime t (Live.input tags δ blank x)) i = some (DirectTerminal.clock (Live.tick δ blank) i x)
+Live.Timing.calls {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) (i : ℕ) :
+  Live.Timing.Bound (Live.input tags δ blank x) (Live.iter (Live.locate tags) i)
+    (Live.node tags δ blank (Live.flow δ blank x i)) (Live.Timing.budget tags.items.length (Live.width tags) i)
+Live.Timing.one {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) {h h' : DirectMemory.Heap Q Γ} {j : ℕ}
+  (lib : h.opposite.hasLibrary = true) (mv : DirectMemory.Heap.machineStep (Live.delta δ) blank h = some h')
+  (dep : max (Live.Timing.depth h.focus) (Live.Timing.depth h.opposite) ≤ j) :
+  have e := Live.store tags δ blank;
+  Live.Timing.Bound (e.call h) (Live.successor tags.items.length (Live.width tags)) (e.call h')
+    (13 * tags.items.length + 2 * Live.width tags + 126 + 60 * j)
+Live.Timing.depth_at {Q Γ : Type} (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ)
+  (i : ℕ) :
+  have h := Live.flow δ blank x i;
+  max (Live.Timing.depth h.focus) (Live.Timing.depth h.opposite) ≤ i
+Live.Timing.dispatch {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (h : DirectMemory.Heap Q Γ) :
+  have e := Live.store tags δ blank;
+  have k := DirectMemory.Compiled.resultTag (Live.delta δ) blank (h.focus.tag, h.opposite.tag);
+  have d := DirectS.pair (Live.head tags k h.focus.tailEmpty) (e.box h.focus h.opposite);
+  Live.Timing.Bound (e.tab ⋆ e.arg h) (Live.drive tags.items.length (Live.width tags)) (d ⋆ Shield.cellG d)
+    (13 * tags.items.length + 2 * Live.width tags + 34)
+Live.Timing.alarm_on {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : Live.Store Q Γ) (h : DirectMemory.Heap Q Γ) :
+  Live.Timing.Bound (e.call h) (Live.route (Live.alarmPath (List.idxOf h.opposite.tag e.tags.items)))
+    (e.arg h ⋆ DirectS.pair Shield.cap (e.arg h)) (4 * e.tags.items.length + 10)
+Live.Timing.seek {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : Live.Store Q Γ) (h : DirectMemory.Heap Q Γ)
+  (has : h.opposite.hasLibrary = true) :
+  Live.Timing.Bound (e.next h) Live.seek (e.tab ⋆ e.arg h) (30 + 30 * Live.Timing.depth h.opposite)
+Live.Timing.continuation {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : Live.Store Q Γ) (u v : DirectMemory.Desc Q Γ)
+  (b : Bool) (m : DirectMemory.Mark Q) (c : Γ) {x : TwoScans.Term} (hx : TwoScans.Frames.nf x = true)
+  (has : v.hasLibrary = true) :
+  Live.Timing.Bound (e.enc (DirectMemory.Desc.grown b m c u v) ⋆ x) Live.continueS
+    (Shield.cellG (e.enc (if b = true then v else u.tail)) ⋆ x)
+    (60 + 30 * max (Live.Timing.depth u) (Live.Timing.depth v))
+Live.HeadOrder.sound {t u : TwoScans.Term} (e : Live.HeadOrder.contract t = some u) : TwoScans.Step t u
+Live.HeadOrder.stop_iff (t : TwoScans.Term) : Live.HeadOrder.contract t = none ↔ TwoScans.Normal t
+Live.HeadOrder.split_run {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : Live.Store Q Γ) (h : DirectMemory.Heap Q Γ)
+  (i : ℕ) : Live.HeadOrder.run (e.call h) (i + 2) = Live.HeadOrder.run (Shield.cap ⋆ e.ctx h) i ⋆ e.next h
+Live.HeadOrder.starvation {P : Type} [TwoScans.Automata.FinStates P] [DecidableEq P] [Inhabited P]
+  (M : Shield.Universal.TM P) (p x : List Bool) (i : ℕ) :
+  have t := Live.HeadOrder.run (Live.Universal.seed M p x) i;
+  TwoScans.Step t (Live.HeadOrder.run (Live.Universal.seed M p x) (i + 1)) ∧
+    (∀ (j : ℕ), Live.route (Live.alarmPath j) t = none) ∧
+      (∀ (n m : ℕ), Live.successor n m t = none) ∧
+        ¬Live.Universal.test P t ∧ Live.Universal.read P t = none ∧ ∀ (y : List Bool), ¬Live.Stream.reports P t y
+Live.HeadOrder.not_fair {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ) :
+  ¬Shield.DevelopmentFair (Live.HeadOrder.run (Live.input tags δ blank x₀))
+Live.LazyTable.Lane.unique {a b c : TwoScans.Term} {p : List Bool} (h : Live.LazyTable.Lane a p b)
+  (j : Live.LazyTable.Lane a p c) : b = c
+Live.LazyTable.align_lane {α : Type} [DecidableEq α] {l : DirectMemory.Alphabet α} {seg : List Bool} {key : α}
+  {env cmd : TwoScans.Term} (h : Live.LazyTable.PresentLane seg l key env) (ne : TwoScans.Frames.nf env = true)
+  (nc : TwoScans.Frames.nf cmd = true) (i : α) :
+  Live.LazyTable.Lane (Live.pad l seg i cmd ⋆ env) (Live.LazyTable.tapPath l.items.length seg)
+    (Live.gate (decide (i = key)) ⋆ DirectS.pair cmd env)
+Live.LazyTable.Search.sound {a b : TwoScans.Term} {p : List Bool} {K : TwoScans.Term → TwoScans.Term} {m : ℕ}
+  (h : Live.LazyTable.Search p m a b K) :
+  Live.Branch.Lifts K ∧
+    MultiwayObstruction.Reach a (K b) ∧
+      ∀ (v : TwoScans.Term), MultiwayObstruction.Reach b v → Live.select m (Live.LazyTable.probe p) (K v) = some v
+Live.LazyTable.Search.unique {a b c : TwoScans.Term} {p : List Bool} {K : TwoScans.Term → TwoScans.Term} {m : ℕ}
+  {J : TwoScans.Term → TwoScans.Term} (h : Live.LazyTable.Search p m a b K) (j : Live.LazyTable.Search p m a c J) :
+  b = c
+Live.LazyTable.search_bank {x : TwoScans.Term} {α : Type} [DecidableEq α] {A : DirectMemory.Alphabet α} {key : α}
+  {seg : List Bool} (h : Live.LazyTable.PresentLane seg A key x) (ne : TwoScans.Frames.nf x = true)
+  (cmd : α → TwoScans.Term) (hn : ∀ (i : α), TwoScans.Frames.nf (cmd i) = true) (hh : ∀ (i : α), Shield.Hot (cmd i)) :
+  ∃ K,
+    Live.LazyTable.Search (Live.LazyTable.tapPath A.items.length seg) (Live.width A) (Live.switch A seg cmd ⋆ x)
+      (cmd key ⋆ Live.pack (cmd key) x) K
+Live.LazyTable.Round.keeps {n m : ℕ} {a b : TwoScans.Term} {K : TwoScans.Term → TwoScans.Term}
+  (h : Live.LazyTable.Round n m a b K) : Live.LazyTable.Keeps a (Live.successor n m) b K
+Live.LazyTable.one {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) {h h' : DirectMemory.Heap Q Γ}
+  (lib : h.opposite.hasLibrary = true) (mv : DirectMemory.Heap.machineStep (Live.delta δ) blank h = some h') :
+  ∃ K, Live.LazyTable.Round tags.items.length (Live.width tags) (Live.node tags δ blank h) (Live.node tags δ blank h') K
+Live.LazyTable.orbit {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ) :
+  have C := fun i => Live.node tags δ blank (Live.flow δ blank x₀ i);
+  ∃ K,
+    (∀ (i : ℕ), Live.LazyTable.Round tags.items.length (Live.width tags) (C i) (C (i + 1)) (K i)) ∧
+      (∀ (i : ℕ),
+          Live.LazyTable.Keeps (Live.input tags δ blank x₀) (Live.iter (Live.locate tags) i) (C i)
+            (Live.LazyTable.chain K i)) ∧
+        ∀ (i : ℕ),
+          MultiwayObstruction.Reach (Live.LazyTable.chain K i (C i)) (Live.LazyTable.chain K (i + 1) (C (i + 1)))
+Live.LazyTable.unrestricted {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ) (i : ℕ)
+  (u v : DirectMemory.Desc.Tag Q Γ) :
+  ∃ t,
+    MultiwayObstruction.Reach (Live.input tags δ blank x₀) t ∧
+      TwoScans.Occ (Live.Limits.installed tags δ blank (Live.flow δ blank x₀ i) u v) t
+Live.Branch.simple (n m : ℕ) (a : Bool) : Live.Simple (Live.Branch.choose n m a)
+Live.Branch.walk_tracks (n m : ℕ) (w : List Bool) : Live.Flow.Tracks (Live.Branch.walk n m w)
+Live.Branch.one_step {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (a : Bool) {h h' : DirectMemory.Heap Q Γ} (lib : h.opposite.hasLibrary = true)
+  (mv : DirectMemory.Heap.machineStep (Live.delta (δ a)) blank h = some h') :
+  Live.LateLink (Live.Branch.call tags δ blank h) (Live.Branch.choose tags.items.length (Live.width tags) a)
+    (Live.Branch.call tags δ blank h')
+Live.Branch.physical {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) {t : TwoScans.Term} {y : DirectMemory.Tape Q Γ}
+  {w : List Bool} (rt : MultiwayObstruction.Reach (Live.Branch.seed tags δ blank x) t)
+  (hit : Live.Branch.inspect tags w t = some y) :
+  ∃ k v,
+    k.Represents y ∧
+      TwoScans.Occ v t ∧
+        MultiwayObstruction.Reach (Live.Branch.call tags δ blank k) v ∧
+          Live.readCall tags v = some y ∧ y = Live.Branch.follow δ blank x w
+Live.Branch.regular (n m : ℕ) (w : List Bool) : TwoScans.Automata.Regular fun t => Live.Branch.visible n m t w
+Live.Branch.visibility_prune (n m : ℕ) {t u : TwoScans.Term} (same : Live.prune t = Live.prune u) (w : List Bool) :
+  Live.Branch.visible n m t w ↔ Live.Branch.visible n m u w
+Live.Branch.sweep_family {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) (f : Shield.Sweep) (W : List (List Bool)) :
+  ∃ n,
+    ∀ j ≥ n,
+      ∀ w ∈ W,
+        Live.Branch.inspect tags w (f.atTime j (Live.Branch.seed tags δ blank x)) =
+          some (Live.Branch.follow δ blank x w)
+Live.Branch.fair_family {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) (g : ℕ → TwoScans.Term)
+  (start : g 0 = Live.Branch.seed tags δ blank x) (step : ∀ (i : ℕ), MultiwayObstruction.Reach (g i) (g (i + 1)))
+  (ok : Shield.DevelopmentFair g) (W : List (List Bool)) :
+  ∃ n, ∀ j ≥ n, ∀ w ∈ W, Live.Branch.inspect tags w (g j) = some (Live.Branch.follow δ blank x w)
+Live.Branch.edge {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ) (δ : Live.Branch.Rules Q Γ)
+  (blank : Γ) (x : DirectMemory.Tape Q Γ) {t : TwoScans.Term} {y : DirectMemory.Tape Q Γ} {w : List Bool}
+  (rt : MultiwayObstruction.Reach (Live.Branch.seed tags δ blank x) t) (hit : Live.Branch.inspect tags w t = some y)
+  (a : Bool) (v : DirectMemory.Tape Q Γ) :
+  Live.tick (δ a) blank y = v ↔
+    ∃ u,
+      MultiwayObstruction.Reach t u ∧
+        Live.Branch.inspect tags w u = some y ∧ Live.Branch.inspect tags (w ++ [a]) u = some v
+Live.Branch.local_extension {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) {c : Live.Branch.Cut} {w : List Bool}
+  (k : c.seen w) (a : Bool) :
+  ∃ d,
+    d.seen [] ∧
+      (∀ (v : List Bool), d.seen v ↔ c.seen v ∨ v = w ++ [a]) ∧
+        MultiwayObstruction.Reach (Live.Branch.realize tags δ blank x c) (Live.Branch.realize tags δ blank x d) ∧
+          Live.Branch.inspect tags w (Live.Branch.realize tags δ blank x c) = some (Live.Branch.follow δ blank x w) ∧
+            Live.Branch.inspect tags (w ++ [a]) (Live.Branch.realize tags δ blank x d) =
+                some (Live.tick (δ a) blank (Live.Branch.follow δ blank x w)) ∧
+              ∀ (z : TwoScans.Term),
+                MultiwayObstruction.Reach (Live.Branch.realize tags δ blank x c) z →
+                  MultiwayObstruction.Reach z (Live.Branch.realize tags δ blank x d) →
+                    Live.Branch.visible tags.items.length (Live.width tags) z = c.seen ∨
+                      Live.Branch.visible tags.items.length (Live.width tags) z = d.seen
+Live.Branch.exact_cuts {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+  (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) :
+  have view := Live.Branch.visible tags.items.length (Live.width tags);
+  have T := Live.Branch.seed tags δ blank x;
+  ∃ F,
+    (∀ (c : Live.Branch.Cut), c.seen [] → MultiwayObstruction.Reach T (F c) ∧ view (F c) = c.seen) ∧
+      (∀ (c d : Live.Branch.Cut), c.seen [] → d.seen [] → (MultiwayObstruction.Reach (F c) (F d) ↔ c.Includes d)) ∧
+        ∀ (t : TwoScans.Term),
+          MultiwayObstruction.Reach T t →
+            ∃ c,
+              c.seen [] ∧
+                view t = view (F c) ∧ ∀ (w : List Bool), Live.Branch.inspect tags w t = Live.Branch.inspect tags w (F c)
 Live.gate_on {x : TwoScans.Term} (hx : TwoScans.Frames.nf x = true) :
   Live.Link (Live.gate true ⋆ x) Live.R (x ⋆ DirectS.pair Shield.cap x)
 Live.gate_off {x : TwoScans.Term} (hx : TwoScans.Frames.nf x = true) : Live.Block (Live.gate false ⋆ x) Live.R
@@ -952,6 +1259,64 @@ Shield.Switch.flip_bit {t u : TwoScans.Term} {n : ℕ} (j : Bool)
     (Shield.Switch.readPort u).bind (Shield.decode Shield.Blind.tags) =
       DirectMemory.Heap.tapeStep (Shield.Blind.rules false) false (Shield.Blind.raw j)
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.by_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.trace_prune' depends on axioms: [propext, Quot.sound]
+'Live.Reader.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.regular_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.regular_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.scan_correct' depends on axioms: [propext, Quot.sound]
+'Live.Reader.scan_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.marked' depends on axioms: [propext, Quot.sound]
+'Live.Reader.commands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Reader.lamp_table' depends on axioms: [propext, Quot.sound]
+'Live.Downward.walk_successor' depends on axioms: [propext, Quot.sound]
+'Live.Stream.universality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Stream.source_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Stream.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Stream.frame_unique' depends on axioms: [propext]
+'Live.Stream.signal_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Stream.at_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Stream.at_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiveRegularTarget.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiveRegularTarget.layout' depends on axioms: [propext, Quot.sound]
+'LiveRegularTarget.Uniform.hard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.depth_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.dispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.alarm_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Timing.seek' depends on axioms: [propext, Quot.sound]
+'Live.Timing.continuation' depends on axioms: [propext, Quot.sound]
+'Live.HeadOrder.sound' depends on axioms: [propext, Quot.sound]
+'Live.HeadOrder.stop_iff' depends on axioms: [propext]
+'Live.HeadOrder.split_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.HeadOrder.starvation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.HeadOrder.not_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.Lane.unique' depends on axioms: [propext]
+'Live.LazyTable.align_lane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.Search.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.Search.unique' depends on axioms: [propext]
+'Live.LazyTable.search_bank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.Round.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.LazyTable.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.simple' depends on axioms: [propext, Quot.sound]
+'Live.Branch.walk_tracks' depends on axioms: [propext, Quot.sound]
+'Live.Branch.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.regular' depends on axioms: [propext, Quot.sound]
+'Live.Branch.visibility_prune' depends on axioms: [propext, Quot.sound]
+'Live.Branch.sweep_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.fair_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.local_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.exact_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.gate_on' depends on axioms: [propext, Quot.sound]
 'Live.gate_off' depends on axioms: [propext]
 'Live.strip_at' depends on axioms: [propext, Quot.sound]

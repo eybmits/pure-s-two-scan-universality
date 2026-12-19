@@ -92,3 +92,21 @@ reaches the on gate even when $i\ne j$. The shared port uses distance $N+1$. Onl
 [Live.Limits.every_entry_physical](formal/LiveLimit.lean) makes the limitation precise for both banks. Starting at the applied table with the current environment, for each pair of row tags and each allowed sweep there exist a time and an address where the corresponding installed candidate is literally present. These times and addresses may differ. The theorem makes no claim that every such candidate is a valid successor.
 
 Consequently, a fixed finite observer can recover the recursive computation without interpreting stored machine tags. A requirement that reduction produce only the correct candidate anywhere in the raw tree would require an additional construction. This particular compiler still performs speculative work.
+
+## 8. Getting a word without decoding the stacks
+
+The first detector can signal before the second reader is ready. The second reader waits for a complete sequence of positive probes. The terminal machine keeps moving right and preserves each cell it passes. Its opposite stack therefore presents the successive output digits. A lit blank ends the answer. A missing probe always means wait. This distinction also handles the empty answer.
+
+[StreamTheorem](formal/StreamTheorem.lean) connects the probes to the answer. [Downward](formal/Downward.lean) and [WordCompiler](formal/WordCompiler.lean) turn the search into finite control. With $L$ leaves there are $2L-1$ nodes to mark, at most $L$ visits on the descending path and at most $L-1$ bits to reverse. [FiniteReader](formal/FiniteReader.lean) counts those operations for an explicit tree with fixed finite tables. The marked tree occupies space. The estimate does not bound the time to reduce the tree or to expand a shared representation.
+
+[ReaderCertificate](formal/ReaderCertificate.lean) combines the linear charge, regular tests, input blocks, deadlines and independence from hidden markers for a single choice of machine and reader. [LiveRegularTarget](formal/LiveRegularTarget.lean) asks the simpler question of reaching one fixed regular set. This already gives a complete computably enumerable language on binary tree codes.
+
+## 9. Where the computation can take place
+
+For $N$ enumerated tags and $m$ distinct tags, [TimeOrbit](formal/TimeOrbit.lean) gives $H(k)=k(13N+2m+96)+30k^2$ rounds to expose tape queries through physical tick $k$. Allow $4N+10$ additional rounds for the alarms. The ticks include the work of the fixed interpreter. [HeadOrder](formal/HeadOrder.lean) proves that a single leftmost-outermost contraction at each step can instead spend forever on the left arm of the seed.
+
+[DemandOrbit](formal/DemandOrbit.lean) gives a separate, focused execution. During each lookup the prescribed path enters one child of a fork and leaves its sibling alone. A rejected probe ends in normal form. Its surrounding row can still have redexes. This explains why the focused strategy and the unrestricted reachability result in Section 7 are compatible.
+
+## 10. Recording choices
+
+In the [binary construction](Branching.md), an address is a word of choices. A cut records the finite prefix-closed set of addresses visible in a tree. From a designated representative of a cut, either missing child of a visible word can be revealed without revealing its sibling. Further reductions preserve every visible tape label. When two histories disagree, the tree can retain both. The theorem concerns the order of such cuts under reachability. It leaves individual reductions free to expose additional histories or to make no visible progress.

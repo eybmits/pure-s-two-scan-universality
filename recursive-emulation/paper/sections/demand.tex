@@ -1,0 +1,16 @@
+\pg{What can be kept inactive?}\label{sec:demand}
+A blocked port and an inactive row are different properties. The former holds on every reduct. For the latter, the choice of which redexes to contract matters. Here we specify an additional execution of the two table lookups. The preceding sweep theorems use their original schedules.
+
+\begin{prop}[Demand-driven dispatch]\label{prop:demand}
+There is a sequence of nested checkpoints for the deterministic simulation in which each of the two lookups per tick probes the same prescribed path in each visited row of its bank. Each rejected probe ends in a normal form. Siblings outside the path remain as they were when the fork was exposed. Rows after the first success remain in an untouched tail. The selected command is unique and the next call can be exposed before it has taken a step.
+\end{prop}
+\begin{proof}
+At every edge of a prescribed path, perform just the forced contractions until the protected fork appears. Continue in the named child. The other child becomes part of a context surrounding the remaining computation. The stopping point is unique because before it each contraction is forced and the fork is still cold. The inductive constructors of \lean{Focus} record both the descent and the unchanged sibling.
+
+Split the bank spine once. In the first row follow the common path to the gate. The padding identity gives the same path for each row, and its endpoint is $G_b\,X$ where $X=[K,H]$ is normal. Take the unique next contraction. For $b=0$ it gives $[X,[c,X]]$, a normal term. Keep this term in its context and proceed to the tail. For $b=1$ the result still has a redex. Continue along $\port{RL}$ to the command applied to its package. This test of normality is on the probe result only. It never consults a key or a transition rule. Induction on the bank proves existence and uniqueness. Only one row passes.
+
+To compose these choices, keep a context $K$ with an opening for the fresh payload $b$. Reduction reaches $K[b]$ and, for every $b\go v$, the selector on $K[v]$ returns $v$. Reduction lifts through $K$. Such contexts compose. For a memory lamp, advance the lamp arm while its payload is held fixed. This gives the required contexts for the search and continuation as well. Inserting the next context into the previous one proves the assertion for all ticks.
+\end{proof}
+\lead{Limit}
+The rejected probe is normal, while its surrounding row may still contain redexes. With unrestricted contraction, any chosen pair of table indices at any given tick can produce its literal installed term somewhere in a reduct of the original seed. Expose a fresh call at that tick, open the applied table and lift Proposition~\ref{prop:limits} through the saved contexts.
+\checks{\lean{Live.LazyTable.Search.unique}, \lean{Live.LazyTable.orbit}, \lean{Live.LazyTable.unrestricted}.}

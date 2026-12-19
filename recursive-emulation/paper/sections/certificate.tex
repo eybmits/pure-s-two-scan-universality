@@ -1,0 +1,10 @@
+\pg{The stronger readout certificate}\label{app:strong}
+Here \lean{Machine I Q} is a transducer, with $I$ its finite set of control states and $Q$ its finite set of lookahead labels. The pair \lean{m.run t} consists of the optional output and the charge defined in Section~\ref{sec:linear}. The next two excerpts are taken directly from the accompanying Lean files.
+
+\lstinputlisting[style=leanpaper,firstline=13,lastline=26]{../formal/LinearUniversality.lean}
+\lstinputlisting[style=leanpaper,firstline=59,lastline=73]{../formal/ReaderCertificate.lean}
+
+\lead{How to read the statement}
+The first block defines the joint requirements. In particular, \lean{Regular} quantifies over actual finite tree automata. The second block chooses one machine and reader satisfying all of them. The quantified function $f$ comes \emph{after} the transducer. Both the schedule deadline and the failure of single-step leftmost-outermost reading concern that same choice.
+
+The proof of finite compilability uses finite families of residual functions as state names. They can be replaced by indices in fixed tables. The proof gives existence, without producing a practical table for the universal witness. The executable incrementer in Section~\ref{sec:increment} is a separate finite instantiation of the underlying S construction.

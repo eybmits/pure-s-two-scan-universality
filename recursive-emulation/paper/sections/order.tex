@@ -1,0 +1,22 @@
+\pg{Two limits on the interpretation}\label{sec:order}
+
+\subsection{Single-step leftmost-outermost reduction}
+At each application, contract the root if possible. Otherwise try the left subtree, and try the right only if the left cannot step. This is a different schedule from parallel outermost reduction.
+
+\begin{prop}[Starvation]\label{prop:starve}
+On every initial call of the deterministic construction this strategy can always continue. It never exposes a successor or an alarm. On every compiled program and input both word readers therefore fail throughout its orbit.
+\end{prop}
+\begin{proof}
+Use the launch notation in~\eqref{eq:launch}. The first two forced steps give a protected application with left arm $c\,b$ and right arm $m_0\,b$. The left arm is dark. It remains so under every contraction and always contains a redex. The enclosing application can never be a root redex. Thus each subsequent leftmost-outermost contraction occurs in the left arm. The right arm stays literally $m_0\,b$.
+
+The alarm and successor paths both begin with two right moves. Before the split the requisite protected projections are unavailable. Afterwards the second right move would have to enter the untouched application $m_0\,b$, whose left child is a normal pair. That move always fails. The starting physical control has yet to signal, so even the original tape reader has no value to return.
+\end{proof}
+This proves a restriction of the present construction. It leaves open whether a different encoding works under that single-step strategy.
+
+\subsection{Why histories can coexist}
+Suppose a partial observation assigns at most one source configuration to a tree. Assume every reachable tree has a readable descendant, and later readings always continue earlier readings in the source reachability relation. Two source configurations with no common future cannot both occur among the readings from one S seed.
+
+Indeed, take the two reducts displaying them. Confluence of S reduction gives a common descendant. By the assumed availability of a reading, some further descendant is readable. Its reading must continue both earlier configurations, a contradiction. The triangle argument in Section~\ref{sec:proof} gives the required confluence.
+
+The hypotheses matter. The reader in Theorem~\ref{th:cuts} can display information about both branches at once. For example, the root with its left child and the root with its right child have the cut containing all three nodes as a common extension. Thus the confluence argument is consistent with the order assertion.
+\checks{\lean{Live.HeadOrder.split_run}, \lean{Live.HeadOrder.starvation}, \lean{Live.HeadOrder.not_fair}, \lean{MultiwayObstruction.no_live_partial_decoder}.}

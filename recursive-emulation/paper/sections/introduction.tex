@@ -28,5 +28,5 @@ Parallel innermost and parallel outermost rounds are both admissible. Part~(ii) 
 The machine, the observation rule and the method of laying out the input are chosen once. Changing the function changes the finite word $p$. Increasing the number of simulated steps requires no change to the seed. In particular there is no time bound supplied as an input to the encoder.
 
 \lead{Proof strategy}
-We first show how to locate one new call. A composition lemma turns this local result into a statement about all finite prefixes. We then construct the detector, identify the value of a signal, and specialize to a fixed universal machine. The proof concludes in Section~\ref{sec:proof}. Appendix~\ref{app:lean} gives the checked statement.
+We first show how to locate one new call. A composition lemma turns this local result into a statement about all finite prefixes. We then construct the detector, identify the value of a signal, and specialize to a fixed universal machine. Section~\ref{sec:proof} finishes this proof. The stronger reader of Section~\ref{sec:stream} has linear cost. Appendix~\ref{app:strong} prints its Lean certificate.
 \checks{\lean{Paper.Correct}, \lean{Paper.main} in \lean{PaperTheorem.lean}.}

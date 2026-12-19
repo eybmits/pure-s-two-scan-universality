@@ -1,0 +1,19 @@
+150 tags, 22,500 table entries, 79,690 DAG applications, 4,111,162,493 S leaves
+Seed SHA-256 7bf68a14e6d26b0de4532fa7abb0fc926e194843bf57c33db64e158c1de41069
+Input '110' (least significant bit first)
+Parallel innermost, round 10000
+  0  baseEmpty  state 0  move R  symbol -
+  1  straight   state 0  move R  symbol 0
+  2  straight   state 0  move R  symbol 0
+  3  straight   state 1  move R  symbol 1
+  4  straight   state 1  move R  symbol 0
+  Carry cleared. Changed prefix 001
+  Output 0010
+Parallel outermost, round 10000
+  0  baseEmpty  state 0  move R  symbol -
+  1  straight   state 0  move R  symbol 0
+  2  straight   state 0  move R  symbol 0
+  3  straight   state 1  move R  symbol 1
+  4  straight   state 1  move R  symbol 0
+  Carry cleared. Changed prefix 001
+  Output 0010

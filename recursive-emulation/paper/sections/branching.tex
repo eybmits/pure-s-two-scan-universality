@@ -1,0 +1,20 @@
+\pg{Binary choices and visible histories}\label{sec:branch}
+We now change the compiled table. Each state and scanned symbol has two total instructions, labelled $0$ and $1$. Write $x_w$ for the tape obtained by following the word $w$ of choices from $x_\epsilon$. Distinct words may reach the same tape. A \emph{cut} is a finite nonempty prefix-closed set of words. The reader can ask whether $w$ is visible and, when it is, inspect a physical call representing $x_w$.
+
+\begin{thm}[Order of visible histories]\label{th:cuts}
+One seed $T$ displays only correctly labelled cuts. Visible histories and their tape labels persist under every contraction. Each finite family of histories eventually appears together on every admissible sweep and every development-fair path. There are representatives $R_c$ with
+\[
+  T\go R_c,\qquad \mathrm{view}(R_c)=c,\qquad
+  R_c\go R_d\ \Longleftrightarrow\ c\subseteq d .
+\]
+Every reduct has the same observations as some representative. From $R_c$, if $w\in c$ and $wa\notin c$, one can reach $R_{c\cup\{wa\}}$ and every intermediate observation is one of these two cuts.
+\end{thm}
+\begin{proof}
+Replace each table command by a pair of its two action commands. The common probes are unchanged. Applying the pair to its boxed argument produces a protected fork, with one copy of the argument for each action. Each arm installs its own head. It retains the pair in the saved box, so the memory invariant repeats. The locator chooses an arm by the requested bit. Its only other parameters are the two table dimensions. Locating the arm needs no stored state or symbol tag. The separate tape inspection uses the alphabet.
+
+Induction on $w$ proves the label assertion and persistence. Strict descent bounds the length of visible words, and reading any word requires reading its prefixes. The transfer argument for a fixed word, followed by a finite maximum, gives simultaneous visibility. Each fixed word has a regular visibility test.
+
+For the converse construction, use the contexts of Section~\ref{sec:demand} to reach a fresh fork. Unadvanced arms have no completed installation. Choose the contexts consistently for each local call. Insert the two smaller representatives recursively, leaving an absent child fresh. This realizes exactly the specified cut. Lifting reductions independently in the arms proves reachability for inclusion by induction. Persistence gives the reverse implication. There is no third cut between a cut and its extension by one word.
+\end{proof}
+The isolated extension starts at the chosen representative. From an arbitrary reduct, any legal continuation is attainable, possibly with other progress. The theorem concerns histories and their labels, with no one-to-one identification of individual S steps and machine edges.
+\checks{\lean{Live.Branch.edge}, \lean{Live.Branch.exact_cuts}, \lean{Live.Branch.local_extension}, \lean{Live.Branch.fair_family}.}

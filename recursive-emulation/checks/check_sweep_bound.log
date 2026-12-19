@@ -1,0 +1,9 @@
+increment 0 delay 0 query 0 alarm 186
+increment 1 delay 2126 query 2134 alarm 2560
+increment 2 delay 4320 query 4328 alarm 4750
+increment 3 delay 6529 query 6534 alarm 7015
+increment 4 delay 8690 query 8695 alarm 9168
+left-right 1 delay 2124 query 2129 alarm 2698
+left-right 3 delay 6632 query 6640 alarm 7110
+return 6 delay 13192 query 13195 alarm 13646
+All sampled boundaries agree with the formulas on both schedules.

@@ -1,0 +1,20 @@
+\pg{Reading the answer one cell at a time}\label{sec:stream}
+The first reader can reconstruct two stacks as soon as the signal appears. We now give a different reader for the same encoding. It can wait longer. In return, its only data are the shapes of the protected forks. In particular it never reads the unary markers.
+
+\begin{thm}[Sequential output]\label{th:stream}
+There is a choice of witnesses for Theorem~\ref{th:main} with a reader $D_*$ whose entire output, including failure, factors through $\pru$. It makes one finite-state bottom-up pass over a snapshot and then follows a single downward path. Each visit during the descent contributes at most one bit. After reversing the accumulated sequence it returns the word. Its domain $A_*$ is regular, as is the inverse image of every regular word language.
+\end{thm}
+
+\subsection{Which bit is visible?}
+At a located call, inspect the family of alarm paths~\eqref{eq:bell} for the opposite descriptor. Associate a token with each port in advance. A live control gives $\mathsf{go}$, the signal gives $\mathsf{start}$, and a spent control gives the main-track digit or $\mathsf{stop}$ for a blank. Other symbols are invalid. An unlit family suspends the read. A blank is useful only when its own port has opened.
+
+The opposite stack is important here. When the signal is raised, the machine has just moved right, preserving the symbol it left. Each spent tick repeats this operation. Hence the most recently passed cell is at the top of the opposite stack. At the signal the source output specification puts a delimiter at that cell. Moving right next reveals the leading one of the binary code. The following cells contain the reversed answer and then a blank. For $y=b_1\cdots b_r$ the required prefix is
+\begin{equation}\label{eq:frame}
+ \mathsf{go}^{\,i}\ \mathsf{start}\ \mathsf{bit}(1)\
+ \mathsf{bit}(b_r)\cdots\mathsf{bit}(b_1)\ \mathsf{stop}.
+\end{equation}
+For $r=0$ the stop follows the leading one immediately.
+
+\subsection{Why a partial snapshot is safe}
+The selector at each index returns a reduct of the corresponding physical call. Only the matching port can be lit, and once lit it persists. Each finite prefix is eventually lit on a sweep. Taking the maximum of the finitely many waiting times suffices. Development fairness gives the same conclusion by cofinality. Thus a completed frame on any reduct has exactly the source value and remains valid. Two such frames must agree at the first start and the first subsequent stop. Conversely, every defined value supplies that frame by the source specification. The reduction schedule receives no feedback.
+\checks{\lean{Live.Stream.signal_matches}, \lean{Live.Stream.frame_unique}, \lean{Live.Stream.universality}, \lean{Live.Reader.trace_prune}.}

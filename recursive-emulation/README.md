@@ -1,12 +1,12 @@
 # Universal computation by pure S reduction with a regular detector
 
-[Read the paper](paper/main.pdf) · [Inspect the main theorem](formal/PaperTheorem.lean) · [Review the verification log](checks/audit.log)
+[Read the paper](paper/main.pdf) · [Inspect the reader theorem](formal/ReaderCertificate.lean) · [Review the verification log](checks/audit.log)
 
 ## Reading guide
 
 Start with the three rows in Figure 1 on page 6. The open gate in each row is at a different depth. Only one opens at the common probe. Sections 7–11 turn that idea into a computation that can repeat indefinitely. Sections 12–15 construct the observer and prove the input/output theorem. Proposition 12 on page 16 explains precisely what can happen away from the probed positions.
 
-Appendix A prints the statement directly from the Lean source. The file [PaperTheorem.lean](formal/PaperTheorem.lean) includes the complete proof of `Paper.main`. Use the section references in the paper to find each intermediate lemma. The earlier guarded and multiway results enter through the same Lean project and retain their own observation rules.
+Appendix A prints the statement directly from the Lean source. The file [PaperTheorem.lean](formal/PaperTheorem.lean) includes the complete proof of `Paper.main`. Use the section references in the paper to find each intermediate lemma. Sections 17–24 cover the new reader, the time bound, input encoding, focused lookup, binary histories, evaluation order and the executable example. Appendix B prints the stronger specification and certificate. The earlier guarded and multiway results retain their own observation rules.
 
 ## Building the paper
 
@@ -28,7 +28,7 @@ From the project directory, `shasum -a 256 -c SHA256SUMS.txt` checks all archive
 
 The recursive step is proved for a precise observation rule. A fixed locator follows protected forks in a reducing S tree. It reaches a real subtree representing the next configuration and repeats there for arbitrarily many steps. It never consults a transition table or decodes the stored state and tape symbols to find that subtree. The detector for a completed computation is a finite bottom-up tree automaton.
 
-**The scope matters.** A wrong row cannot report an answer at its designated port. Other positions in the raw tree can still contain that row's candidate. This package proves both statements. The stronger requirement that only one candidate ever be built anywhere remains open.
+**The scope matters.** A wrong row cannot report an answer at its designated port. Other positions in the raw tree can still contain that row's candidate. This package proves both statements. For this compiler every tag pair can be exposed somewhere by unrestricted reduction. A compiler that globally prevents such candidates would need a different argument.
 
 [Read the proof guide](Proof.md) · [See the exact theorem statements](checks/endpoint-types.log) · [Replay the checks](verification/REPLAY.md)
 
@@ -56,6 +56,28 @@ Reaching the detector alone is equivalent to definedness. Every sufficiently lat
 | Common port succeeds exactly for the matching row | [Live.row_link and Live.row_block](formal/LiveRouter.lean) |
 | What happens away from those ports | [Live.Limits.every_entry_physical](formal/LiveLimit.lean) |
 
+## Extensions
+
+| Result | Lean sources |
+|---|---|
+| A finite transducer fixed before the choice of function, with a linear charge on one explicit tree | [Specification](formal/LinearUniversality.lean), [cost](formal/FiniteReader.lean), [regular predicates](formal/WordRegular.lean), [combined theorem](formal/ReaderCertificate.lean) |
+| The output as a sequence of positive probes ending in a blank | [Stream theorem](formal/StreamTheorem.lean) and [word parser](formal/WordParser.lean) |
+| One fixed regular target on raw input syntax | [Reachability and separation](formal/LiveRegularTarget.lean) |
+| Quadratic bound in physical ticks for any admissible sweep | [TimeOrbit](formal/TimeOrbit.lean) |
+| Focused lookups and the limit of unrestricted reduction | [DemandSwitch](formal/DemandSwitch.lean) and [DemandOrbit](formal/DemandOrbit.lean) |
+| Independent extensions of visible binary histories | [BranchExact](formal/BranchExact.lean) and the [branching guide](Branching.md) |
+| Single-step leftmost-outermost starvation on these seeds | [HeadOrder](formal/HeadOrder.lean) |
+
+## Run the carry machine
+
+```sh
+python3 verification/live_demo.py 110
+python3 verification/test_live_demo.py
+python3 verification/check_sweep_bound.py
+```
+
+The [two-state example](verification/LIVE_DEMO.md) adds one to a little-endian bit string. The [test log](checks/test_live_demo.log) covers all eight three-bit inputs, an empty tape, a direction change and a control that never signals during the test. The [timing note](verification/SWEEP_BOUND.md) gives a sharper hand bound, separate from the bound checked in Lean. The Python experiments are independent diagnostics.
+
 ## Run the small example
 
 From this directory, run `python3 verification/port_demo.py` with standard Python 3.10 or later. This exercises the three-row routing mechanism with a minimal environment. It uses just S and application and contracts the whole tree under both parallel schedules. The six cases are a diagnostic for the gate mechanism. The proof of unbounded recursion and universal computation is in Lean. The witness for the universal machine is existential.
@@ -64,10 +86,10 @@ For input row 1 the three commands appear at depths 5, 4 and 3 measured from the
 
 ## Source and verification
 
-[RecursiveResults.lean](formal/RecursiveResults.lean) imports the earlier guarded results, the new recursive construction and the proof of its limitation. The recursive construction is in the modules beginning with `Live`. The main theorem is in `PaperTheorem`. The formal development uses Lean 4.35.0 and pinned Mathlib dependencies.
+[RecursiveResults.lean](formal/RecursiveResults.lean) imports the earlier guarded results, the new recursive construction and the proof of its limitation. The modules beginning with `Live` contain the core recursive construction. `PaperTheorem` proves the original result. `ReaderCertificate`, `DemandOrbit` and `BranchExact` import the extensions. The formal development uses Lean 4.35.0 and pinned Mathlib dependencies.
 
 - [Verification summary](checks/audit.log) and [source hashes](checks/source-sha256.txt)
 - [Build log](checks/source-build.log) and [fresh kernel replay](checks/leanchecker.log)
 - [Nanoda check](checks/nanoda.log) and [independently printed theorem statements](checks/nanoda-endpoints.log)
 
-The earlier guarded construction and the recursive one have distinct interfaces. The new recursion theorem concerns deterministic source machines. The older multiway results still use their original reader. This package makes no claim of external peer review, priority, submission or prize acceptance.
+The earlier guarded construction and the recursive one have distinct interfaces. The word theorem concerns deterministic source machines. The binary construction has a separate interface for querying histories. This package makes no claim of external peer review, priority, submission or prize acceptance.
