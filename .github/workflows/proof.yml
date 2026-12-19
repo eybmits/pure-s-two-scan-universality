@@ -8,6 +8,53 @@ permissions:
   contents: read
 
 jobs:
+  recursive-emulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: 2
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+    defaults:
+      run:
+        working-directory: recursive-emulation
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check the published sources and downloadable archive
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          sha256sum --check checks/source-sha256.txt
+          unzip -q Pure_S_Universality_with_Lean.zip -d "$RUNNER_TEMP/recursive"
+          cd "$RUNNER_TEMP/recursive/Pure_S_Paper"
+          sha256sum --check "$GITHUB_WORKSPACE/recursive-emulation/SHA256SUMS.txt"
+      - name: Check the finite algebra and six routing cases
+        run: |
+          python3 verification/check_matrix.py
+          python3 verification/port_demo.py
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch the pinned Mathlib imports
+        run: >
+          lake exe cache get
+          Mathlib.Computability.Halting
+          Mathlib.Computability.PartrecCode
+          Mathlib.Computability.Reduce
+          Mathlib.Computability.StateTransition
+          Mathlib.Computability.TuringMachine.PostTuringMachine
+          Mathlib.Computability.TuringMachine.ToPartrec
+          Mathlib.Data.Finset.Card
+          Mathlib.Data.Finset.Image
+          Mathlib.Data.Finset.Lattice.Fold
+          Mathlib.Data.Finset.Max
+          Mathlib.Data.Fintype.Card
+          Mathlib.Data.Fintype.EquivFin
+          Mathlib.Data.Nat.Find
+          Mathlib.Logic.Relation
+      - name: Rebuild the recursive proof and replay Lean and Nanoda
+        run: lake env python3 -u verify.py --packages .lake/packages
+
   proof:
     runs-on: ubuntu-latest
     timeout-minutes: 45

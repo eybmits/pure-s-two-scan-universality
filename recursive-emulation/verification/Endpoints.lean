@@ -1,0 +1,389 @@
+import RecursiveResults
+
+#check Paper.main
+#check Live.gate_on
+#check Live.gate_off
+#check Live.strip_at
+#check Live.mask_at
+#check Live.alignment
+#check Live.aligned
+#check Live.row_link
+#check Live.row_block
+#check Live.bank_link
+#check Live.switch_link
+#check Live.Store.presentV
+#check Live.Store.presentU
+#check Live.install
+#check Live.dispatch
+#check Live.Flow.lit
+#check Live.Flow.unlit
+#check Live.Store.library
+#check Live.Store.pop
+#check Live.Store.continuation
+#check Live.Store.seek
+#check Live.flow_rep
+#check Live.flow_step
+#check Live.one_step
+#check Live.recursive_step
+#check Live.LateLink.iter_trace
+#check Live.recursive_orbit
+#check Live.successor_shrink
+#check Live.query_bound
+#check Live.readCall_reach
+#check Live.decode_ctx
+#check Live.query_sound
+#check Live.read_prefix
+#check Live.exact_reach
+#check Live.physical_call
+#check Live.persist
+#check Live.fair_prefix
+#check Live.call_explicit
+#check Live.Universal.linear
+#check Live.Universal.outputs_iff
+#check Live.Universal.via_clock
+#check Live.Universal.all_functions
+#check Live.Universal.via_sweep
+#check Live.Universal.via_fair
+#check Live.Universal.recursive_universality
+#check Live.successor_prune
+#check Live.iter_prune
+#check Live.iter_occ
+#check Live.same_address
+#check Live.prune_normal
+#check Live.Flow.replace_head_marker
+#check Live.Flow.marker_independence
+#check Live.alarm_on
+#check Live.alarm_off
+#check Live.detect_iff
+#check Live.detect_prune
+#check Live.accepts_sound
+#check Live.accepts_after
+#check Live.accepts_exact
+#check Live.accepts_record
+#check Live.Simple.step
+#check Live.Simple.seq
+#check Live.Simple.guard
+#check Live.Simple.alt
+#check Live.Simple.loop
+#check Live.Simple.until
+#check Live.Simple.strict_occ
+#check Live.Simple.pullback
+#check Live.simple_successor
+#check Live.detect_regular
+#check Live.test_regular
+#check Live.Universal.test_iff
+#check Live.Universal.test_record
+#check Live.Universal.test_sweep
+#check Live.Universal.test_fair
+#check Live.Universal.regular_universality
+#check Live.Limits.every_entry
+#check Live.Limits.every_entry_physical
+#check StarlingAlgebra.model
+#check Shield.kept
+#check Shield.Dark.cone
+#check Shield.old_stable
+#check Shield.tag_stable
+#check Shield.Book.seek
+#check Shield.enabled
+#check Shield.disabled
+#check Shield.decompose
+#check Shield.sound
+#check Shield.persist
+#check Shield.closed
+#check Shield.one_choice
+#check Shield.interval
+#check Shield.futures
+#check Shield.occurs
+#check Shield.stack_correct
+#check Shield.decode_ctx
+#check Shield.tape_readout
+#check Shield.linear_size
+#check Shield.branch_bound
+#check Shield.mode_bound
+#check Shield.starvation
+#check Shield.fair_progress
+#check Shield.canonical_progress
+#check Shield.avoidance
+#check Shield.avoid_right
+#check Shield.run_unique
+#check Shield.query_iff
+#check Shield.query_legal
+#check Shield.query_fair
+#check Shield.no_total_coverage
+#check Shield.FiniteBranching.path_exact
+#check Shield.FiniteBranching.source_iff
+#check Shield.FiniteBranching.length_bound
+#check Shield.FiniteBranching.encode_unique
+#check Shield.FiniteBranching.parse_encode
+#check Shield.FiniteBranching.visible_exact
+#check Shield.FiniteBranching.occurs_iff
+#check Shield.FiniteBranching.vertex_iff
+#check Shield.FiniteBranching.edge_iff
+#check Shield.FiniteBranching.graph_through
+#check Shield.FiniteBranching.canonical_graph
+#check Shield.FiniteBranching.all_tables
+#check Shield.FiniteBranching.encode_prefix
+#check Shield.FiniteBranching.action_exact
+#check Shield.FiniteBranching.futures
+#check Shield.FiniteBranching.one_action
+#check Shield.FiniteBranching.boundary
+#check Shield.FiniteBranching.binary_prefix
+#check Shield.FiniteBranching.exits
+#check Shield.FiniteBranching.readSite_iff
+#check Shield.FiniteBranching.mem_nodes
+#check Shield.FiniteBranching.mem_links
+#check Shield.FiniteBranching.extracted_graph
+#check Shield.FiniteBranching.local_step
+#check Shield.FiniteBranching.continuation
+#check DirectCertified.universality
+#check DirectNesting.checkpoint_off_root
+#check DirectNesting.strict_ancestry
+#check MultiwayGhost.scan_all_unsound
+#check OffRouteSignal.always_live
+#check OffRouteSignal.scan_any_subtree_fails
+#check OffRouteSignal.concrete
+#check Shield.DecodedGraph.vertex_exact
+#check Shield.DecodedGraph.edge_exact
+#check Shield.DecodedGraph.graph_through
+#check Shield.DecodedGraph.canonical_graph
+#check Shield.accepts_iff
+#check Shield.accepts_regular
+#check Shield.schedules_differ
+#check Shield.Sweep.opening
+#check Shield.Sweep.eventual
+#check Shield.Sweep.recover
+#check Shield.Universal.via_sweep
+#check Shield.Universal.via_clock
+#check Shield.Universal.via_fair
+#check Shield.Universal.all_functions
+#check Shield.Universal.linear
+#check Shield.Universal.code_inj
+#check Shield.Universal.problem_code
+#check Shield.Universal.dictionary
+#check Shield.Universal.primitive
+#check Shield.Universal.seeded_test
+#check Shield.Universal.regular_re
+#check Shield.Universal.one_fixed_target
+#check Shield.Universal.lift_reduction
+#check Shield.Universal.undecidable
+#check Shield.Universal.re_complete
+#check Shield.Universal.durable
+#check Shield.Universal.uniform_compiler
+#check Shield.Universal.Copier.uniform_bound
+#check Shield.Universal.Copier.no_wrapper
+#check Shield.Universal.Copier.no_valid_reduction
+#check Shield.Universal.Copier.splitting_regular
+#check Shield.Universal.Copier.no_splitting
+#check Shield.Universal.Copier.separation
+#check Shield.Blind.At.step
+#check Shield.Blind.locate
+#check Shield.Blind.Link.activity
+#check Shield.Blind.Link.replay
+#check Shield.Blind.correct
+#check Shield.Blind.activities
+#check Shield.Blind.no_common_marker
+#check Shield.Blind.no_common_record
+#check Shield.Blind.same_profile
+#check Shield.Blind.no_activity_locator
+#check Shield.Switch.inactive
+#check Shield.Switch.activated
+#check Shield.Switch.active
+#check Shield.Switch.safe
+#check Shield.Switch.unique_port
+#check Shield.Switch.stable
+#check Shield.Switch.reachable
+#check Shield.Switch.flip_bit
+
+#print axioms Paper.main
+#print axioms Live.gate_on
+#print axioms Live.gate_off
+#print axioms Live.strip_at
+#print axioms Live.mask_at
+#print axioms Live.alignment
+#print axioms Live.aligned
+#print axioms Live.row_link
+#print axioms Live.row_block
+#print axioms Live.bank_link
+#print axioms Live.switch_link
+#print axioms Live.Store.presentV
+#print axioms Live.Store.presentU
+#print axioms Live.install
+#print axioms Live.dispatch
+#print axioms Live.Flow.lit
+#print axioms Live.Flow.unlit
+#print axioms Live.Store.library
+#print axioms Live.Store.pop
+#print axioms Live.Store.continuation
+#print axioms Live.Store.seek
+#print axioms Live.flow_rep
+#print axioms Live.flow_step
+#print axioms Live.one_step
+#print axioms Live.recursive_step
+#print axioms Live.LateLink.iter_trace
+#print axioms Live.recursive_orbit
+#print axioms Live.successor_shrink
+#print axioms Live.query_bound
+#print axioms Live.readCall_reach
+#print axioms Live.decode_ctx
+#print axioms Live.query_sound
+#print axioms Live.read_prefix
+#print axioms Live.exact_reach
+#print axioms Live.physical_call
+#print axioms Live.persist
+#print axioms Live.fair_prefix
+#print axioms Live.call_explicit
+#print axioms Live.Universal.linear
+#print axioms Live.Universal.outputs_iff
+#print axioms Live.Universal.via_clock
+#print axioms Live.Universal.all_functions
+#print axioms Live.Universal.via_sweep
+#print axioms Live.Universal.via_fair
+#print axioms Live.Universal.recursive_universality
+#print axioms Live.successor_prune
+#print axioms Live.iter_prune
+#print axioms Live.iter_occ
+#print axioms Live.same_address
+#print axioms Live.prune_normal
+#print axioms Live.Flow.replace_head_marker
+#print axioms Live.Flow.marker_independence
+#print axioms Live.alarm_on
+#print axioms Live.alarm_off
+#print axioms Live.detect_iff
+#print axioms Live.detect_prune
+#print axioms Live.accepts_sound
+#print axioms Live.accepts_after
+#print axioms Live.accepts_exact
+#print axioms Live.accepts_record
+#print axioms Live.Simple.step
+#print axioms Live.Simple.seq
+#print axioms Live.Simple.guard
+#print axioms Live.Simple.alt
+#print axioms Live.Simple.loop
+#print axioms Live.Simple.until
+#print axioms Live.Simple.strict_occ
+#print axioms Live.Simple.pullback
+#print axioms Live.simple_successor
+#print axioms Live.detect_regular
+#print axioms Live.test_regular
+#print axioms Live.Universal.test_iff
+#print axioms Live.Universal.test_record
+#print axioms Live.Universal.test_sweep
+#print axioms Live.Universal.test_fair
+#print axioms Live.Universal.regular_universality
+#print axioms Live.Limits.every_entry
+#print axioms Live.Limits.every_entry_physical
+#print axioms StarlingAlgebra.model
+#print axioms Shield.kept
+#print axioms Shield.Dark.cone
+#print axioms Shield.old_stable
+#print axioms Shield.tag_stable
+#print axioms Shield.Book.seek
+#print axioms Shield.enabled
+#print axioms Shield.disabled
+#print axioms Shield.decompose
+#print axioms Shield.sound
+#print axioms Shield.persist
+#print axioms Shield.closed
+#print axioms Shield.one_choice
+#print axioms Shield.interval
+#print axioms Shield.futures
+#print axioms Shield.occurs
+#print axioms Shield.stack_correct
+#print axioms Shield.decode_ctx
+#print axioms Shield.tape_readout
+#print axioms Shield.linear_size
+#print axioms Shield.branch_bound
+#print axioms Shield.mode_bound
+#print axioms Shield.starvation
+#print axioms Shield.fair_progress
+#print axioms Shield.canonical_progress
+#print axioms Shield.avoidance
+#print axioms Shield.avoid_right
+#print axioms Shield.run_unique
+#print axioms Shield.query_iff
+#print axioms Shield.query_legal
+#print axioms Shield.query_fair
+#print axioms Shield.no_total_coverage
+#print axioms Shield.FiniteBranching.path_exact
+#print axioms Shield.FiniteBranching.source_iff
+#print axioms Shield.FiniteBranching.length_bound
+#print axioms Shield.FiniteBranching.encode_unique
+#print axioms Shield.FiniteBranching.parse_encode
+#print axioms Shield.FiniteBranching.visible_exact
+#print axioms Shield.FiniteBranching.occurs_iff
+#print axioms Shield.FiniteBranching.vertex_iff
+#print axioms Shield.FiniteBranching.edge_iff
+#print axioms Shield.FiniteBranching.graph_through
+#print axioms Shield.FiniteBranching.canonical_graph
+#print axioms Shield.FiniteBranching.all_tables
+#print axioms Shield.FiniteBranching.encode_prefix
+#print axioms Shield.FiniteBranching.action_exact
+#print axioms Shield.FiniteBranching.futures
+#print axioms Shield.FiniteBranching.one_action
+#print axioms Shield.FiniteBranching.boundary
+#print axioms Shield.FiniteBranching.binary_prefix
+#print axioms Shield.FiniteBranching.exits
+#print axioms Shield.FiniteBranching.readSite_iff
+#print axioms Shield.FiniteBranching.mem_nodes
+#print axioms Shield.FiniteBranching.mem_links
+#print axioms Shield.FiniteBranching.extracted_graph
+#print axioms Shield.FiniteBranching.local_step
+#print axioms Shield.FiniteBranching.continuation
+#print axioms DirectCertified.universality
+#print axioms DirectNesting.checkpoint_off_root
+#print axioms DirectNesting.strict_ancestry
+#print axioms MultiwayGhost.scan_all_unsound
+#print axioms OffRouteSignal.always_live
+#print axioms OffRouteSignal.scan_any_subtree_fails
+#print axioms OffRouteSignal.concrete
+#print axioms Shield.DecodedGraph.vertex_exact
+#print axioms Shield.DecodedGraph.edge_exact
+#print axioms Shield.DecodedGraph.graph_through
+#print axioms Shield.DecodedGraph.canonical_graph
+#print axioms Shield.accepts_iff
+#print axioms Shield.accepts_regular
+#print axioms Shield.schedules_differ
+#print axioms Shield.Sweep.opening
+#print axioms Shield.Sweep.eventual
+#print axioms Shield.Sweep.recover
+#print axioms Shield.Universal.via_sweep
+#print axioms Shield.Universal.via_clock
+#print axioms Shield.Universal.via_fair
+#print axioms Shield.Universal.all_functions
+#print axioms Shield.Universal.linear
+#print axioms Shield.Universal.code_inj
+#print axioms Shield.Universal.problem_code
+#print axioms Shield.Universal.dictionary
+#print axioms Shield.Universal.primitive
+#print axioms Shield.Universal.seeded_test
+#print axioms Shield.Universal.regular_re
+#print axioms Shield.Universal.one_fixed_target
+#print axioms Shield.Universal.lift_reduction
+#print axioms Shield.Universal.undecidable
+#print axioms Shield.Universal.re_complete
+#print axioms Shield.Universal.durable
+#print axioms Shield.Universal.uniform_compiler
+#print axioms Shield.Universal.Copier.uniform_bound
+#print axioms Shield.Universal.Copier.no_wrapper
+#print axioms Shield.Universal.Copier.no_valid_reduction
+#print axioms Shield.Universal.Copier.splitting_regular
+#print axioms Shield.Universal.Copier.no_splitting
+#print axioms Shield.Universal.Copier.separation
+#print axioms Shield.Blind.At.step
+#print axioms Shield.Blind.locate
+#print axioms Shield.Blind.Link.activity
+#print axioms Shield.Blind.Link.replay
+#print axioms Shield.Blind.correct
+#print axioms Shield.Blind.activities
+#print axioms Shield.Blind.no_common_marker
+#print axioms Shield.Blind.no_common_record
+#print axioms Shield.Blind.same_profile
+#print axioms Shield.Blind.no_activity_locator
+#print axioms Shield.Switch.inactive
+#print axioms Shield.Switch.activated
+#print axioms Shield.Switch.active
+#print axioms Shield.Switch.safe
+#print axioms Shield.Switch.unique_port
+#print axioms Shield.Switch.stable
+#print axioms Shield.Switch.reachable
+#print axioms Shield.Switch.flip_bit

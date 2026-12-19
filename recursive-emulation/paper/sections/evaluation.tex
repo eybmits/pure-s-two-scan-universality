@@ -1,0 +1,29 @@
+\pg{Proof of the emulation theorem}\label{sec:proof}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix the machine $M$ of Section~\ref{sec:source}. Its finite alphabet, enumeration, compiled table and list of signal slots are fixed. Let $E$ form the two base chains from the input tape and apply the two cells as in~\eqref{eq:launch}. Use the detector and decoder of Section~\ref{sec:read}. For each $f$ choose the program $p$ for $c_f$.
+
+\emph{The source correspondence.}
+For a tree $t$, an index $i$ and a tape $a$, let $Q(t,i)=a$ mean that the iterated locator succeeds and the two stored descriptors decode to $a$. Write $a_i$ for the oriented tape after $i$ physical ticks. Lemma~\ref{lem:heap}, Theorem~\ref{th:recursive} and decoding of the original descriptors give
+\begin{equation}\label{eq:sound}
+ E(p,x)\go t,\quad Q(t,i)=a\quad\Longrightarrow\quad a=a_i .
+\end{equation}
+For each $i$, every sufficiently late sweep has $Q(t,i)=a_i$. A successful query stays correct under arbitrary further reductions. Section~\ref{sec:source} gives a signal on this clock exactly when $f(x)$ is defined, and its extracted value is then $f(x)$.
+
+\emph{Detection and persistence.}
+Proposition~\ref{prop:test} and~\eqref{eq:sound} give both directions of (i). An accepted reachable tree has a successful signal query on that same tree. Every successful signal query there gives the same value by single-valuedness of the partial function. Taking the first answer therefore yields that value. Every later reduct remains accepted and the same argument applies, proving (ii). The transfer assertion of Proposition~\ref{prop:test} gives~\eqref{eq:main}. The reverse implication already follows from any one accepted term.
+
+\emph{Other paths.}
+Let $\Delta$ be the complete development that contracts the original redexes and their residual copies. A path $g$ with $g(0)=E(p,x)$ and $g(i)\go g(i+1)$ is development-fair if for every $i$ some $j\ge i$ satisfies $\Delta(g(i))\go g(j)$. We give the cofinality argument to make the scheduling assumption explicit.
+
+Let $a\Rightarrow b$ denote a parallel step that can contract a root together with reductions in its arguments. The triangle property gives $b\Rightarrow\Delta(a)$. Indeed, if the root was contracted, complete the three arguments and both copies of the last one. If it was left in place, complete its children and also contract the root when it was originally a redex. This is an induction on the parallel step. Every parallel step is a finite sequence of ordinary contractions, and the triangle property applied twice gives monotonicity of $\Delta$ for $\go$.
+
+If $e\go t$, induction on the path gives $t\go\Delta^r(e)$ for some $r$. To extend the path by $t\toS u$, use
+\[
+ u\go\Delta(t)\go\Delta^{r+1}(e).
+\]
+In turn, $\Delta^r(e)\go g(i)$ implies $\Delta^{r+1}(e)\go\Delta(g(i))\go g(j)$ for some $j\ge i$. Starting with $r=0$ proves that the path catches up with every complete development. Hence every accepted reduct has a descendant on the path, and (ii) gives permanence.
+
+\emph{Size.}
+For fixed $M$ each base cell adds a fixed library, a bounded header and a bounded number of applications of $\s$. It contains exactly one stored continuation of the base chain. The two terminal bases and the outer call have bounded cost. Summing over the input cells proves the linear bound. Regularity and invariance under equality of $\pru$ were proved in Proposition~\ref{prop:test}.
+\end{proof}
+\checks{\lean{Live.query_sound}, \lean{Live.persist}, \lean{MultiwayChain.full_cofinal}, \lean{Live.Universal.test_fair}, \lean{Live.Universal.linear}, \lean{Paper.main}.}

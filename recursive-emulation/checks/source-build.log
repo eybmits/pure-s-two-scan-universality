@@ -1,0 +1,234 @@
+ℹ [1/117] Replayed Anchors
+info: formal/Anchors.lean:174:0: 'TwoScans.intactAnchor' does not depend on any axioms
+info: formal/Anchors.lean:175:0: 'TwoScans.noLateShortCall' depends on axioms: [propext, Quot.sound]
+ℹ [2/117] Replayed Frames
+info: formal/Frames.lean:283:0: 'TwoScans.Frames.scannerBirth' depends on axioms: [propext]
+info: formal/Frames.lean:284:0: 'TwoScans.Frames.nf_iff_normal' depends on axioms: [propext]
+info: formal/Frames.lean:285:0: 'TwoScans.Frames.prepare' depends on axioms: [propext]
+info: formal/Frames.lean:286:0: 'TwoScans.Frames.B_delayed' depends on axioms: [propext]
+ℹ [3/117] Replayed DirectS
+info: formal/DirectS.lean:349:0: 'DirectS.rounds_at_active' depends on axioms: [propext, Quot.sound]
+info: formal/DirectS.lean:350:0: 'DirectS.install_reaches' depends on axioms: [propext, Quot.sound]
+info: formal/DirectS.lean:351:0: 'DirectS.checkpoint_to_descriptor' depends on axioms: [propext, Quot.sound]
+⚠ [5/117] Replayed DirectMemoryRoute
+warning: formal/DirectMemoryRoute.lean:313:0: automatically included section variable(s) unused in theorem `DirectMemory.Compiled.initial_list_size`:
+  [DecidableEq Q]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Q] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [6/117] Replayed DirectDecode
+info: formal/DirectDecode.lean:147:0: 'DirectMemory.Decode.read_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [749/760] Replayed SupportedPost
+warning: formal/SupportedPost.lean: imports `Mathlib.Computability.TuringMachine.PostTuringMachine` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: formal/SupportedPost.lean: imports `Mathlib.Data.Fintype.EquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/SupportedPost.lean:70:0: 'TwoScans.SupportedPost.same_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [915/1024] Replayed UniversalPost
+warning: formal/UniversalPost.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: formal/UniversalPost.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/UniversalPost.lean:96:0: 'TwoScans.UniversalPost.universalPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [916/1024] Replayed FiniteUniversalPost
+info: formal/FiniteUniversalPost.lean:50:0: 'TwoScans.FiniteUniversalPost.finite_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [917/1024] Replayed DirectPost
+info: formal/DirectPost.lean:102:0: 'DirectPost.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectPost.lean:103:0: 'DirectPost.eval_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [918/1024] Replayed DirectTerminal
+info: formal/DirectTerminal.lean:104:0: 'DirectTerminal.signal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [919/1024] Replayed TapeDecoder
+warning: formal/TapeDecoder.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/TapeDecoder.lean:63:0: 'TwoScans.TapeDecoder.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/TapeDecoder.lean:64:0: 'TwoScans.TapeDecoder.binary_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [920/1024] Replayed StringCoding
+warning: formal/StringCoding.lean: imports `Mathlib.Computability.PartrecCode` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/StringCoding.lean:82:0: 'TwoScans.StringCoding.program' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [921/1024] Replayed Tableau
+info: formal/Tableau.lean:159:0: 'TwoScans.Tableau.all_successors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Tableau.lean:160:0: 'TwoScans.Tableau.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/Tableau.lean:161:0: 'TwoScans.Tableau.check_complete' depends on axioms: [propext, Quot.sound]
+ℹ [922/1024] Replayed TableauSites
+info: formal/TableauSites.lean:156:0: 'TwoScans.Tableau.sites_iff' depends on axioms: [propext, Quot.sound]
+info: formal/TableauSites.lean:157:0: 'TwoScans.Tableau.siteCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/TableauSites.lean:158:0: 'TwoScans.Tableau.siteCheck_complete' depends on axioms: [propext, Quot.sound]
+ℹ [923/1024] Replayed TableauMachine
+info: formal/TableauMachine.lean:133:0: 'TwoScans.Tableau.OneTape.sweep_of_step' depends on axioms: [propext]
+info: formal/TableauMachine.lean:134:0: 'TwoScans.Tableau.OneTape.sweep_of_escape' depends on axioms: [propext]
+info: formal/TableauMachine.lean:135:0: 'TwoScans.Tableau.OneTape.dead_fixed' depends on axioms: [propext]
+ℹ [924/1024] Replayed TableauIO
+info: formal/TableauIO.lean:126:0: 'TwoScans.Tableau.OneTape.finite_tracks_infinite' depends on axioms: [propext, Quot.sound]
+info: formal/TableauIO.lean:127:0: 'TwoScans.Tableau.OneTape.tableau_iff_machine_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [925/1024] Replayed FoldedTape
+warning: formal/FoldedTape.lean: imports `Mathlib.Computability.TuringMachine.PostTuringMachine` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/FoldedTape.lean:124:0: 'TwoScans.FoldedTape.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [926/1024] Replayed FoldedRun
+warning: formal/FoldedRun.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: formal/FoldedRun.lean:57:2: Try this: intro source final ih pos d e
+
+Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
+info: formal/FoldedRun.lean:136:0: 'TwoScans.FoldedTape.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/FoldedRun.lean:137:0: 'TwoScans.FoldedTape.pad_readCfg' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [927/1024] Replayed BinaryInput
+info: formal/BinaryInput.lean:66:0: 'TwoScans.BinaryInput.source_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/BinaryInput.lean:67:0: 'TwoScans.BinaryInput.folded_symbol_count' depends on axioms: [propext, Quot.sound]
+ℹ [928/1024] Replayed DirectOutput
+info: formal/DirectOutput.lean:64:0: 'DirectOutput.source_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [929/1024] Replayed DirectReader
+info: formal/DirectReader.lean:250:0: 'DirectReader.regular_marked_selection' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:251:0: 'DirectReader.regular_domain' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:252:0: 'DirectReader.Gate.persistent' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:253:0: 'DirectReader.builder_gate' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:330:0: 'DirectReader.Span.comp' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:490:0: 'DirectReader.regular_control' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:567:0: 'DirectReader.orbit_checkpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectReader.lean:568:0: 'DirectReader.orbit_physical' depends on axioms: [propext, Quot.sound]
+info: formal/DirectReader.lean:621:0: 'DirectReader.regular_at_selected' depends on axioms: [propext, Quot.sound]
+ℹ [930/1024] Replayed DirectControl
+info: formal/DirectControl.lean:393:0: 'DirectControl.full_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectControl.lean:394:0: 'DirectControl.checkpoint_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [931/1024] Replayed DirectControlledStep
+info: formal/DirectControlledStep.lean:212:0: 'DirectControlled.span_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [932/1024] Replayed DirectTrajectory
+info: formal/DirectTrajectory.lean:149:0: 'DirectTrajectory.all_snapshots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectTrajectory.lean:150:0: 'DirectTrajectory.read_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectTrajectory.lean:151:0: 'DirectTrajectory.selection_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectTrajectory.lean:152:0: 'DirectTrajectory.linear_seed' depends on axioms: [propext, Quot.sound]
+ℹ [933/1024] Replayed DirectQueries
+info: formal/DirectQueries.lean:68:0: 'DirectQueries.hit_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectQueries.lean:69:0: 'DirectQueries.hit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [934/1024] Replayed DirectTrajectoryQueries
+info: formal/DirectTrajectoryQueries.lean:24:0: 'DirectTrajectory.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [935/1024] Replayed DirectCost
+info: formal/DirectCost.lean:145:0: 'DirectCost.selection_depth' depends on axioms: [propext, Quot.sound]
+info: formal/DirectCost.lean:146:0: 'DirectCost.stack_output_le' depends on axioms: [propext, Quot.sound]
+info: formal/DirectCost.lean:147:0: 'DirectCost.pair_budget' depends on axioms: [propext, Quot.sound]
+ℹ [936/1024] Replayed DirectCertified
+info: formal/DirectCertified.lean:123:0: 'DirectCertified.universality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [937/1024] Replayed Serial
+info: formal/Serial.lean:153:0: 'SerialTableau.sweep_is_single_steps' depends on axioms: [propext]
+info: formal/Serial.lean:154:0: 'SerialTableau.parallel_agrees' depends on axioms: [propext, Quot.sound]
+info: formal/Serial.lean:155:0: 'SerialTableau.innermostRoot_sound' depends on axioms: [propext, Quot.sound]
+info: formal/Serial.lean:156:0: 'SerialTableau.parallel_pack' depends on axioms: [propext]
+info: formal/Serial.lean:157:0: 'SerialTableau.sweep_pack' depends on axioms: [propext]
+info: formal/Serial.lean:158:0: 'SerialTableau.first_hit_in_sweep' depends on axioms: [propext, Quot.sound]
+ℹ [938/1024] Replayed SerialReadout
+info: formal/SerialReadout.lean:171:0: 'TwoScans.SerialReadout.first_from_parallel' depends on axioms: [propext, Quot.sound]
+info: formal/SerialReadout.lean:172:0: 'TwoScans.SerialReadout.parallel_has_first' depends on axioms: [propext, Quot.sound]
+info: formal/SerialReadout.lean:173:0: 'TwoScans.SerialReadout.prefix_path' depends on axioms: [propext, Quot.sound]
+ℹ [939/1024] Replayed DirectSerial
+info: formal/DirectSerial.lean:45:0: 'DirectSerial.first_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [940/1024] Replayed DirectNesting
+info: formal/DirectNesting.lean:76:0: 'DirectNesting.strict_ancestry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [941/1024] Replayed MultiwayFork
+info: formal/MultiwayFork.lean:211:0: 'MultiwayFork.split_step' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayFork.lean:212:0: 'MultiwayFork.lift_run' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayFork.lean:213:0: 'MultiwayFork.run_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFork.lean:214:0: 'MultiwayFork.seed_linear' depends on axioms: [propext, Quot.sound]
+⚠ [942/1024] Replayed MultiwayCuts
+warning: formal/MultiwayCuts.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayCuts.lean:168:0: 'MultiwayCuts.frontier' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayCuts.lean:169:0: 'MultiwayCuts.update' depends on axioms: [propext, Quot.sound]
+⚠ [943/1024] Replayed MultiwayExhibit
+warning: formal/MultiwayExhibit.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayExhibit.lean:291:0: 'MultiwayExhibit.witness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:292:0: 'MultiwayExhibit.witness_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:293:0: 'MultiwayExhibit.witness_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:294:0: 'MultiwayExhibit.witness_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [944/1024] Replayed MultiwayFinitePast
+warning: formal/MultiwayFinitePast.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayFinitePast.lean:126:0: 'MultiwayFinitePast.reachable_iff' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayFinitePast.lean:127:0: 'MultiwayFinitePast.ancestors_exact' depends on axioms: [propext, Quot.sound]
+⚠ [945/1024] Replayed MultiwayObstruction
+warning: formal/MultiwayObstruction.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: formal/MultiwayObstruction.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayObstruction.lean:164:0: 'MultiwayObstruction.confluent' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayObstruction.lean:165:0: 'MultiwayObstruction.no_total_fork' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayObstruction.lean:166:0: 'MultiwayObstruction.no_live_partial_decoder' depends on axioms: [propext, Quot.sound]
+info: formal/MultiwayObstruction.lean:167:0: 'MultiwayObstruction.finite_reports_coexist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayObstruction.lean:168:0: 'MultiwayObstruction.no_uniform_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [946/1024] Replayed MultiwayHistories
+warning: formal/MultiwayHistories.lean:86:22: Local variable 's' resembles constructor 'TwoScans.Term.s' - write '.s' (with a dot) or 'TwoScans.Term.s' to use the constructor.
+
+Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
+info: formal/MultiwayHistories.lean:112:0: 'MultiwayHistories.collects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayHistories.lean:113:0: 'MultiwayHistories.wrapped_cone' depends on axioms: [propext]
+⚠ [947/1024] Replayed MultiwayReport
+warning: formal/MultiwayReport.lean:38:0: automatically included section variable(s) unused in theorem `MultiwayReport.prefix_run`:
+  [DecidableEq Q]
+  [DecidableEq Γ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Q] [DecidableEq Γ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: formal/MultiwayReport.lean:114:0: 'MultiwayReport.all_reducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [948/1024] Replayed MultiwayRetrospective
+info: formal/MultiwayRetrospective.lean:46:0: 'MultiwayRetrospective.history_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayRetrospective.lean:47:0: 'MultiwayRetrospective.native_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [949/1024] Replayed MultiwayProduct
+info: formal/MultiwayProduct.lean:93:0: 'MultiwayProduct.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [950/1024] Replayed MultiwayPermissions
+warning: formal/MultiwayPermissions.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayPermissions.lean:193:0: 'MultiwayPermissions.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayPermissions.lean:194:0: 'MultiwayPermissions.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayPermissions.lean:195:0: 'MultiwayPermissions.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [951/1024] Replayed MultiwayFuel
+warning: formal/MultiwayFuel.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayFuel.lean:233:0: 'MultiwayFuel.search_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFuel.lean:234:0: 'MultiwayFuel.seek_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFuel.lean:235:0: 'MultiwayFuel.witnessAtMost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFuel.lean:236:0: 'MultiwayFuel.seek_implies_bound' depends on axioms: [propext, Quot.sound]
+ℹ [952/1024] Replayed MultiwayExact
+info: formal/MultiwayExact.lean:88:0: 'MultiwayExact.all_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExact.lean:89:0: 'MultiwayExact.native_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExact.lean:90:0: 'MultiwayExact.linear' depends on axioms: [propext, Quot.sound]
+⚠ [953/1024] Replayed MultiwayPermitOrder
+warning: formal/MultiwayPermitOrder.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayPermitOrder.lean:124:0: 'MultiwayPermitOrder.embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [954/1024] Replayed MultiwayChain
+warning: formal/MultiwayChain.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayChain.lean:176:0: 'MultiwayChain.ideal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayChain.lean:177:0: 'MultiwayChain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayChain.lean:178:0: 'MultiwayChain.order_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayChain.lean:179:0: 'MultiwayChain.exact_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [955/1024] Replayed StarlingAlgebra
+info: formal/StarlingAlgebra.lean:300:0: 'StarlingAlgebra.model' depends on axioms: [propext, Quot.sound]
+⚠ [965/1024] Replayed ShieldAll
+warning: formal/ShieldAll.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [979/1024] Replayed ShieldEncoding
+warning: formal/ShieldEncoding.lean: imports `Mathlib.Computability.Reduce` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [983/1024] Replayed ShieldHardness
+warning: formal/ShieldHardness.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [992/1024] Replayed MultiwayGhost
+info: formal/MultiwayGhost.lean:78:0: 'MultiwayGhost.scan_all_unsound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [993/1024] Replayed MultiwayFrontier
+info: formal/MultiwayFrontier.lean:232:0: 'MultiwayFrontier.frontier_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFrontier.lean:233:0: 'MultiwayFrontier.tape_frontiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayFrontier.lean:235:0: 'MultiwayFrontier.tape_history_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [996/1024] Built LiveBase (8.5s)
+✔ [997/1024] Built LiveWire (3.6s)
+✔ [998/1024] Built LiveBank (3.6s)
+✔ [999/1024] Built LiveTrace (3.8s)
+✔ [1000/1024] Built LiveStore (3.8s)
+✔ [1001/1024] Built LiveFlow (4.6s)
+✔ [1002/1024] Built LiveRouter (4.7s)
+✔ [1003/1024] Built LiveSize (4.9s)
+✔ [1004/1024] Built LiveDecode (5.0s)
+✔ [1005/1024] Built LiveMemory (5.4s)
+✔ [1006/1024] Built LiveDispatch (3.5s)
+✔ [1007/1024] Built LiveTable (4.8s)
+✔ [1008/1024] Built LiveNext (5.2s)
+✔ [1009/1024] Built LiveBound (4.9s)
+✔ [1010/1024] Built LiveMachine (5.5s)
+✔ [1011/1024] Built LivePassive (5.7s)
+✔ [1012/1024] Built LiveOrbit (5.6s)
+✔ [1013/1024] Built LiveUniversal (4.9s)
+✔ [1014/1024] Built LiveFair (4.2s)
+✔ [1015/1024] Built LiveResult (3.8s)
+✔ [1016/1024] Built LiveAlarm (3.9s)
+✔ [1017/1024] Built LiveWatch (3.3s)
+✔ [1018/1024] Built LiveSignal (2.4s)
+✔ [1019/1024] Built LiveRegular (2.3s)
+✔ [1020/1024] Built LiveDomain (2.5s)
+✔ [1021/1024] Built LiveLimit (2.8s)
+✔ [1022/1024] Built PaperTheorem (2.8s)
+✔ [1023/1024] Built RecursiveResults (2.0s)
+Build completed successfully (1024 jobs).

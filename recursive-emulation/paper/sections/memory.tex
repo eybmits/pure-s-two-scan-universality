@@ -1,0 +1,36 @@
+\pg{Recovering the next focus}\label{sec:mem}
+After installation $d=\widehat{v'}$ holds the write. We must supply the cell for $u'$ to the cell for $v'$. The needed old descriptor can lie arbitrarily far back. We use a fixed search with eight gate positions, called \emph{lamps}. A lamp is simply the gate of~\eqref{eq:gate} used as a test.
+
+At an applied descriptor $[J,B]\,x$, a probe follows $\port L$ to the header, then $\port{RRL}$ to its lamp strip. At slot $i$ it uses $\port R^i\port{LRR}$. When the probe succeeds, the operation takes the \emph{right sibling} $B\,x$ at the original fork. It does not continue from the test gate. If the lamp and payload take $j$ and $m$ sweeps to open, then $m+j$ sweeps suffice for both, at which time the payload has age $j$. This is precisely the reason for the second time shift in~\eqref{eq:transfer}.
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}ll l X@{}}
+\toprule
+Operation & Slot & Enabled on & Action on the payload\\
+\midrule
+Library & 0 & Base or empty base & Take the stored library.\\
+ & 1 & Nonbase & Recurse on the former opposite.\\
+\midrule
+Pop & 2 & Base & Take the cell of the stored tail.\\
+ & 3 & Straight & Take the former opposite cell.\\
+ & 4 & Turn & Recurse on the former focus.\\
+\midrule
+Continue & 5 & Turn & Take the former opposite cell.\\
+ & 6 & Straight, $z=1$ & Obtain the zero cell via the library.\\
+ & 7 & Straight, $z=0$ & Pop the former focus.\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{The three operations on valid operands. Exactly one slot in the invoked group applies. The zero sentinel is never asked for a library. Pop requires a nonempty tail.}\label{tab:mem}
+\end{center}
+
+\lead{Why the age may be positive}
+The first lamp test at a base record traverses the header while the other child can already be opening the library. Requiring the payload to be at its initial state when that test succeeds would force a pause in one branch. Equation~\eqref{eq:transfer} instead accepts a descendant of the library, for which the next link is already sound.
+
+\begin{lem}[Memory access]\label{lem:memory}
+On normal argument $x$, library search on a descriptor carrying a library gives $\mathcal L\,x$ by a link with possible age. A pop on $\widehat u\,x$ with $e(u)=0$ gives $\C(\widehat{\tail u})\,x$ in the same sense.
+\end{lem}
+\begin{proof}
+A base payload is a pair of the two answers. A new payload opens by $\port{RRRR}$ through two packages. From $H\,x$, paths $\port L,\port{RRL},\port{RRR}$ expose $V_0\,x$, $U_0\,x$, $\C(V_0)\,x$ respectively. In the library column recursion goes to the old opposite, which carries a library. In the pop column a straight record has a nonempty old opposite, so canonicalization leaves it unchanged. A turn inherits its tail from the old focus. Recursion goes to a proper subdescriptor. The other slots stay blocked by the false-gate calculation, which proves stability under the left-to-right search.
+\end{proof}
+\checks{\lean{Live.Flow.on}, \lean{Live.Flow.off}, \lean{Live.Store.library}, \lean{Live.Store.pop}, \lean{Live.Store.continuation}.}

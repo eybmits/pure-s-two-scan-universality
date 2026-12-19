@@ -12,3 +12,5 @@ paper/*.bbl
 paper/*.blg
 paper/*Notes.bib
 paper/*.synctex.gz
+recursive-emulation/paper/build/
+recursive-emulation/replay-checks/

@@ -1,0 +1,39 @@
+\pg{A tape represented by two stacks}\label{sec:tape}
+Take a finite state set $Q$, a finite alphabet $\Gamma$ with blank $\square$, and a total instruction function $\delta(q,a)=(q',w,d')$ giving the next state, symbol to write and direction of motion. A configuration $(q,d,U,V)$ remembers the direction $d$ of the preceding move. Both lists are written nearest first, with square brackets denoting lists in tape examples. The focus $U$ starts with the scanned symbol and continues in direction $d$. The opposite list $V$ starts one cell behind. An empty focus reads as blank, and $\tail([])=[]$.
+
+Set $\tau=[d'\ne d]$. After the write and move, the marked state becomes $(q',d')$, and the lists are
+\begin{equation}\label{eq:stacks}
+ (U',V')=
+ \begin{cases}
+  (\tail U,\; w::V) &\tau=0\quad\text{(straight)},\\
+  (V,\;w::\tail U) &\tau=1\quad\text{(turn)}.
+ \end{cases}
+\end{equation}
+For example, with $U=[a,b]$ and $V=[c,d_0]$, writing $w$ and turning gives focus $[c,d_0]$ and opposite $[w,b]$. The symbol just written is behind the new head in either case.
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=.72cm,font=\small]
+\foreach \row/\lab in {1/Before,0/Straight,-1/Turn}{
+ \node[anchor=east,font=\small\sffamily] at (-.58,\row) {\lab};
+ \foreach \col in {0,1,2,3}{\draw[rulegray] (\col-.50,\row-.41) rectangle (\col+.50,\row+.41);}
+}
+\foreach \col/\row in {2/1,3/0,1/-1}{\draw[teal,line width=.9pt,fill=ice] (\col-.50,\row-.41) rectangle (\col+.50,\row+.41);}
+\foreach \col/\row/\sym in {0/1/d_0,1/1/c,2/1/a,3/1/b,0/0/d_0,1/0/c,2/0/w,3/0/b,0/-1/d_0,1/-1/c,2/-1/w,3/-1/b}{
+\node at (\col,\row) {$\sym$};}
+\foreach \row/\dir/\ls/\rs in {1/\rightarrow/{a,b}/{c,d_0},0/\rightarrow/b/{w,c,d_0},-1/\leftarrow/{c,d_0}/{w,b}}{
+ \node[anchor=west] at (3.77,\row) {$\dir\qquad U=[\ls]\qquad V=[\rs]$};}
+\end{tikzpicture}
+\captionof{figure}{The same write followed by either move. The frame marks the scanned cell. The arrow shows the orientation of the focus list.}
+\end{center}
+\subsection{Representations that retain their history}
+A descriptor is a finite record. It is either a zero sentinel, an empty base with a mark, a base cell with mark, symbol and tail, or a new record $\grow(\tau,m,w,u,v)$ retaining both old descriptors. Lowercase $u,v$ denote descriptors, and $\llbracket u\rrbracket,\llbracket v\rrbracket$ their contents. The contents of the new record are exactly $V'$ in~\eqref{eq:stacks}. Its operational tail is the old opposite on a straight move and the tail of the old focus on a turn. An empty returned tail is always canonicalized to the zero sentinel.
+
+A heap $(u,v)$ represents a tape when its contents agree with $U,V$, the mark on $v$ is $(q,d)$, and $v$ has a library. A base record supplies a library, a new record inherits one through its old opposite, and the zero sentinel has none. Initially both lists are stored as base chains terminated by marked empty bases.
+
+\begin{lem}[Heap invariant]\label{lem:heap}
+From a representing heap take $m=(q',d')$, put $v'=\grow(\tau,m,w,u,v)$, and let $u'$ be $v$ on a turn and $\tail u$ otherwise. Then $(u',v')$ represents the next tape.
+\end{lem}
+\begin{proof}
+Induction on $u$ gives $\llbracket\tail u\rrbracket=\tail\llbracket u\rrbracket$, since replacing an empty descriptor by zero preserves its contents. Now~\eqref{eq:stacks} gives both content equations. The new mark is $m$, and the new opposite inherits the old opposite's library.
+\end{proof}
+\checks{\lean{DirectMemory.Heap.represents_advance}, \lean{Live.flow_rep}, \lean{Live.flow_lib}, \lean{Live.flow_step}.}

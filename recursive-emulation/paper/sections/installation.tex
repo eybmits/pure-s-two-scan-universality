@@ -1,0 +1,39 @@
+\pg{From a call to a newly installed record}\label{sec:install}
+The call for a heap is $C(u,v)=\C(U_0)\,\C(V_0)$. Put $m_0=\C(V_0)$, $b=[U_0,m_0]$ and $a=[V_0,b]$, so that $H=[V_0,a]$. Using~\eqref{eq:cell} twice, then a pair projection, another cell and a final pair projection gives
+\begin{equation}\label{eq:launch}
+ C(u,v)\linkto{\port R}m_0\,b
+ \linkto{\port R} b\,a
+ \linkto{\port R}m_0\,a
+ \linkto{\port R} a\,H
+ \linkto{\port L} V_0\,H.
+\end{equation}
+For instance, on the second arrow $\C(V_0)$ receives $b$, so the new argument is $[V_0,b]=a$. The next right move through $b=[U_0,m_0]$ returns $m_0\,a$. This explains the two copies of $V_0$ in $H$. The library search proved in Section~\ref{sec:mem} takes the last term to $\mathcal L\,H$. The left projection now gives the applied table $T\,H$, possibly already reducing.
+
+\subsection{Two applications of the bank lemma}
+For the outer bank, $\C(K)\,H$ exposes $H\,[K,H]$ on the right. The path $\port{LLL}$ then takes the first component $V_0$, its header and the header's first strip, each applied to $[K,H]$. This proves~\eqref{eq:present} for $j$. Proposition~\ref{prop:bank} therefore gives $B_j\,H_1$, where $H_1=\pack(B_j,H)$.
+
+For the inner bank the initial right projection gives $H_1\,[K,H_1]$. Two rights unwrap $H_1$, two more traverse the first two pairs of $H$, and a left reaches $U_0$. The suffix $\port{LRL}$ reaches its second strip. This is exactly $\sigma_U$, proving~\eqref{eq:present} for $i$. The answer of the inner bank is $K_{ij}\,B(u,v)$.
+
+\subsection{Installing a header by S contractions}
+Define $A_0=\s\,\s$, $B_0=\s\,(\s\,c)$ and
+\[
+ \feed(g,k)=[\s\,k,g],\qquad \maker=[[A_0,B_0],B_0],\qquad
+ \inst(J)=\feed(\s\,J,\feed(\s,\maker)).
+\]
+For normal data and hot $k$, if $g\,z$ is normal, two forced steps give
+$\feed(g,k)\,z\toS [k,z]\,(g\,z)\toS (k\,(g\,z))(z\,(g\,z))$.
+Apply this twice with $z=B(u,v)$ initially. At $\port{LL}$ one finds $\maker\,X$ where $d=[J,z]$, $X=\s\,d$, and $n=B_0\,X=\C(d)$. Four forced steps give
+\begin{align*}
+ \maker\,X &\toS ([A_0,B_0]\,X)\,n
+ \toS ((A_0\,X)\,n)\,n\\
+ &\toS [n,X\,n]\,n
+ \toS (n\,n)\,((X\,n)\,n).
+\end{align*}
+The third step contracts $(A_0\,X)\,n$ in the left child. The terms $X$ and $n$ are normal, so the four steps are forced. The final left child is dark since $n$ is hot. On the right, $(X\,n)\,n\toS(d\,n)(n\,n)$ with $d$ hot. Following $\port{RL}$ therefore exposes $d\,\C(d)$.
+
+To prove that $\maker$ is hot, now take \emph{arbitrary} $X$ and set $n=B_0\,X$. For every $z$,
+\[
+ n\,z\toS(\s\,c\,z)(X\,z)\toS(c\,(X\,z))(z\,(X\,z)).
+\]
+The last term is dark because $c$ is hot and color 34 absorbs on the left. Color invariance gives hotness of $n$. The four displayed contractions of $\maker\,X$ remain legal even if other steps are available. They expose the dark left child $n\,n$, so $\maker\,X$ is dark as well. Hotness propagates through $\feed$, as required for both banks.
+\checks{\lean{Live.Store.seek}, \lean{Live.Store.presentV}, \lean{Live.Store.presentU}, \lean{Shield.hot_maker}, \lean{Shield.hot_feed}, \lean{Live.install}, \lean{Live.dispatch}.}

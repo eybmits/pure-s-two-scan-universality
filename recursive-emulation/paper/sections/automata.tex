@@ -1,0 +1,25 @@
+\pg{Why the search is finite-state}\label{sec:simple}
+A search can descend through arbitrarily many records. To show that the observer has limited power, we compile its success test to a bottom-up automaton. The key is to allow a finite label at every potential destination.
+
+\begin{defn}[Finite-state selection]\label{def:simple}
+A selector $P$ is \emph{simple} if, for every finite set $X$, there exist a finite set $Q$, a leaf state $a$, a transition $\nu:(Q\times X)^2\to Q$ and an output $o:Q\to\opt(X)$. For every assignment $f:\T\to X$, the resulting states must satisfy
+\begin{align*}
+ q_f(\s)&=a,& q_f(l\,r)&=\nu((q_f(l),f(l)),(q_f(r),f(r))),\\
+ o(q_f(t))&=
+ \begin{cases}f(v)&P(t)=v,\\ \bot&P(t)\text{ fails}.\end{cases}
+\end{align*}
+Here $\opt(X)$ adds a fresh failure value to $X$.
+\end{defn}
+A node sees the labels of its children, never its own label. In particular these equations determine the summary bottom-up. Taking $X$ to be a singleton gives an ordinary automaton for the domain of $P$.
+
+\begin{lem}[Closure]\label{lem:simple}
+Protected moves, failure, composition, left-biased choice and selection guarded by the success of another selector are simple. If $P,Q$ are simple and $Q$ strictly decreases size on success, so is the operation that tries $P$, otherwise moves by $Q$ and repeats.
+\end{lem}
+\begin{proof}
+For a move, retain the subtree color and, when the fork is protected, the chosen child's label. Products of states implement a choice or a test. To run $P$ followed by $Q$, run $Q$ with labels in $X$. Give the machine for $P$ the resulting optional labels in $\opt(X)$. Flatten the two layers of failure at the output.
+
+For iteration, let $a_t$ be the state for $P$ on labels in $X$. Let $b_t$ be the state for $Q$ on labels in $\opt(X)$. Define the combined output $O(a_t,b_t)$ to be the result of $P$ if successful, otherwise the flattened result of $Q$. At an internal node the second machine uses $O(a_l,b_l)$ and $O(a_r,b_r)$ as its child labels. Both are already available. These are finite product transitions. Induction on tree size verifies the loop equation, because every successful continuation reaches a smaller tree.
+\end{proof}
+
+Every port is a nonempty path. Each bank is a finite choice of compositions. The library and pop searches have strictly descending continuations. Applying Lemma~\ref{lem:simple} to these parts and composing proves that $\purn_{N,m}$ is simple. The finite state space may depend on $N,m$.
+\checks{\lean{Live.Annotator}, \lean{Live.Simple.loop}, \lean{Live.Simple.defined}, \lean{Live.simple_successor}.}

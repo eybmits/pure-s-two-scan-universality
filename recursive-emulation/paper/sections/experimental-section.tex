@@ -1,0 +1,41 @@
+\pg{Why exactly one row answers}\label{sec:bank}
+List each distinct tag once, in the order of the deduplicated enumeration. A bank is a right-nested list $[T_0,[T_1,\ldots,[T_{m-1},\ell]\ldots]]$ of the padded rows. Write $m$ for the number of rows. Applied to $H$, its fork at each pair exposes one applied row on the left and the applied remainder on the right. A row of rank $d$ is therefore reached by $\port R^d\port L$. The locator tries the same relative \emph{port} in each row and returns the first successful result.
+
+\begin{prop}[Unique response at the designated port]\label{prop:bank}
+Under~\eqref{eq:present}, with $H$ normal and all commands normal and hot, the bank applied to $H$ links with zero age to $K_k\,\pack(K_k,H)$. Every nonmatching row is blocked at its port on all reducts of that applied row.
+\end{prop}
+\begin{proof}
+For row $i$, padding, presentation and strip traversal compose to reach $G_{[\smash{i=k}]}\,[K_i,H]$ before the final $\port{RL}$. When $i\ne k$ the right move fails throughout the reduction cone. When $i=k$, apply~\eqref{eq:gate}. Induct on the list of distinct rows. If the first row matches, the remainder has no possible answer. Otherwise the first row is blocked and induction applies to the remainder. Thus the search order never resolves a tie at these ports. Duplicated slots in the original mask do not duplicate bank rows.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.62cm,y=.93cm,font=\small\sffamily]
+\fill[ice,rounded corners=3pt] (3.53,-.57) rectangle (4.47,3.54);
+\draw[teal,line width=.7pt] (4,-.48)--(4,2.52);
+\foreach \x in {1,2,3,4,5,6}{
+ \node[muted] at (\x,2.93) {\x};}
+\node[anchor=east,muted] at (0.50,2.93) {Depth};
+\foreach \i/\y/\a/\b/\d in {0/2/4/5/6,1/1/3/4/5,2/0/2/3/4}{
+ \node[anchor=east] at (0.5,\y) {Row \i};
+ \draw[rulegray,line width=1pt] (.77,\y)--(\d+.20,\y);
+ \foreach \x in {1,...,\a}{\fill[muted] (\x,\y) circle (1.55pt);}
+ \foreach \z in {0,1,2}{
+   \pgfmathtruncatemacro{\xx}{\a+\z}
+   \ifnum\z=1
+     \ifnum\xx=4
+       \node[draw=teal,fill=teal,text=white,rounded corners=1.6pt,minimum width=24pt,minimum height=14pt,font=\bfseries\sffamily\scriptsize] at (\xx,\y) {ON};
+     \else
+       \node[draw=oxide,fill=white,text=oxide,rounded corners=1.6pt,minimum width=24pt,minimum height=14pt,font=\bfseries\sffamily\scriptsize] at (\xx,\y) {ON};
+     \fi
+   \else
+     \node[draw=rulegray,fill=white,text=muted,rounded corners=1.6pt,minimum width=24pt,minimum height=14pt,font=\sffamily\scriptsize] at (\xx,\y) {off};
+   \fi}
+}
+\node[teal,font=\bfseries\scriptsize\sffamily] at (4,-.88) {common probe};
+\end{tikzpicture}
+\captionof{figure}{Three rows, key 1, and $N=3$. Dots mark padding. Each row has an open gate. Only row 1 has one at depth four. Depth counts complete segments before the common suffix $\port{LRRL}$.}\label{fig:ports}
+\end{center}
+
+\lead{A reproducible example}
+The small instance takes $\sigma=\epsilon$ and uses the strip itself for $H$. The initial term has 304 leaves. For keys 0, 1 and 2, the first responses occur at rounds 11, 12 and 13, respectively, under both parallel orders. The test compares the actual command and its argument with the expected tree. A separate scan at other depths gives exactly the pattern in Figure~\ref{fig:ports} for key 1. This finite example exercises one bank. The next sections prove that two such banks can sustain an unbounded computation.
+\checks{\lean{Live.row_block}, \lean{Live.row_link}, \lean{Live.bank_link}, \lean{Live.switch_link}. The example is in \lean{verification/port_demo.py} and \lean{checks/port_demo.log}.}

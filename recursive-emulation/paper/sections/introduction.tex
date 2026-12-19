@@ -1,0 +1,32 @@
+\pg{The emulation theorem}\label{sec:main}
+Let $\T$ be the set of finite trees $t::=\s\mid(t\,t)$. Write $t\toS u$ for the contraction of one occurrence of $\s\,a\,b\,x$ in any context, and $\go$ for its reflexive transitive closure. Let $|t|$ count leaves. A set of trees is \emph{regular} if a finite bottom-up tree automaton recognizes it. Such an automaton assigns a fixed state to $\s$, combines two child states by a fixed binary operation, and tests the state at the root.
+
+Put $W=\W$. Write $f(x)\downarrow=y$ for a defined value of a partial function. A decoder may return $\bot$ when there is no value. Our criterion follows the deterministic emulation formulation discussed by Wolfram~\cite{wolfram}. It permits an observation of a finite stage of a nonterminating reduction.
+
+\begin{thm}[Deterministic emulation]\label{th:main}
+There are a fixed finite source machine, an encoder $E:W^2\to\T$, a regular language $A\subseteq\T$, a decoder $D:\T\to W\cup\{\bot\}$ and constants $a,b$ such that
+\[
+ |E(p,x)|\le a+b(|p|+|x|).
+\]
+For each partial computable $f:W\rightharpoonup W$ there is a word $p$ such that, for every $x$, writing $e=E(p,x)$, the following assertions hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $x\in\Dom f$ if and only if $e\go t$ for some $t\in A$.
+\item Whenever $e\go t\in A$, one has $f(x)\downarrow=D(t)$. For every $t\go u$, also $u\in A$ and $D(u)=D(t)$.
+\item For every admissible sweep $F$ and every word $y$,
+\begin{equation}\label{eq:main}
+ f(x)\downarrow=y\quad\Longleftrightarrow\quad
+ \exists n\;\forall k\ge n:\ F^k(e)\in A\ \land\ D(F^k(e))=y.
+\end{equation}
+The same equivalence holds along every development-fair path from $e$.
+\end{enumerate}
+The test for membership in $A$ depends only on the protected forks defined in Section~\ref{sec:forks}.
+\end{thm}
+
+Parallel innermost and parallel outermost rounds are both admissible. Part~(ii) quantifies over \emph{all} finite reductions, including partially executed rounds. Progress in part~(iii) requires a scheduling hypothesis. A reduction that forever ignores the relevant subtree need never expose the answer.
+
+\lead{Reading the quantifiers}
+The machine, the observation rule and the method of laying out the input are chosen once. Changing the function changes the finite word $p$. Increasing the number of simulated steps requires no change to the seed. In particular there is no time bound supplied as an input to the encoder.
+
+\lead{Proof strategy}
+We first show how to locate one new call. A composition lemma turns this local result into a statement about all finite prefixes. We then construct the detector, identify the value of a signal, and specialize to a fixed universal machine. The proof concludes in Section~\ref{sec:proof}. Appendix~\ref{app:lean} gives the checked statement.
+\checks{\lean{Paper.Correct}, \lean{Paper.main} in \lean{PaperTheorem.lean}.}

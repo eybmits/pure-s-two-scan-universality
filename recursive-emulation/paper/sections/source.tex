@@ -1,0 +1,27 @@
+\pg{From a binary program to the source tape}\label{sec:source}
+The same source machine must work for all programs. We describe its input convention and the recovery of the entire output word.
+
+\subsection{One code for each word function}
+For $x=x_0\ldots x_{n-1}$, with bits regarded as integers, define
+\[
+ b(x)=2^n+\sum_{j=0}^{n-1}x_j2^j .
+\]
+Its low-order-first binary digits are $x$ followed by a single 1. In particular $b(\epsilon)=1$, so a word ending in zeroes can be recovered without losing its length. Given partial computable $f$, the coding theorem supplies a partial recursive code $c_f$ with
+\[
+ c_f.\mathsf{eval}(b(x))=(f(x)).\mathsf{map}(b).
+\]
+Here mapping a function over an undefined value leaves it undefined. The conversion from a word function to a numerical program absorbs any search needed by the inverse of $b$. The external encoder just lays out the words.
+
+\subsection{One finite machine for all programs}
+The computability library in Lean supplies a universal evaluator for partial recursive codes~\cite{carneiro,mathlib}. The construction in \lean{UniversalPost.lean} passes from a program on finitely many stacks through a tape machine to the move-or-write model \lean{TM0}. A fixed finite support contains the initial state and is closed under the relevant transitions. Restricting the machine to this subtype preserves its evaluation. The result gives one finite machine $M$, with both the halting-domain equivalence and the output-track specification, before $f$ is chosen.
+
+Let $p$ be the low-order-first binary representation of the numerical code of $c_f$. Reading from the initial head to the right, the main track of the initial tape is
+\[
+ \mathsf{cons},\quad \mathsf{bit1},\quad
+ \mathsf{rev}(x),\quad \mathsf{cons},\quad \mathsf{rev}(p).
+\]
+Only the first cell carries the bottom flag. Auxiliary tracks are empty. This list has $|p|+|x|+3$ cells. It is the initial focus, with empty opposite and rightward orientation.
+
+\subsection{Physical ticks and the signal}
+A source move preserves the scanned symbol. A write is implemented by writing and moving right, then preserving the neighbour and returning left. An extra control bit records the pending return. At an undefined instruction, the total machine preserves the current symbol, moves right once and enters $\yyes$. Its next tick enters a permanent spent phase. Looking one cell to the left of the signal recovers the original output position. Filtering the main-track digits and reversing gives $y$ followed by 1. Dropping that final bit yields $y$, including when $y=\epsilon$.
+\checks{\lean{TwoScans.StringCoding.program}, \lean{TwoScans.FiniteUniversalPost.finite_universal}, \lean{TwoScans.BinaryInput.source_tape}, \lean{DirectOutput.source_signal}.}

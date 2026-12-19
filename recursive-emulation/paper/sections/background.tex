@@ -1,0 +1,36 @@
+\pg{Protected forks and reduction schedules}\label{sec:forks}
+The locator must distinguish a lasting branch from an application whose root might vanish in the next contraction. We use a finite algebra from the study of the S combinator~\cite{dance}. Appendix~\ref{app:matrix} gives the complete operation used here.
+
+\begin{lem}[Finite certificate]\label{lem:color}
+There is a binary operation $*$ on $\{0,\ldots,34\}$ such that, for all $a,b,x$,
+\begin{align}
+ ((0*a)*b)*x&=(a*x)*(b*x),\label{eq:algebra}\\
+ 34*x&=23*x=34,\qquad 0*a\ne34,\qquad (0*a)*b\ne34.\nonumber
+\end{align}
+The value $\chi$ given by $\chi(\s)=0$ and $\chi(l\,r)=\chi(l)*\chi(r)$ is invariant under every contraction.
+\end{lem}
+\begin{proof}
+The first assertions are finite identities of the table. The first equation checks the rule at the root. The defining equation of $\chi$ propagates equality through any surrounding application by induction on its context.
+\end{proof}
+
+Call a term \emph{dark} when its value is 34. Call a fork $l\,r$ \emph{protected} when $l$ is dark. This tests the left child, even for a move to the right. A protected fork cannot contract at its root, since the left child of a redex has the form $\s\,a\,b$. By invariance, that exclusion persists. Induction on the length of a reduction gives
+\begin{equation}\label{eq:cone}
+ \chi(l)=34,\quad l\,r\go t\quad\Longrightarrow\quad
+ t=l'\,r',\qquad l\go l',\quad r\go r'.
+\end{equation}
+We use two partial operations $\port L,\port R$ that return the respective child at a protected fork and fail elsewhere. A path is read from left to right. The tree visible through these operations is
+\[
+ \pru(\s)=\s,\qquad
+ \pru(l\,r)=
+ \begin{cases}
+  \pru(l)\,\pru(r)&\text{if }\chi(l)=34,\\
+  \s&\text{otherwise}.
+ \end{cases}
+\]
+The color test applies to the original child. We compare visible trees by equality of $\pru(t)$, without applying the color test again to the pruned result. In particular, $\pru$ erases every normal tree to one leaf, since each normal form is $\s$, $\s\,a$ or $\s\,a\,b$ with normal arguments.
+
+\begin{defn}[Admissible sweep]\label{def:sweep}
+A map $F:\T\to\T$ satisfies $t\go F(t)$, takes the unique immediate successor whenever there is exactly one, and satisfies $F(l\,r)=F(l)\,F(r)$ at every protected fork.
+\end{defn}
+A round contracting all innermost redexes and a round contracting all outermost redexes each satisfy the definition. In either case the redexes are disjoint, a unique redex is taken, and at a protected fork the selection recurses into both children.
+\checks{\lean{StarlingAlgebra.model}, \lean{Shield.kept}, \lean{Shield.Dark.cone}, \lean{Shield.inner}, \lean{Shield.outer}.}

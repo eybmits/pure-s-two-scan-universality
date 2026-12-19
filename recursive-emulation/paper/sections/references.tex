@@ -1,0 +1,54 @@
+\pg{Reproducing the verification}\label{app:replay}
+The accompanying source archive includes the LaTeX files, all 116 local Lean modules, the pinned Lake manifest and the verification logs. The designated root is \lean{RecursiveResults}. The file \lean{verification/Endpoints.lean} selects 193 statements, including the paper's main theorem and the limitation in Proposition~\ref{prop:limits}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Check & Recorded result\\
+\midrule
+Lean 4.35.0 & Source build passed. Dependencies matched the manifest.\\
+Fresh kernel replay & \lean{leanchecker --fresh --verbose RecursiveResults} passed.\\
+Nanoda 0.4.19 & 11,729 exported declarations checked without errors.\\
+Axioms of \lean{Paper.main} & \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}.\\
+Router diagnostic & Three keys under each of two schedules, six cases passed.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The recorded build reused cached unchanged base modules. The new \lean{Live} modules and the paper theorem were rebuilt. Kernel replay starts with an empty environment. The independent export check covers the selected declarations and their dependencies. These checks certify the formal statements. The interpretation of the observation criterion remains a mathematical question.
+
+With the toolchain described in \lean{verification/REPLAY.md}, run the following from the archive root. The first command builds and checks the proofs. The other two are separate executable diagnostics.
+\begin{quote}\small\ttfamily
+python3 verify.py\\
+python3 verification/check\_matrix.py\\
+python3 verification/port\_demo.py
+\end{quote}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3.5pt}
+\bibitem{dance} H. Barendregt, J. Endrullis, J. W. Klop and J. Waldmann.
+\href{https://doi.org/10.1007/978-3-319-68732-2_5}{Dance of the Starlings}.
+In \emph{Raymond Smullyan on Self Reference}, Outstanding Contributions to Logic 14, Springer, 2018, pp.~67--111.
+\bibitem{direct} M. Baumann.
+\href{https://github.com/eybmits/pure-s-two-scan-universality/blob/b332301505a7f26c6226568beca7cc260dfc7291/direct-emulation/Direct_S_Emulation.pdf}{Direct Simulation of Turing Machines by Parallel Innermost S-Reduction}.
+Manuscript and accompanying Lean development, 2026.
+\bibitem{carneiro} M. Carneiro.
+\href{https://doi.org/10.4230/LIPIcs.ITP.2019.12}{Formalizing Computability Theory via Partial Recursive Functions}.
+In \emph{ITP 2019}, LIPIcs 141, article 12, 2019.
+\bibitem{filin} A. Filin (project coordinator).
+\href{https://github.com/cstrawberry/predictive-universe/tree/85a867988442fc423279341200f81634a1e65582/docs/paper/related/pure_s_universality}{Pure S Is Computationally Universal Under a Fixed Root-Restarted Finite Controller}.
+Preprint and formalization, 2026, revision \lean{85a86798}.
+\bibitem{mathlib} The Mathlib Community.
+\href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Computability/TuringMachine/ToPartrec.lean}{\lean{Mathlib.Computability.TuringMachine.ToPartrec}}.
+Mathlib 4, revision \lean{56a00585}. See also the
+\href{https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/ToPartrec.html}{module documentation}.
+\bibitem{waldmann} J. Waldmann.
+\href{https://doi.org/10.1006/inco.2000.2874}{The Combinator S}.
+\emph{Information and Computation} 159 (2000), 2--21.
+\bibitem{wolfram} S. Wolfram.
+\href{https://writings.stephenwolfram.com/2021/06/1920-2020-and-a-20000-prize-announcing-the-s-combinator-challenge/}{1920, 2020 and a \$20,000 Prize: Announcing the S Combinator Challenge}.
+Stephen Wolfram Writings, 8 June 2021. DOI 10.31855/7709b85c-8e6.
+\end{thebibliography}
+\endgroup

@@ -1,0 +1,2482 @@
+theorem Paper.main :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            Paper.Correct (Live.Universal.seed M) (Live.Universal.test P)
+              (Live.Universal.read P)))))) :=
+  _
+
+theorem Live.gate_on :
+  forall {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → Live.Link (TwoScans.Term.app (Live.gate Bool.true) x)
+    Live.R (TwoScans.Term.app x (DirectS.pair Shield.cap x)) :=
+  _
+
+theorem Live.gate_off :
+  forall {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → Live.Block (TwoScans.Term.app (Live.gate Bool.false) x)
+    Live.R :=
+  _
+
+theorem Live.strip_at :
+  forall {x : TwoScans.Term} {bs : List Bool} {n : Nat} {b : Bool},
+  Eq (GetElem?.getElem? bs n) (Option.some b) → (forall (seg : List Bool),
+  Eq (TwoScans.Frames.nf x) Bool.true → Live.Link (TwoScans.Term.app (Live.strip seg bs) x)
+    (Live.seqS (Live.route (Live.hops seg n)) Live.jack) (TwoScans.Term.app (Live.gate b) x)) :=
+  _
+
+theorem Live.mask_at :
+  forall {α : Type 0} [inst._@.LiveRouter.125309763._hygCtx._hyg.15 : DecidableEq α]
+    (l : DirectMemory.Alphabet α) (key i : α),
+  Eq (GetElem?.getElem? (Live.mask l key) (List.idxOf i (DirectMemory.Alphabet.items l)))
+    (Option.some (Decidable.decide (Eq i key))) :=
+  _
+
+theorem Live.alignment :
+  forall {α : Type 0} [inst._@.LiveRouter.3407847034._hygCtx._hyg.15 : DecidableEq α]
+    (l : DirectMemory.Alphabet α) (seg : List Bool) (i : α),
+  Eq (Live.hops seg (HAdd.hAdd (List.length (DirectMemory.Alphabet.items l)) (OfNat.ofNat 1)))
+    (HAppend.hAppend (Live.offset l seg i)
+      (HAppend.hAppend (List.cons Bool.true seg)
+        (Live.hops seg (List.idxOf i (DirectMemory.Alphabet.items l))))) :=
+  _
+
+theorem Live.aligned :
+  forall {α : Type 0} [inst._@.LiveRouter.3785902163._hygCtx._hyg.15 : DecidableEq α]
+    {l : DirectMemory.Alphabet α} {seg : List Bool} {key : α} {env cmd : TwoScans.Term},
+  Live.Present seg l key env → Eq (TwoScans.Frames.nf env) Bool.true → Eq
+      (TwoScans.Frames.nf cmd) Bool.true →
+  (forall (i : α),
+  Live.Link (TwoScans.Term.app (Live.pad l seg i cmd) env)
+    (Live.tap (List.length (DirectMemory.Alphabet.items l)) seg)
+    (TwoScans.Term.app (Live.gate (Decidable.decide (Eq i key))) (DirectS.pair cmd env))) :=
+  _
+
+theorem Live.row_link :
+  forall {α : Type 0} [inst._@.LiveRouter.3104690807._hygCtx._hyg.15 : DecidableEq α]
+    {l : DirectMemory.Alphabet α} {seg : List Bool} {key : α} {env cmd : TwoScans.Term},
+  Live.Present seg l key env → Eq (TwoScans.Frames.nf env) Bool.true → Eq
+      (TwoScans.Frames.nf cmd) Bool.true →
+  Shield.Hot cmd → Live.Link (TwoScans.Term.app (Live.pad l seg key cmd) env)
+    (Live.port (List.length (DirectMemory.Alphabet.items l)) seg)
+    (TwoScans.Term.app cmd (Live.pack cmd env)) :=
+  _
+
+theorem Live.row_block :
+  forall {α : Type 0} [inst._@.LiveRouter.1927410850._hygCtx._hyg.15 : DecidableEq α]
+    {l : DirectMemory.Alphabet α} {seg : List Bool} {key : α} {env cmd : TwoScans.Term},
+  Live.Present seg l key env → Eq (TwoScans.Frames.nf env) Bool.true → Eq
+      (TwoScans.Frames.nf cmd) Bool.true →
+  (forall {i : α},
+  Ne i key → Live.Block (TwoScans.Term.app (Live.pad l seg i cmd) env)
+    (Live.port (List.length (DirectMemory.Alphabet.items l)) seg)) :=
+  _
+
+theorem Live.bank_link :
+  forall {α : Type 0} [inst._@.LiveBank.4178058424._hygCtx._hyg.3 : DecidableEq α]
+    (l : DirectMemory.Alphabet α) (pad : α → TwoScans.Term → TwoScans.Term)
+    (cmd : α → TwoScans.Term),
+  (forall (i : α) (t : TwoScans.Term),
+    Eq (TwoScans.Frames.nf t) Bool.true → Eq (TwoScans.Frames.nf (pad i t)) Bool.true) →
+  (forall (i : α) (t : TwoScans.Term), Shield.Hot t → Shield.Hot (pad i t)) → (forall (i : α),
+    Eq (TwoScans.Frames.nf (cmd i)) Bool.true) →
+  (forall (i : α), Shield.Hot (cmd i)) → (forall {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → (forall (key : α) (port : Live.Sel) {b : TwoScans.Term},
+  Live.Link (TwoScans.Term.app (pad key (cmd key)) x) port b → (forall (i : α),
+    Ne i key → Live.Block (TwoScans.Term.app (pad i (cmd i)) x) port) →
+  Live.Link (TwoScans.Term.app (Live.bank l pad cmd) x) (Live.select (Live.width l) port) b)) :=
+  _
+
+theorem Live.switch_link :
+  forall {α : Type 0} [inst._@.LiveRouter.357793715._hygCtx._hyg.15 : DecidableEq α]
+    {l : DirectMemory.Alphabet α} {seg : List Bool} {key : α} {env : TwoScans.Term},
+  Live.Present seg l key env → Eq (TwoScans.Frames.nf env) Bool.true → (forall (cmd :
+      α → TwoScans.Term),
+  (forall (i : α), Eq (TwoScans.Frames.nf (cmd i)) Bool.true) → (forall (i : α),
+    Shield.Hot (cmd i)) →
+  Live.Link (TwoScans.Term.app (Live.switch l seg cmd) env)
+    (Live.switchOut (List.length (DirectMemory.Alphabet.items l)) (Live.width l) seg)
+    (TwoScans.Term.app (cmd key) (Live.pack (cmd key) env))) :=
+  _
+
+theorem Live.Store.presentV :
+  forall {Q Γ : Type 0} [inst._@.LiveDispatch.3442202694._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveDispatch.3442202694._hygCtx._hyg.19 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (u v : DirectMemory.Desc Q Γ),
+  Live.Present Live.segV (Live.Store.tags e) (DirectMemory.Desc.tag v)
+    (Shield.envG (Live.Store.enc e u) (Live.Store.enc e v)) :=
+  _
+
+theorem Live.Store.presentU :
+  forall {Q Γ : Type 0} [inst._@.LiveDispatch.1401184782._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveDispatch.1401184782._hygCtx._hyg.19 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (u v : DirectMemory.Desc Q Γ),
+  Live.Present Live.segU (Live.Store.tags e) (DirectMemory.Desc.tag u)
+    (Live.pack (Live.Store.second e (DirectMemory.Desc.tag v))
+      (Shield.envG (Live.Store.enc e u) (Live.Store.enc e v))) :=
+  _
+
+theorem Live.install :
+  forall {a b : TwoScans.Term},
+  Eq (TwoScans.Frames.nf a) Bool.true → Shield.Hot a → Eq (TwoScans.Frames.nf b) Bool.true →
+  Live.Link (TwoScans.Term.app (Live.putHead a) b) Live.installPath
+    (TwoScans.Term.app (DirectS.pair a b) (Shield.cellG (DirectS.pair a b))) :=
+  _
+
+theorem Live.dispatch :
+  forall {Q Γ : Type 0} [inst._@.LiveTable.2157329843._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveTable.2157329843._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (h : DirectMemory.Heap Q Γ),
+  let e : Live.Store Q Γ := Live.store tags δ blank;
+  let k : DirectMemory.Desc.Tag Q Γ :=
+    DirectMemory.Compiled.resultTag (Live.delta δ) blank
+      (Prod.mk (DirectMemory.Desc.tag (DirectMemory.Heap.focus h))
+        (DirectMemory.Desc.tag (DirectMemory.Heap.opposite h)));
+  let d : TwoScans.Term :=
+    DirectS.pair (Live.head tags k (DirectMemory.Desc.tailEmpty (DirectMemory.Heap.focus h)))
+      (Live.Store.box e (DirectMemory.Heap.focus h) (DirectMemory.Heap.opposite h));
+  Live.Link (TwoScans.Term.app (Live.Store.tab e) (Live.Store.arg e h))
+    (Live.drive (List.length (DirectMemory.Alphabet.items tags)) (Live.width tags))
+    (TwoScans.Term.app d (Shield.cellG d)) :=
+  _
+
+theorem Live.Flow.lit :
+  forall {t x : TwoScans.Term} {i : Nat} {Q Γ : Type 0}
+    [inst._@.LiveMemory.2643129683._hygCtx._hyg.15 : DecidableEq Q]
+    [inst._@.LiveMemory.2643129683._hygCtx._hyg.18 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {key : DirectMemory.Desc.Tag Q Γ} {z : Bool},
+  Eq (TwoScans.Frames.nf x) Bool.true → Eq (TwoScans.Frames.nf t) Bool.true → Eq
+      (GetElem?.getElem? (Live.lamps key z) i) (Option.some Bool.true) →
+  Live.Link (TwoScans.Term.app (DirectS.pair (Live.head tags key z) t) x) (Live.Flow.probe i)
+    (TwoScans.Term.app x (DirectS.pair Shield.cap x)) :=
+  _
+
+theorem Live.Flow.unlit :
+  forall {t x : TwoScans.Term} {i : Nat} {Q Γ : Type 0}
+    [inst._@.LiveMemory.1278460104._hygCtx._hyg.15 : DecidableEq Q]
+    [inst._@.LiveMemory.1278460104._hygCtx._hyg.18 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {key : DirectMemory.Desc.Tag Q Γ} {z : Bool},
+  Eq (TwoScans.Frames.nf x) Bool.true → Eq (TwoScans.Frames.nf t) Bool.true → Eq
+      (GetElem?.getElem? (Live.lamps key z) i) (Option.some Bool.false) →
+  Live.Block (TwoScans.Term.app (DirectS.pair (Live.head tags key z) t) x) (Live.Flow.probe i) :=
+  _
+
+theorem Live.Store.library :
+  forall {Q Γ : Type 0} [inst._@.LiveMemory.3068496087._hygCtx._hyg.15 : DecidableEq Q]
+    [inst._@.LiveMemory.3068496087._hygCtx._hyg.18 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (v : DirectMemory.Desc Q Γ) {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → Eq (DirectMemory.Desc.hasLibrary v) Bool.true →
+  Live.LateLink (TwoScans.Term.app (Live.Store.enc e v) x) Live.library
+    (TwoScans.Term.app (Live.Store.lib e) x) :=
+  _
+
+theorem Live.Store.pop :
+  forall {Q Γ : Type 0} [inst._@.LiveMemory.1424079802._hygCtx._hyg.15 : DecidableEq Q]
+    [inst._@.LiveMemory.1424079802._hygCtx._hyg.18 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (u : DirectMemory.Desc Q Γ) {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → Eq (DirectMemory.Desc.tailEmpty u) Bool.false →
+  Live.LateLink (TwoScans.Term.app (Live.Store.enc e u) x) Live.popS
+    (TwoScans.Term.app (Shield.cellG (Live.Store.enc e (DirectMemory.Desc.tail u))) x) :=
+  _
+
+theorem Live.Store.continuation :
+  forall {Q Γ : Type 0} [inst._@.LiveMemory.597410602._hygCtx._hyg.15 : DecidableEq Q]
+    [inst._@.LiveMemory.597410602._hygCtx._hyg.18 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (u v : DirectMemory.Desc Q Γ) (b : Bool) (m : DirectMemory.Mark Q) (c : Γ)
+    {x : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → Eq (DirectMemory.Desc.hasLibrary v) Bool.true →
+  Live.LateLink (TwoScans.Term.app (Live.Store.enc e (DirectMemory.Desc.grown b m c u v)) x)
+    Live.continueS
+    (TwoScans.Term.app
+      (Shield.cellG (Live.Store.enc e (ite (Eq b Bool.true) v (DirectMemory.Desc.tail u)))) x) :=
+  _
+
+theorem Live.Store.seek :
+  forall {Q Γ : Type 0} [inst._@.LiveNext.231480145._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveNext.231480145._hygCtx._hyg.19 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Live.LateLink
+    (Live.Store.next e h) Live.seek (TwoScans.Term.app (Live.Store.tab e) (Live.Store.arg e h)) :=
+  _
+
+theorem Live.flow_rep :
+  forall {Q Γ : Type 0} (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ) (n : Nat),
+  DirectMemory.Heap.Represents (Live.flow δ blank x n)
+    (DirectTerminal.clock (Live.tick δ blank) n x) :=
+  _
+
+theorem Live.flow_step :
+  forall {Q Γ : Type 0} (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ) (n : Nat),
+  Eq (DirectMemory.Heap.machineStep (Live.delta δ) blank (Live.flow δ blank x n))
+    (Option.some (Live.flow δ blank x (HAdd.hAdd n (OfNat.ofNat 1)))) :=
+  _
+
+theorem Live.one_step :
+  forall {Q Γ : Type 0} [inst._@.LiveNext.519341067._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveNext.519341067._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) {h h' : DirectMemory.Heap Q Γ},
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Eq
+      (DirectMemory.Heap.machineStep (Live.delta δ) blank h) (Option.some h') →
+  (let e : Live.Store Q Γ := Live.store tags δ blank;
+  Live.LateLink (Live.Store.call e h)
+    (Live.successor (List.length (DirectMemory.Alphabet.items tags)) (Live.width tags))
+    (Live.Store.call e h')) :=
+  _
+
+theorem Live.recursive_step :
+  forall {Q Γ : Type 0} [inst._@.LiveNext.2210909216._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveNext.2210909216._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ)
+    (i : Nat),
+  Live.LateLink (Live.node tags δ blank (Live.flow δ blank x i)) (Live.locate tags)
+    (Live.node tags δ blank (Live.flow δ blank x (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem Live.LateLink.iter_trace :
+  forall {sel : Live.Sel} {configs : Nat → TwoScans.Term},
+  (forall (i : Nat), Live.LateLink (configs i) sel (configs (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  (forall (f : Shield.Sweep),
+  Exists
+    (fun (offset : Nat → Nat) =>
+    Exists
+      (fun (age : Nat → Nat) =>
+      And (Eq (offset (OfNat.ofNat 0)) (OfNat.ofNat 0))
+        (And (Eq (age (OfNat.ofNat 0)) (OfNat.ofNat 0))
+          (And (Monotone offset)
+            (forall (n k : Nat),
+            Eq
+              (Live.iter sel n
+                (Shield.Sweep.atTime f (HAdd.hAdd (offset n) k) (configs (OfNat.ofNat 0))))
+              (Option.some (Shield.Sweep.atTime f (HAdd.hAdd (age n) k) (configs n))))))))) :=
+  _
+
+theorem Live.recursive_orbit :
+  forall {Q Γ : Type 0} [inst._@.LiveOrbit.3021452301._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveOrbit.3021452301._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    (f : Shield.Sweep),
+  Exists
+    (fun (offset : Nat → Nat) =>
+    Exists
+      (fun (age : Nat → Nat) =>
+      And (Eq (offset (OfNat.ofNat 0)) (OfNat.ofNat 0))
+        (And (Eq (age (OfNat.ofNat 0)) (OfNat.ofNat 0))
+          (And (Monotone offset)
+            (forall (n k : Nat),
+            Eq
+              (Live.iter (Live.locate tags) n
+                (Shield.Sweep.atTime f (HAdd.hAdd (offset n) k) (Live.input tags δ blank x₀)))
+              (Option.some
+                (Shield.Sweep.atTime f (HAdd.hAdd (age n) k)
+                  (Live.node tags δ blank (Live.flow δ blank x₀ n))))))))) :=
+  _
+
+theorem Live.successor_shrink (n m : Nat) : Live.Shrink (Live.successor n m) := _
+
+theorem Live.query_bound :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveOrbit.4243534158._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveOrbit.4243534158._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    {i : Nat} {y : DirectMemory.Tape Q Γ},
+  Eq (Live.query tags t i) (Option.some y) → LT.lt i (TwoScans.size t) :=
+  _
+
+theorem Live.readCall_reach :
+  forall {Q Γ : Type 0} [inst._@.LiveDecode.905414562._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.LiveDecode.905414562._hygCtx._hyg.7 : DecidableEq Γ] (e : Live.Store Q Γ)
+    {h : DirectMemory.Heap Q Γ} {x : DirectMemory.Tape Q Γ},
+  DirectMemory.Heap.Represents h x → (forall {u : TwoScans.Term},
+  MultiwayObstruction.Reach (Live.Store.call e h) u → Eq (Live.readCall (Live.Store.tags e) u)
+    (Option.some x)) :=
+  _
+
+theorem Live.decode_ctx :
+  forall {Q Γ : Type 0} [inst._@.LiveDecode.644123593._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.LiveDecode.644123593._hygCtx._hyg.7 : DecidableEq Γ] (e : Live.Store Q Γ)
+    {h : DirectMemory.Heap Q Γ} {x : DirectMemory.Tape Q Γ},
+  DirectMemory.Heap.Represents h x → Eq (Live.decode (Live.Store.tags e) (Live.Store.ctx e h))
+    (Option.some x) :=
+  _
+
+theorem Live.query_sound :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveOrbit.1156752409._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveOrbit.1156752409._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    {i : Nat} {y : DirectMemory.Tape Q Γ},
+  MultiwayObstruction.Reach (Live.input tags δ blank x₀) t → Eq (Live.query tags t i)
+      (Option.some y) →
+  Eq (DirectTerminal.clock (Live.tick δ blank) i x₀) y :=
+  _
+
+theorem Live.read_prefix :
+  forall {Q Γ : Type 0} [inst._@.LiveOrbit.1916170143._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveOrbit.1916170143._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    (f : Shield.Sweep) (depth : Nat),
+  Exists
+    (fun (start : Nat) =>
+    forall (k i : Nat),
+    LE.le i depth → Eq
+      (Live.query tags (Shield.Sweep.atTime f (HAdd.hAdd start k) (Live.input tags δ blank x₀))
+        i) (Option.some (DirectTerminal.clock (Live.tick δ blank) i x₀))) :=
+  _
+
+theorem Live.exact_reach :
+  forall {Q Γ : Type 0} [inst._@.LiveOrbit.9018861._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveOrbit.9018861._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    (i : Nat) (y : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.input tags δ blank x₀) t)
+        (Eq (Live.query tags t i) (Option.some y))))
+    (Eq (DirectTerminal.clock (Live.tick δ blank) i x₀) y) :=
+  _
+
+theorem Live.physical_call :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveFair.524577296._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveFair.524577296._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    {i : Nat} {y : DirectMemory.Tape Q Γ},
+  MultiwayObstruction.Reach (Live.input tags δ blank x₀) t → Eq (Live.query tags t i)
+      (Option.some y) →
+  Exists
+    (fun (v : TwoScans.Term) =>
+    And (TwoScans.Occ v t)
+      (And (MultiwayObstruction.Reach (Live.node tags δ blank (Live.flow δ blank x₀ i)) v)
+        (Eq (Live.readCall tags v) (Option.some y)))) :=
+  _
+
+theorem Live.persist :
+  forall {t u : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveFair.2829645285._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveFair.2829645285._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    {i : Nat} {y : DirectMemory.Tape Q Γ},
+  MultiwayObstruction.Reach (Live.input tags δ blank x₀) t → MultiwayObstruction.Reach t u →
+  Eq (Live.query tags t i) (Option.some y) → Eq (Live.query tags u i) (Option.some y) :=
+  _
+
+theorem Live.fair_prefix :
+  forall {Q Γ : Type 0} [inst._@.LiveFair.1381889606._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveFair.1381889606._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (x₀ : DirectMemory.Tape Q Γ)
+    {p : Nat → TwoScans.Term},
+  Eq (p (OfNat.ofNat 0)) (Live.input tags δ blank x₀) → (forall (i : Nat),
+    MultiwayObstruction.Reach (p i) (p (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair p → (forall (depth : Nat),
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → (forall (i : Nat),
+    LE.le i depth → Eq (Live.query tags (p j) i)
+      (Option.some (DirectTerminal.clock (Live.tick δ blank) i x₀))))) :=
+  _
+
+theorem Live.call_explicit :
+  forall {Q Γ : Type 0} [inst._@.LiveSize.3161234855._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.LiveSize.3161234855._hygCtx._hyg.7 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (t : DirectMemory.Tape Q Γ),
+  LE.le (TwoScans.size (Live.Store.call e (DirectMemory.Heap.initial t)))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (OfNat.ofNat 2144)
+          (HMul.hMul (OfNat.ofNat 1254)
+            (List.length (DirectMemory.Alphabet.items (Live.Store.tags e)))))
+        (HMul.hMul (OfNat.ofNat 2) (TwoScans.size (Live.Store.tab e))))
+      (HMul.hMul
+        (HAdd.hAdd
+          (HAdd.hAdd (OfNat.ofNat 715)
+            (HMul.hMul (OfNat.ofNat 418)
+              (List.length (DirectMemory.Alphabet.items (Live.Store.tags e)))))
+          (TwoScans.size (Live.Store.tab e)))
+        (HAdd.hAdd (List.length (DirectMemory.Tape.focus t))
+          (List.length (DirectMemory.Tape.opposite t))))) :=
+  _
+
+theorem Live.Universal.linear :
+  forall {P : Type 0}
+    [inst._@.LiveUniversal.960258746._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveUniversal.960258746._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveUniversal.960258746._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P),
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (b : Nat) =>
+      forall (p x : List Bool),
+      LE.le (TwoScans.size (Live.Universal.seed M p x))
+        (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))) :=
+  _
+
+theorem Live.Universal.outputs_iff :
+  forall {P : Type 0}
+    [inst._@.LiveUniversal.801709607._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveUniversal.801709607._hygCtx._hyg.6 : DecidableEq P] (t : TwoScans.Term)
+    (y : List Bool),
+  Iff (Membership.mem (Live.Universal.outputs P t) y) (Live.Universal.returned P t y) :=
+  _
+
+theorem Live.Universal.via_clock :
+  forall {P : Type 0}
+    [inst._@.LiveUniversal.377534137._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveUniversal.377534137._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveUniversal.377534137._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (a : DirectOutput.SourceTape P) (y : List Bool),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And
+        (MultiwayObstruction.Reach
+          (Live.input (DirectCertified.symbols P) (DirectTerminal.extend (DirectPost.instruction M))
+            Inhabited.default a) t) (Live.Universal.returned P t y)))
+    (Exists
+      (fun (i : Nat) =>
+      let v :
+        DirectMemory.Tape (DirectTerminal.Phase (DirectPost.Control P))
+          TwoScans.UniversalPost.Cell :=
+        DirectTerminal.clock (DirectTerminal.step (DirectPost.instruction M)) i a;
+      And (Eq (DirectMemory.Mark.state (DirectMemory.Tape.control v)) DirectTerminal.Phase.signal)
+        (Eq (DirectCertified.outputBits v) y))) :=
+  _
+
+theorem Live.Universal.all_functions :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            forall (f : PFun (List Bool) (List Bool)),
+            Partrec f → Exists
+              (fun (p : List Bool) =>
+              forall (x y : List Bool),
+              Iff
+                (Exists
+                  (fun (t : TwoScans.Term) =>
+                  And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+                    (Live.Universal.returned P t y))) (Membership.mem (f x) y))))))) :=
+  _
+
+theorem Live.Universal.via_sweep :
+  forall {P : Type 0}
+    [inst._@.LiveUniversal.380370257._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveUniversal.380370257._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveUniversal.380370257._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x y : List Bool) (f : Shield.Sweep),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+        (Live.Universal.returned P t y)))
+    (Exists
+      (fun (n : Nat) =>
+      forall (k : Nat),
+      Live.Universal.returned P (Shield.Sweep.atTime f (HAdd.hAdd n k) (Live.Universal.seed M p x))
+        y)) :=
+  _
+
+theorem Live.Universal.via_fair :
+  forall {P : Type 0} [inst._@.LiveFair.3489548006._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveFair.3489548006._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveFair.3489548006._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x y : List Bool) (f : Nat → TwoScans.Term),
+  Eq (f (OfNat.ofNat 0)) (Live.Universal.seed M p x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (f i) (f (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair f → Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+        (Live.Universal.returned P t y)))
+    (Exists (fun (n : Nat) => forall (j : Nat), GE.ge j n → Live.Universal.returned P (f j) y)) :=
+  _
+
+theorem Live.Universal.recursive_universality :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            And
+              (Exists
+                (fun (a : Nat) =>
+                Exists
+                  (fun (b : Nat) =>
+                  forall (p x : List Bool),
+                  LE.le (TwoScans.size (Live.Universal.seed M p x))
+                    (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))))
+              (forall (f : PFun (List Bool) (List Bool)),
+              Partrec f → Exists
+                (fun (p : List Bool) =>
+                forall (x y : List Bool),
+                And
+                  (Iff
+                    (Exists
+                      (fun (t : TwoScans.Term) =>
+                      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+                        (Eq (Live.Universal.read P t) (Option.some y)))) (Membership.mem (f x) y))
+                  (And
+                    (forall (s : Shield.Sweep),
+                    Iff
+                      (Exists
+                        (fun (n : Nat) =>
+                        forall (k : Nat),
+                        Eq
+                          (Live.Universal.read P
+                            (Shield.Sweep.atTime s (HAdd.hAdd n k) (Live.Universal.seed M p x)))
+                          (Option.some y))) (Membership.mem (f x) y))
+                    (forall (g : Nat → TwoScans.Term),
+                    Eq (g (OfNat.ofNat 0)) (Live.Universal.seed M p x) → (forall (i : Nat),
+                      MultiwayObstruction.Reach (g i) (g (HAdd.hAdd i (OfNat.ofNat 1)))) →
+                    Shield.DevelopmentFair g → Iff
+                      (Exists
+                        (fun (n : Nat) =>
+                        forall (j : Nat),
+                        GE.ge j n → Eq (Live.Universal.read P (g j)) (Option.some y)))
+                      (Membership.mem (f x) y)))))))))) :=
+  _
+
+theorem Live.successor_prune :
+  forall {t u : TwoScans.Term} (n m : Nat),
+  Eq (Live.prune t) (Live.prune u) → Eq (Option.map Live.prune (Live.successor n m t))
+    (Option.map Live.prune (Live.successor n m u)) :=
+  _
+
+theorem Live.iter_prune :
+  forall {t u : TwoScans.Term} (n m i : Nat),
+  Eq (Live.prune t) (Live.prune u) → Eq
+    (Option.map Live.prune (Live.iter (Live.successor n m) i t))
+    (Option.map Live.prune (Live.iter (Live.successor n m) i u)) :=
+  _
+
+theorem Live.iter_occ :
+  forall {t u : TwoScans.Term} (n m i : Nat),
+  Eq (Live.iter (Live.successor n m) i t) (Option.some u) → TwoScans.Occ u t :=
+  _
+
+theorem Live.same_address :
+  forall {t u : TwoScans.Term} (n m i : Nat),
+  Eq (Live.prune t) (Live.prune u) → (forall {x : TwoScans.Term},
+  Eq (Live.iter (Live.successor n m) i t) (Option.some x) → Exists
+    (fun (path : List Bool) =>
+    Exists
+      (fun (y : TwoScans.Term) =>
+      And (Eq (DirectS.atPath t path) (Option.some x))
+        (And (Eq (DirectS.atPath u path) (Option.some y))
+          (And (Eq (Live.iter (Live.successor n m) i u) (Option.some y))
+            (Eq (Live.prune x) (Live.prune y))))))) :=
+  _
+
+theorem Live.prune_normal :
+  forall {t : TwoScans.Term},
+  Eq (TwoScans.Frames.nf t) Bool.true → Eq (Live.prune t) TwoScans.Term.s :=
+  _
+
+theorem Live.Flow.replace_head_marker :
+  forall {a : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LivePassive.3561394010._hygCtx._hyg.14 : DecidableEq Q]
+    [inst._@.LivePassive.3561394010._hygCtx._hyg.17 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (k : DirectMemory.Desc.Tag Q Γ) (z : Bool),
+  Eq (TwoScans.Frames.nf a) Bool.true → Live.Flow.Twin (Live.head tags k z)
+    (DirectS.pair (Live.strip Live.segV (Live.mask tags k))
+      (DirectS.pair (Live.strip Live.segU (Live.mask tags k))
+        (DirectS.pair (Live.strip List.nil (Live.lamps k z))
+          (TwoScans.Term.app TwoScans.Term.s a)))) :=
+  _
+
+theorem Live.Flow.marker_independence :
+  forall {t u a : TwoScans.Term} {ps : List (List Bool)},
+  Live.Flow.Twin t u → Shield.Blind.Trace t ps a → Exists
+    (fun (b : TwoScans.Term) =>
+    And (Shield.Blind.Trace u ps b)
+      (forall (n m i : Nat),
+      Eq (Option.map Live.prune (Live.iter (Live.successor n m) i a))
+        (Option.map Live.prune (Live.iter (Live.successor n m) i b)))) :=
+  _
+
+theorem Live.alarm_on :
+  forall {Q Γ : Type 0} [inst._@.LiveAlarm.801079665._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.LiveAlarm.801079665._hygCtx._hyg.7 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Live.Link (Live.Store.call e h)
+    (Live.route
+      (Live.alarmPath
+        (List.idxOf (DirectMemory.Desc.tag (DirectMemory.Heap.opposite h))
+          (DirectMemory.Alphabet.items (Live.Store.tags e)))))
+    (TwoScans.Term.app (Live.Store.arg e h) (DirectS.pair Shield.cap (Live.Store.arg e h))) :=
+  _
+
+theorem Live.alarm_off :
+  forall {Q Γ : Type 0} [inst._@.LiveAlarm.3607121128._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.LiveAlarm.3607121128._hygCtx._hyg.7 : DecidableEq Γ] (e : Live.Store Q Γ)
+    (h : DirectMemory.Heap Q Γ) {k : DirectMemory.Desc.Tag Q Γ},
+  Ne k (DirectMemory.Desc.tag (DirectMemory.Heap.opposite h)) → Live.Block (Live.Store.call e h)
+    (Live.route
+      (Live.alarmPath (List.idxOf k (DirectMemory.Alphabet.items (Live.Store.tags e))))) :=
+  _
+
+theorem Live.detect_iff (n m : Nat) (ports : List Nat) (t : TwoScans.Term) :
+  Iff (Live.detect n m ports t)
+    (Exists
+      (fun (i : Nat) =>
+      Exists
+        (fun (v : TwoScans.Term) =>
+        And (Eq (Live.iter (Live.successor n m) i t) (Option.some v))
+          (Exists
+            (fun (j : Nat) =>
+            And (Membership.mem ports j)
+              (Eq (Option.isSome (Live.route (Live.alarmPath j) v)) Bool.true)))))) :=
+  _
+
+theorem Live.detect_prune :
+  forall {t u : TwoScans.Term} (n m : Nat) (ports : List Nat),
+  Eq (Live.prune t) (Live.prune u) → Iff (Live.detect n m ports t) (Live.detect n m ports u) :=
+  _
+
+theorem Live.accepts_sound :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveSignal.2164363365._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveSignal.2164363365._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (pred : Q → Bool) (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x₀ : DirectMemory.Tape Q Γ),
+  MultiwayObstruction.Reach (Live.input tags δ blank x₀) t → Live.accepts tags pred t →
+  Exists
+    (fun (i : Nat) =>
+    Eq
+      (pred
+        (DirectMemory.Mark.state
+          (DirectMemory.Tape.control (DirectTerminal.clock (Live.tick δ blank) i x₀))))
+      Bool.true) :=
+  _
+
+theorem Live.accepts_after :
+  forall {Q Γ : Type 0} [inst._@.LiveSignal.4213318602._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveSignal.4213318602._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (pred : Q → Bool) (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x₀ : DirectMemory.Tape Q Γ) (s : Shield.Sweep) {i : Nat},
+  Eq
+      (pred
+        (DirectMemory.Mark.state
+          (DirectMemory.Tape.control (DirectTerminal.clock (Live.tick δ blank) i x₀))))
+      Bool.true →
+  Exists
+    (fun (n : Nat) =>
+    forall (k : Nat),
+    Live.accepts tags pred
+      (Shield.Sweep.atTime s (HAdd.hAdd n k) (Live.input tags δ blank x₀))) :=
+  _
+
+theorem Live.accepts_exact :
+  forall {Q Γ : Type 0} [inst._@.LiveSignal.314107141._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveSignal.314107141._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (pred : Q → Bool) (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x₀ : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.input tags δ blank x₀) t) (Live.accepts tags pred t)))
+    (Exists
+      (fun (i : Nat) =>
+      Eq
+        (pred
+          (DirectMemory.Mark.state
+            (DirectMemory.Tape.control (DirectTerminal.clock (Live.tick δ blank) i x₀))))
+        Bool.true)) :=
+  _
+
+theorem Live.accepts_record :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.LiveDomain.2060271708._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveDomain.2060271708._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (pred : Q → Bool) (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ)
+    (x₀ : DirectMemory.Tape Q Γ),
+  MultiwayObstruction.Reach (Live.input tags δ blank x₀) t → Live.accepts tags pred t →
+  Exists
+    (fun (i : Nat) =>
+    Exists
+      (fun (c : DirectMemory.Tape Q Γ) =>
+      And (Eq (Live.query tags t i) (Option.some c))
+        (And (Eq (pred (DirectMemory.Mark.state (DirectMemory.Tape.control c))) Bool.true)
+          (forall (u : TwoScans.Term),
+          MultiwayObstruction.Reach t u → Live.accepts tags pred u)))) :=
+  _
+
+theorem Live.Simple.step (side : Bool) : Live.Simple (Live.step side) := _
+
+theorem Live.Simple.seq :
+  forall {p q : Live.Sel}, Live.Simple p → Live.Simple q → Live.Simple (Live.seqS p q) :=
+  _
+
+theorem Live.Simple.guard :
+  forall {p q : Live.Sel},
+  Live.Simple p → Live.Simple q → Live.Simple
+    (fun (t : TwoScans.Term) => ite (Eq (Option.isSome (p t)) Bool.true) (q t) Option.none) :=
+  _
+
+theorem Live.Simple.alt :
+  forall {p q : Live.Sel}, Live.Simple p → Live.Simple q → Live.Simple (Live.Flow.alt p q) :=
+  _
+
+theorem Live.Simple.loop :
+  forall {p q : Live.Sel},
+  Live.Simple p → Live.Simple q → Live.Shrink q → Live.Simple (Live.loop p q) :=
+  _
+
+theorem Live.Simple.until :
+  forall {p q : Live.Sel},
+  Live.Simple p → Live.Simple q → Live.Shrink q → TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) => Eq (Option.isSome (Live.loop p q t)) Bool.true) :=
+  _
+
+theorem Live.Simple.strict_occ :
+  forall {p : Live.Sel},
+  Live.Simple p → (forall {t u : TwoScans.Term},
+  Eq (p t) (Option.some u) → And (TwoScans.Occ u t)
+    (LT.lt (TwoScans.size u) (TwoScans.size t))) :=
+  _
+
+theorem Live.Simple.pullback :
+  forall {p : Live.Sel},
+  Live.Simple p → (forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) =>
+    Exists (fun (u : TwoScans.Term) => And (Eq (p t) (Option.some u)) (L u)))) :=
+  _
+
+theorem Live.simple_successor (n m : Nat) : Live.Simple (Live.successor n m) := _
+
+theorem Live.detect_regular (n m : Nat) (ports : List Nat) :
+  TwoScans.Automata.Regular (Live.detect n m ports) :=
+  _
+
+theorem Live.test_regular (P : Type 0) :
+  forall [inst._@.LiveRegular.672404577._hygCtx._hyg.5 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveRegular.672404577._hygCtx._hyg.8 : DecidableEq P],
+  TwoScans.Automata.Regular (Live.Universal.test P) :=
+  _
+
+theorem Live.Universal.test_iff :
+  forall {P : Type 0} [inst._@.LiveSignal.1914190339._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveSignal.1914190339._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveSignal.1914190339._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x : List Bool),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t) (Live.Universal.test P t)))
+    (Exists
+      (fun (y : List Bool) =>
+      Exists
+        (fun (t : TwoScans.Term) =>
+        And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+          (Live.Universal.returned P t y)))) :=
+  _
+
+theorem Live.Universal.test_record :
+  forall {P : Type 0} [inst._@.LiveDomain.1175766928._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveDomain.1175766928._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveDomain.1175766928._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x : List Bool) {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Live.Universal.seed M p x) t → Live.Universal.test P t → And
+    (Exists (fun (y : List Bool) => Live.Universal.returned P t y))
+    (forall (u : TwoScans.Term), MultiwayObstruction.Reach t u → Live.Universal.test P u) :=
+  _
+
+theorem Live.Universal.test_sweep :
+  forall {P : Type 0} [inst._@.LiveDomain.1573343896._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveDomain.1573343896._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveDomain.1573343896._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x : List Bool) (s : Shield.Sweep),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t) (Live.Universal.test P t)))
+    (Exists
+      (fun (n : Nat) =>
+      forall (k : Nat),
+      Live.Universal.test P (Shield.Sweep.atTime s (HAdd.hAdd n k) (Live.Universal.seed M p x)))) :=
+  _
+
+theorem Live.Universal.test_fair :
+  forall {P : Type 0} [inst._@.LiveDomain.3459548643._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.LiveDomain.3459548643._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.LiveDomain.3459548643._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x : List Bool) (g : Nat → TwoScans.Term),
+  Eq (g (OfNat.ofNat 0)) (Live.Universal.seed M p x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (g i) (g (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair g → Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t) (Live.Universal.test P t)) →
+  Exists (fun (n : Nat) => forall (j : Nat), GE.ge j n → Live.Universal.test P (g j)) :=
+  _
+
+theorem Live.Universal.regular_universality :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            And (TwoScans.Automata.Regular (Live.Universal.test P))
+              (And
+                (forall (t u : TwoScans.Term),
+                Eq (Live.prune t) (Live.prune u) → Iff (Live.Universal.test P t)
+                  (Live.Universal.test P u))
+                (And
+                  (Exists
+                    (fun (a : Nat) =>
+                    Exists
+                      (fun (b : Nat) =>
+                      forall (p x : List Bool),
+                      LE.le (TwoScans.size (Live.Universal.seed M p x))
+                        (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))))
+                  (forall (f : PFun (List Bool) (List Bool)),
+                  Partrec f → Exists
+                    (fun (p : List Bool) =>
+                    forall (x : List Bool),
+                    And
+                      (Iff
+                        (Exists
+                          (fun (t : TwoScans.Term) =>
+                          And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+                            (Live.Universal.test P t)))
+                        (Exists (fun (y : List Bool) => Membership.mem (f x) y)))
+                      (And
+                        (forall (y : List Bool),
+                        Iff
+                          (Exists
+                            (fun (t : TwoScans.Term) =>
+                            And (MultiwayObstruction.Reach (Live.Universal.seed M p x) t)
+                              (And (Live.Universal.test P t)
+                                (Eq (Live.Universal.read P t) (Option.some y)))))
+                          (Membership.mem (f x) y))
+                        (forall (s : Shield.Sweep) (y : List Bool),
+                        Iff
+                          (Exists
+                            (fun (n : Nat) =>
+                            forall (k : Nat),
+                            let t : TwoScans.Term :=
+                              Shield.Sweep.atTime s (HAdd.hAdd n k) (Live.Universal.seed M p x);
+                            And (Live.Universal.test P t)
+                              (Eq (Live.Universal.read P t) (Option.some y))))
+                          (Membership.mem (f x) y)))))))))))) :=
+  _
+
+theorem Live.Limits.every_entry :
+  forall {Q Γ : Type 0} [inst._@.LiveLimit.2676605235._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveLimit.2676605235._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (h : DirectMemory.Heap Q Γ)
+    (i j : DirectMemory.Desc.Tag Q Γ),
+  let e : Live.Store Q Γ := Live.store tags δ blank;
+  Live.Limits.PathLink (TwoScans.Term.app (Live.Store.tab e) (Live.Store.arg e h))
+    (Live.Limits.installed tags δ blank h i j) :=
+  _
+
+theorem Live.Limits.every_entry_physical :
+  forall {Q Γ : Type 0} [inst._@.LiveLimit.1160291156._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.LiveLimit.1160291156._hygCtx._hyg.19 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : Q → Γ → DirectMemory.Instruction Q Γ) (blank : Γ) (h : DirectMemory.Heap Q Γ)
+    (i j : DirectMemory.Desc.Tag Q Γ) (f : Shield.Sweep),
+  let e : Live.Store Q Γ := Live.store tags δ blank;
+  Exists
+    (fun (p : List Bool) =>
+    Exists
+      (fun (n : Nat) =>
+      Eq
+        (DirectS.atPath
+          (Shield.Sweep.atTime f n (TwoScans.Term.app (Live.Store.tab e) (Live.Store.arg e h))) p)
+        (Option.some (Live.Limits.installed tags δ blank h i j)))) :=
+  _
+
+theorem StarlingAlgebra.model (x y z : StarlingAlgebra.State) :
+  Eq (StarlingAlgebra.mul (StarlingAlgebra.mul (StarlingAlgebra.mul (OfNat.ofNat 0) x) y) z)
+    (StarlingAlgebra.mul (StarlingAlgebra.mul x z) (StarlingAlgebra.mul y z)) :=
+  _
+
+theorem Shield.kept :
+  forall {x y : TwoScans.Term}, TwoScans.Step x y → Eq (Shield.color x) (Shield.color y) :=
+  _
+
+theorem Shield.Dark.cone :
+  forall {t x d : TwoScans.Term},
+  Shield.Dark d → MultiwayObstruction.Reach (TwoScans.Term.app d x) t → Exists
+    (fun (b : TwoScans.Term) =>
+    Exists
+      (fun (c : TwoScans.Term) =>
+      And (Eq t (TwoScans.Term.app b c))
+        (And (MultiwayObstruction.Reach d b) (MultiwayObstruction.Reach x c)))) :=
+  _
+
+theorem Shield.old_stable :
+  forall {x t : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → MultiwayObstruction.Reach (TwoScans.Term.app Shield.cap x)
+      t →
+  Eq (Shield.old t) x :=
+  _
+
+theorem Shield.tag_stable :
+  forall {Q Γ : Type 0} [inst._@.ShieldRead.943986265._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldRead.943986265._hygCtx._hyg.7 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (k : DirectMemory.Desc.Tag Q Γ) {x t : TwoScans.Term},
+  Eq (TwoScans.Frames.nf x) Bool.true → MultiwayObstruction.Reach
+      (TwoScans.Term.app (Shield.label (DirectMemory.Compiled.marker tags k)) x) t →
+  Eq (Shield.tagOf tags t) (Option.some k) :=
+  _
+
+theorem Shield.Book.seek :
+  forall {Q Γ : Type 0} [inst._@.ShieldMemory.231480144._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldMemory.231480144._hygCtx._hyg.7 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Shield.Route
+    (Shield.Book.next e h) (Shield.read (Shield.Book.tags e) (Shield.goKey (Shield.Book.key h)))
+    (TwoScans.Term.app (Shield.Book.tab e) (Shield.Book.arg e h))
+    (Shield.read (Shield.Book.tags e) (Prod.mk List.nil (Shield.Op.fork (Shield.Book.key h)))) :=
+  _
+
+theorem Shield.enabled :
+  forall {Q Γ : Type 0} [inst._@.ShieldStep.2076266153._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldStep.2076266153._hygCtx._hyg.7 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : MultiwayFork.Choices Q Γ) (blank : Γ) (h h' : DirectMemory.Heap Q Γ) (b : Bool),
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Eq
+      (DirectMemory.Heap.machineStep (δ b) blank h) (Option.some h') →
+  Shield.Route (Shield.arm tags δ blank h b) (Shield.look tags h) (Shield.node tags δ blank h')
+    (Shield.read tags Shield.cp) :=
+  _
+
+theorem Shield.disabled :
+  forall {Q Γ : Type 0} [inst._@.ShieldStep.2634570052._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldStep.2634570052._hygCtx._hyg.7 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : MultiwayFork.Choices Q Γ) (blank : Γ) (h : DirectMemory.Heap Q Γ) (b : Bool),
+  Eq (DirectMemory.Heap.machineStep (δ b) blank h) Option.none → (forall {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.arm tags δ blank h b) t → Eq (Shield.look tags h t)
+    EmptyCollection.emptyCollection) :=
+  _
+
+theorem Shield.decompose :
+  forall {Q Γ : Type 0} [inst._@.ShieldCone.1597777917._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldCone.1597777917._hygCtx._hyg.7 : DecidableEq Γ] (tags : MultiwayFork.Tags Q Γ)
+    (δ : MultiwayFork.Choices Q Γ) (blank : Γ) {x : DirectMemory.Tape Q Γ} {o : Shield.Obs},
+  Shield.Seen tags δ blank (Option.some x) o → Or
+    (And (Eq (Shield.Obs.now o) EmptyCollection.emptyCollection)
+      (Membership.mem (Shield.Obs.later o) (Singleton.singleton List.nil)))
+    (Exists
+      (fun (l : Shield.Obs) =>
+      Exists
+        (fun (r : Shield.Obs) =>
+        Exists
+          (fun (h : DirectMemory.Heap Q Γ) =>
+          And (DirectMemory.Heap.Represents h x)
+            (And (Shield.Seen tags δ blank (DirectMemory.Heap.tapeStep (δ Bool.false) blank x) l)
+              (And (Shield.Seen tags δ blank (DirectMemory.Heap.tapeStep (δ Bool.true) blank x) r)
+                (Eq o
+                  (Shield.plus (Shield.Book.ctx (Shield.book tags δ blank) h)
+                    (Shield.both l r))))))))) :=
+  _
+
+theorem Shield.sound :
+  forall {Q Γ : Type 0} [inst._@.ShieldExact.2093677699._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldExact.2093677699._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall {w :
+      MultiwayProduct.History},
+  Membership.mem (Shield.report tags t) w → Shield.Legal δ blank x w) :=
+  _
+
+theorem Shield.persist :
+  forall {Q Γ : Type 0} [inst._@.ShieldExact.2829645285._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldExact.2829645285._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ}
+    {t u : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → MultiwayObstruction.Reach t u →
+  LE.le (Shield.report tags t) (Shield.report tags u) :=
+  _
+
+theorem Shield.closed :
+  forall {Q Γ : Type 0} [inst._@.ShieldExact.836405863._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldExact.836405863._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → MultiwayProduct.PrefixClosed
+    (Shield.report tags t) :=
+  _
+
+theorem Shield.one_choice :
+  forall {Q Γ : Type 0} [inst._@.ShieldExact.3972802983._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldExact.3972802983._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall {w :
+      MultiwayProduct.History},
+  Shield.Legal δ blank x w → Shield.Ready (Shield.report tags t) w → Exists
+    (fun (u : TwoScans.Term) =>
+    And (MultiwayObstruction.Reach t u)
+      (Eq (Shield.report tags u) (Insert.insert w (Shield.report tags t))))) :=
+  _
+
+theorem Shield.interval :
+  forall {Q Γ : Type 0} [inst._@.ShieldAll.2809960036._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldAll.2809960036._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall {w :
+      MultiwayProduct.History},
+  Shield.Legal δ blank x w → Shield.Ready (Shield.report tags t) w → Exists
+    (fun (u : TwoScans.Term) =>
+    And (MultiwayObstruction.Reach t u)
+      (And (Eq (Shield.report tags u) (Insert.insert w (Shield.report tags t)))
+        (forall (v : TwoScans.Term),
+        MultiwayObstruction.Reach t v → MultiwayObstruction.Reach v u → Or
+          (Eq (Shield.report tags v) (Shield.report tags t))
+          (Eq (Shield.report tags v) (Shield.report tags u)))))) :=
+  _
+
+theorem Shield.futures :
+  forall {Q Γ : Type 0} [inst._@.ShieldAll.706350703._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldAll.706350703._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall (J :
+      MultiwayProduct.SetOfWords),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t u) (Eq (Shield.report tags u) J)))
+    (And (Shield.Ideal δ blank x J) (LE.le (Shield.report tags t) J))) :=
+  _
+
+theorem Shield.occurs :
+  forall {Q Γ : Type 0} [inst._@.ShieldAll.3086238984._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldAll.3086238984._hygCtx._hyg.7 : DecidableEq Γ] {δ : MultiwayFork.Choices Q Γ}
+    {blank : Γ} {x : DirectMemory.Tape Q Γ} (tags : MultiwayFork.Tags Q Γ)
+    {w : MultiwayProduct.History},
+  Shield.Legal δ blank x w → Exists
+    (fun (z : TwoScans.Term) =>
+    And (MultiwayObstruction.Reach (Shield.input tags δ blank x) z)
+      (Membership.mem (Shield.report tags z) w)) :=
+  _
+
+theorem Shield.stack_correct :
+  forall {Q Γ : Type 0} [inst._@.ShieldTape.1036308937._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldTape.1036308937._hygCtx._hyg.7 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (u : DirectMemory.Desc Q Γ),
+  Eq (Shield.stack (Shield.Book.tags e) (Shield.Book.enc e u))
+    (Option.some (DirectMemory.Desc.contents u)) :=
+  _
+
+theorem Shield.decode_ctx :
+  forall {Q Γ : Type 0} [inst._@.ShieldTape.644123593._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldTape.644123593._hygCtx._hyg.7 : DecidableEq Γ] {x : DirectMemory.Tape Q Γ}
+    (e : Shield.Book Q Γ) {h : DirectMemory.Heap Q Γ},
+  DirectMemory.Heap.Represents h x → Eq (Shield.decode (Shield.Book.tags e) (Shield.Book.ctx e h))
+    (Option.some x) :=
+  _
+
+theorem Shield.tape_readout :
+  forall {Q Γ : Type 0} [inst._@.ShieldTape.1618047487._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldTape.1618047487._hygCtx._hyg.7 : DecidableEq Γ] {tags : MultiwayFork.Tags Q Γ}
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall (w :
+      MultiwayProduct.History),
+  Membership.mem (Shield.report tags t) w → Exists
+    (fun (y : DirectMemory.Tape Q Γ) =>
+    And (MultiwayFork.Run δ blank x w y) (Eq (Shield.query tags t w) (Option.some y)))) :=
+  _
+
+theorem Shield.linear_size :
+  forall {Q Γ : Type 0} [inst._@.ShieldBounds.3628758387._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldBounds.3628758387._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ),
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (b : Nat) =>
+      forall (t : DirectMemory.Tape Q Γ),
+      LE.le (TwoScans.size (Shield.input tags δ blank t))
+        (HAdd.hAdd a
+          (HMul.hMul b
+            (HAdd.hAdd (List.length (DirectMemory.Tape.focus t))
+              (List.length (DirectMemory.Tape.opposite t))))))) :=
+  _
+
+theorem Shield.branch_bound :
+  forall {Q Γ : Type 0} [inst._@.ShieldBounds.3055322086._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldBounds.3055322086._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (a : DirectMemory.Compiled.Key Q Γ),
+  LE.le (List.length (Prod.fst (Shield.branch tags a))) (Shield.width tags) :=
+  _
+
+theorem Shield.mode_bound :
+  forall {Q Γ : Type 0} (tags : MultiwayFork.Tags Q Γ) (op : Shield.Op Q Γ)
+    (k : DirectMemory.Desc.Tag Q Γ),
+  LE.le (List.length (Prod.fst (Shield.afterTag op k))) (Shield.width tags) :=
+  _
+
+theorem Shield.starvation :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgress.3659306382._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgress.3659306382._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ),
+  Exists
+    (fun (p : Nat → TwoScans.Term) =>
+    And (Eq (p (OfNat.ofNat 0)) (Shield.input tags δ blank x))
+      (And (forall (i : Nat), TwoScans.Step (p i) (p (HAdd.hAdd i (OfNat.ofNat 1))))
+        (forall (i : Nat),
+        Eq (Shield.report tags (p i))
+          (ite (LT.lt i (OfNat.ofNat 2)) EmptyCollection.emptyCollection
+            (Singleton.singleton List.nil))))) :=
+  _
+
+theorem Shield.fair_progress :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgress.2923856793._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgress.2923856793._hygCtx._hyg.7 : DecidableEq Γ]
+    {tags : MultiwayFork.Tags Q Γ} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x : DirectMemory.Tape Q Γ} {p : Nat → TwoScans.Term},
+  Eq (p (OfNat.ofNat 0)) (Shield.input tags δ blank x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (p i) (p (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair p → (forall {w : MultiwayProduct.History},
+  Shield.Legal δ blank x w → Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → Membership.mem (Shield.report tags (p j)) w)) :=
+  _
+
+theorem Shield.canonical_progress :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgress.3365940733._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgress.3365940733._hygCtx._hyg.7 : DecidableEq Γ]
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ}
+    (tags : MultiwayFork.Tags Q Γ) {w : MultiwayProduct.History},
+  Shield.Legal δ blank x w → Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → Membership.mem
+      (Shield.report tags (MultiwayChain.full (Shield.input tags δ blank x) j)) w) :=
+  _
+
+theorem Shield.avoidance :
+  forall {Q Γ : Type 0} [inst._@.ShieldLimit.1291272825._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldLimit.1291272825._hygCtx._hyg.7 : DecidableEq Γ]
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ}
+    (origin : TwoScans.Term) (out : TwoScans.Term → MultiwayProduct.SetOfWords)
+    (z : MultiwayProduct.History),
+  Not (Membership.mem (out origin) z) → (forall {a b : TwoScans.Term},
+    MultiwayObstruction.Reach origin a → MultiwayObstruction.Reach a b → LE.le (out a)
+      (out b)) →
+  (forall {a : TwoScans.Term} {w : MultiwayProduct.History},
+    MultiwayObstruction.Reach origin a → Shield.Legal δ blank x w → Shield.Ready (out a) w →
+    Exists
+      (fun (b : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach a b) (Eq (out b) (Insert.insert w (out a))))) →
+  (forall (n : Nat),
+    Exists
+      (fun (w : List Bool) =>
+      And (LE.le n (List.length w))
+        (And (Shield.Legal δ blank x w) (Not (List.IsPrefix z w))))) →
+  Exists
+    (fun (p : Nat → TwoScans.Term) =>
+    And (Eq (p (OfNat.ofNat 0)) origin)
+      (And (forall (i : Nat), TwoScans.Step (p i) (p (HAdd.hAdd i (OfNat.ofNat 1))))
+        (forall (i : Nat), Not (Membership.mem (out (p i)) z)))) :=
+  _
+
+theorem Shield.avoid_right :
+  forall {Q Γ : Type 0} [inst._@.ShieldLimit.1953635023._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldLimit.1953635023._hygCtx._hyg.7 : DecidableEq Γ]
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ}
+    (origin : TwoScans.Term) (out : TwoScans.Term → MultiwayProduct.SetOfWords),
+  Not (Membership.mem (out origin) (List.cons Bool.true List.nil)) → (forall {a b :
+        TwoScans.Term},
+    MultiwayObstruction.Reach origin a → MultiwayObstruction.Reach a b → LE.le (out a)
+      (out b)) →
+  (forall {a : TwoScans.Term} {w : MultiwayProduct.History},
+    MultiwayObstruction.Reach origin a → Shield.Legal δ blank x w → Shield.Ready (out a) w →
+    Exists
+      (fun (b : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach a b) (Eq (out b) (Insert.insert w (out a))))) →
+  (forall (n : Nat), Shield.Legal δ blank x (List.replicate n Bool.false)) → Exists
+    (fun (p : Nat → TwoScans.Term) =>
+    And (Eq (p (OfNat.ofNat 0)) origin)
+      (And (forall (i : Nat), TwoScans.Step (p i) (p (HAdd.hAdd i (OfNat.ofNat 1))))
+        (forall (i : Nat), Not (Membership.mem (out (p i)) (List.cons Bool.true List.nil))))) :=
+  _
+
+theorem Shield.run_unique :
+  forall {Q Γ : Type 0} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x y : DirectMemory.Tape Q Γ} {w : MultiwayProduct.History} {z : DirectMemory.Tape Q Γ},
+  MultiwayFork.Run δ blank x w y → MultiwayFork.Run δ blank x w z → Eq y z :=
+  _
+
+theorem Shield.query_iff :
+  forall {Q Γ : Type 0} [inst._@.ExactMultiway.3218977047._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ExactMultiway.3218977047._hygCtx._hyg.7 : DecidableEq Γ]
+    {tags : MultiwayFork.Tags Q Γ} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → (forall (w :
+      MultiwayProduct.History) (y : DirectMemory.Tape Q Γ),
+  Iff (Eq (Shield.query tags t w) (Option.some y))
+    (And (Membership.mem (Shield.report tags t) w) (MultiwayFork.Run δ blank x w y))) :=
+  _
+
+theorem Shield.query_legal :
+  forall {Q Γ : Type 0} [inst._@.ExactMultiway.4267695501._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ExactMultiway.4267695501._hygCtx._hyg.7 : DecidableEq Γ]
+    {δ : MultiwayFork.Choices Q Γ} {blank : Γ} {x : DirectMemory.Tape Q Γ}
+    (tags : MultiwayFork.Tags Q Γ) (w : MultiwayProduct.History) (y : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.input tags δ blank x) t)
+        (Eq (Shield.query tags t w) (Option.some y)))) (MultiwayFork.Run δ blank x w y) :=
+  _
+
+theorem Shield.query_fair :
+  forall {Q Γ : Type 0} [inst._@.ExactMultiway.989167080._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ExactMultiway.989167080._hygCtx._hyg.7 : DecidableEq Γ]
+    {tags : MultiwayFork.Tags Q Γ} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x y : DirectMemory.Tape Q Γ} {p : Nat → TwoScans.Term},
+  Eq (p (OfNat.ofNat 0)) (Shield.input tags δ blank x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (p i) (p (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair p → (forall {w : List Bool},
+  MultiwayFork.Run δ blank x w y → Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → Eq (Shield.query tags (p j) w) (Option.some y))) :=
+  _
+
+theorem Shield.no_total_coverage (origin : TwoScans.Term)
+  (out : TwoScans.Term → MultiwayProduct.SetOfWords) (x : DirectMemory.Tape Unit Unit)
+  (mono :
+    (forall {a b : TwoScans.Term},
+    MultiwayObstruction.Reach origin a → MultiwayObstruction.Reach a b → LE.le (out a) (out b)))
+  (add :
+    (forall {a : TwoScans.Term} {w : MultiwayProduct.History},
+    MultiwayObstruction.Reach origin a → Shield.Legal Shield.loopTable Unit.unit x w →
+    Shield.Ready (out a) w → Exists
+      (fun (b : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach a b) (Eq (out b) (Insert.insert w (out a)))))) :
+  Exists
+    (fun (z : MultiwayProduct.History) =>
+    And (Shield.Legal Shield.loopTable Unit.unit x z)
+      (Exists
+        (fun (p : Nat → TwoScans.Term) =>
+        And (Eq (p (OfNat.ofNat 0)) origin)
+          (And (forall (i : Nat), TwoScans.Step (p i) (p (HAdd.hAdd i (OfNat.ofNat 1))))
+            (forall (i : Nat), Not (Membership.mem (out (p i)) z)))))) :=
+  _
+
+theorem Shield.FiniteBranching.path_exact :
+  forall {Q Γ : Type 0} [inst._@.FiniteBranching.2750443112._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} (M : Shield.FiniteBranching.Table Q Γ N) (c : Shield.FiniteBranching.Config Q Γ)
+    (w : List Shield.FiniteBranching.Act),
+  Eq
+    (Shield.FiniteBranching.walk (Shield.FiniteBranching.binary M) (Shield.FiniteBranching.ready c)
+      (Shield.FiniteBranching.encode w))
+    (Option.map Shield.FiniteBranching.ready (Shield.FiniteBranching.path M c w)) :=
+  _
+
+theorem Shield.FiniteBranching.source_iff :
+  forall {Q Γ : Type 0} [inst._@.FiniteBranching.144226131._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    (M : Shield.FiniteBranching.Table Q Γ N) (x : DirectMemory.Tape Q Γ)
+    (w : List Shield.FiniteBranching.Act) (y : Shield.FiniteBranching.Config Q Γ),
+  Iff (Eq (Shield.FiniteBranching.path M (Shield.FiniteBranching.lift x) w) (Option.some y))
+    (Exists
+      (fun (z : DirectMemory.Tape (Shield.FiniteBranching.Ctrl Q N) Γ) =>
+      And
+        (MultiwayFork.Run (Shield.FiniteBranching.binary M) Inhabited.default
+          (Shield.FiniteBranching.prepare N x) (Shield.FiniteBranching.encode w) z)
+        (Eq (Shield.FiniteBranching.lift z) (Shield.FiniteBranching.ready y)))) :=
+  _
+
+theorem Shield.FiniteBranching.length_bound :
+  forall {Q Γ : Type 0} [inst._@.FiniteBranching.1875965740._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} {M : Shield.FiniteBranching.Table Q Γ N} {c y : Shield.FiniteBranching.Config Q Γ}
+    {w : List Shield.FiniteBranching.Act},
+  Eq (Shield.FiniteBranching.path M c w) (Option.some y) → And
+    (LE.le (List.length w) (List.length (Shield.FiniteBranching.encode w)))
+    (LE.le (List.length (Shield.FiniteBranching.encode w))
+      (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) N) (OfNat.ofNat 3)) (List.length w))) :=
+  _
+
+theorem Shield.FiniteBranching.encode_unique (u v : List Shield.FiniteBranching.Act) :
+  Eq (Shield.FiniteBranching.encode u) (Shield.FiniteBranching.encode v) → Eq u v :=
+  _
+
+theorem Shield.FiniteBranching.parse_encode (w : List Shield.FiniteBranching.Act) :
+  Eq (Shield.FiniteBranching.parseAux (OfNat.ofNat 0) (Shield.FiniteBranching.encode w))
+    (Option.some w) :=
+  _
+
+theorem Shield.FiniteBranching.visible_exact :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.1636422929._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.1636422929._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.1636422929._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {M : Shield.FiniteBranching.Table Q Γ N}
+    {absolute : Bool} {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term}
+    {w : List Shield.FiniteBranching.Act} {y : Shield.FiniteBranching.Site Q Γ},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → Iff
+    (Shield.FiniteBranching.visible tags absolute t w y)
+    (And (Membership.mem (Shield.report tags t) (Shield.FiniteBranching.encode w))
+      (Shield.FiniteBranching.arrives M absolute x w y)) :=
+  _
+
+theorem Shield.FiniteBranching.occurs_iff :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.3882659085._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.3882659085._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.3882659085._hygCtx._hyg.11 : DecidableEq Γ]
+    (tags : Shield.FiniteBranching.Interface Q Γ N) (M : Shield.FiniteBranching.Table Q Γ N)
+    (absolute : Bool) (x : DirectMemory.Tape Q Γ) (w : List Shield.FiniteBranching.Act)
+    (y : Shield.FiniteBranching.Site Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t)
+        (Shield.FiniteBranching.visible tags absolute t w y)))
+    (Shield.FiniteBranching.arrives M absolute x w y) :=
+  _
+
+theorem Shield.FiniteBranching.vertex_iff :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.2002096631._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.2002096631._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.2002096631._hygCtx._hyg.11 : DecidableEq Γ]
+    (tags : Shield.FiniteBranching.Interface Q Γ N) (M : Shield.FiniteBranching.Table Q Γ N)
+    (absolute : Bool) (x : DirectMemory.Tape Q Γ) (k : Nat) (y : Shield.FiniteBranching.Site Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t)
+        (Shield.FiniteBranching.Vertex tags absolute t k y)))
+    (Exists
+      (fun (w : List Shield.FiniteBranching.Act) =>
+      And (LE.le (List.length w) k) (Shield.FiniteBranching.arrives M absolute x w y))) :=
+  _
+
+theorem Shield.FiniteBranching.edge_iff :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.530378482._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.530378482._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.530378482._hygCtx._hyg.11 : DecidableEq Γ]
+    (tags : Shield.FiniteBranching.Interface Q Γ N) (M : Shield.FiniteBranching.Table Q Γ N)
+    (absolute : Bool) (x : DirectMemory.Tape Q Γ) (k : Nat) (y : Shield.FiniteBranching.Site Q Γ)
+    (a : Shield.FiniteBranching.Act) (z : Shield.FiniteBranching.Site Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t)
+        (Shield.FiniteBranching.Edge tags absolute t k y a z)))
+    (And
+      (Exists
+        (fun (w : List Shield.FiniteBranching.Act) =>
+        And (LT.lt (List.length w) k) (Shield.FiniteBranching.arrives M absolute x w y)))
+      (Eq (Shield.FiniteBranching.stepAt M absolute y a) (Option.some z))) :=
+  _
+
+theorem Shield.FiniteBranching.graph_through :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.3690284511._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.3690284511._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.3690284511._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {M : Shield.FiniteBranching.Table Q Γ N}
+    {x : DirectMemory.Tape Q Γ} {p : Nat → TwoScans.Term},
+  Eq (p (OfNat.ofNat 0)) (Shield.FiniteBranching.origin tags M x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (p i) (p (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair p → (forall (k : Nat),
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → (forall (abs : Bool),
+    And
+      (forall (y : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Vertex tags abs (p j) k y)
+        (Exists
+          (fun (w : List Shield.FiniteBranching.Act) =>
+          And (LE.le (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y))))
+      (forall (y : Shield.FiniteBranching.Site Q Γ) (a : Shield.FiniteBranching.Act)
+        (z : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Edge tags abs (p j) k y a z)
+        (And
+          (Exists
+            (fun (w : List Shield.FiniteBranching.Act) =>
+            And (LT.lt (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y)))
+          (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z))))))) :=
+  _
+
+theorem Shield.FiniteBranching.canonical_graph :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.1218945041._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} [inst._@.ConventionalGraph.1218945041._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.1218945041._hygCtx._hyg.11 : DecidableEq Γ]
+    (tags : Shield.FiniteBranching.Interface Q Γ N) (M : Shield.FiniteBranching.Table Q Γ N)
+    (x : DirectMemory.Tape Q Γ) (k : Nat),
+  let p : Nat → TwoScans.Term := MultiwayChain.full (Shield.FiniteBranching.origin tags M x);
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → (forall (abs : Bool),
+    And
+      (forall (y : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Vertex tags abs (p j) k y)
+        (Exists
+          (fun (w : List Shield.FiniteBranching.Act) =>
+          And (LE.le (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y))))
+      (forall (y : Shield.FiniteBranching.Site Q Γ) (a : Shield.FiniteBranching.Act)
+        (z : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Edge tags abs (p j) k y a z)
+        (And
+          (Exists
+            (fun (w : List Shield.FiniteBranching.Act) =>
+            And (LT.lt (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y)))
+          (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z)))))) :=
+  _
+
+theorem Shield.FiniteBranching.all_tables :
+  forall {Q Γ : Type 0} [inst._@.ConventionalGraph.2524449707._hygCtx._hyg.4 : Inhabited Γ]
+    [inst._@.ConventionalGraph.2524449707._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.ConventionalGraph.2524449707._hygCtx._hyg.11 : DecidableEq Γ]
+    (states : DirectMemory.Alphabet Q) (symbols : DirectMemory.Alphabet Γ)
+    (r : Q → Γ → List (Shield.FiniteBranching.Rule Q Γ)) (x : DirectMemory.Tape Q Γ)
+    (k : Nat),
+  let M : Shield.FiniteBranching.Table Q Γ (Shield.FiniteBranching.cap states symbols r) :=
+    Shield.FiniteBranching.tabulate states symbols r;
+  let tags :
+    MultiwayFork.Tags (Shield.FiniteBranching.Ctrl Q (Shield.FiniteBranching.cap states symbols r))
+      Γ :=
+    Shield.FiniteBranching.alphabet states symbols (Shield.FiniteBranching.cap states symbols r);
+  let p : Nat → TwoScans.Term := MultiwayChain.full (Shield.FiniteBranching.origin tags M x);
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → (forall (abs : Bool),
+    And
+      (forall (y : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Vertex tags abs (p j) k y)
+        (Exists
+          (fun (w : List Shield.FiniteBranching.Act) =>
+          And (LE.le (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y))))
+      (forall (y : Shield.FiniteBranching.Site Q Γ) (a : Shield.FiniteBranching.Act)
+        (z : Shield.FiniteBranching.Site Q Γ),
+      Iff (Shield.FiniteBranching.Edge tags abs (p j) k y a z)
+        (And
+          (Exists
+            (fun (w : List Shield.FiniteBranching.Act) =>
+            And (LT.lt (List.length w) k) (Shield.FiniteBranching.arrives M abs x w y)))
+          (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z)))))) :=
+  _
+
+theorem Shield.FiniteBranching.encode_prefix (x y : List Shield.FiniteBranching.Act) :
+  Iff (List.IsPrefix (Shield.FiniteBranching.encode x) (Shield.FiniteBranching.encode y))
+    (List.IsPrefix x y) :=
+  _
+
+theorem Shield.FiniteBranching.action_exact :
+  forall {Q Γ : Type 0} [inst._@.ActionFutures.2155463545._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    {M : Shield.FiniteBranching.Table Q Γ N} {x : DirectMemory.Tape Q Γ}
+    [inst._@.ActionFutures.2155463545._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.ActionFutures.2155463545._hygCtx._hyg.19 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → (forall (w :
+      List Shield.FiniteBranching.Act) (abs : Bool) (y : Shield.FiniteBranching.Site Q Γ),
+  Iff (Shield.FiniteBranching.visible tags abs t w y)
+    (And (Membership.mem (Shield.FiniteBranching.actions tags t) w)
+      (Shield.FiniteBranching.arrives M abs x w y))) :=
+  _
+
+theorem Shield.FiniteBranching.futures :
+  forall {Q Γ : Type 0} [inst._@.ActionFutures.706350703._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    {M : Shield.FiniteBranching.Table Q Γ N} {x : DirectMemory.Tape Q Γ}
+    [inst._@.ActionFutures.706350703._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.ActionFutures.706350703._hygCtx._hyg.19 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → (forall (J :
+      Shield.FiniteBranching.Words),
+  Iff
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t u) (Eq (Shield.FiniteBranching.actions tags u) J)))
+    (And (Shield.FiniteBranching.Good M x J) (LE.le (Shield.FiniteBranching.actions tags t) J))) :=
+  _
+
+theorem Shield.FiniteBranching.one_action :
+  forall {Q Γ : Type 0} [inst._@.ActionFutures.3252128300._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    {M : Shield.FiniteBranching.Table Q Γ N} {x : DirectMemory.Tape Q Γ}
+    [inst._@.ActionFutures.3252128300._hygCtx._hyg.16 : DecidableEq Q]
+    [inst._@.ActionFutures.3252128300._hygCtx._hyg.19 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → (forall (w :
+      List Shield.FiniteBranching.Act),
+  Shield.FiniteBranching.Good M x (Insert.insert w (Shield.FiniteBranching.actions tags t)) →
+  Exists
+    (fun (u : TwoScans.Term) =>
+    And (MultiwayObstruction.Reach t u)
+      (And
+        (Eq (Shield.FiniteBranching.actions tags u)
+          (Insert.insert w (Shield.FiniteBranching.actions tags t)))
+        (forall (v : TwoScans.Term),
+        MultiwayObstruction.Reach t v → MultiwayObstruction.Reach v u → Or
+          (Eq (Shield.FiniteBranching.actions tags v) (Shield.FiniteBranching.actions tags t))
+          (Eq (Shield.FiniteBranching.actions tags v)
+            (Shield.FiniteBranching.actions tags u)))))) :=
+  _
+
+theorem Shield.FiniteBranching.boundary :
+  forall {Q Γ : Type 0} [inst._@.InstructionBoundaries.815271476._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} (M : Shield.FiniteBranching.Table Q Γ N) (c y : Shield.FiniteBranching.Config Q Γ)
+    (w : MultiwayProduct.History),
+  Iff
+    (Eq
+      (Shield.FiniteBranching.walk (Shield.FiniteBranching.binary M)
+        (Shield.FiniteBranching.ready c) w) (Option.some (Shield.FiniteBranching.ready y)))
+    (Exists
+      (fun (v : List Shield.FiniteBranching.Act) =>
+      And (Eq w (Shield.FiniteBranching.encode v))
+        (Eq (Shield.FiniteBranching.path M c v) (Option.some y)))) :=
+  _
+
+theorem Shield.FiniteBranching.binary_prefix :
+  forall {Q Γ : Type 0} [inst._@.InstructionBoundaries.3239642456._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} (M : Shield.FiniteBranching.Table Q Γ N) (x : DirectMemory.Tape Q Γ)
+    (w : MultiwayProduct.History),
+  Shield.Legal (Shield.FiniteBranching.binary M) Inhabited.default
+      (Shield.FiniteBranching.prepare N x) w →
+  Exists
+    (fun (v : List Shield.FiniteBranching.Act) =>
+    And (List.IsPrefix w (Shield.FiniteBranching.encode v))
+      (Exists
+        (fun (y : Shield.FiniteBranching.Config Q Γ) =>
+        Eq (Shield.FiniteBranching.path M (Shield.FiniteBranching.lift x) v) (Option.some y)))) :=
+  _
+
+theorem Shield.FiniteBranching.exits :
+  forall {Q Γ : Type 0} [inst._@.InstructionBoundaries.329807533._hygCtx._hyg.4 : Inhabited Γ]
+    {N : Nat} (M : Shield.FiniteBranching.Table Q Γ N) (c : Shield.FiniteBranching.Config Q Γ),
+  Iff
+    (forall (b : Bool),
+    Eq
+      (Shield.FiniteBranching.step (Shield.FiniteBranching.binary M)
+        (Shield.FiniteBranching.ready c) b) Option.none)
+    (Eq (Shield.FiniteBranching.Table.row M (Prod.fst c) (Turing.Tape.head (Prod.snd c)))
+      List.nil) :=
+  _
+
+theorem Shield.FiniteBranching.readSite_iff :
+  forall {Q Γ : Type 0} [inst._@.GraphReader.625069609._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    [inst._@.GraphReader.625069609._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.GraphReader.625069609._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {t : TwoScans.Term} {abs : Bool}
+    {y : Shield.FiniteBranching.Site Q Γ} {w : List Shield.FiniteBranching.Act},
+  Iff (Eq (Shield.FiniteBranching.readSite tags abs t w) (Option.some y))
+    (Shield.FiniteBranching.visible tags abs t w y) :=
+  _
+
+theorem Shield.FiniteBranching.mem_nodes :
+  forall {Q Γ : Type 0} [inst._@.GraphReader.1661172988._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    [inst._@.GraphReader.1661172988._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.GraphReader.1661172988._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {t : TwoScans.Term} {abs : Bool} {k : Nat}
+    {y : Shield.FiniteBranching.Site Q Γ},
+  Iff (Membership.mem (Shield.FiniteBranching.nodes tags abs t k) y)
+    (Shield.FiniteBranching.Vertex tags abs t k y) :=
+  _
+
+theorem Shield.FiniteBranching.mem_links :
+  forall {Q Γ : Type 0} [inst._@.GraphReader.410702421._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    [inst._@.GraphReader.410702421._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.GraphReader.410702421._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {M : Shield.FiniteBranching.Table Q Γ N}
+    {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term} {abs : Bool} {k : Nat}
+    {y z : Shield.FiniteBranching.Site Q Γ} {a : Shield.FiniteBranching.Act},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → Iff
+    (Membership.mem (Shield.FiniteBranching.links tags abs t k) (Prod.mk y (Prod.mk a z)))
+    (Shield.FiniteBranching.Edge tags abs t k y a z) :=
+  _
+
+theorem Shield.FiniteBranching.extracted_graph :
+  forall {Q Γ : Type 0} [inst._@.GraphReader.3889428369._hygCtx._hyg.4 : Inhabited Γ]
+    [inst._@.GraphReader.3889428369._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.GraphReader.3889428369._hygCtx._hyg.11 : DecidableEq Γ]
+    (states : DirectMemory.Alphabet Q) (symbols : DirectMemory.Alphabet Γ)
+    (r : Q → Γ → List (Shield.FiniteBranching.Rule Q Γ)) (q : Q) (xs : List Γ) (k : Nat),
+  let M : Shield.FiniteBranching.Table Q Γ (Shield.FiniteBranching.cap states symbols r) :=
+    Shield.FiniteBranching.tabulate states symbols r;
+  let tags :
+    MultiwayFork.Tags (Shield.FiniteBranching.Ctrl Q (Shield.FiniteBranching.cap states symbols r))
+      Γ :=
+    Shield.FiniteBranching.alphabet states symbols (Shield.FiniteBranching.cap states symbols r);
+  let p : Nat → TwoScans.Term :=
+    MultiwayChain.full (Shield.FiniteBranching.origin tags M (Shield.FiniteBranching.start q xs));
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → (forall (abs : Bool),
+    And
+      (forall (y : Shield.FiniteBranching.Site Q Γ),
+      Iff (Membership.mem (Shield.FiniteBranching.nodes tags abs (p j) k) y)
+        (Exists
+          (fun (w : List Shield.FiniteBranching.Act) =>
+          And (LE.le (List.length w) k)
+            (And
+              (Eq (Shield.FiniteBranching.path M (Prod.mk q (Turing.Tape.mk₁ xs)) w)
+                (Option.some (Prod.snd y)))
+              (Eq (Shield.FiniteBranching.offset abs w) (Prod.fst y))))))
+      (forall (y : Shield.FiniteBranching.Site Q Γ) (a : Shield.FiniteBranching.Act)
+        (z : Shield.FiniteBranching.Site Q Γ),
+      Iff (Membership.mem (Shield.FiniteBranching.links tags abs (p j) k) (Prod.mk y (Prod.mk a z)))
+        (And
+          (Exists
+            (fun (w : List Shield.FiniteBranching.Act) =>
+            And (LT.lt (List.length w) k)
+              (And
+                (Eq (Shield.FiniteBranching.path M (Prod.mk q (Turing.Tape.mk₁ xs)) w)
+                  (Option.some (Prod.snd y)))
+                (Eq (Shield.FiniteBranching.offset abs w) (Prod.fst y)))))
+          (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z)))))) :=
+  _
+
+theorem Shield.FiniteBranching.local_step :
+  forall {Q Γ : Type 0} [inst._@.LocalExtension.3728826494._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    [inst._@.LocalExtension.3728826494._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.LocalExtension.3728826494._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {M : Shield.FiniteBranching.Table Q Γ N}
+    {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term} {abs : Bool}
+    {y z : Shield.FiniteBranching.Site Q Γ} {a : Shield.FiniteBranching.Act}
+    {w : List Shield.FiniteBranching.Act},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t →
+  Shield.FiniteBranching.visible tags abs t w y → Iff
+    (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z))
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t u)
+        (And
+          (Shield.FiniteBranching.visible tags abs u (HAppend.hAppend w (List.cons a List.nil)) z)
+          (And
+            (Eq (Shield.FiniteBranching.actions tags u)
+              (Insert.insert (HAppend.hAppend w (List.cons a List.nil))
+                (Shield.FiniteBranching.actions tags t)))
+            (forall (r : TwoScans.Term),
+            MultiwayObstruction.Reach t r → MultiwayObstruction.Reach r u → Or
+              (Eq (Shield.FiniteBranching.actions tags r) (Shield.FiniteBranching.actions tags t))
+              (Eq (Shield.FiniteBranching.actions tags r)
+                (Shield.FiniteBranching.actions tags u))))))) :=
+  _
+
+theorem Shield.FiniteBranching.continuation :
+  forall {Q Γ : Type 0} [inst._@.LocalExtension.597410602._hygCtx._hyg.4 : Inhabited Γ] {N : Nat}
+    [inst._@.LocalExtension.597410602._hygCtx._hyg.8 : DecidableEq Q]
+    [inst._@.LocalExtension.597410602._hygCtx._hyg.11 : DecidableEq Γ]
+    {tags : Shield.FiniteBranching.Interface Q Γ N} {M : Shield.FiniteBranching.Table Q Γ N}
+    {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term} {abs : Bool} {k : Nat}
+    {y z : Shield.FiniteBranching.Site Q Γ} {a : Shield.FiniteBranching.Act},
+  MultiwayObstruction.Reach (Shield.FiniteBranching.origin tags M x) t → Membership.mem
+      (Shield.FiniteBranching.nodes tags abs t k) y →
+  Iff (Eq (Shield.FiniteBranching.stepAt M abs y a) (Option.some z))
+    (Exists
+      (fun (u : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t u)
+        (Membership.mem (Shield.FiniteBranching.links tags abs u (HAdd.hAdd k (OfNat.ofNat 1)))
+          (Prod.mk y (Prod.mk a z))))) :=
+  _
+
+theorem DirectCertified.universality :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            Exists
+              (fun (a : Nat) =>
+              Exists
+                (fun (b : Nat) =>
+                And
+                  (TwoScans.Automata.Regular
+                    (fun (t : TwoScans.Term) =>
+                    Exists (fun (y : List Bool) => Eq (DirectCertified.read P t) (Option.some y))))
+                  (And
+                    (forall (p x : List Bool),
+                    LE.le (TwoScans.size (DirectCertified.encode M p x))
+                      (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))
+                    (forall (f : PFun (List Bool) (List Bool)),
+                    Partrec f → Exists
+                      (fun (p : List Bool) =>
+                      forall (x y : List Bool),
+                      Iff
+                        (Exists
+                          (fun (n : Nat) =>
+                          Eq
+                            (DirectCertified.read P
+                              (TwoScans.Frames.rounds n (DirectCertified.encode M p x)))
+                            (Option.some y))) (Membership.mem (f x) y))))))))))) :=
+  _
+
+theorem DirectNesting.checkpoint_off_root :
+  forall {u v u' v' : TwoScans.Term} {n : Nat},
+  Eq (TwoScans.Frames.nf u) Bool.true → Eq (TwoScans.Frames.nf v) Bool.true → LT.lt
+      (OfNat.ofNat 0) n →
+  Ne (TwoScans.Frames.rounds n (TwoScans.Term.app (DirectS.cell u) (DirectS.cell v)))
+    (TwoScans.Term.app (DirectS.cell u') (DirectS.cell v')) :=
+  _
+
+theorem DirectNesting.strict_ancestry :
+  forall {Q Γ : Type 0} [inst._@.DirectNesting.2144903375._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DirectNesting.2144903375._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : DirectControl.Tags Q Γ) (M : DirectTrajectory.Machine Q Γ) (blank : Γ)
+    (c : DirectMemory.Tape Q Γ),
+  Exists
+    (fun (duration : Nat → Nat) =>
+    Exists
+      (fun (branch : Nat → List Bool) =>
+      And (forall (i : Nat), LT.lt (OfNat.ofNat 0) (duration i))
+        (And
+          (forall (i : Nat),
+          LT.lt (DirectReader.time duration i)
+            (DirectReader.time duration (HAdd.hAdd i (OfNat.ofNat 1))))
+          (And
+            (forall (i : Nat),
+            LT.lt (List.length (DirectReader.location branch i))
+              (List.length (DirectReader.location branch (HAdd.hAdd i (OfNat.ofNat 1)))))
+            (And
+              (forall (i : Nat),
+              DirectS.Track (duration i) (branch i) (DirectTrajectory.point tags M blank c i)
+                (DirectTrajectory.point tags M blank c (HAdd.hAdd i (OfNat.ofNat 1))))
+              (And
+                (forall (i : Nat),
+                Eq
+                  (DirectS.atPath
+                    (TwoScans.Frames.rounds (DirectReader.time duration i)
+                      (DirectTrajectory.seed tags M blank c)) (DirectReader.location branch i))
+                  (Option.some (DirectTrajectory.point tags M blank c i)))
+                (And
+                  (forall (i k : Nat),
+                  LT.lt k (duration i) → Eq
+                    (DirectTrajectory.select tags
+                      (TwoScans.Frames.rounds (HAdd.hAdd (DirectReader.time duration i) k)
+                        (DirectTrajectory.seed tags M blank c)))
+                    (ite (Eq k (OfNat.ofNat 0)) (Option.some (DirectReader.location branch i))
+                      Option.none))
+                  (forall (i k : Nat),
+                  LT.lt k (duration i) → Eq
+                    (DirectTrajectory.readSnapshot tags
+                      (TwoScans.Frames.rounds (HAdd.hAdd (DirectReader.time duration i) k)
+                        (DirectTrajectory.seed tags M blank c)))
+                    (ite (Eq k (OfNat.ofNat 0))
+                      (Option.some (DirectTerminal.clock (DirectTrajectory.next M blank) i c))
+                      Option.none))))))))) :=
+  _
+
+theorem MultiwayGhost.scan_all_unsound (tags : MultiwayFork.Tags Unit Bool) :
+  And
+    (Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (p : List Bool) =>
+        Eq
+          (Option.bind
+            (DirectS.atPath
+              (TwoScans.Frames.rounds n
+                (MultiwayFork.seed tags MultiwayGhost.writer Bool.false MultiwayGhost.initial)) p)
+            (DirectMemory.Decode.read tags)) (Option.some MultiwayGhost.ghost))))
+    (Not
+      (Exists
+        (fun (bs : List Bool) =>
+        MultiwayFork.Run MultiwayGhost.writer Bool.false MultiwayGhost.initial bs
+          MultiwayGhost.ghost))) :=
+  _
+
+theorem OffRouteSignal.always_live (i : Nat) :
+  let v : DirectMemory.Tape OffRouteSignal.Q Bool :=
+    DirectTerminal.clock (DirectTrajectory.next OffRouteSignal.machine Bool.false) i
+      OffRouteSignal.init;
+  And (Eq (DirectMemory.Tape.control v) OffRouteSignal.live)
+    (Eq (DirectMemory.Tape.focus v) List.nil) :=
+  _
+
+theorem OffRouteSignal.scan_any_subtree_fails (tags : DirectControl.Tags OffRouteSignal.Q Bool) :
+  And
+    (forall (n : Nat),
+    Eq (DirectQueries.hit tags DirectOutput.signal (OffRouteSignal.snapshot tags n)) Bool.false)
+    (Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (p : List Bool) =>
+        Exists
+          (fun (u : TwoScans.Term) =>
+          And (LT.lt (OfNat.ofNat 0) n)
+            (And (Ne p List.nil)
+              (And (Eq (DirectS.atPath (OffRouteSignal.snapshot tags n) p) (Option.some u))
+                (And (Eq (DirectQueries.hit tags DirectOutput.signal u) Bool.true)
+                  (Eq (DirectTrajectory.readSnapshot tags u)
+                    (Option.some OffRouteSignal.spurious))))))))) :=
+  _
+
+theorem OffRouteSignal.concrete :
+  And
+    (forall (n : Nat),
+    Eq
+      (DirectQueries.hit OffRouteSignal.alphabet DirectOutput.signal
+        (OffRouteSignal.snapshot OffRouteSignal.alphabet n)) Bool.false)
+    (Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (p : List Bool) =>
+        Exists
+          (fun (u : TwoScans.Term) =>
+          And (LT.lt (OfNat.ofNat 0) n)
+            (And (Ne p List.nil)
+              (And
+                (Eq (DirectS.atPath (OffRouteSignal.snapshot OffRouteSignal.alphabet n) p)
+                  (Option.some u))
+                (And
+                  (Eq (DirectQueries.hit OffRouteSignal.alphabet DirectOutput.signal u) Bool.true)
+                  (Eq (DirectTrajectory.readSnapshot OffRouteSignal.alphabet u)
+                    (Option.some OffRouteSignal.spurious))))))))) :=
+  _
+
+theorem Shield.DecodedGraph.vertex_exact :
+  forall {Q Γ : Type 0} [inst._@.DecodedGraph.1341922760._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DecodedGraph.1341922760._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    (x y : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.input tags δ blank x) t)
+        (Shield.DecodedGraph.Vertex tags t y)))
+    (Exists (fun (w : List Bool) => MultiwayFork.Run δ blank x w y)) :=
+  _
+
+theorem Shield.DecodedGraph.edge_exact :
+  forall {Q Γ : Type 0} [inst._@.DecodedGraph.4035998495._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DecodedGraph.4035998495._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    (x y : DirectMemory.Tape Q Γ) (b : Bool) (z : DirectMemory.Tape Q Γ),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.input tags δ blank x) t)
+        (Shield.DecodedGraph.Edge tags t y b z)))
+    (And (Exists (fun (w : List Bool) => MultiwayFork.Run δ blank x w y))
+      (Eq (DirectMemory.Heap.tapeStep (δ b) blank y) (Option.some z))) :=
+  _
+
+theorem Shield.DecodedGraph.graph_through :
+  forall {Q Γ : Type 0} [inst._@.DecodedGraph.3690284511._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DecodedGraph.3690284511._hygCtx._hyg.7 : DecidableEq Γ]
+    {tags : MultiwayFork.Tags Q Γ} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x : DirectMemory.Tape Q Γ} {p : Nat → TwoScans.Term},
+  Eq (p (OfNat.ofNat 0)) (Shield.input tags δ blank x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (p i) (p (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair p → (forall (k : Nat),
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → And
+      (forall (y : DirectMemory.Tape Q Γ),
+      Iff (Shield.DecodedGraph.VertexThrough tags (p j) k y)
+        (Exists
+          (fun (w : MultiwayProduct.History) =>
+          And (LE.le (List.length w) k) (MultiwayFork.Run δ blank x w y))))
+      (forall (y : DirectMemory.Tape Q Γ) (b : Bool) (z : DirectMemory.Tape Q Γ),
+      Iff (Shield.DecodedGraph.EdgeThrough tags (p j) k y b z)
+        (And
+          (Exists
+            (fun (w : MultiwayProduct.History) =>
+            And (LT.lt (List.length w) k) (MultiwayFork.Run δ blank x w y)))
+          (Eq (DirectMemory.Heap.tapeStep (δ b) blank y) (Option.some z)))))) :=
+  _
+
+theorem Shield.DecodedGraph.canonical_graph :
+  forall {Q Γ : Type 0} [inst._@.DecodedGraph.1218945041._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DecodedGraph.1218945041._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ) (k : Nat),
+  let p : Nat → TwoScans.Term := MultiwayChain.full (Shield.input tags δ blank x);
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → And
+      (forall (y : DirectMemory.Tape Q Γ),
+      Iff (Shield.DecodedGraph.VertexThrough tags (p j) k y)
+        (Exists
+          (fun (w : MultiwayProduct.History) =>
+          And (LE.le (List.length w) k) (MultiwayFork.Run δ blank x w y))))
+      (forall (y : DirectMemory.Tape Q Γ) (b : Bool) (z : DirectMemory.Tape Q Γ),
+      Iff (Shield.DecodedGraph.EdgeThrough tags (p j) k y b z)
+        (And
+          (Exists
+            (fun (w : MultiwayProduct.History) =>
+            And (LT.lt (List.length w) k) (MultiwayFork.Run δ blank x w y)))
+          (Eq (DirectMemory.Heap.tapeStep (δ b) blank y) (Option.some z))))) :=
+  _
+
+theorem Shield.accepts_iff :
+  forall {Q Γ : Type 0} [inst._@.ShieldRegular.686357275._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldRegular.686357275._hygCtx._hyg.7 : DecidableEq Γ]
+    {tags : MultiwayFork.Tags Q Γ} {δ : MultiwayFork.Choices Q Γ} {blank : Γ}
+    {x : DirectMemory.Tape Q Γ} {t : TwoScans.Term} (pred : Q → Bool),
+  MultiwayObstruction.Reach (Shield.input tags δ blank x) t → Iff (Shield.accepts tags pred t)
+    (Exists
+      (fun (w : MultiwayProduct.History) =>
+      Exists
+        (fun (y : DirectMemory.Tape Q Γ) =>
+        And (Eq (Shield.query tags t w) (Option.some y))
+          (Eq (pred (DirectMemory.Mark.state (DirectMemory.Tape.control y))) Bool.true)))) :=
+  _
+
+theorem Shield.accepts_regular :
+  forall {Q Γ : Type 0} [inst._@.ShieldRegular.3120313542._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldRegular.3120313542._hygCtx._hyg.7 : DecidableEq Γ]
+    (tags : MultiwayFork.Tags Q Γ) (pred : Q → Bool),
+  TwoScans.Automata.Regular (Shield.accepts tags pred) :=
+  _
+
+theorem Shield.schedules_differ :
+  Exists
+    (fun (t : TwoScans.Term) =>
+    Ne (Shield.Sweep.run Shield.inner t) (Shield.Sweep.run Shield.outer t)) :=
+  _
+
+theorem Shield.Sweep.opening :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgressSweep.1020211303._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgressSweep.1020211303._hygCtx._hyg.7 : DecidableEq Γ] (f : Shield.Sweep)
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Eq (DirectMemory.Desc.hasLibrary (DirectMemory.Heap.opposite h)) Bool.true → Exists
+    (fun (n : Nat) =>
+    forall (k : Nat),
+    Eq (Shield.report tags (Shield.Sweep.atTime f (HAdd.hAdd n k) (Shield.node tags δ blank h)))
+      (MultiwayPermissions.rootAnd
+        (Shield.Snapshot.words
+          (Shield.look tags h (Shield.Sweep.atTime f k (Shield.arm tags δ blank h Bool.false))))
+        (Shield.Snapshot.words
+          (Shield.look tags h
+            (Shield.Sweep.atTime f k (Shield.arm tags δ blank h Bool.true)))))) :=
+  _
+
+theorem Shield.Sweep.eventual :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgressSweep.3687461988._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgressSweep.3687461988._hygCtx._hyg.7 : DecidableEq Γ] (f : Shield.Sweep)
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    {x y : DirectMemory.Tape Q Γ} {h : DirectMemory.Heap Q Γ} {w : MultiwayProduct.History},
+  DirectMemory.Heap.Represents h x → MultiwayFork.Run δ blank x w y → Exists
+    (fun (n : Nat) =>
+    forall (k : Nat),
+    Membership.mem
+      (Shield.report tags (Shield.Sweep.atTime f (HAdd.hAdd n k) (Shield.node tags δ blank h)))
+      w) :=
+  _
+
+theorem Shield.Sweep.recover :
+  forall {Q Γ : Type 0} [inst._@.ShieldProgressSweep.159168630._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.ShieldProgressSweep.159168630._hygCtx._hyg.7 : DecidableEq Γ] (f : Shield.Sweep)
+    (tags : MultiwayFork.Tags Q Γ) (δ : MultiwayFork.Choices Q Γ) (blank : Γ)
+    {x y : DirectMemory.Tape Q Γ} {w : MultiwayProduct.History},
+  Iff (MultiwayFork.Run δ blank x w y)
+    (Exists
+      (fun (n : Nat) =>
+      forall (k : Nat),
+      Eq
+        (Shield.query tags (Shield.Sweep.atTime f (HAdd.hAdd n k) (Shield.input tags δ blank x)) w)
+        (Option.some y))) :=
+  _
+
+theorem Shield.Universal.via_sweep :
+  forall {P : Type 0}
+    [inst._@.ShieldProgressSweep.380370257._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldProgressSweep.380370257._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.ShieldProgressSweep.380370257._hygCtx._hyg.9 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x y : List Bool) (f : Shield.Sweep),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.Universal.seed M p x) t)
+        (Shield.Universal.returned P t y)))
+    (Exists
+      (fun (n : Nat) =>
+      forall (k : Nat),
+      Shield.Universal.returned P
+        (Shield.Sweep.atTime f (HAdd.hAdd n k) (Shield.Universal.seed M p x)) y)) :=
+  _
+
+theorem Shield.Universal.via_clock :
+  forall {P : Type 0} [inst._@.ShieldRun.377534137._hygCtx._hyg.8 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldRun.377534137._hygCtx._hyg.11 : DecidableEq P]
+    [inst._@.ShieldRun.377534137._hygCtx._hyg.14 : Inhabited P] (M : Shield.Universal.TM P)
+    (a : DirectOutput.SourceTape P) (y : List Bool),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And
+        (MultiwayObstruction.Reach
+          (Shield.input (DirectCertified.symbols P)
+            (Shield.Universal.choices (DirectPost.instruction M)) Inhabited.default a) t)
+        (Shield.Universal.returned P t y)))
+    (Exists
+      (fun (i : Nat) =>
+      let v :
+        DirectMemory.Tape (DirectTerminal.Phase (DirectPost.Control P))
+          TwoScans.UniversalPost.Cell :=
+        DirectTerminal.clock (DirectTerminal.step (DirectPost.instruction M)) i a;
+      And (Eq (DirectMemory.Mark.state (DirectMemory.Tape.control v)) DirectTerminal.Phase.signal)
+        (Eq (DirectCertified.outputBits v) y))) :=
+  _
+
+theorem Shield.Universal.via_fair :
+  forall {P : Type 0} [inst._@.ShieldRun.3489548006._hygCtx._hyg.8 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldRun.3489548006._hygCtx._hyg.11 : DecidableEq P]
+    [inst._@.ShieldRun.3489548006._hygCtx._hyg.14 : Inhabited P] (M : Shield.Universal.TM P)
+    (p x y : List Bool) (f : Nat → TwoScans.Term),
+  Eq (f (OfNat.ofNat 0)) (Shield.Universal.seed M p x) → (forall (i : Nat),
+    MultiwayObstruction.Reach (f i) (f (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  Shield.DevelopmentFair f → Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Shield.Universal.seed M p x) t)
+        (Shield.Universal.returned P t y)))
+    (Exists
+      (fun (n : Nat) => forall (j : Nat), GE.ge j n → Shield.Universal.returned P (f j) y)) :=
+  _
+
+theorem Shield.Universal.all_functions :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            forall (f : PFun (List Bool) (List Bool)),
+            Partrec f → Exists
+              (fun (p : List Bool) =>
+              forall (x y : List Bool),
+              Iff
+                (Exists
+                  (fun (t : TwoScans.Term) =>
+                  And (MultiwayObstruction.Reach (Shield.Universal.seed M p x) t)
+                    (Shield.Universal.returned P t y))) (Membership.mem (f x) y))))))) :=
+  _
+
+theorem Shield.Universal.linear :
+  forall {P : Type 0} [inst._@.ShieldRun.960258746._hygCtx._hyg.18 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldRun.960258746._hygCtx._hyg.21 : DecidableEq P]
+    [inst._@.ShieldRun.960258746._hygCtx._hyg.24 : Inhabited P]
+    (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P),
+  Exists
+    (fun (a : Nat) =>
+    Exists
+      (fun (b : Nat) =>
+      forall (p x : List Bool),
+      LE.le (TwoScans.size (Shield.Universal.seed M p x))
+        (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))) :=
+  _
+
+theorem Shield.Universal.code_inj : Function.Injective Shield.Universal.code := _
+
+theorem Shield.Universal.problem_code (L : TwoScans.Term → Sort 0) (a : TwoScans.Term) :
+  Iff (Shield.Universal.problem L (Shield.Universal.code a))
+    (Exists (fun (b : TwoScans.Term) => And (MultiwayObstruction.Reach a b) (L b))) :=
+  _
+
+theorem Shield.Universal.dictionary :
+  forall {P : Type 0}
+    [inst._@.ShieldDictionary.3278749422._hygCtx._hyg.11 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldDictionary.3278749422._hygCtx._hyg.14 : DecidableEq P]
+    [inst._@.ShieldDictionary.3278749422._hygCtx._hyg.17 : Inhabited P] (M : Shield.Universal.TM P)
+    (p : List Bool),
+  Exists
+    (fun (a : List Bool) =>
+    Exists
+      (fun (b : List Bool) =>
+      Exists
+        (fun (d : Bool → List Bool) =>
+        forall (x : List Bool),
+        Eq (Shield.Universal.code (Shield.Universal.seed M p x))
+          (HAppend.hAppend (HAppend.hAppend a (List.flatMap d (List.reverse x))) b)))) :=
+  _
+
+theorem Shield.Universal.primitive :
+  forall {P : Type 0}
+    [inst._@.ShieldDictionary.2728923297._hygCtx._hyg.11 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldDictionary.2728923297._hygCtx._hyg.14 : DecidableEq P]
+    [inst._@.ShieldDictionary.2728923297._hygCtx._hyg.17 : Inhabited P] (M : Shield.Universal.TM P)
+    (p : List Bool),
+  Primrec (fun (x : List Bool) => Shield.Universal.code (Shield.Universal.seed M p x)) :=
+  _
+
+theorem Shield.Universal.seeded_test :
+  forall {P : Type 0}
+    [inst._@.ShieldHardness.2080843325._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldHardness.2080843325._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.ShieldHardness.2080843325._hygCtx._hyg.9 : Inhabited P] {M : Shield.Universal.TM P}
+    {p x : List Bool} {t : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.Universal.seed M p x) t → Iff (Shield.Universal.target P t)
+    (Exists (fun (y : List Bool) => Shield.Universal.returned P t y)) :=
+  _
+
+theorem Shield.Universal.regular_re :
+  forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → REPred (Shield.Universal.problem L) :=
+  _
+
+theorem Shield.Universal.one_fixed_target :
+  Exists
+    (fun (L : TwoScans.Term → Sort 0) =>
+    And (TwoScans.Automata.Regular L) (Shield.Universal.SimpleHard L)) :=
+  _
+
+theorem Shield.Universal.lift_reduction :
+  forall {L : TwoScans.Term → Sort 0},
+  Shield.Universal.SimpleHard L → (forall {α : Type 0}
+    [inst._@.ShieldHardness.419330382._hygCtx._hyg.16 : Primcodable α]
+    [inst._@.ShieldHardness.419330382._hygCtx._hyg.19 : Inhabited α] {R : α → Sort 0},
+  REPred R → Exists
+    (fun (g : α → List Bool) =>
+    And (Primrec g) (forall (x : α), Iff (R x) (Shield.Universal.problem L (g x))))) :=
+  _
+
+theorem Shield.Universal.undecidable :
+  forall {L : TwoScans.Term → Sort 0},
+  Shield.Universal.SimpleHard L → Not (ComputablePred (Shield.Universal.problem L)) :=
+  _
+
+theorem Shield.Universal.re_complete :
+  Exists
+    (fun (L : TwoScans.Term → Sort 0) =>
+    And (TwoScans.Automata.Regular L)
+      (And (REPred (Shield.Universal.problem L))
+        (And (Shield.Universal.SimpleHard L)
+          (And
+            (forall (R : Nat → Sort 0),
+            REPred R → Exists
+              (fun (g : Nat → List Bool) =>
+              And (Primrec g) (forall (x : Nat), Iff (R x) (Shield.Universal.problem L (g x)))))
+            (Not (ComputablePred (Shield.Universal.problem L))))))) :=
+  _
+
+theorem Shield.Universal.durable :
+  forall {P : Type 0}
+    [inst._@.ShieldAudit.2071817361._hygCtx._hyg.3 : TwoScans.Automata.FinStates P]
+    [inst._@.ShieldAudit.2071817361._hygCtx._hyg.6 : DecidableEq P]
+    [inst._@.ShieldAudit.2071817361._hygCtx._hyg.9 : Inhabited P] {M : Shield.Universal.TM P}
+    {p x y : List Bool} {t u : TwoScans.Term},
+  MultiwayObstruction.Reach (Shield.Universal.seed M p x) t → MultiwayObstruction.Reach t u →
+  Shield.Universal.returned P t y → Shield.Universal.returned P u y :=
+  _
+
+theorem Shield.Universal.uniform_compiler :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            And (TwoScans.Automata.Regular (Shield.Universal.target P))
+              (And (REPred (Shield.Universal.problem (Shield.Universal.target P)))
+                (And
+                  (Exists
+                    (fun (a : Nat) =>
+                    Exists
+                      (fun (b : Nat) =>
+                      forall (p x : List Bool),
+                      LE.le (TwoScans.size (Shield.Universal.seed M p x))
+                        (HAdd.hAdd a (HMul.hMul b (HAdd.hAdd (List.length p) (List.length x)))))))
+                  (forall (f : PFun (List Bool) (List Bool)),
+                  Partrec f → Exists
+                    (fun (p : List Bool) =>
+                    And
+                      (Primrec
+                        (fun (x : List Bool) =>
+                        Shield.Universal.code (Shield.Universal.seed M p x)))
+                      (And
+                        (Exists
+                          (fun (a : List Bool) =>
+                          Exists
+                            (fun (b : List Bool) =>
+                            Exists
+                              (fun (d : Bool → List Bool) =>
+                              forall (x : List Bool),
+                              Eq (Shield.Universal.code (Shield.Universal.seed M p x))
+                                (HAppend.hAppend
+                                  (HAppend.hAppend a (List.flatMap d (List.reverse x))) b)))))
+                        (forall (x : List Bool),
+                        And
+                          (Iff
+                            (Shield.Universal.problem (Shield.Universal.target P)
+                              (Shield.Universal.code (Shield.Universal.seed M p x)))
+                            (Part.Dom (f x)))
+                          (And
+                            (forall (y : List Bool),
+                            Iff
+                              (Exists
+                                (fun (t : TwoScans.Term) =>
+                                And (MultiwayObstruction.Reach (Shield.Universal.seed M p x) t)
+                                  (Shield.Universal.returned P t y))) (Membership.mem (f x) y))
+                            (forall (g : Nat → TwoScans.Term),
+                            Eq (g (OfNat.ofNat 0)) (Shield.Universal.seed M p x) → (forall (i :
+                                  Nat),
+                              MultiwayObstruction.Reach (g i) (g (HAdd.hAdd i (OfNat.ofNat 1)))) →
+                            Shield.DevelopmentFair g → (forall (y : List Bool),
+                            Iff
+                              (Exists
+                                (fun (n : Nat) =>
+                                forall (j : Nat),
+                                GE.ge j n → Shield.Universal.returned P (g j) y))
+                              (Membership.mem (f x) y))))))))))))))) :=
+  _
+
+theorem Shield.Universal.Copier.uniform_bound :
+  forall {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → Exists
+    (fun (N : Nat) =>
+    forall (C : Shield.Universal.Copier.Context) (t : TwoScans.Term),
+    Iff (Shield.Universal.Copier.orbit C L t)
+      (Exists
+        (fun (n : Nat) =>
+        And (LT.lt n N) (L (Nat.iterate (Shield.Universal.Copier.Context.fill C) n t))))) :=
+  _
+
+theorem Shield.Universal.Copier.no_wrapper :
+  forall {L D : TwoScans.Term → Sort 0},
+  Shield.Universal.SimpleHard L → (forall (C : Shield.Universal.Copier.Context),
+  TwoScans.Automata.Regular D → Not
+    (ManyOneReducible (Shield.Universal.problem L)
+      (Shield.Universal.Copier.coded (Shield.Universal.Copier.orbit C D)))) :=
+  _
+
+theorem Shield.Universal.Copier.no_valid_reduction :
+  forall {L D : TwoScans.Term → Sort 0},
+  Shield.Universal.SimpleHard L → TwoScans.Automata.Regular D → (forall (g :
+      List Bool → List Bool),
+  Computable g → Not
+    (forall (t : TwoScans.Term),
+    Iff (Shield.Universal.problem L (Shield.Universal.code t))
+      (Shield.Universal.Copier.coded D (g (Shield.Universal.code t))))) :=
+  _
+
+theorem Shield.Universal.Copier.splitting_regular :
+  forall {D : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular D → TwoScans.Automata.Regular
+    (Shield.Universal.Copier.splitTarget D) :=
+  _
+
+theorem Shield.Universal.Copier.no_splitting :
+  forall {L D : TwoScans.Term → Sort 0},
+  Shield.Universal.SimpleHard L → TwoScans.Automata.Regular D → Not
+    (ManyOneReducible (Shield.Universal.problem L)
+      (Shield.Universal.Copier.coded (Shield.Universal.Copier.splitTarget D))) :=
+  _
+
+theorem Shield.Universal.Copier.separation :
+  Exists
+    (fun (L : TwoScans.Term → Sort 0) =>
+    And (TwoScans.Automata.Regular L)
+      (And (REPred (Shield.Universal.problem L))
+        (And (Shield.Universal.SimpleHard L)
+          (forall (D : TwoScans.Term → Sort 0),
+          TwoScans.Automata.Regular D → And
+            (forall (C : Shield.Universal.Copier.Context),
+            Not
+              (ManyOneReducible (Shield.Universal.problem L)
+                (Shield.Universal.Copier.coded (Shield.Universal.Copier.orbit C D))))
+            (Not
+              (ManyOneReducible (Shield.Universal.problem L)
+                (Shield.Universal.Copier.coded (Shield.Universal.Copier.splitTarget D)))))))) :=
+  _
+
+theorem Shield.Blind.At.step :
+  forall {t u : TwoScans.Term} {p : List Bool}, Shield.Blind.At p t u → TwoScans.Step t u :=
+  _
+
+theorem Shield.Blind.locate :
+  forall {t u : TwoScans.Term},
+  TwoScans.Step t u → Exists (fun (p : List Bool) => Shield.Blind.At p t u) :=
+  _
+
+theorem Shield.Blind.Link.activity :
+  forall {a b t u : TwoScans.Term},
+  Shield.Blind.Link a b t u → Eq (TwoScans.Frames.nf a) Bool.true → Eq (TwoScans.Frames.nf b)
+      Bool.true →
+  Eq (Shield.Blind.Active t) (Shield.Blind.Active u) :=
+  _
+
+theorem Shield.Blind.Link.replay :
+  forall {a b t u v : TwoScans.Term} {ps : List (List Bool)},
+  Shield.Blind.Link a b t u → Eq (TwoScans.Frames.nf a) Bool.true → Shield.Blind.Trace t ps
+      v →
+  Exists (fun (z : TwoScans.Term) => And (Shield.Blind.Trace u ps z) (Shield.Blind.Link a b v z)) :=
+  _
+
+theorem Shield.Blind.correct (j : Bool) :
+  And
+    (Eq
+      (DirectMemory.Heap.machineStep (Shield.Blind.rules Bool.false) Bool.false
+        (Shield.Blind.oldHeap j)) (Option.some (Shield.Blind.newHeap j)))
+    (And
+      (Eq
+        (DirectMemory.Heap.tapeStep (Shield.Blind.rules Bool.false) Bool.false (Shield.Blind.raw j))
+        (Option.some
+          (DirectMemory.Tape.mk Shield.Blind.mark List.nil (List.cons (Bool.not j) List.nil))))
+      (DirectMemory.Heap.Represents (Shield.Blind.newHeap j)
+        (DirectMemory.Tape.mk Shield.Blind.mark List.nil (List.cons (Bool.not j) List.nil)))) :=
+  _
+
+theorem Shield.Blind.activities (ps : List (List Bool)) (t : TwoScans.Term)
+  (r : Shield.Blind.Trace (Shield.Blind.src Bool.false) ps t) :
+  Exists
+    (fun (u : TwoScans.Term) =>
+    And (Shield.Blind.Trace (Shield.Blind.src Bool.true) ps u)
+      (Eq (Shield.Blind.Active t) (Shield.Blind.Active u))) :=
+  _
+
+theorem Shield.Blind.no_common_marker :
+  forall {t u : TwoScans.Term} {ps : List (List Bool)},
+  Shield.Blind.Trace (Shield.Blind.src Bool.false) ps t → Shield.Blind.Trace
+      (Shield.Blind.src Bool.true) ps u →
+  (forall (p : List Bool),
+  Eq (DirectS.atPath t p) (Option.some (Shield.Blind.wanted Bool.false)) → Eq (DirectS.atPath u p)
+      (Option.some (Shield.Blind.wanted Bool.true)) →
+  False) :=
+  _
+
+theorem Shield.Blind.no_common_record :
+  forall {t u : TwoScans.Term} {ps : List (List Bool)},
+  Shield.Blind.Trace (Shield.Blind.src Bool.false) ps t → Shield.Blind.Trace
+      (Shield.Blind.src Bool.true) ps u →
+  (forall (p : List Bool),
+  Eq (DirectS.atPath t p) (Option.some (Shield.Blind.targetCtx Bool.false)) → Eq
+      (DirectS.atPath u p) (Option.some (Shield.Blind.targetCtx Bool.true)) →
+  False) :=
+  _
+
+theorem Shield.Blind.same_profile :
+  Eq (Shield.Blind.profile (Shield.Blind.src Bool.false))
+    (Shield.Blind.profile (Shield.Blind.src Bool.true)) :=
+  _
+
+theorem Shield.Blind.no_activity_locator :
+  Not
+    (Exists
+      (fun (choose :
+          (List (List Bool) → List Bool → Sort 0) → Prod (List (List Bool)) (List Bool)) =>
+      forall (j : Bool),
+      Exists
+        (fun (t : TwoScans.Term) =>
+        And
+          (Shield.Blind.Trace (Shield.Blind.src j)
+            (Prod.fst (choose (Shield.Blind.profile (Shield.Blind.src j)))) t)
+          (Eq (DirectS.atPath t (Prod.snd (choose (Shield.Blind.profile (Shield.Blind.src j)))))
+            (Option.some (Shield.Blind.wanted j)))))) :=
+  _
+
+theorem Shield.Switch.inactive :
+  forall {t : TwoScans.Term} {n : Nat} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.2917620438._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.2917620438._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Shield.Switch.Steps n (Shield.Switch.gate e h Bool.false) t → And (LE.le n (OfNat.ofNat 1))
+    (Eq (Shield.Switch.slot t) Option.none) :=
+  _
+
+theorem Shield.Switch.activated :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.1861212516._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.1861212516._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  MultiwayObstruction.Reach (Shield.Switch.live e h) t → Eq (Shield.Switch.slot t)
+    (Option.some (Shield.Book.ctx e h)) :=
+  _
+
+theorem Shield.Switch.active :
+  forall {t : TwoScans.Term} {n : Nat} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.3079721238._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.3079721238._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (h : DirectMemory.Heap Q Γ),
+  Shield.Switch.Steps n (Shield.Switch.gate e h Bool.true) t → Eq (Shield.Switch.slot t)
+    (ite (LT.lt n (OfNat.ofNat 2)) Option.none (Option.some (Shield.Book.ctx e h))) :=
+  _
+
+theorem Shield.Switch.safe :
+  forall {t : TwoScans.Term} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.4208894118._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.4208894118._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (rows : Bool → DirectMemory.Heap Q Γ) (key : Bool),
+  MultiwayObstruction.Reach (Shield.Switch.board e rows key) t → Or
+    (Eq (Shield.Switch.readPort t) Option.none)
+    (Eq (Shield.Switch.readPort t) (Option.some (Shield.Book.ctx e (rows key)))) :=
+  _
+
+theorem Shield.Switch.unique_port :
+  forall {t : TwoScans.Term} {n : Nat} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.3480570898._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.3480570898._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (rows : Bool → DirectMemory.Heap Q Γ) (key : Bool),
+  Shield.Switch.Steps n (Shield.Switch.board e rows key) t → LE.le (OfNat.ofNat 3) n → Eq
+    (Shield.Switch.ports t)
+    (ite (Eq key Bool.true) (Prod.mk Option.none (Option.some (Shield.Book.ctx e (rows key))))
+      (Prod.mk (Option.some (Shield.Book.ctx e (rows key))) Option.none)) :=
+  _
+
+theorem Shield.Switch.stable :
+  forall {t u : TwoScans.Term} {n : Nat} {Q Γ : Type 0}
+    [inst._@.ShieldSwitch.677484551._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.677484551._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (rows : Bool → DirectMemory.Heap Q Γ) (key : Bool),
+  Shield.Switch.Steps n (Shield.Switch.board e rows key) t → LE.le (OfNat.ofNat 3) n →
+  MultiwayObstruction.Reach t u → Eq (Shield.Switch.readPort u)
+    (Option.some (Shield.Book.ctx e (rows key))) :=
+  _
+
+theorem Shield.Switch.reachable :
+  forall {Q Γ : Type 0} [inst._@.ShieldSwitch.32120625._hygCtx._hyg.19 : DecidableEq Q]
+    [inst._@.ShieldSwitch.32120625._hygCtx._hyg.22 : DecidableEq Γ] (e : Shield.Book Q Γ)
+    (rows : Bool → DirectMemory.Heap Q Γ) (key : Bool),
+  Exists
+    (fun (t : TwoScans.Term) =>
+    And (MultiwayObstruction.Reach (Shield.Switch.board e rows key) t)
+      (Eq (Shield.Switch.readPort t) (Option.some (Shield.Book.ctx e (rows key))))) :=
+  _
+
+theorem Shield.Switch.flip_bit :
+  forall {t u : TwoScans.Term} {n : Nat} (j : Bool),
+  Shield.Switch.Steps n
+      (Shield.Switch.board (Shield.book Shield.Blind.tags Shield.Blind.rules Bool.false)
+        Shield.Blind.newHeap j) t →
+  LE.le (OfNat.ofNat 3) n → MultiwayObstruction.Reach t u → And
+    (Eq (Shield.Switch.readPort u) (Option.some (Shield.Blind.targetCtx j)))
+    (Eq (Option.bind (Shield.Switch.readPort u) (Shield.decode Shield.Blind.tags))
+      (DirectMemory.Heap.tapeStep (Shield.Blind.rules Bool.false) Bool.false
+        (Shield.Blind.raw j))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+

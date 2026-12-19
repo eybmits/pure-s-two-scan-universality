@@ -1,0 +1,31 @@
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{27}\selectfont\bfseries\color{navy}
+Universal computation by pure S reduction\\[2pt] with a regular detector\par}
+\vspace{11pt}
+{\large Markus Baumann\par}
+\vspace{2pt}
+{\small Chair of Mobile and Distributed Systems, Department of Computer Science\\
+Ludwig-Maximilians-Universität München\\
+\href{mailto:markus.baumann@ifi.lmu.de}{\texttt{markus.baumann@ifi.lmu.de}}\par}
+\vspace{5pt}
+{\small\itshape Preprint, 19 December 2026\par}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+Can one recognize a completed computation in a tree that keeps rewriting?
+We give a deterministic simulation using just the ground rule
+$\s\,a\,b\,x\toS (a\,x)(b\,x)$. For every partial computable function on binary words, a single program works for all inputs. A fixed finite tree automaton recognizes completion. Every reachable tree it accepts carries the correct output, which survives all further contractions. Both parallel innermost and parallel outermost reduction eventually expose every finite prefix of the simulated run. The construction aligns gates at a common position in each row of a transition table. At those positions only the matching row can respond. We also prove that each table entry can assemble a candidate when the address and time are allowed to vary. This distinction specifies precisely what the observer contributes. The proofs are formalized in Lean~4.
+\end{quotation}
+\section{An answer inside a growing tree}\label{sec:start}
+Write application by juxtaposition, associating to the left. The single contraction rule is
+\[
+  \s\,a\,b\,x\ \toS\ (a\,x)(b\,x).
+\]
+It copies the last argument. Even a computation whose answer is one bit can leave an arbitrarily large tree. How, then, should one recognize the answer?
+
+We separate three tasks. Reduction builds a record of the next machine configuration. A \emph{locator} descends through a restricted set of forks to find the record. A \emph{detector} tests whether one of the located configurations has signalled completion. Only then does a value reader need to recover the output word. None of these observations feeds a decision back to the reduction schedule.
+
+Here is the central idea in miniature. Imagine three rows, each followed by a strip of gates. A key opens the same slot in each strip. We insert different lengths of padding in front of the strips. With the middle key, the open gates lie five, four and three segments from their respective row entrances. Inspecting distance four in every row now finds just the middle row. Figure~\ref{fig:ports} illustrates the calculation. Section~\ref{sec:router} implements it with $\s$ alone.
+
+The harder problem is repetition. A record must retain the old tape, the program and enough control to launch the same mechanism again. We prove that it does so even if the record has already begun to reduce when its location becomes visible.

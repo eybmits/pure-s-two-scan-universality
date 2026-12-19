@@ -1,0 +1,25 @@
+\pg{Recognizing a signal and reading the value}\label{sec:read}
+The source control has a distinguished phase $\yyes$. At compile time form a finite list $I$ of the first indices of tags whose marks carry that phase. In a call, for each $j\in I$ try the path
+\begin{equation}\label{eq:bell}
+ \underbrace{\port{RRRRL}}_{\text{launch}}\,
+ \underbrace{\port{LL}}_{\text{first strip}}\,
+ (\port R\sigma_V)^j\,\port{LRR}.
+\end{equation}
+This probes one gate on the opposite descriptor. Let $B$ be the first successful such probe. Starting at the root, try $B$ and otherwise move by $\purn$ and repeat. Define $A$ by success of this search.
+
+\begin{prop}[Regular signal]\label{prop:test}
+The language $A$ is regular. If $\pru(t)=\pru(u)$, then $t\in A$ exactly when $u\in A$. On a reduct of a valid initial call, detection implies that a located source configuration has signalled. Detection persists under all subsequent reductions. If the source signals, detection eventually holds on every admissible sweep.
+\end{prop}
+\begin{proof}
+Both the finite choice $B$ and $\purn$ are simple. Every success of $\purn$ descends strictly, so Lemma~\ref{lem:simple} gives regularity. At equal visible trees a protected move fails on both sides or takes the same edge with equal visible children. This property composes, survives tests and alternatives, and extends through the descending loops by induction. Therefore both searches agree on success.
+
+A successful search supplies an index $i$ and a path~\eqref{eq:bell} on a reduct of $C_i$. A mismatching gate is blocked on the entire cone. Hence the opposite tag at that index carries the signal. Stability of the selected prefix and of the true gate preserves detection. Conversely, when the source reaches the signal, compose~\eqref{eq:orbit} with the true-gate link at its slot. All sufficiently late sweeps then exhibit a successful probe.
+\end{proof}
+
+\subsection{The separate word reader}
+For a located call, recover the original descriptors from the two cells, from the context after the first contraction, or from the protected left arm after the second. These are the only cases by~\eqref{eq:cell} and~\eqref{eq:cone}. In detail, if the normal context is $b$, that arm begins as $c\,b$ and its first contraction gives $(\ell\,b)(\s\,b)$. Before the step the right child is $b$. Afterwards the dark left branch persists, and the normal right child $\s\,b$ retains $b$ at its right child. This proves that the stored context remains available.
+
+From a descriptor the ordinary child path $\port L\port R^5$ reaches the unary marker. A base reads its tail at $\port R^4$. A straight record prefixes its written symbol to the contents at $\port R^5\port{LR}$. A turn prefixes it to the tail of the contents at $\port R^7\port{LR}$. These are plain syntax addresses within stored data. Induction on descriptor size now gives~\eqref{eq:stacks}.
+
+The reader tries $0\le i<|t|$ and returns the first signal word, or $\bot$ if none is present. This covers all possible indices because successful moves strictly decrease the positive leaf count. Only the signal test is asserted to be a regular language. The reader can emit words of unbounded length.
+\checks{\lean{Live.alarm_on}, \lean{Live.alarm_off}, \lean{Live.detect_regular}, \lean{Live.detect_prune}, \lean{Live.accepts_record}, \lean{Live.readCall_reach}, \lean{Live.query_bound}.}

@@ -1,0 +1,37 @@
+\pg{One selector for the whole run}\label{sec:orbit}
+Compose the five moves of~\eqref{eq:launch}, the library search, a left projection, the two bank probes, the installation path $\port{LLRL}$ and the continuation of Table~\ref{tab:mem}. Denote this partial map by $\purn_{N,m}$. Its only numerical parameters are the length of the tag list and the number of distinct rows. It receives no machine instructions, input, time index or tag values.
+
+\begin{thm}[Recursive location]\label{th:recursive}
+Let $(u_i,v_i)$ be the representing heaps generated from an initial tape by Lemma~\ref{lem:heap}. Put $C_i=C(u_i,v_i)$ and $\purn=\purn_{N,m}$. Then
+\[
+ C_i\late{\purn}C_{i+1}\qquad(i\ge0).
+\]
+For every admissible $F$ there are sequences $d_i,h_i$ starting at zero, with $d_i$ nondecreasing, such that
+\begin{equation}\label{eq:orbit}
+ \purn^i(F^{d_i+k}C_0)=F^{h_i+k}C_i\qquad(i,k\ge0).
+\end{equation}
+Each successful selection returns a physical subtree. Every such selection on every reduct of $C_0$ at index $i$ returns a reduct of $C_i$.
+\end{thm}
+\begin{proof}
+Fix a step and suppress $i$. Sections~\ref{sec:install} and~\ref{sec:mem} give a link to $d\,\C(d)$ with $d=\widehat{v'}$. The task left is to expose the next focus. On a turn, slot 5 reaches $\C(V_0)\,\C(d)$. On a straight move with empty focus tail, slot 6 reaches the old opposite, obtains its library, and takes the right component $\C(\widehat 0)\,\C(d)$. Otherwise slot 7 pops the old focus and gives $\C(\widehat{\tail u})\,\C(d)$. These are exactly the three encodings of $C(u',v')$ required by~\eqref{eq:stacks}. All other alternatives in that group are blocked. The new opposite still carries a library. This closes the induction.
+
+For a fixed $F$, choose offsets $(a_i,b_i)$ for the local links. Set $d_{i+1}=d_i+a_i$ and $h_{i+1}=h_i+b_i$. Applying the previous transfer at $a_i+k$ and the new one at $h_i+k$ proves~\eqref{eq:orbit}. Soundness and stability follow by Lemma~\ref{lem:compose}. Every primitive move descends one edge. Composition concatenates these paths, and a successful test returns a descendant already present in the tree.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=.77cm,>=Stealth,thick,font=\small]
+\node (a) at (0,1.35) {$F^{d_i+a_i+k}C_0$};
+\node (b) at (5.0,1.35) {$F^{d_i+a_i+k+1}C_0$};
+\node (c) at (0,0) {$F^{h_i+a_i+k}C_i$};
+\node (d) at (5.0,0) {$F^{h_i+a_i+k+1}C_i$};
+\node (e) at (0,-1.35) {$F^{b_i+h_i+k}C_{i+1}$};
+\node (f) at (5.0,-1.35) {$F^{b_i+h_i+k+1}C_{i+1}$};
+\foreach \x/\y in {a/b,c/d,e/f}{\draw[->,muted] (\x) -- node[above,font=\footnotesize] {$F$} (\y);}
+\foreach \x/\y in {a/c,b/d}{\draw[->,teal] (\x) -- node[right,font=\footnotesize] {$\purn^i$} (\y);}
+\foreach \x/\y in {c/e,d/f}{\draw[->,teal] (\x) -- node[right,font=\footnotesize] {$\purn$} (\y);}
+\end{tikzpicture}
+\captionof{figure}{How the induction uses time. Horizontal arrows apply a sweep. Vertical arrows locate subtrees in the same snapshot. Either route to the lower right gives the same term.}
+\end{center}
+\lead{Simultaneous recovery}
+At sweep $d_r+k$, equation~\eqref{eq:orbit} applies to every $i\le r$ with residual time $d_r+k-d_i$. Thus one tree carries the entire prefix through index $r$. No bound uniform in $i$ on the number of sweeps per simulated step is assumed.
+\checks{\lean{Live.one_step}, \lean{Live.recursive_step}, \lean{Live.recursive_orbit}, \lean{Live.iter_occ}, \lean{Live.read_prefix}.}

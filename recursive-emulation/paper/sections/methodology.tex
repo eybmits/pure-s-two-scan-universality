@@ -1,0 +1,70 @@
+\pg{How a subcomputation becomes visible}\label{sec:links}
+A selector $P$ is a partial map from trees to trees. Write $a\late P b$ if it satisfies all three conditions below. They refer to the whole cone of reducts of $a$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Soundness.} If $a\go t$ and $P(t)=v$, then $b\go v$.
+\item \emph{Transfer.} For each admissible $F$ there are $d,h\ge0$ such that
+\begin{equation}\label{eq:transfer}
+ P(F^{d+k}a)=F^{h+k}b\qquad(k\ge0).
+\end{equation}
+\item \emph{Stability.} If $a\go t\go u$ and $P(t)=v$, then $P(u)$ is defined and $v\go P(u)$.
+\end{enumerate}
+Write $a\linkto P b$ if $h$ can be taken to be zero. A selector is \emph{blocked} at $a$ if it fails on every reduct of $a$. When $h=0$, setting $k=0$ in~\eqref{eq:transfer} recovers the term $b$ itself. The extra parameter $h$ in~\eqref{eq:transfer} is the age of the answer. It lets us use a record that was already changing while another branch was preparing a signal.
+
+\begin{lem}[Composition and projection]\label{lem:compose}
+Links compose by concatenating selectors. Suppose a finite forced sequence leads from $a$ to a protected fork $l\,r$. If each preceding term has a unique successor and no protected root fork, then $a\linkto{\port L} l$ and $a\linkto{\port R}r$.
+\end{lem}
+\begin{proof}
+For successive transfers with offsets $(d,h)$ and $(e,j)$, start at $d+e+k$. The first selector gives age $h+e+k$, the second age $j+h+k$. Soundness and stability compose in order. For projection the selector fails until the forced steps have taken place. Each consumes one sweep. Afterwards~\eqref{eq:cone} proves soundness and stability, and the sweep distributes over the two children. In particular a successful projection cannot become unavailable at a later step. This gives transfer with age zero.
+\end{proof}
+
+\lead{Two useful terms}
+Write $[a,b]=\s\,a\,b$. Call $a$ \emph{hot} if $a\,x$ is dark for every $x$. Put
+\[
+ \ell=[[[[\s,\s],\s],\s],\s],\qquad c=[\ell,\s],\qquad
+ \C(u)=[\s\,c,\s\,u].
+\]
+The table gives $\chi(\ell)=23$. Thus $\ell$ is hot, and $[a,b]$ is hot whenever $a$ is, by reducing $[a,b]\,x$ once. In particular $c$ is hot. For normal $u,x$,
+\begin{equation}\label{eq:cell}
+ \C(u)\,x\toS[c,x]\,[u,x]\toS
+       (c\,[u,x])\,(x\,[u,x]).
+\end{equation}
+The two steps are forced. The final fork is protected, so $\C(u)\,x\linkto{\port R} x\,[u,x]$. The same identity of colors shows $\C(u)$ is hot for arbitrary $u$. For normal $a,b,x$ with $a$ hot, the simpler step $[a,b]\,x\toS(a\,x)(b\,x)$ exposes either child.
+\checks{\lean{Live.Link}, \lean{Live.LateLink.comp}, \lean{Live.project}, \lean{Live.cell}, \lean{Live.lft}, \lean{Live.rgt}.}
+
+\pg{A common position for table lookup}\label{sec:router}
+\subsection{Passing the command through a gate}
+The two gates differ in one argument. Set $G_0=[\s,\s\,c]$ and $G_1=[\s\,c,\s\,c]=\C(c)$. For any normal $x$, the entire evolution of $G_0\,x$ is one contraction to the normal term $[x,[c,x]]$. Neither tree offers a protected right move. In contrast,~\eqref{eq:cell} gives $G_1\,x\linkto{\port R}x\,[c,x]$.
+
+Take a normal, hot command $K$ and a normal environment $H$. With $x=[K,H]$, a further left move gives
+\begin{equation}\label{eq:gate}
+ G_1\,[K,H]\linkto{\port{RL}}K\,\pack(K,H),
+ \qquad \pack(K,H)=[c,[K,H]].
+\end{equation}
+Thus the command receives the very environment supplied to the gate. There is no operation on the reader's side that assembles this argument.
+
+\subsection{Equalizing the distances}
+For a word $w$ in $\port L,\port R$, define a normal padding term recursively by
+\[
+ \wire_\epsilon(T)=T,\qquad
+ \wire_{\port Lw}(T)=[\wire_w(T),c],\quad
+ \wire_{\port Rw}(T)=[c,\wire_w(T)].
+\]
+If $T$ is hot and normal, $\wire_w(T)\,x\linkto{w}T\,x$ for normal $x$, by induction using the pair projection. Fix a segment $\sigma$ and put $r=\port R\sigma$. For a bit list $B$, build a strip
+\[
+ Z_\sigma([])=c,\qquad
+ Z_\sigma(b::B)=[[c,G_b],\wire_\sigma(Z_\sigma(B))].
+\]
+On application, $\port{LR}$ reaches the current gate. The path $r$ advances to the next strip with the same argument. Hence $r^j\port{LR}$ reaches gate $j$ for every in-range zero-based index $j$.
+
+Let $\Lambda$ be a list of $N$ tags covering a finite alphabet. Write $\iota(i)$ for the first index of tag $i$. Use $[P]$ for the bit that is one exactly when $P$ holds. The equality mask for key $k$ has bits $B(k)_j=[\Lambda_j=k]$. Say that $H$ \emph{presents} $k$ if the following holds, as verified for the tape in Section~\ref{sec:install}.
+\begin{equation}\label{eq:present}
+ \C(K)\,H\linkto{r} Z_\sigma(B(k))\,[K,H]\qquad\text{for all normal }K .
+\end{equation}
+Row $i$ stores $\wire_{r^{N-\iota(i)}}(\C(K_i))$. The segment count to its own gate equals
+\[
+ \underbrace{N-\iota(i)}_{\text{padding}}+
+ \underbrace{1}_{\text{presentation}}+
+ \underbrace{\iota(i)}_{\text{strip}}=N+1.
+\]
+All rows can now be probed at the same relative path $r^{N+1}\port{LRRL}$.
+\checks{\lean{Live.gate_off}, \lean{Live.send}, \lean{Live.strip_at}, \lean{Live.Present}, \lean{Live.alignment}.}

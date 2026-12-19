@@ -1,0 +1,32 @@
+# Replaying the combined proof
+
+The checked endpoints are listed in [Endpoints.lean](Endpoints.lean). The source is in the parent folder under `formal/`. The supplied logs in `checks/` refer to the sources named in `checks/source-sha256.txt`.
+
+Use Python 3.10 or later, Git, Lean 4.35.0 with Lake, leanchecker and leanexport, and Nanoda 0.4.19. Make the executables available on PATH. The mathlib revision and transitive dependencies are pinned in `lake-manifest.json`. The archive contains the local proof sources. It omits dependency checkouts, build products, the exported proof data and platform-specific binaries.
+
+For a normal build and the exact theorem types, run these commands from the extracted project directory.
+
+```sh
+lake --reconfigure build
+lake env lean verification/Endpoints.lean
+```
+
+For the full check, use the following command. The first run may need to download the pinned packages.
+
+```sh
+python3 verify.py
+```
+
+For offline replay with an existing checkout of the pinned dependencies use the following command.
+
+```sh
+python3 verify.py --packages /absolute/path/to/.lake/packages --lean-bin /absolute/path/to/lean/bin
+```
+
+Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The validation run reused a pinned package cache and the unchanged base modules. Every module beginning with Live, together with PaperTheorem and RecursiveResults, was rebuilt from source.
+
+The script checks the named theorem types and axiom lists. It replays the imports of `RecursiveResults` using `leanchecker --fresh --verbose`. It then exports the named declarations and dependencies for Nanoda. Only `propext`, `Classical.choice` and `Quot.sound` are permitted as axioms. The Nanoda step checks that each requested theorem was printed. Fresh logs go in `replay-checks/` by default.
+
+The S equation is verified inside Lean. As a separate diagnostic, `python3 verification/check_matrix.py` compares the supplied matrix with the finite functions in `StarlingAlgebra.lean` and tests all triples. The matrix text is explanatory material. The Lean proof relies on its own definitions.
+
+For the extra router diagnostic run `python3 verification/port_demo.py` from the package root. The script constructs a ground S tree for each of three probe inputs. It computes the whole parallel round under each of two strategies, uses the supplied guard matrix to navigate the resulting tree and checks the actual identity of the released command and environment. The example uses a one-bank instance with empty segment payload. Its Python implementation is separate from the Lean development. The numerical log is in `checks/port_demo.log`.

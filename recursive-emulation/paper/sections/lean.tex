@@ -1,0 +1,20 @@
+\pg{The formal statement in Lean}\label{app:lean}
+The following excerpt is typeset directly from \lean{formal/PaperTheorem.lean}. Read \lean{Word} as a list of Booleans. The notation $y\in f\,x$ means that the partial function $f$ is defined at $x$ with value $y$. The predicate \lean{Reach} is finite, context-closed S reduction, including a path of length zero.
+
+\lstdefinestyle{leanpaper}{
+basicstyle=\ttfamily\fontsize{9.3}{11.7}\selectfont\color{navy},keywordstyle=\bfseries\color{teal},
+morekeywords={def,abbrev,let,theorem,letI,by,some},keepspaces=true,
+columns=fullflexible,showstringspaces=false,frame=single,framerule=.4pt,
+rulecolor=\color{rulegray},backgroundcolor=\color{ice},framesep=6pt,
+xleftmargin=7pt,xrightmargin=7pt,aboveskip=10pt,belowskip=9pt,
+literate={→.}{{$\rightharpoonup$}}2 {→}{{$\to$}}2 {∧}{{$\land$}}1 {∀}{{$\forall$}}1 {∃}{{$\exists$}}1 {≤}{{$\leq$}}1 {≥}{{$\geq$}}1 {∈}{{$\in$}}1 {↔}{{$\leftrightarrow$}}2}
+\lstinputlisting[style=leanpaper,firstline=9,lastline=26]{../formal/PaperTheorem.lean}
+\lstinputlisting[style=leanpaper,firstline=29,lastline=33]{../formal/PaperTheorem.lean}
+
+The second excerpt ends at the beginning of the proof. Its witnesses include a finite enumeration of $P$, decidable equality, the initial state and one machine on a fixed cell alphabet. In particular \lean{seed M}, \lean{test P} and \lean{read P} are specific definitions. Only the word $p$ may change with the function $f$.
+
+\lead{Dependency chain}
+We obtain the machine from \lean{Shield.Universal.all_functions}. Both the earlier simulation and this one relate to the same source clock. Rewriting the earlier statement via this clock supplies the fixed source witness to \lean{Live.Universal.all_functions}. All selection, persistence, regularity and output results for the new terms are proved for the new definitions. The old tag-based locator is absent from the new runtime interface.
+
+\lead{How to inspect the proof}
+Start at \lean{Paper.main}. For the arithmetic of the ports follow \lean{Live.dispatch} to \lean{Live.switch_link}. For the recursive step follow \lean{Live.one_step} to \lean{Live.Store.continuation}. For the detector follow \lean{Live.test_regular} to \lean{Live.Simple.loop}. The file \lean{verification/Endpoints.lean} requests the exact types and axiom lists.

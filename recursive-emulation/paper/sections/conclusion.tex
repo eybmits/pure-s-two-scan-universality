@@ -1,0 +1,22 @@
+\pg{Costs, interpretation and open questions}\label{sec:close}
+\subsection{What linear input size leaves open}
+Let $N$ count all slots of the tag enumeration and $|T|$ the number of leaves of the compiled table. If the two initial lists together have $l$ cells, the explicit estimate is
+\begin{equation}\label{eq:size}
+ |C_0|\le 2144+1254N+2|T|+(715+418N+|T|)\,l .
+\end{equation}
+This bound counts a tree, including every copy of the library. It is linear in $l$ because $M$ is fixed. It gives no useful small constant for the universal witness.
+
+For scale, the universal cell type has a bottom bit and four optional tracks, each with four possible occupied symbols. Thus there are $2\cdot5^4=1250$ cells. For $r$ states in the move-or-write machine, the extra return bit and two terminal phases give $2r+2$ physical control states. Including direction and the absent mark gives $4r+5$ possibilities. The five record kinds, optional cell and final Boolean then give
+\[
+ m=5(4r+5)(1250+1)\cdot 2 =12510(4r+5)
+\]
+distinct tags. This count follows from the types. The nested table contains $m^2$ pairs, including combinations never reached by the source. It explains why Section~\ref{sec:bank} tests a small instance of the mechanism. The universal machine is obtained by an existence proof. No small executable universal table or simulation-time estimate is supplied.
+
+\subsection{Changing stored markers preserves navigation}
+There is a useful test of the separation between data and navigation. Replace guarded unary decoder markers by other normal terms, leaving the executable strips fixed. The relation \lean{Live.Flow.Twin} pairs the old and new trees and their residual forms. A case analysis on a contraction shows that its address can be replayed on the paired tree. In the marker case the surrounding strip has color 23, and the marker remains protected. Induction on the address trace gives equal visible trees. Hence the iterated locator admits matching addresses, even though the decoded words may change.
+
+This is stronger than observing that normal markers disappear under $\pru$. A substitution into an arbitrary context can change an ancestor's color. Guarding the marker is essential.
+
+\subsection{Conclusion}
+A pure S tree can retain enough of its own history for a fixed regular detector to recognize each completed deterministic computation. The remaining distinction is physical. Could an encoding prevent incorrect instructions from assembling candidate records anywhere in the first place? Proposition~\ref{prop:limits} shows why changing the reader alone cannot do this for the present table.
+\checks{\lean{Live.call_explicit}, \lean{Live.Flow.replace_head_marker}, \lean{Live.Flow.marker_independence}.}

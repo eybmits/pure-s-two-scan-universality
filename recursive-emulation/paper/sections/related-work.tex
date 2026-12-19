@@ -1,0 +1,30 @@
+\pg{What the observer contributes}\label{sec:scope}
+The routing property is relative to an interface. The distinction can itself be stated and proved.
+
+\begin{prop}[Candidates outside the interface]\label{prop:limits}
+Fix a heap and its environment $H$. For every ordered pair of row tags $i,j$ and every admissible sweep $F$, some finite iterate of $T\,H$ contains, at some address, the literal subtree
+\[
+ d_{ij}\,\C(d_{ij}),\qquad
+ d_{ij}=[J(k(i,j),i.\mathsf{endAfter}),
+                 \pack(K_{ij},\pack(B_j,H))].
+\]
+The time and address can depend on the pair.
+\end{prop}
+\begin{proof}
+Suppose the actual key is $k$. Follow the bank spine to any row $i$. Instead of testing the common distance $N+1$, use
+\[
+ N-\iota(i)+1+\iota(k).
+\]
+This passes that row's padding and enters the true slot for $k$. The argument returned to the command is still~\eqref{eq:gate}. Repeat with the second bank. Unwrapping the package recovers the same $H$ regardless of which first command was used. Installation then yields the claimed term. All projections in this calculation have zero age. Their composed transfer at residual time zero exhibits the precise subtree.
+\end{proof}
+The proposition concerns the applied table. It asserts neither simultaneous appearance nor validity as a successor of each installed record. Only the matching pair can pass both common probes. The selector still responds to control information represented by the pattern of protected forks.
+
+If two trees have equal prunings, every successful iterated selection in one has a matching selection at the same physical address in the other. The pattern of protected forks can nevertheless encode information. Switching a mask bit can change that pattern after reduction.
+
+The comparison uses $\pru$ only once. For example, $c\,\s$ is dark, whereas $c$ is normal. Thus $\pru((c\,\s)\,\s)=\s\,\s$ but $\pru(\s\,\s)=\s$. The locator tests colors in the original tree. Recomputing them in the pruned tree can destroy a visible fork.
+
+\subsection{Comparison with other criteria}
+Waldmann proved that normalizing ground S terms form a regular tree language~\cite{waldmann}. Reaching our fixed regular language $A$ is computably enumerable complete. Indeed, fix a computably enumerable complete set $K$ of binary words. Take one program $p$ for the partial function returning the empty word exactly on $K$. By Theorem~\ref{th:main}(i), $x\in K$ precisely when some reduct of $E(p,x)$ belongs to $A$. The input uses fixed templates, and finite reductions can be enumerated. This argument uses neither the word decoder nor a choice of evaluation order.
+
+Earlier direct emulation used stored tags to choose directory addresses~\cite{direct}. Here the successor locator probes aligned gates. A separate construction coordinated by Filin~\cite{filin} describes a finite controller that restarts at the root and selects contractions. Our observation never selects the next redex. The scheduling distinctions in Wolfram~\cite{wolfram} also separate simulating one deterministic evolution from simulating a nondeterministic reduction graph. Theorem~\ref{th:main} concerns the former.
+\checks{\lean{Live.Limits.any_command}, \lean{Live.Limits.every_entry_physical}, \lean{Live.same_address}.}

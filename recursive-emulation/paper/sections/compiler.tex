@@ -1,0 +1,34 @@
+\pg{Compiling the table and the tape}\label{sec:compile}
+A descriptor $u$ has a tag $\tagg(u)$ with four finite fields. They give its kind (zero, empty base, base cell, straight or turn), its optional mark, its optional top symbol, and the bit $e(u)$ saying that its tail is empty. The list $\Lambda$ of Section~\ref{sec:router} enumerates all such tags. Write $i=\tagg(u)$ and $j=\tagg(v)$.
+
+\subsection{The header}
+From $(i,j)$ one obtains the scanned symbol, the current state and the previous direction. The compiler computes the new tag $k(i,j)$ by applying $\delta$ and~\eqref{eq:stacks}. Its last field is $e(u)$ on a turn and the emptiness of $v$ otherwise. Invalid pairs with missing control use the zero tag. They are never selected in a valid run.
+
+A header $J(k,z)$ carries two copies of the mask $B(k)$ with different segment lengths, eight structural gates $L(k,z)$ described in Section~\ref{sec:mem}, and a marker $M_k$. Put $\sigma_V=\port{LLL}$, $\sigma_U=\port{RRRRLLRL}$ and $M_k=M(\iota(k))$ with $M(0)=\s$ and $M(n+1)=\s\,M(n)$. Then
+\[
+ J(k,z)=[Z_{\sigma_V}(B(k)),[Z_{\sigma_U}(B(k)),
+          [Z_\epsilon(L(k,z)),\s\,M_k]]].
+\]
+The extra bit $z$ on a new record refers to the \emph{old focus tail}. It can differ from the last field of the new tag. The marker is reserved for value recovery.
+
+\subsection{The table and the captured environment}
+Let $\deck_\sigma(K_i)$ denote the bank of Section~\ref{sec:bank} built from the indexed commands. Define, in this order,
+\begin{align*}
+ K_{ij}&=\inst(J(k(i,j),e(u))),&
+ B_j&=\deck_{\sigma_U}(K_{ij}:i\in\Lambda),&
+ T&=\deck_{\sigma_V}(B_j:j\in\Lambda).
+\end{align*}
+Here $e(u)$ is read from $i$ at compile time. The term $\inst$ of Section~\ref{sec:install} takes a header and installs it on its actual argument. For encoded descriptors $U_0=\widehat u$, $V_0=\widehat v$, put
+\[
+ H=[V_0,[V_0,[U_0,\C(V_0)]]],\qquad
+ B(u,v)=\pack(K_{ij},\pack(B_j,H)).
+\]
+Write $J_u(z)=J(\tagg(u),z)$. The following equations finish the encoding. In the last line $w$ is a new record with parents $u,v$.
+\begin{align*}
+ \widehat 0&=[J_0(0),\s],\qquad \mathcal L=[T,\C(\widehat 0)],\\
+ \widehat w&=[J_w(0),[\mathcal L,\C(\widehat t)]]
+     &&\text{for a base with stored tail $t$,}\\
+ \widehat w&=[J_w(e(u)),B(u,v)]&&\text{for a new record.}
+\end{align*}
+An empty base uses $t=0$. Each expression is normal. The table contains only instructions and headers, so the apparent reference from a base to the library creates no cycle.
+\checks{\lean{Live.head}, \lean{Live.Store.enc}, \lean{Live.writeHead}, \lean{Live.store}, \lean{Live.Store.ne}.}

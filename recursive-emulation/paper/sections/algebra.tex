@@ -1,0 +1,22 @@
+\pg{A finite certificate for protected forks}\label{app:matrix}
+The multiplication from Figure 14 of Barendregt et al.~\cite{dance} has only 15 distinct columns. Number the states from 0 to 34, using 34 for the distinguished infinite state. Compute $i*j$ by finding $b(j)$ in the small table and then taking row $i$, column $b(j)$ in the large table. For example, $0*0=1$, $1*0=6$, and $(0*6)*0=7*0=26$.
+\begin{center}
+\small\renewcommand{\arraystretch}{.97}
+\setlength{\tabcolsep}{4.45pt}
+\begin{tabular}{@{}r*{18}{r}@{}}
+\toprule
+\inputrows sections/algebra-index.tex 
+\bottomrule
+\end{tabular}
+\par\medskip
+\fontsize{9.25}{10.62}\selectfont
+\setlength{\tabcolsep}{6.05pt}
+\begin{tabular}{r*{15}{r}}
+\toprule
+$i\backslash b$ & \bfseries 0 &\bfseries 1 &\bfseries 2 &\bfseries 3 &\bfseries 4 &\bfseries 5 &\bfseries 6 &\bfseries 7 &\bfseries 8 &\bfseries 9 &\bfseries 10 &\bfseries 11 &\bfseries 12 &\bfseries 13 &\bfseries 14\\
+\midrule
+\inputrows sections/algebra-rows.tex 
+\bottomrule
+\end{tabular}
+\end{center}
+The highlighted rows give the generator and both absorbing left factors. Four iterations of $x\mapsto(0*x)*0$ starting at zero yield 23. The separate script \lean{verification/check_matrix.py} compares all 1,225 entries with Lean and checks the $35^3=42{,}875$ instances of~\eqref{eq:algebra}. The formal proof in \lean{StarlingAlgebra.lean} uses its own finite case analysis.
