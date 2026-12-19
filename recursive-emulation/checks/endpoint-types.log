@@ -2155,6 +2155,72 @@ DepthS.Head.separation :
               TwoScans.Automata.Regular P →
                 (PrimrecPred fun c => DepthS.Head.test P (E c)) ∧
                   ¬∀ (c : DepthS.Head.Program), DepthS.Head.test P (E c) ↔ (Nat.Partrec.Code.eval c 0).Dom
+DepthS.Local.strikes {N d : ℕ} {t u : TwoScans.Term} (h : DepthS.contract N d t = some u) :
+  DepthS.Strikes N d (DepthS.Local.selected N d t) t u
+DepthS.Local.selects {N d : ℕ} {t u z : TwoScans.Term} (h : DepthS.Strikes N d z t u) : DepthS.Local.selected N d t = z
+DepthS.Local.inspect (a b x : TwoScans.Term) :
+  DepthS.Local.token (DepthS.Local.sample (DirectS.pair a b ⋆ x)) = DepthS.pick a
+DepthS.Local.stop_iff {N d : ℕ} {t u z : TwoScans.Term} (h : DepthS.Strikes N d z t u) :
+  DepthS.Local.token (DepthS.Local.sample z) = some Live.Stream.Token.stop ↔
+    DepthS.Local.flag <+: Shield.Universal.code z
+DepthS.Local.report {N d : ℕ} {t u : TwoScans.Term} (h : DepthS.contract N d t = some u) (a : DepthS.Honest N d t u) :
+  DepthS.text u = DepthS.text t ++ (DepthS.Local.token (DepthS.Local.sample (DepthS.Local.selected N d t))).toList
+DepthS.Local.short_log (N : ℕ) (t : TwoScans.Term) (j : ℕ) :
+  (DepthS.Local.log N t j).length = j ∧ ∀ w ∈ DepthS.Local.log N t j, List.length w ≤ 23
+DepthS.Local.transcript {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (j : ℕ) :
+  List.filterMap DepthS.Local.token (DepthS.Local.log e.slots (e.seed v) j) =
+    DepthS.slide (DepthS.bits e.slots (e.seed v) j)
+DepthS.Local.agreement {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (j : ℕ) :
+  DepthS.Local.monitor.run (DepthS.Local.log e.slots (e.seed v) j) = DepthS.SerialIO.output e.slots (e.seed v) j
+DepthS.Local.literal_log {Q Γ : Type} [DecidableEq Q] [DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+  (v : DirectMemory.Tape Q Γ) (j : ℕ) :
+  DepthS.beacon <:+: DepthS.bits e.slots (e.seed v) j ↔
+    ∃ i < j, DepthS.Local.flag <+: Shield.Universal.code (DepthS.Local.selected e.slots 0 (e.snapshot v i))
+DepthS.Interpreter.Explicit.local_readout (p x : DepthS.Interpreter.Bits) (j : ℕ) :
+  DepthS.Interpreter.Explicit.answerAt p x j = DepthS.SerialIO.output 162 (DepthS.Interpreter.Explicit.seed p x) j ∧
+    ((∃ i < j, DepthS.Interpreter.Explicit.fires p x i) ↔
+      DepthS.beacon <:+: DepthS.bits 162 (DepthS.Interpreter.Explicit.seed p x) j)
+DepthS.Interpreter.Explicit.online :
+  (∀ (p x : DepthS.Interpreter.Bits) (j : ℕ),
+      DepthS.Address.First 162 0 (DepthS.run 162 0 j (DepthS.Interpreter.Explicit.seed p x))
+        (DepthS.run 162 0 (j + 1) (DepthS.Interpreter.Explicit.seed p x))) ∧
+    ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+      Partrec f →
+        ∃ p,
+          ∀ (x : DepthS.Interpreter.Bits),
+            (∀ (j : ℕ),
+                (∃ i < j, DepthS.Interpreter.Explicit.fires p x i) ↔
+                  ∃ y, DepthS.Interpreter.Explicit.answerAt p x j = some y) ∧
+              (∀ (j : ℕ) (y : DepthS.Word),
+                  DepthS.Interpreter.Explicit.answerAt p x j = some y →
+                    y ∈ f x ∧ ∀ k ≥ j, DepthS.Interpreter.Explicit.answerAt p x k = some y) ∧
+                ∀ y ∈ f x, ∃ j, DepthS.Interpreter.Explicit.answerAt p x j = some y
+DepthS.Interpreter.Explicit.prefix_languages (R : DepthS.Interpreter.Bits → Prop) (h : REPred R) :
+  ∃ p, ∀ (x : DepthS.Interpreter.Bits), R x ↔ ∃ i, DepthS.Interpreter.Explicit.fires p x i
+DepthS.Interpreter.Script.writes (p : List DepthS.Interpreter.Ins) (x : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Explicit.initial (DepthS.Interpreter.Script.assemble p) x =
+    DepthS.Interpreter.rt DepthS.Interpreter.State.fetch [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot]
+      (List.tail (DepthS.Interpreter.script p) ++ DepthS.Interpreter.rhs (DepthS.Interpreter.Script.tape x) 0)
+DepthS.Interpreter.Script.correct {p : List DepthS.Interpreter.Ins} {n : ℕ} {y w : DepthS.Interpreter.Bits}
+  (h : DepthS.Interpreter.Script.eval p n 0 (DepthS.Interpreter.load (DepthS.Interpreter.Script.tape w)) = some y) :
+  DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Explicit.seed (DepthS.Interpreter.Script.assemble p) w)
+    (Part.some (List.reverse y))
+DepthS.Interpreter.Complement.size : List.length DepthS.Interpreter.Complement.binary = 309
+DepthS.Interpreter.Complement.correct (w : DepthS.Interpreter.Bits) :
+  DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Explicit.seed DepthS.Interpreter.Complement.binary w)
+    (Part.some (DepthS.Interpreter.Complement.value w))
+DepthS.Interpreter.Complement.last (w : DepthS.Interpreter.Bits) (b : Bool) :
+  DepthS.SerialIO.Realizes 162 (DepthS.Interpreter.Explicit.seed DepthS.Interpreter.Complement.binary (w ++ [b]))
+    (Part.some [!b])
+DepthS.Interpreter.Complement.at_redex (w : DepthS.Interpreter.Bits) :
+  ∃ i,
+    DepthS.Interpreter.Explicit.fires DepthS.Interpreter.Complement.binary w i ∧
+      (∀ k < i, ¬DepthS.Interpreter.Explicit.fires DepthS.Interpreter.Complement.binary w k) ∧
+        ∀ j > i,
+          DepthS.Interpreter.Explicit.answerAt DepthS.Interpreter.Complement.binary w j =
+            some (DepthS.Interpreter.Complement.value w)
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -2624,3 +2690,21 @@ DepthS.Head.separation :
 'DepthS.Head.eventual_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.Head.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.Head.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Local.strikes' depends on axioms: [propext, Quot.sound]
+'DepthS.Local.selects' depends on axioms: [propext]
+'DepthS.Local.inspect' depends on axioms: [propext, Quot.sound]
+'DepthS.Local.stop_iff' depends on axioms: [propext, Quot.sound]
+'DepthS.Local.report' depends on axioms: [propext, Quot.sound]
+'DepthS.Local.short_log' depends on axioms: [propext, Quot.sound]
+'DepthS.Local.transcript' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Local.agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Local.literal_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.local_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Explicit.prefix_languages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Script.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Script.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Complement.size' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.Complement.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Complement.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.Complement.at_redex' depends on axioms: [propext, Classical.choice, Quot.sound]

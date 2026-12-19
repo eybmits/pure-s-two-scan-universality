@@ -24,5 +24,5 @@ Encode a physical symbol of index $i$ by $1^i0$. As $i<20$, the writer emits pre
 \end{proof}
 
 \lead{A complete example}
-Pack $16,9,8,5,17,8,8,4$. These $83$ bits encode a push of zero, a transfer to the next record, a push of one and a halt. On $x=101$ the first marker appears after $329{,}173$ contractions. The frame \texttt{S101T} gives $01$ in forward order. This example ignores the data. The guest in Section~\ref{sec:guest} branches on it.
+Pack $16,9,8,5,17,8,8,4$. These $83$ bits encode a push of zero, a transfer to the next record, a push of one and a halt. On $x=101$ the first marker appears after $329{,}173$ contractions. The frame \texttt{S101T} gives $01$ in forward order. This example ignores the data. The next example branches on it.
 \checks{\file{InterpLoader}{Explicit.writer}, \file{InterpLoader}{Explicit.unpack_pack}, \file{InterpExplicit}{Explicit.load_program}, \file{InterpExplicit}{Explicit.universal}.}

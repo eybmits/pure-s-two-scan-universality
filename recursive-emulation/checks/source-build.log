@@ -1,49 +1,49 @@
-ℹ [908/1175] Built Anchors (615ms)
+ℹ [908/1179] Built Anchors (592ms)
 info: formal/Anchors.lean:174:0: 'TwoScans.intactAnchor' does not depend on any axioms
 info: formal/Anchors.lean:175:0: 'TwoScans.noLateShortCall' depends on axioms: [propext, Quot.sound]
-✔ [909/1175] Built DirectMemory (872ms)
-ℹ [910/1175] Built Tableau (585ms)
+✔ [909/1179] Built DirectMemory (1.0s)
+ℹ [910/1179] Built Tableau (634ms)
 info: formal/Tableau.lean:159:0: 'TwoScans.Tableau.all_successors' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/Tableau.lean:160:0: 'TwoScans.Tableau.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/Tableau.lean:161:0: 'TwoScans.Tableau.check_complete' depends on axioms: [propext, Quot.sound]
-✔ [911/1175] Built ShellAutomata (677ms)
-ℹ [912/1175] Built Frames (1.1s)
+ℹ [911/1179] Built Frames (894ms)
 info: formal/Frames.lean:283:0: 'TwoScans.Frames.scannerBirth' depends on axioms: [propext]
 info: formal/Frames.lean:284:0: 'TwoScans.Frames.nf_iff_normal' depends on axioms: [propext]
 info: formal/Frames.lean:285:0: 'TwoScans.Frames.prepare' depends on axioms: [propext]
 info: formal/Frames.lean:286:0: 'TwoScans.Frames.B_delayed' depends on axioms: [propext]
-ℹ [913/1175] Built TableauSites (943ms)
+✔ [912/1179] Built ShellAutomata (1.0s)
+ℹ [913/1179] Built TableauSites (1.1s)
 info: formal/TableauSites.lean:156:0: 'TwoScans.Tableau.sites_iff' depends on axioms: [propext, Quot.sound]
 info: formal/TableauSites.lean:157:0: 'TwoScans.Tableau.siteCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/TableauSites.lean:158:0: 'TwoScans.Tableau.siteCheck_complete' depends on axioms: [propext, Quot.sound]
-ℹ [914/1175] Built Serial (888ms)
+ℹ [914/1179] Built Serial (940ms)
 info: formal/Serial.lean:153:0: 'SerialTableau.sweep_is_single_steps' depends on axioms: [propext]
 info: formal/Serial.lean:154:0: 'SerialTableau.parallel_agrees' depends on axioms: [propext, Quot.sound]
 info: formal/Serial.lean:155:0: 'SerialTableau.innermostRoot_sound' depends on axioms: [propext, Quot.sound]
 info: formal/Serial.lean:156:0: 'SerialTableau.parallel_pack' depends on axioms: [propext]
 info: formal/Serial.lean:157:0: 'SerialTableau.sweep_pack' depends on axioms: [propext]
 info: formal/Serial.lean:158:0: 'SerialTableau.first_hit_in_sweep' depends on axioms: [propext, Quot.sound]
-⚠ [915/1175] Built UniversalPost (2.3s)
-warning: formal/UniversalPost.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: formal/UniversalPost.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-info: formal/UniversalPost.lean:96:0: 'TwoScans.UniversalPost.universalPost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [916/1175] Built TapeDecoder (2.2s)
-warning: formal/TapeDecoder.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-info: formal/TapeDecoder.lean:63:0: 'TwoScans.TapeDecoder.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: formal/TapeDecoder.lean:64:0: 'TwoScans.TapeDecoder.binary_value' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [917/1175] Built DirectS (1.0s)
+ℹ [915/1179] Built DirectS (1.1s)
 info: formal/DirectS.lean:349:0: 'DirectS.rounds_at_active' depends on axioms: [propext, Quot.sound]
 info: formal/DirectS.lean:350:0: 'DirectS.install_reaches' depends on axioms: [propext, Quot.sound]
 info: formal/DirectS.lean:351:0: 'DirectS.checkpoint_to_descriptor' depends on axioms: [propext, Quot.sound]
-ℹ [918/1175] Built TableauMachine (1.2s)
-info: formal/TableauMachine.lean:133:0: 'TwoScans.Tableau.OneTape.sweep_of_step' depends on axioms: [propext]
-info: formal/TableauMachine.lean:134:0: 'TwoScans.Tableau.OneTape.sweep_of_escape' depends on axioms: [propext]
-info: formal/TableauMachine.lean:135:0: 'TwoScans.Tableau.OneTape.dead_fixed' depends on axioms: [propext]
-⚠ [919/1175] Built MultiwayFinitePast (1.5s)
+⚠ [916/1179] Built TapeDecoder (2.5s)
+warning: formal/TapeDecoder.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/TapeDecoder.lean:63:0: 'TwoScans.TapeDecoder.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/TapeDecoder.lean:64:0: 'TwoScans.TapeDecoder.binary_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [917/1179] Built UniversalPost (2.5s)
+warning: formal/UniversalPost.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: formal/UniversalPost.lean: imports `Mathlib.Computability.TuringMachine.ToPartrec` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/UniversalPost.lean:96:0: 'TwoScans.UniversalPost.universalPost' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [918/1179] Built MultiwayFinitePast (1.6s)
 warning: formal/MultiwayFinitePast.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayFinitePast.lean:126:0: 'MultiwayFinitePast.reachable_iff' depends on axioms: [propext, Quot.sound]
 info: formal/MultiwayFinitePast.lean:127:0: 'MultiwayFinitePast.ancestors_exact' depends on axioms: [propext, Quot.sound]
-⚠ [920/1175] Built MultiwayObstruction (2.7s)
+ℹ [919/1179] Built SerialReadout (755ms)
+info: formal/SerialReadout.lean:171:0: 'TwoScans.SerialReadout.first_from_parallel' depends on axioms: [propext, Quot.sound]
+info: formal/SerialReadout.lean:172:0: 'TwoScans.SerialReadout.parallel_has_first' depends on axioms: [propext, Quot.sound]
+info: formal/SerialReadout.lean:173:0: 'TwoScans.SerialReadout.prefix_path' depends on axioms: [propext, Quot.sound]
+⚠ [920/1179] Built MultiwayObstruction (2.7s)
 warning: formal/MultiwayObstruction.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: formal/MultiwayObstruction.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayObstruction.lean:164:0: 'MultiwayObstruction.confluent' depends on axioms: [propext, Quot.sound]
@@ -51,19 +51,16 @@ info: formal/MultiwayObstruction.lean:165:0: 'MultiwayObstruction.no_total_fork'
 info: formal/MultiwayObstruction.lean:166:0: 'MultiwayObstruction.no_live_partial_decoder' depends on axioms: [propext, Quot.sound]
 info: formal/MultiwayObstruction.lean:167:0: 'MultiwayObstruction.finite_reports_coexist' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayObstruction.lean:168:0: 'MultiwayObstruction.no_uniform_width' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [921/1175] Built SerialReadout (764ms)
-info: formal/SerialReadout.lean:171:0: 'TwoScans.SerialReadout.first_from_parallel' depends on axioms: [propext, Quot.sound]
-info: formal/SerialReadout.lean:172:0: 'TwoScans.SerialReadout.parallel_has_first' depends on axioms: [propext, Quot.sound]
-info: formal/SerialReadout.lean:173:0: 'TwoScans.SerialReadout.prefix_path' depends on axioms: [propext, Quot.sound]
-⚠ [922/1175] Built SupportedPost (2.4s)
+ℹ [921/1179] Built TableauMachine (1.3s)
+info: formal/TableauMachine.lean:133:0: 'TwoScans.Tableau.OneTape.sweep_of_step' depends on axioms: [propext]
+info: formal/TableauMachine.lean:134:0: 'TwoScans.Tableau.OneTape.sweep_of_escape' depends on axioms: [propext]
+info: formal/TableauMachine.lean:135:0: 'TwoScans.Tableau.OneTape.dead_fixed' depends on axioms: [propext]
+✔ [922/1179] Built DepthOrder (1.1s)
+⚠ [923/1179] Built SupportedPost (2.3s)
 warning: formal/SupportedPost.lean: imports `Mathlib.Computability.TuringMachine.PostTuringMachine` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: formal/SupportedPost.lean: imports `Mathlib.Data.Fintype.EquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/SupportedPost.lean:70:0: 'TwoScans.SupportedPost.same_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [923/1175] Built DepthOrder (954ms)
-ℹ [924/1175] Built TableauIO (795ms)
-info: formal/TableauIO.lean:126:0: 'TwoScans.Tableau.OneTape.finite_tracks_infinite' depends on axioms: [propext, Quot.sound]
-info: formal/TableauIO.lean:127:0: 'TwoScans.Tableau.OneTape.tableau_iff_machine_output' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [925/1175] Built DirectMemoryRoute (1.3s)
+⚠ [924/1179] Built DirectMemoryRoute (1.1s)
 warning: formal/DirectMemoryRoute.lean:313:0: automatically included section variable(s) unused in theorem `DirectMemory.Compiled.initial_list_size`:
   [DecidableEq Q]
   [DecidableEq Γ]
@@ -71,7 +68,10 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq Q] [DecidableEq Γ] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-ℹ [926/1175] Built DirectReader (1.6s)
+ℹ [925/1179] Built TableauIO (847ms)
+info: formal/TableauIO.lean:126:0: 'TwoScans.Tableau.OneTape.finite_tracks_infinite' depends on axioms: [propext, Quot.sound]
+info: formal/TableauIO.lean:127:0: 'TwoScans.Tableau.OneTape.tableau_iff_machine_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [926/1179] Built DirectReader (1.7s)
 info: formal/DirectReader.lean:250:0: 'DirectReader.regular_marked_selection' depends on axioms: [propext, Quot.sound]
 info: formal/DirectReader.lean:251:0: 'DirectReader.regular_domain' depends on axioms: [propext, Quot.sound]
 info: formal/DirectReader.lean:252:0: 'DirectReader.Gate.persistent' depends on axioms: [propext, Quot.sound]
@@ -81,115 +81,115 @@ info: formal/DirectReader.lean:490:0: 'DirectReader.regular_control' depends on 
 info: formal/DirectReader.lean:567:0: 'DirectReader.orbit_checkpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectReader.lean:568:0: 'DirectReader.orbit_physical' depends on axioms: [propext, Quot.sound]
 info: formal/DirectReader.lean:621:0: 'DirectReader.regular_at_selected' depends on axioms: [propext, Quot.sound]
-✔ [927/1175] Built DepthScan (816ms)
-✔ [928/1175] Built DepthAddress (909ms)
-ℹ [929/1175] Built DirectDecode (821ms)
+✔ [927/1179] Built DepthScan (755ms)
+✔ [928/1179] Built DepthAddress (893ms)
+ℹ [929/1179] Built DirectDecode (828ms)
 info: formal/DirectDecode.lean:147:0: 'DirectMemory.Decode.read_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [930/1175] Built StringCoding (2.2s)
+⚠ [930/1179] Built StringCoding (2.0s)
 warning: formal/StringCoding.lean: imports `Mathlib.Computability.PartrecCode` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/StringCoding.lean:82:0: 'TwoScans.StringCoding.program' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [931/1175] Built DepthSingle (833ms)
-⚠ [932/1175] Built MultiwayPermissions (2.2s)
+✔ [931/1179] Built DepthSingle (916ms)
+✔ [932/1179] Built DepthCache (752ms)
+⚠ [933/1179] Built MultiwayPermissions (2.3s)
 warning: formal/MultiwayPermissions.lean: imports `Mathlib.Data.Finset.Image` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayPermissions.lean:193:0: 'MultiwayPermissions.exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayPermissions.lean:194:0: 'MultiwayPermissions.monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayPermissions.lean:195:0: 'MultiwayPermissions.prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [933/1175] Built DepthCache (811ms)
-ℹ [934/1175] Built DirectCost (825ms)
+ℹ [934/1179] Built DirectControl (1.4s)
+info: formal/DirectControl.lean:393:0: 'DirectControl.full_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/DirectControl.lean:394:0: 'DirectControl.checkpoint_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [935/1179] Built DirectCost (771ms)
 info: formal/DirectCost.lean:145:0: 'DirectCost.selection_depth' depends on axioms: [propext, Quot.sound]
 info: formal/DirectCost.lean:146:0: 'DirectCost.stack_output_le' depends on axioms: [propext, Quot.sound]
 info: formal/DirectCost.lean:147:0: 'DirectCost.pair_budget' depends on axioms: [propext, Quot.sound]
-ℹ [935/1175] Built DirectControl (1.4s)
-info: formal/DirectControl.lean:393:0: 'DirectControl.full_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: formal/DirectControl.lean:394:0: 'DirectControl.checkpoint_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [936/1175] Built FiniteUniversalPost (2.3s)
+✔ [936/1179] Built DepthRace (661ms)
+ℹ [937/1179] Built FiniteUniversalPost (2.3s)
 info: formal/FiniteUniversalPost.lean:50:0: 'TwoScans.FiniteUniversalPost.finite_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [937/1175] Built FoldedTape (2.3s)
+⚠ [938/1179] Built FoldedTape (2.2s)
 warning: formal/FoldedTape.lean: imports `Mathlib.Computability.TuringMachine.PostTuringMachine` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/FoldedTape.lean:124:0: 'TwoScans.FoldedTape.simulate' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [938/1175] Built DepthRace (723ms)
-ℹ [939/1175] Built DirectQueries (635ms)
+ℹ [939/1179] Built DirectQueries (627ms)
 info: formal/DirectQueries.lean:68:0: 'DirectQueries.hit_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectQueries.lean:69:0: 'DirectQueries.hit_at' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [940/1175] Built DirectControlledStep (839ms)
+ℹ [940/1179] Built DirectControlledStep (892ms)
 info: formal/DirectControlledStep.lean:212:0: 'DirectControlled.span_step' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [941/1175] Built DepthRoute (759ms)
-⚠ [942/1175] Built MultiwayPermitOrder (1.8s)
+✔ [941/1179] Built DepthRoute (760ms)
+⚠ [942/1179] Built MultiwayPermitOrder (1.7s)
 warning: formal/MultiwayPermitOrder.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayPermitOrder.lean:124:0: 'MultiwayPermitOrder.embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [943/1175] Built DepthCut (695ms)
-✔ [944/1175] Built DepthGates (794ms)
-ℹ [945/1175] Built DirectPost (1.8s)
+✔ [943/1179] Built DepthGates (682ms)
+✔ [944/1179] Built DepthCut (756ms)
+ℹ [945/1179] Built DirectPost (1.8s)
 info: formal/DirectPost.lean:102:0: 'DirectPost.respects' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectPost.lean:103:0: 'DirectPost.eval_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [946/1175] Built FoldedRun (1.7s)
+⚠ [946/1179] Built FoldedRun (1.7s)
 warning: formal/FoldedRun.lean: imports `Mathlib.Computability.StateTransition` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: formal/FoldedRun.lean:57:2: Try this: intro source final ih pos d e
 
 Note: This linter can be disabled with `set_option linter.tacticAnalysis.introMerge false`
 info: formal/FoldedRun.lean:136:0: 'TwoScans.FoldedTape.output_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/FoldedRun.lean:137:0: 'TwoScans.FoldedTape.pad_readCfg' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [947/1175] Built DepthAlign (660ms)
-✔ [948/1175] Built DepthBuild (639ms)
-✔ [949/1175] Built DepthBank (674ms)
-⚠ [950/1175] Built DepthLift (1.0s)
+✔ [947/1179] Built DepthAlign (638ms)
+✔ [948/1179] Built DepthBuild (636ms)
+✔ [949/1179] Built DepthBank (651ms)
+⚠ [950/1179] Built DepthLift (990ms)
 warning: formal/DepthLift.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [951/1175] Built DepthInstall (600ms)
-ℹ [952/1175] Built DirectTerminal (1.8s)
+✔ [951/1179] Built DepthInstall (638ms)
+ℹ [952/1179] Built DirectTerminal (1.8s)
 info: formal/DirectTerminal.lean:104:0: 'DirectTerminal.signal_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [953/1175] Built BinaryInput (1.7s)
+ℹ [953/1179] Built BinaryInput (1.8s)
 info: formal/BinaryInput.lean:66:0: 'TwoScans.BinaryInput.source_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/BinaryInput.lean:67:0: 'TwoScans.BinaryInput.folded_symbol_count' depends on axioms: [propext, Quot.sound]
-✔ [954/1175] Built DepthModes (606ms)
-✔ [955/1175] Built DepthRead (1.1s)
-✔ [956/1175] Built DepthPaths (605ms)
-✔ [957/1175] Built DepthObservation (1.0s)
-ℹ [958/1175] Built DirectOutput (1.8s)
-info: formal/DirectOutput.lean:64:0: 'DirectOutput.source_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [959/1175] Built DirectTrajectory (1.7s)
+✔ [954/1179] Built DepthModes (677ms)
+✔ [955/1179] Built DepthRead (1.1s)
+✔ [956/1179] Built DepthPaths (593ms)
+✔ [957/1179] Built DepthObservation (1.1s)
+ℹ [958/1179] Built DirectTrajectory (1.8s)
 info: formal/DirectTrajectory.lean:149:0: 'DirectTrajectory.all_snapshots' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectTrajectory.lean:150:0: 'DirectTrajectory.read_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectTrajectory.lean:151:0: 'DirectTrajectory.selection_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/DirectTrajectory.lean:152:0: 'DirectTrajectory.linear_seed' depends on axioms: [propext, Quot.sound]
-ℹ [960/1175] Built DirectTrajectoryQueries (1.4s)
+ℹ [959/1179] Built DirectOutput (1.7s)
+info: formal/DirectOutput.lean:64:0: 'DirectOutput.source_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [960/1179] Built DirectTrajectoryQueries (1.5s)
 info: formal/DirectTrajectoryQueries.lean:24:0: 'DirectTrajectory.hit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [961/1175] Built DirectCertified (1.5s)
+ℹ [961/1179] Built DirectCertified (1.6s)
 info: formal/DirectCertified.lean:123:0: 'DirectCertified.universality' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [962/1175] Built DirectSerial (1.6s)
+✔ [962/1179] Built OffRouteSignal (1.7s)
+ℹ [963/1179] Built DirectSerial (1.8s)
 info: formal/DirectSerial.lean:45:0: 'DirectSerial.first_output' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [963/1175] Built OffRouteSignal (1.9s)
-ℹ [964/1175] Built MultiwayFrontier (1.8s)
+ℹ [964/1179] Built MultiwayFrontier (1.9s)
 info: formal/MultiwayFrontier.lean:232:0: 'MultiwayFrontier.frontier_query' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFrontier.lean:233:0: 'MultiwayFrontier.tape_frontiers' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFrontier.lean:235:0: 'MultiwayFrontier.tape_history_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [965/1175] Built StarlingAlgebra (16s)
+ℹ [965/1179] Built StarlingAlgebra (16s)
 info: formal/StarlingAlgebra.lean:300:0: 'StarlingAlgebra.model' depends on axioms: [propext, Quot.sound]
-ℹ [966/1175] Built DirectNesting (1.5s)
+ℹ [966/1179] Built DirectNesting (1.5s)
 info: formal/DirectNesting.lean:76:0: 'DirectNesting.strict_ancestry' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [967/1175] Built MultiwayFork (1.6s)
+ℹ [967/1179] Built MultiwayFork (1.5s)
 info: formal/MultiwayFork.lean:211:0: 'MultiwayFork.split_step' depends on axioms: [propext, Quot.sound]
 info: formal/MultiwayFork.lean:212:0: 'MultiwayFork.lift_run' depends on axioms: [propext, Quot.sound]
 info: formal/MultiwayFork.lean:213:0: 'MultiwayFork.run_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFork.lean:214:0: 'MultiwayFork.seed_linear' depends on axioms: [propext, Quot.sound]
-⚠ [968/1175] Built MultiwayCuts (1.6s)
+⚠ [968/1179] Built MultiwayCuts (1.5s)
 warning: formal/MultiwayCuts.lean: imports `Mathlib.Logic.Relation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayCuts.lean:168:0: 'MultiwayCuts.frontier' depends on axioms: [propext, Quot.sound]
 info: formal/MultiwayCuts.lean:169:0: 'MultiwayCuts.update' depends on axioms: [propext, Quot.sound]
-ℹ [969/1175] Built MultiwayGhost (1.7s)
+ℹ [969/1179] Built MultiwayGhost (1.5s)
 info: formal/MultiwayGhost.lean:78:0: 'MultiwayGhost.scan_all_unsound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [970/1175] Built MultiwayExhibit (1.7s)
-warning: formal/MultiwayExhibit.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-info: formal/MultiwayExhibit.lean:291:0: 'MultiwayExhibit.witness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: formal/MultiwayExhibit.lean:292:0: 'MultiwayExhibit.witness_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: formal/MultiwayExhibit.lean:293:0: 'MultiwayExhibit.witness_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: formal/MultiwayExhibit.lean:294:0: 'MultiwayExhibit.witness_size' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [971/1175] Built MultiwayHistories (1.6s)
+⚠ [970/1179] Built MultiwayHistories (1.6s)
 warning: formal/MultiwayHistories.lean:86:22: Local variable 's' resembles constructor 'TwoScans.Term.s' - write '.s' (with a dot) or 'TwoScans.Term.s' to use the constructor.
 
 Note: This linter can be disabled with `set_option linter.constructorNameAsVariable false`
 info: formal/MultiwayHistories.lean:112:0: 'MultiwayHistories.collects' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayHistories.lean:113:0: 'MultiwayHistories.wrapped_cone' depends on axioms: [propext]
-⚠ [972/1175] Built MultiwayReport (1.6s)
+⚠ [971/1179] Built MultiwayExhibit (1.7s)
+warning: formal/MultiwayExhibit.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: formal/MultiwayExhibit.lean:291:0: 'MultiwayExhibit.witness_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:292:0: 'MultiwayExhibit.witness_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:293:0: 'MultiwayExhibit.witness_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: formal/MultiwayExhibit.lean:294:0: 'MultiwayExhibit.witness_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [972/1179] Built MultiwayReport (1.5s)
 warning: formal/MultiwayReport.lean:38:0: automatically included section variable(s) unused in theorem `MultiwayReport.prefix_run`:
   [DecidableEq Q]
   [DecidableEq Γ]
@@ -198,227 +198,231 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: formal/MultiwayReport.lean:114:0: 'MultiwayReport.all_reducts' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [973/1175] Built MultiwayFuel (1.6s)
+⚠ [973/1179] Built MultiwayFuel (1.6s)
 warning: formal/MultiwayFuel.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayFuel.lean:233:0: 'MultiwayFuel.search_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFuel.lean:234:0: 'MultiwayFuel.seek_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFuel.lean:235:0: 'MultiwayFuel.witnessAtMost_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayFuel.lean:236:0: 'MultiwayFuel.seek_implies_bound' depends on axioms: [propext, Quot.sound]
-ℹ [974/1175] Built MultiwayRetrospective (1.5s)
+ℹ [974/1179] Built MultiwayRetrospective (1.3s)
 info: formal/MultiwayRetrospective.lean:46:0: 'MultiwayRetrospective.history_sets' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayRetrospective.lean:47:0: 'MultiwayRetrospective.native_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [975/1175] Built MultiwayProduct (1.5s)
+ℹ [975/1179] Built MultiwayProduct (1.4s)
 info: formal/MultiwayProduct.lean:93:0: 'MultiwayProduct.product' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [976/1175] Built MultiwayExact (1.5s)
+ℹ [976/1179] Built MultiwayExact (1.4s)
 info: formal/MultiwayExact.lean:88:0: 'MultiwayExact.all_branches' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayExact.lean:89:0: 'MultiwayExact.native_ancestor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayExact.lean:90:0: 'MultiwayExact.linear' depends on axioms: [propext, Quot.sound]
-⚠ [977/1175] Built MultiwayChain (1.5s)
+⚠ [977/1179] Built MultiwayChain (1.5s)
 warning: formal/MultiwayChain.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 info: formal/MultiwayChain.lean:176:0: 'MultiwayChain.ideal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayChain.lean:177:0: 'MultiwayChain.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayChain.lean:178:0: 'MultiwayChain.order_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: formal/MultiwayChain.lean:179:0: 'MultiwayChain.exact_intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [978/1175] Built MultiwayResearch (1.5s)
-✔ [979/1175] Built ShieldCore (1.6s)
-✔ [980/1175] Built ShieldSweep (1.4s)
-✔ [981/1175] Built ShieldPath (1.5s)
-✔ [982/1175] Built ShieldRead (1.6s)
-✔ [983/1175] Built ShieldRoute (1.5s)
-✔ [984/1175] Built ShieldMemory (1.5s)
-✔ [985/1175] Built ShieldStep (1.6s)
-✔ [986/1175] Built ShieldCone (1.6s)
-✔ [987/1175] Built ShieldBounds (1.7s)
-✔ [988/1175] Built ShieldExact (1.6s)
-⚠ [989/1175] Built ShieldAll (1.5s)
+✔ [978/1179] Built MultiwayResearch (1.4s)
+✔ [979/1179] Built ShieldCore (1.6s)
+✔ [980/1179] Built ShieldSweep (1.4s)
+✔ [981/1179] Built ShieldPath (1.5s)
+✔ [982/1179] Built ShieldRead (1.6s)
+✔ [983/1179] Built ShieldRoute (1.5s)
+✔ [984/1179] Built ShieldMemory (1.5s)
+✔ [985/1179] Built ShieldStep (1.5s)
+✔ [986/1179] Built ShieldCone (1.6s)
+✔ [987/1179] Built ShieldBounds (1.7s)
+✔ [988/1179] Built ShieldExact (1.5s)
+⚠ [989/1179] Built ShieldAll (1.6s)
 warning: formal/ShieldAll.lean: imports `Mathlib.Data.Finset.Max` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [990/1175] Built ShieldTape (1.7s)
-✔ [991/1175] Built ShieldProgress (1.7s)
-✔ [992/1175] Built ShieldLimit (1.5s)
-✔ [993/1175] Built ExactMultiway (1.6s)
-✔ [994/1175] Built ShieldRun (1.8s)
-✔ [995/1175] Built ShieldBlind (1.8s)
-✔ [996/1175] Built DecodedGraph (2.0s)
-✔ [997/1175] Built ShieldRegular (2.7s)
-⚠ [998/1175] Built ShieldEncoding (1.8s)
+✔ [990/1179] Built ShieldTape (1.7s)
+✔ [991/1179] Built ShieldProgress (1.7s)
+✔ [992/1179] Built ShieldLimit (1.6s)
+✔ [993/1179] Built ExactMultiway (1.5s)
+✔ [994/1179] Built ShieldBlind (1.0s)
+✔ [995/1179] Built DecodedGraph (2.1s)
+✔ [996/1179] Built ShieldRun (2.1s)
+✔ [997/1179] Built ShieldRegular (2.8s)
+✔ [998/1179] Built ShieldOpposite (1.8s)
+⚠ [999/1179] Built ShieldEncoding (1.8s)
 warning: formal/ShieldEncoding.lean: imports `Mathlib.Computability.Reduce` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [999/1175] Built ShieldOpposite (1.9s)
-✔ [1000/1175] Built FiniteBranching (2.2s)
-✔ [1001/1175] Built ShieldRE (1.9s)
-✔ [1002/1175] Built ShieldSwitch (2.0s)
-✔ [1003/1175] Built ConventionalGraph (1.8s)
-✔ [1004/1175] Built ActionFutures (1.6s)
-✔ [1005/1175] Built InstructionBoundaries (1.9s)
-✔ [1006/1175] Built GraphReader (1.7s)
-✔ [1007/1175] Built LocalExtension (1.6s)
-✔ [1008/1175] Built ShieldDictionary (12s)
-⚠ [1009/1175] Built ShieldHardness (1.6s)
+✔ [1000/1179] Built FiniteBranching (2.2s)
+✔ [1001/1179] Built ShieldSwitch (1.0s)
+✔ [1002/1179] Built ShieldRE (1.9s)
+✔ [1003/1179] Built ConventionalGraph (1.8s)
+✔ [1004/1179] Built ActionFutures (1.7s)
+✔ [1005/1179] Built InstructionBoundaries (1.8s)
+✔ [1006/1179] Built GraphReader (1.6s)
+✔ [1007/1179] Built LocalExtension (1.6s)
+✔ [1008/1179] Built ShieldDictionary (12s)
+⚠ [1009/1179] Built ShieldHardness (1.5s)
 warning: formal/ShieldHardness.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [1010/1175] Built ShieldAudit (1.9s)
-✔ [1011/1175] Built ShieldCopier (2.0s)
-✔ [1012/1175] Built ShieldProgressSweep (1.8s)
-✔ [1013/1175] Built GuardedResults (1.6s)
-✔ [1014/1175] Built LiveBase (1.8s)
-✔ [1015/1175] Built LiveBank (1.7s)
-✔ [1016/1175] Built LiveWire (1.8s)
-✔ [1017/1175] Built LiveTrace (1.9s)
-✔ [1018/1175] Built LiveStore (1.7s)
-✔ [1019/1175] Built LiveFlow (1.9s)
-✔ [1020/1175] Built LiveRouter (2.1s)
-✔ [1021/1175] Built LiveSize (2.0s)
-✔ [1022/1175] Built LiveDecode (2.2s)
-✔ [1023/1175] Built LiveMemory (2.3s)
-✔ [1024/1175] Built DepthCompile (1.7s)
-✔ [1025/1175] Built LiveDispatch (1.6s)
-✔ [1026/1175] Built LiveTable (1.6s)
-✔ [1027/1175] Built DepthLookup (1.8s)
-✔ [1028/1175] Built Lane (1.8s)
-✔ [1029/1175] Built LiveNext (1.7s)
-✔ [1030/1175] Built DepthTape (1.8s)
-✔ [1031/1175] Built LiveBound (1.0s)
-✔ [1032/1175] Built LiveMachine (2.1s)
-✔ [1033/1175] Built LivePassive (2.3s)
-✔ [1034/1175] Built DepthOrbit (2.1s)
-✔ [1035/1175] Built DepthTwins (2.2s)
-✔ [1036/1175] Built LiveOrbit (1.7s)
-✔ [1037/1175] Built DepthExclusive (1.7s)
-✔ [1038/1175] Built DepthTwinsRun (1.7s)
-✔ [1039/1175] Built LiveUniversal (1.6s)
-✔ [1040/1175] Built DepthPlural (1.6s)
-✔ [1041/1175] Built DepthTime (1.8s)
-✔ [1042/1175] Built LiveFair (1.6s)
-✔ [1043/1175] Built DepthBounds (1.9s)
-✔ [1044/1175] Built LiveResult (1.8s)
-✔ [1045/1175] Built LiveAlarm (1.9s)
-✔ [1046/1175] Built DepthSharing (1.8s)
-✔ [1047/1175] Built LiveWatch (1.6s)
-✔ [1048/1175] Built DepthSpace (1.7s)
-✔ [1049/1175] Built LiveSignal (1.7s)
-✔ [1050/1175] Built LiveRegular (1.5s)
-✔ [1051/1175] Built BranchLive (1.8s)
-✔ [1052/1175] Built LiveDomain (1.9s)
-✔ [1053/1175] Built Downward (1.9s)
-✔ [1054/1175] Built BranchGraph (1.9s)
-✔ [1055/1175] Built TimeBase (1.0s)
-✔ [1056/1175] Built LiveLimit (2.1s)
-✔ [1057/1175] Built PaperTheorem (2.1s)
-✔ [1058/1175] Built StreamLamps (2.3s)
-✔ [1059/1175] Built BranchPlug (2.3s)
-✔ [1060/1175] Built TimeTable (2.6s)
-✔ [1061/1175] Built TimeDepth (2.6s)
-✔ [1062/1175] Built WordParser (2.5s)
-✔ [1063/1175] Built LiveRegularTarget (2.6s)
-✔ [1064/1175] Built StreamProbe (2.5s)
-✔ [1065/1175] Built HeadOrder (2.7s)
-✔ [1066/1175] Built TimeMemory (3.1s)
-✔ [1067/1175] Built BranchMemory (2.1s)
-✔ [1068/1175] Built StreamTape (2.2s)
-✔ [1069/1175] Built FiniteReader (2.2s)
-✔ [1070/1175] Built TimeOrbit (2.1s)
-✔ [1071/1175] Built DemandSwitch (2.0s)
-✔ [1072/1175] Built BranchCuts (2.2s)
-✔ [1073/1175] Built StreamTheorem (1.0s)
-✔ [1074/1175] Built WordCompiler (2.2s)
-✔ [1075/1175] Built BranchExact (1.0s)
-✔ [1076/1175] Built DemandOrbit (2.1s)
-✔ [1077/1175] Built DepthWord (1.0s)
-✔ [1078/1175] Built WordRegular (1.9s)
-✔ [1079/1175] Built DepthWindow (1.9s)
-✔ [1080/1175] Built LinearUniversality (1.9s)
-✔ [1081/1175] Built DepthParser (1.0s)
-✔ [1082/1175] Built DepthSpine (2.1s)
-✔ [1083/1175] Built ReaderCertificate (1.0s)
-✔ [1084/1175] Built DepthOutput (1.9s)
-✔ [1085/1175] Built DepthTransducer (2.1s)
-✔ [1086/1175] Built DepthHead (1.0s)
-✔ [1087/1175] Built DepthInput (1.9s)
-✔ [1088/1175] Built DepthHeadBound (1.9s)
-✔ [1089/1175] Built DepthUniversal (1.8s)
-✔ [1090/1175] Built DepthOutermost (2.1s)
-✔ [1091/1175] Built DepthEnumerate (1.0s)
-✔ [1092/1175] Built DepthOneWay (2.1s)
-✔ [1093/1175] Built DepthHeadRegular (1.9s)
-✔ [1094/1175] Built DepthStages (1.9s)
-✔ [1095/1175] Built DepthRE (3.4s)
-⚠ [1096/1175] Built DepthComplete (1.6s)
+✔ [1010/1179] Built ShieldAudit (1.6s)
+✔ [1011/1179] Built ShieldCopier (1.8s)
+✔ [1012/1179] Built ShieldProgressSweep (1.5s)
+✔ [1013/1179] Built LiveBase (1.7s)
+✔ [1014/1179] Built GuardedResults (1.6s)
+✔ [1015/1179] Built LiveBank (1.7s)
+✔ [1016/1179] Built LiveTrace (1.8s)
+✔ [1017/1179] Built LiveWire (1.9s)
+✔ [1018/1179] Built LiveStore (1.6s)
+✔ [1019/1179] Built LiveFlow (1.9s)
+✔ [1020/1179] Built LiveSize (2.0s)
+✔ [1021/1179] Built LiveRouter (2.2s)
+✔ [1022/1179] Built LiveDecode (2.2s)
+✔ [1023/1179] Built LiveMemory (2.3s)
+✔ [1024/1179] Built LiveDispatch (1.6s)
+✔ [1025/1179] Built DepthCompile (1.8s)
+✔ [1026/1179] Built LiveTable (1.7s)
+✔ [1027/1179] Built Lane (1.8s)
+✔ [1028/1179] Built DepthLookup (1.8s)
+✔ [1029/1179] Built LiveNext (1.6s)
+✔ [1030/1179] Built DepthTape (1.8s)
+✔ [1031/1179] Built LiveMachine (1.0s)
+✔ [1032/1179] Built LiveBound (2.0s)
+✔ [1033/1179] Built LivePassive (2.1s)
+✔ [1034/1179] Built DepthOrbit (1.0s)
+✔ [1035/1179] Built DepthTwins (2.1s)
+✔ [1036/1179] Built LiveOrbit (1.7s)
+✔ [1037/1179] Built DepthTwinsRun (1.6s)
+✔ [1038/1179] Built DepthExclusive (1.6s)
+✔ [1039/1179] Built LiveUniversal (1.7s)
+✔ [1040/1179] Built DepthPlural (1.6s)
+✔ [1041/1179] Built DepthTime (1.7s)
+✔ [1042/1179] Built LiveFair (1.7s)
+✔ [1043/1179] Built DepthBounds (1.6s)
+✔ [1044/1179] Built LiveAlarm (1.6s)
+✔ [1045/1179] Built LiveResult (1.7s)
+✔ [1046/1179] Built DepthSharing (1.8s)
+✔ [1047/1179] Built LiveWatch (1.6s)
+✔ [1048/1179] Built DepthSpace (1.8s)
+✔ [1049/1179] Built LiveSignal (1.5s)
+✔ [1050/1179] Built LiveRegular (1.5s)
+✔ [1051/1179] Built LiveDomain (1.7s)
+✔ [1052/1179] Built Downward (1.9s)
+✔ [1053/1179] Built BranchLive (1.0s)
+✔ [1054/1179] Built PaperTheorem (1.9s)
+✔ [1055/1179] Built TimeBase (2.1s)
+✔ [1056/1179] Built BranchGraph (2.1s)
+✔ [1057/1179] Built LiveLimit (2.4s)
+✔ [1058/1179] Built StreamLamps (2.4s)
+✔ [1059/1179] Built LiveRegularTarget (2.4s)
+✔ [1060/1179] Built TimeTable (2.4s)
+✔ [1061/1179] Built BranchPlug (2.4s)
+✔ [1062/1179] Built TimeDepth (2.7s)
+✔ [1063/1179] Built StreamProbe (2.5s)
+✔ [1064/1179] Built TimeMemory (2.8s)
+✔ [1065/1179] Built HeadOrder (2.7s)
+✔ [1066/1179] Built WordParser (2.7s)
+✔ [1067/1179] Built TimeOrbit (1.9s)
+✔ [1068/1179] Built BranchMemory (2.0s)
+✔ [1069/1179] Built StreamTape (2.1s)
+✔ [1070/1179] Built FiniteReader (2.0s)
+✔ [1071/1179] Built DemandSwitch (1.0s)
+✔ [1072/1179] Built BranchCuts (2.2s)
+✔ [1073/1179] Built StreamTheorem (1.9s)
+✔ [1074/1179] Built WordCompiler (2.0s)
+✔ [1075/1179] Built DemandOrbit (1.0s)
+✔ [1076/1179] Built BranchExact (1.9s)
+✔ [1077/1179] Built DepthWord (1.0s)
+✔ [1078/1179] Built WordRegular (1.8s)
+✔ [1079/1179] Built DepthWindow (1.7s)
+✔ [1080/1179] Built LinearUniversality (1.8s)
+✔ [1081/1179] Built DepthParser (1.9s)
+✔ [1082/1179] Built ReaderCertificate (1.7s)
+✔ [1083/1179] Built DepthSpine (2.1s)
+✔ [1084/1179] Built DepthOutput (1.8s)
+✔ [1085/1179] Built DepthHead (1.9s)
+✔ [1086/1179] Built DepthTransducer (2.0s)
+✔ [1087/1179] Built DepthInput (1.9s)
+✔ [1088/1179] Built DepthHeadBound (1.8s)
+✔ [1089/1179] Built DepthUniversal (1.9s)
+✔ [1090/1179] Built DepthOutermost (2.1s)
+✔ [1091/1179] Built DepthOneWay (1.0s)
+✔ [1092/1179] Built DepthEnumerate (2.2s)
+✔ [1093/1179] Built DepthHeadRegular (1.0s)
+✔ [1094/1179] Built DepthLocal (1.9s)
+✔ [1095/1179] Built DepthStages (1.9s)
+✔ [1096/1179] Built DepthRE (3.1s)
+⚠ [1097/1179] Built DepthComplete (1.6s)
 warning: formal/DepthComplete.lean: imports `Mathlib.Computability.Halting` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [1097/1175] Built DepthSplit (1.9s)
-✔ [1098/1175] Built DepthCompressed (1.0s)
-✔ [1099/1175] Built DepthOrderGap (2.1s)
-✔ [1100/1175] Built DepthChooser (1.9s)
-✔ [1101/1175] Built DepthCompact (1.9s)
-✔ [1102/1175] Built DepthControl (1.0s)
-✔ [1103/1175] Built DepthHalting (1.0s)
-✔ [1104/1175] Built DepthGraph (2.2s)
-✔ [1105/1175] Built InterpTable (2.4s)
-✔ [1106/1175] Built DepthFuel (2.1s)
-✔ [1107/1175] Built DepthQuery (2.2s)
-✔ [1108/1175] Built InterpWalk (1.0s)
-✔ [1109/1175] Built DepthBudget (1.0s)
-✔ [1110/1175] Built DepthFinite (2.1s)
-✔ [1111/1175] Built InterpOrient (2.6s)
-✔ [1112/1175] Built DepthLiveness (2.0s)
-✔ [1113/1175] Built DepthLanguage (2.0s)
-✔ [1114/1175] Built InterpStack (1.9s)
-✔ [1115/1175] Built DepthStream (1.9s)
-✔ [1116/1175] Built DepthAny (2.0s)
-✔ [1117/1175] Built InterpReturn (1.9s)
-⚠ [1118/1175] Built DepthRealize (1.9s)
+✔ [1098/1179] Built DepthSplit (1.9s)
+✔ [1099/1179] Built DepthCompressed (1.0s)
+✔ [1100/1179] Built DepthOrderGap (2.1s)
+✔ [1101/1179] Built DepthCompact (1.8s)
+✔ [1102/1179] Built DepthChooser (1.9s)
+✔ [1103/1179] Built DepthGraph (2.3s)
+✔ [1104/1179] Built DepthHalting (2.3s)
+✔ [1105/1179] Built DepthControl (2.5s)
+✔ [1106/1179] Built InterpTable (2.5s)
+✔ [1107/1179] Built DepthFuel (2.2s)
+✔ [1108/1179] Built DepthQuery (2.4s)
+✔ [1109/1179] Built InterpWalk (2.1s)
+✔ [1110/1179] Built DepthBudget (2.2s)
+✔ [1111/1179] Built DepthFinite (2.2s)
+✔ [1112/1179] Built InterpOrient (3.0s)
+✔ [1113/1179] Built DepthLiveness (2.2s)
+✔ [1114/1179] Built DepthLanguage (2.2s)
+✔ [1115/1179] Built InterpStack (2.0s)
+✔ [1116/1179] Built DepthStream (1.9s)
+✔ [1117/1179] Built DepthAny (1.0s)
+✔ [1118/1179] Built InterpReturn (1.9s)
+⚠ [1119/1179] Built DepthRealize (1.9s)
 warning: formal/DepthRealize.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [1119/1175] Built InterpCursor (1.9s)
-✔ [1120/1175] Built DepthBranches (1.8s)
-✔ [1121/1175] Built InterpRewind (1.9s)
-✔ [1122/1175] Built DepthLine (2.1s)
-✔ [1123/1175] Built InterpTally (1.9s)
-✔ [1124/1175] Built DepthThin (1.9s)
-✔ [1125/1175] Built InterpJump (2.0s)
-✔ [1126/1175] Built DepthCompare (1.9s)
-✔ [1127/1175] Built InterpRecords (2.1s)
-✔ [1128/1175] Built DepthTip (1.7s)
-✔ [1129/1175] Built InterpSelect (1.8s)
-✔ [1130/1175] Built DepthEquivalence (1.7s)
-✔ [1131/1175] Built InterpTransfer (1.8s)
-✔ [1132/1175] Built DepthEveryPath (1.7s)
-✔ [1133/1175] Built InterpExecute (1.6s)
-✔ [1134/1175] Built DepthLineOutput (1.7s)
-✔ [1135/1175] Built InterpProgram (1.6s)
-✔ [1136/1175] Built DepthLineWord (1.7s)
-✔ [1137/1175] Built InterpLocation (1.7s)
-✔ [1138/1175] Built DepthPhysical (1.7s)
-✔ [1139/1175] Built InterpFragment (1.6s)
-✔ [1140/1175] Built InterpSimulate (1.6s)
-✔ [1141/1175] Built DepthContents (1.8s)
-✔ [1142/1175] Built InterpPrint (1.7s)
-✔ [1143/1175] Built DepthLocated (1.6s)
-✔ [1144/1175] Built InterpAdequate (1.6s)
-✔ [1145/1175] Built DepthNotice (1.7s)
-✔ [1146/1175] Built InterpSerial (1.6s)
-✔ [1147/1175] Built DepthScreen (2.0s)
-✔ [1148/1175] Built InterpTree (1.9s)
-✔ [1149/1175] Built InterpShared (1.9s)
-✔ [1150/1175] Built InterpDecision (1.0s)
-✔ [1151/1175] Built DepthProject (1.9s)
-✔ [1152/1175] Built InterpAssemble (1.6s)
-✔ [1153/1175] Built InterpHalt (1.7s)
-✔ [1154/1175] Built DepthQuotient (1.7s)
-✔ [1155/1175] Built InterpCodec (1.6s)
-✔ [1156/1175] Built DepthRuns (1.7s)
-✔ [1157/1175] Built InterpSource (1.7s)
-✔ [1158/1175] Built DepthCanonical (1.7s)
-✔ [1159/1175] Built InterpTrace (1.6s)
-✔ [1160/1175] Built DepthBisim (1.8s)
-✔ [1161/1175] Built InterpErase (1.6s)
-✔ [1162/1175] Built DepthLimits (1.6s)
-✔ [1163/1175] Built InterpPost (1.6s)
-✔ [1164/1175] Built InterpHaltPost (1.8s)
-✔ [1165/1175] Built InterpFull (1.6s)
-✔ [1166/1175] Built InterpWire (1.9s)
-✔ [1167/1175] Built InterpFixed (1.7s)
-✔ [1168/1175] Built InterpFold (1.9s)
-✔ [1169/1175] Built InterpLoader (1.7s)
-✔ [1170/1175] Built InterpIndex (1.8s)
-✔ [1171/1175] Built InterpCompare (1.7s)
-✔ [1172/1175] Built InterpHaltWord (1.8s)
-✔ [1173/1175] Built InterpExplicit (1.6s)
-✔ [1174/1175] Built RecursiveResults (1.6s)
-Build completed successfully (1175 jobs).
+✔ [1120/1179] Built InterpCursor (1.9s)
+✔ [1121/1179] Built DepthBranches (1.9s)
+✔ [1122/1179] Built InterpRewind (1.9s)
+✔ [1123/1179] Built DepthLine (1.0s)
+✔ [1124/1179] Built InterpTally (1.9s)
+✔ [1125/1179] Built DepthThin (1.9s)
+✔ [1126/1179] Built InterpJump (1.8s)
+✔ [1127/1179] Built DepthCompare (1.9s)
+✔ [1128/1179] Built InterpRecords (1.9s)
+✔ [1129/1179] Built DepthTip (1.8s)
+✔ [1130/1179] Built InterpSelect (1.7s)
+✔ [1131/1179] Built DepthEquivalence (1.7s)
+✔ [1132/1179] Built InterpTransfer (1.7s)
+✔ [1133/1179] Built DepthEveryPath (1.6s)
+✔ [1134/1179] Built InterpExecute (1.6s)
+✔ [1135/1179] Built DepthLineOutput (1.7s)
+✔ [1136/1179] Built InterpProgram (1.6s)
+✔ [1137/1179] Built DepthLineWord (1.7s)
+✔ [1138/1179] Built InterpLocation (1.6s)
+✔ [1139/1179] Built DepthPhysical (1.7s)
+✔ [1140/1179] Built InterpFragment (1.6s)
+✔ [1141/1179] Built InterpSimulate (1.6s)
+✔ [1142/1179] Built DepthContents (1.8s)
+✔ [1143/1179] Built InterpPrint (1.7s)
+✔ [1144/1179] Built DepthLocated (1.7s)
+✔ [1145/1179] Built InterpAdequate (1.6s)
+✔ [1146/1179] Built DepthNotice (1.8s)
+✔ [1147/1179] Built InterpSerial (1.7s)
+✔ [1148/1179] Built DepthScreen (1.0s)
+✔ [1149/1179] Built InterpDecision (1.7s)
+✔ [1150/1179] Built InterpShared (1.8s)
+✔ [1151/1179] Built InterpTree (1.9s)
+✔ [1152/1179] Built DepthProject (1.9s)
+✔ [1153/1179] Built InterpHalt (1.7s)
+✔ [1154/1179] Built InterpAssemble (1.7s)
+✔ [1155/1179] Built DepthQuotient (1.7s)
+✔ [1156/1179] Built InterpCodec (1.7s)
+✔ [1157/1179] Built DepthRuns (1.7s)
+✔ [1158/1179] Built InterpSource (1.7s)
+✔ [1159/1179] Built DepthCanonical (1.7s)
+✔ [1160/1179] Built InterpTrace (1.6s)
+✔ [1161/1179] Built DepthBisim (1.8s)
+✔ [1162/1179] Built InterpErase (1.8s)
+✔ [1163/1179] Built DepthLimits (1.0s)
+✔ [1164/1179] Built InterpHaltPost (1.0s)
+✔ [1165/1179] Built InterpPost (2.1s)
+✔ [1166/1179] Built InterpFull (1.9s)
+✔ [1167/1179] Built InterpWire (2.3s)
+✔ [1168/1179] Built InterpFixed (1.8s)
+✔ [1169/1179] Built InterpFold (2.1s)
+✔ [1170/1179] Built InterpIndex (1.8s)
+✔ [1171/1179] Built InterpLoader (1.0s)
+✔ [1172/1179] Built InterpCompare (1.8s)
+✔ [1173/1179] Built InterpHaltWord (1.8s)
+✔ [1174/1179] Built InterpExplicit (1.7s)
+✔ [1175/1179] Built InterpOnline (1.6s)
+✔ [1176/1179] Built InterpRun (1.6s)
+✔ [1177/1179] Built InterpComplement (1.6s)
+✔ [1178/1179] Built RecursiveResults (1.6s)
+Build completed successfully (1179 jobs).

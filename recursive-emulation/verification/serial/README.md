@@ -77,6 +77,31 @@ p = pack(["pushL0", "^", "!", ".", "pushL1", "!", "!", "#"])
 
 On arbitrary program strings the counter wraps after twenty ones and any unfinished final count is discarded. Data bits produce cells `01` and `011`, followed by the fixed suffix `01101111`. The assembler for `--guest` uses its own initial tape, with unframed guest input. See [the writer](../../formal/InterpLoader.lean) and [the theorem](../../formal/InterpExplicit.lean). Existence of suitable program bits for every partial computable function uses a universal source machine supplied by the proof.
 
+## A complete nonconstant binary program
+
+The six records of [the listing](check_complement.py) give the binary file [complement.bits](complement.bits), printed as 309 ASCII digits. The [Lean proof](../../formal/InterpComplement.lean) covers every binary word. The answer is the empty word on empty data and the complement of the last bit on nonempty data. Two loops consume the fixed suffix. The next two pops determine whether data is present and the bit value. A single push reports the result.
+
+~~~sh
+python3 -B check_complement.py
+~~~
+
+This builds a separate [C++17 reducer](run_compact.cpp) and replays the two runs in [complement.log](complement.log). For a direct run use
+
+~~~sh
+c++ -O3 -std=c++17 run_compact.cpp -o run_compact
+python3 -B compile_s.py --program "$(cat complement.bits)" --input 0 -o zero.sdag
+./run_compact zero.sdag 162 150000000
+~~~
+
+The two numeric arguments are the capacity and a maximum number of contractions. An optional `--trace` adds the event times. The reader always uses forward order. Both reducers expect serial compiler outputs. The local observation theorem applies precisely on these orbits.
+
+| Input | Seed pairs | Receipts | First stop | Frame | Answer |
+| --- | ---: | ---: | ---: | --- | --- |
+| `0` | 3,179,558 | 999 | 146,583,497 | `S11T` | `1` |
+| `1` | 3,179,571 | 1,475 | 318,239,559 | `S10T` | `0` |
+
+Every application stores its first 23 prefix bits, computed from the two children. Before an edit the detector receives only that sample from the selected redex. At the end the program checks that the full sequence equals a fresh reading of the final tree. Repeated identical path frames are stored with a multiplicity. A collection reclaims unreachable nodes in the most recent allocation interval. All earlier nodes are immutable, so the roots into that interval are the focus and the frames written since the previous collection. The [tests](test_serial.py) compare the two reducers on smaller runs, including the first million steps of both long examples. The [formal proof of observation](../../formal/DepthLocal.lean) is independent of these implementation choices.
+
 ## Branches, configurations and merges
 
 ~~~sh
@@ -111,11 +136,11 @@ Use integers for direction (left 0, right 1) and token (stop 0, go 1, bit 0 enco
 From the project root (two levels above this directory) run
 
 ~~~sh
-lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpExplicit
+lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpComplement
 lake env python3 -B verification/serial/check_seeds.py
 ~~~
 
-[check_seeds.py](check_seeds.py) builds ten seeds using Python and takes a C++ snapshot after 278 contractions on the one-state example. [CheckSeeds.lean](CheckSeeds.lean) independently specifies the tables and compares every leaf and application against the formal seed definitions. It checks 800 word transitions, 760 halting transitions and 415 assembled tapes. [Shared.check_iff](../../formal/InterpShared.lean) proves the comparison for the shared library. The test also checks the entire final tree of the one-state example. A Lean reference evaluator stores a normality bit on applications. The lemma `Reference.check_iff` proves that its comparison succeeds exactly for the result of the formal serial evaluator. The C++ result at step 278 has 46,547,544 leaves. [The log](seeds.log) records the ten initial comparisons and the final one.
+[check_seeds.py](check_seeds.py) builds twelve seeds using Python and takes a C++ snapshot after 278 contractions on the one-state example. [CheckSeeds.lean](CheckSeeds.lean) independently specifies the tables and compares every leaf and application against the formal seed definitions. It checks all 309 program bits, 800 word transitions, 760 halting transitions and 415 assembled tapes. [Shared.check_iff](../../formal/InterpShared.lean) proves the comparison for the shared library. The test also checks the entire final tree of the one-state example. A Lean reference evaluator stores a normality bit on applications. The lemma `Reference.check_iff` proves that its comparison succeeds exactly for the result of the formal serial evaluator. The C++ result at step 278 has 46,547,544 leaves. [The log](seeds.log) records the twelve initial comparisons and the final one.
 
 This exercise compares particular outputs of external programs. Neither those programs nor the file parser are premises of the universality proofs. The correctness proof for the [reference evaluator](../../formal/DepthCache.lean) is part of the Nanoda endpoint export.
 

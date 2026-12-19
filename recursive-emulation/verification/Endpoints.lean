@@ -469,6 +469,24 @@ import RecursiveResults
 #check DepthS.Head.eventual_regular
 #check DepthS.Head.primitive
 #check DepthS.Head.separation
+#check DepthS.Local.strikes
+#check DepthS.Local.selects
+#check DepthS.Local.inspect
+#check DepthS.Local.stop_iff
+#check DepthS.Local.report
+#check DepthS.Local.short_log
+#check DepthS.Local.transcript
+#check DepthS.Local.agreement
+#check DepthS.Local.literal_log
+#check DepthS.Interpreter.Explicit.local_readout
+#check DepthS.Interpreter.Explicit.online
+#check DepthS.Interpreter.Explicit.prefix_languages
+#check DepthS.Interpreter.Script.writes
+#check DepthS.Interpreter.Script.correct
+#check DepthS.Interpreter.Complement.size
+#check DepthS.Interpreter.Complement.correct
+#check DepthS.Interpreter.Complement.last
+#check DepthS.Interpreter.Complement.at_redex
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -939,3 +957,21 @@ import RecursiveResults
 #print axioms DepthS.Head.eventual_regular
 #print axioms DepthS.Head.primitive
 #print axioms DepthS.Head.separation
+#print axioms DepthS.Local.strikes
+#print axioms DepthS.Local.selects
+#print axioms DepthS.Local.inspect
+#print axioms DepthS.Local.stop_iff
+#print axioms DepthS.Local.report
+#print axioms DepthS.Local.short_log
+#print axioms DepthS.Local.transcript
+#print axioms DepthS.Local.agreement
+#print axioms DepthS.Local.literal_log
+#print axioms DepthS.Interpreter.Explicit.local_readout
+#print axioms DepthS.Interpreter.Explicit.online
+#print axioms DepthS.Interpreter.Explicit.prefix_languages
+#print axioms DepthS.Interpreter.Script.writes
+#print axioms DepthS.Interpreter.Script.correct
+#print axioms DepthS.Interpreter.Complement.size
+#print axioms DepthS.Interpreter.Complement.correct
+#print axioms DepthS.Interpreter.Complement.last
+#print axioms DepthS.Interpreter.Complement.at_redex

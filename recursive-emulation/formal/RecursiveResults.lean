@@ -15,3 +15,4 @@ import InterpCompare
 import InterpHaltWord
 import InterpShared
 import InterpExplicit
+import InterpComplement

@@ -1,10 +1,12 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 34-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 36-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
 **One fixed serial innermost order suffices.** At each fork it prefers a child according to the depth modulo 290, falling back when that child is normal. Equivalently, contract the [first redex in a fixed order on addresses](recursive-emulation/formal/DepthAddress.lean). The period is fixed before the program and input. For every partial computable function on binary words there is a program for which the substring `1110101000` in prefix syntax occurs exactly on defined inputs. At the first appearance a fixed sliding-window decoder already returns the value. It stays correct forever on this orbit. The [formal theorem](recursive-emulation/formal/InterpExplicit.lean) specifies a 21-state encoder and a one-pass decoder.
+
+**Only the redex is needed.** The [local observation theorem](recursive-emulation/formal/DepthLocal.lean) reads at most 23 bits from the redex already chosen for each contraction. The fixed prefix `1110110101000` signals a stop. A five-state reader gives exactly the same answer as the full scan, [at every step](recursive-emulation/formal/InterpOnline.lean).
 
 The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fixed. Its [800 transitions](recursive-emulation/verification/serial/universal-word.csv) are available as a table. Only the binary words `program#input` vary. The proof that every partial computable function has a suitable program uses the existence of a finite universal source machine. That choice occurs entirely in the program bits.
 
@@ -32,7 +34,18 @@ python3 -B compile_s.py --machine carry.json -o increment.sdag
 ./run_s increment.sdag --slots 18 --limit 20000 --literal --trace
 ~~~
 
-The example increments three to four, printed lowest bit first as `110` and `0010`. It uses 15,183 individual S contractions. The [executable guide](recursive-emulation/verification/serial/README.md) includes an explicit fixed interpreter, a [Wolfram Language implementation](recursive-emulation/verification/serial/DepthS.wl) and a binary machine with merging paths. For a direct run of the explicit theorem, try [the 83-bit program](recursive-emulation/verification/serial/README.md#the-binary-loader). [Lean comparisons](recursive-emulation/verification/serial/seeds.log) cover both tables and ten example seeds.
+The example increments three to four, printed lowest bit first as `110` and `0010`. It uses 15,183 individual S contractions. The [executable guide](recursive-emulation/verification/serial/README.md) includes an explicit fixed interpreter, a [Wolfram Language implementation](recursive-emulation/verification/serial/DepthS.wl) and a binary machine with merging paths. For a direct run of the explicit theorem, try [the 83-bit program](recursive-emulation/verification/serial/README.md#the-binary-loader). [Lean comparisons](recursive-emulation/verification/serial/seeds.log) cover both tables and twelve example seeds.
+
+### Run a program proved correct on all binary inputs
+
+From the same directory run `python3 -B check_complement.py`. It uses [one 309-bit program](recursive-emulation/verification/serial/complement.bits). For every nonempty input the answer is the complement of the final bit. The empty input gives the empty word. [Lean proves these assertions](recursive-emulation/formal/InterpComplement.lean).
+
+| Input | First stop after this many S contractions | Answer |
+| --- | ---: | --- |
+| `0` | 146,583,497 | `1` |
+| `1` | 318,239,559 | `0` |
+
+The [replay](recursive-emulation/verification/serial/complement.log) checks the transcript against the final tree and the time of every event against a separate tape simulation. The timing figures are measurements.
 
 [Proof map](recursive-emulation/Serial.md) · [Checked theorem statements](recursive-emulation/checks/endpoint-types.log) · [Audit log](recursive-emulation/checks/audit.log) · [Executable tests](recursive-emulation/verification/serial/tests.log)
 

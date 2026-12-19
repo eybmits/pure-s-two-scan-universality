@@ -2,11 +2,11 @@ import DepthBisim
 import DepthCache
 import InterpShared
 import InterpHaltPost
-import InterpExplicit
+import InterpComplement
 
 /-! Executable cross-check for the sample compilers. This file is independent
 of the theorem imports and introduces no assumption into the formalization.
-The ten literal trees are built with the definitions used in the proofs. -/
+The twelve literal trees are built with the definitions used in the proofs. -/
 open TwoScans TwoScans.Term DirectMemory DepthS DepthS.Branch
 open Live.Stream (Token)
 
@@ -194,3 +194,10 @@ def main (args : List String) : IO Unit := do
   let p := "11111111111111110111111111011111111011111011111111111111111011111111011111111011110".toList.map (· == '1')
   let cfg := DepthS.Interpreter.Explicit.initial p [true,false,true]
   InterpreterTest.exactSeed dir "loader" cfg
+  let c := DepthS.Interpreter.Complement.binary
+  let file ← IO.FS.readFile ((dir : System.FilePath) / "complement.bits")
+  unless file == (String.ofList (c.map fun b => if b then '1' else '0')) ++ "\n" do
+    throw (IO.userError "the complement program differs from the proved binary word")
+  for b in [false,true] do
+    InterpreterTest.exactSeed dir ("complement" ++ toString b.toNat)
+      (DepthS.Interpreter.Explicit.initial c [b])

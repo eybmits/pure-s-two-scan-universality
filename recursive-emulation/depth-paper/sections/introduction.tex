@@ -8,7 +8,7 @@ There are a fixed periodic innermost order, a fixed encoder $E$ and a fixed part
 \item Whenever it returns $y$, we have $f(x)=y$, and the same $y$ is returned at all later times.
 \item If $f(x)=y$, some $j$ returns $y$.
 \end{enumerate}
-The encoder uses fixed blocks. The reader tests six fixed bit patterns of lengths ten through twenty. Both interfaces are one-way finite-state. At period $290$ we give a one-state writer with an existential preamble and a fully specified 21-state writer (Sections~\ref{sec:fixed}--\ref{sec:loader}).
+Both interfaces are one-way finite-state. Alternatively the reader can inspect just the first 23 bits of each contracted redex (Section~\ref{sec:online}). At period $290$ we give a one-state writer with an existential preamble and a fully specified 21-state writer (Sections~\ref{sec:fixed}--\ref{sec:loader}).
 \end{thm}
 
 In particular one fixed substring has a computably enumerable complete occurrence problem. Termination plays no role. Even a computation that answers immediately goes on rewriting.

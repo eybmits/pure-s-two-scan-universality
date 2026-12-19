@@ -1,0 +1,44 @@
+\pg{Reading only the redex being contracted}\label{sec:online}
+There is a second way to observe the answer. Give the observer the beginning of the chosen redex as each step occurs. It sees neither the redex address nor the rest of the tree. The observer never sends a signal back to the evaluator.
+
+Write $r_i$ for the redex chosen in $t_i$, before its contraction. Test the first $23$ bits of $\bits(r_i)$, or the whole word if shorter, against the following six prefixes. The two columns use the same glyph numbers $k$ as Section~\ref{sec:read}.
+\[
+\begin{array}{c@{\qquad}c}
+ \text{Pattern anywhere in a snapshot}&\text{Prefix at a contraction}\\[2pt]
+ 1\,\bits(L(g_k))&1110\,\bits(L(g_k))\\
+ 11(10)^{3+k}00&11101(10)^{3+k}00
+\end{array}
+\]
+Record the token if a prefix matches. Otherwise remain silent.
+\begin{center}
+\tb\begin{tabular}{@{}cll@{}}
+\toprule
+Token & Snapshot pattern & Redex prefix\\
+\midrule
+\texttt{T}&\texttt{1110101000}&\texttt{1110110101000}\\
+\texttt{G}&\texttt{111010101000}&\texttt{111011010101000}\\
+\texttt{0}&\texttt{11101010101000}&\texttt{11101101010101000}\\
+\texttt{1}&\texttt{1110101010101000}&\texttt{1110110101010101000}\\
+\texttt{S}&\texttt{111010101010101000}&\texttt{111011010101010101000}\\
+\texttt{B}&\texttt{11101010101010101000}&\texttt{11101101010101010101000}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thm}[Observation at the site of a rewrite]\label{th:local}
+For every deterministic seed of the serial compiler, at every $j$, the tokens from $r_0,\ldots,r_{j-1}$ are exactly the tokens obtained by scanning the entire word $\bits(t_j)$. In particular
+\[
+  \mathtt{1110101000}\text{ occurs in }\bits(t_j)
+  \quad\Longleftrightarrow\quad
+  \exists\,i<j\ \ \bits(r_i)\text{ starts with }\mathtt{1110110101000}.
+\]
+\end{thm}
+\begin{proof}
+The encoding of $\s\,a\,b\,x$ starts with $1110$ followed by the codes of $a,b,x$. The code of $L(g_k)$ has at most nineteen bits. Prefix freeness makes the test equivalent to $a=L(g_k)$. Since this is an innermost step, $b$ is normal. Such a match therefore gives a pending instruction $I(g_k,b)\,x$.
+
+Apply Theorem~\ref{th:exclusive}. When there is no pending instruction, the list of receipts stays fixed, and the test cannot match. Otherwise the chosen redex is that instruction and its label becomes the new last receipt. If the label is not a glyph, both readings omit it. The initial reading is empty. Induction on $j$ proves equality of the two token lists. The equivalence follows by taking $k=0$.
+\end{proof}
+
+\lead{Five states suffice}
+Use the forward frame convention. Wait through go tokens, accept a start and a leading one, copy each data bit as it arrives, and accept the answer on stop. Completed and erroneous frames have absorbing states. Thus five states suffice between contractions. On the programs of Theorem~\ref{th:det} this gives the correct answer at the first successful prefix test. Eventual success of this single fixed test realizes every computably enumerable input language. The bound of $23$ bits applies after the order has selected the redex.
+\checks{\file{DepthLocal}{Local.strikes}, \file{DepthLocal}{Local.inspect}, \file{DepthLocal}{Local.report}, \file{DepthLocal}{Local.transcript}, \file{DepthLocal}{Local.agreement}, \file{DepthLocal}{Local.literal_log}, \file{InterpOnline}{Explicit.online}, \file{InterpOnline}{Explicit.prefix_languages}.}

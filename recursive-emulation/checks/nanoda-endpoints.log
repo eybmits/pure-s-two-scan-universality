@@ -5805,6 +5805,173 @@ theorem DepthS.Head.separation :
                     (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0))))))))))) :=
   _
 
+theorem DepthS.Local.strikes :
+  forall {N d : Nat} {t u : TwoScans.Term},
+  Eq (DepthS.contract N d t) (Option.some u) → DepthS.Strikes N d (DepthS.Local.selected N d t) t
+    u :=
+  _
+
+theorem DepthS.Local.selects :
+  forall {N d : Nat} {t u z : TwoScans.Term},
+  DepthS.Strikes N d z t u → Eq (DepthS.Local.selected N d t) z :=
+  _
+
+theorem DepthS.Local.inspect (a b x : TwoScans.Term) :
+  Eq (DepthS.Local.token (DepthS.Local.sample (TwoScans.Term.app (DirectS.pair a b) x)))
+    (DepthS.pick a) :=
+  _
+
+theorem DepthS.Local.stop_iff :
+  forall {N d : Nat} {t u z : TwoScans.Term},
+  DepthS.Strikes N d z t u → Iff
+    (Eq (DepthS.Local.token (DepthS.Local.sample z)) (Option.some Live.Stream.Token.stop))
+    (List.IsPrefix DepthS.Local.flag (Shield.Universal.code z)) :=
+  _
+
+theorem DepthS.Local.report :
+  forall {N d : Nat} {t u : TwoScans.Term},
+  Eq (DepthS.contract N d t) (Option.some u) → DepthS.Honest N d t u → Eq (DepthS.text u)
+    (HAppend.hAppend (DepthS.text t)
+      (Option.toList (DepthS.Local.token (DepthS.Local.sample (DepthS.Local.selected N d t))))) :=
+  _
+
+theorem DepthS.Local.short_log (N : Nat) (t : TwoScans.Term) (j : Nat) :
+  And (Eq (List.length (DepthS.Local.log N t j)) j)
+    (forall (w : DepthS.Word),
+    Membership.mem (DepthS.Local.log N t j) w → LE.le (List.length w) (OfNat.ofNat 23)) :=
+  _
+
+theorem DepthS.Local.transcript :
+  forall {Q Γ : Type 0} [inst._@.DepthLocal.2200647091._hygCtx._hyg.9 : DecidableEq Q]
+    [inst._@.DepthLocal.2200647091._hygCtx._hyg.12 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (j : Nat),
+  Eq
+    (List.filterMap DepthS.Local.token
+      (DepthS.Local.log (DepthS.Codebook.slots e) (DepthS.Codebook.seed e v) j))
+    (DepthS.slide (DepthS.bits (DepthS.Codebook.slots e) (DepthS.Codebook.seed e v) j)) :=
+  _
+
+theorem DepthS.Local.agreement :
+  forall {Q Γ : Type 0} [inst._@.DepthLocal.4279572577._hygCtx._hyg.9 : DecidableEq Q]
+    [inst._@.DepthLocal.4279572577._hygCtx._hyg.12 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (j : Nat),
+  Eq
+    (DepthS.SerialIO.Transducer.run DepthS.Local.monitor
+      (DepthS.Local.log (DepthS.Codebook.slots e) (DepthS.Codebook.seed e v) j))
+    (DepthS.SerialIO.output (DepthS.Codebook.slots e) (DepthS.Codebook.seed e v) j) :=
+  _
+
+theorem DepthS.Local.literal_log :
+  forall {Q Γ : Type 0} [inst._@.DepthLocal.3144672732._hygCtx._hyg.9 : DecidableEq Q]
+    [inst._@.DepthLocal.3144672732._hygCtx._hyg.12 : DecidableEq Γ] (e : DepthS.Codebook Q Γ)
+    (v : DirectMemory.Tape Q Γ) (j : Nat),
+  Iff
+    (List.IsInfix DepthS.beacon
+      (DepthS.bits (DepthS.Codebook.slots e) (DepthS.Codebook.seed e v) j))
+    (Exists
+      (fun (i : Nat) =>
+      And (LT.lt i j)
+        (List.IsPrefix DepthS.Local.flag
+          (Shield.Universal.code
+            (DepthS.Local.selected (DepthS.Codebook.slots e) (OfNat.ofNat 0)
+              (DepthS.Codebook.snapshot e v i)))))) :=
+  _
+
+theorem DepthS.Interpreter.Explicit.local_readout (p x : DepthS.Interpreter.Bits) (j : Nat) :
+  And
+    (Eq (DepthS.Interpreter.Explicit.answerAt p x j)
+      (DepthS.SerialIO.output (OfNat.ofNat 162) (DepthS.Interpreter.Explicit.seed p x) j))
+    (Iff (Exists (fun (i : Nat) => And (LT.lt i j) (DepthS.Interpreter.Explicit.fires p x i)))
+      (List.IsInfix DepthS.beacon
+        (DepthS.bits (OfNat.ofNat 162) (DepthS.Interpreter.Explicit.seed p x) j))) :=
+  _
+
+theorem DepthS.Interpreter.Explicit.online :
+  And
+    (forall (p x : DepthS.Interpreter.Bits) (j : Nat),
+    DepthS.Address.First (OfNat.ofNat 162) (OfNat.ofNat 0)
+      (DepthS.run (OfNat.ofNat 162) (OfNat.ofNat 0) j (DepthS.Interpreter.Explicit.seed p x))
+      (DepthS.run (OfNat.ofNat 162) (OfNat.ofNat 0) (HAdd.hAdd j (OfNat.ofNat 1))
+        (DepthS.Interpreter.Explicit.seed p x)))
+    (forall (f : PFun DepthS.Interpreter.Bits DepthS.Interpreter.Bits),
+    Partrec f → Exists
+      (fun (p : DepthS.Interpreter.Bits) =>
+      forall (x : DepthS.Interpreter.Bits),
+      And
+        (forall (j : Nat),
+        Iff (Exists (fun (i : Nat) => And (LT.lt i j) (DepthS.Interpreter.Explicit.fires p x i)))
+          (Exists
+            (fun (y : DepthS.Word) =>
+            Eq (DepthS.Interpreter.Explicit.answerAt p x j) (Option.some y))))
+        (And
+          (forall (j : Nat) (y : DepthS.Word),
+          Eq (DepthS.Interpreter.Explicit.answerAt p x j) (Option.some y) → And
+            (Membership.mem (f x) y)
+            (forall (k : Nat),
+            GE.ge k j → Eq (DepthS.Interpreter.Explicit.answerAt p x k) (Option.some y)))
+          (forall (y : DepthS.Interpreter.Bits),
+          Membership.mem (f x) y → Exists
+            (fun (j : Nat) =>
+            Eq (DepthS.Interpreter.Explicit.answerAt p x j) (Option.some y)))))) :=
+  _
+
+theorem DepthS.Interpreter.Explicit.prefix_languages (R : DepthS.Interpreter.Bits → Sort 0)
+  (h : REPred R) :
+  Exists
+    (fun (p : DepthS.Interpreter.Bits) =>
+    forall (x : DepthS.Interpreter.Bits),
+    Iff (R x) (Exists (fun (i : Nat) => DepthS.Interpreter.Explicit.fires p x i))) :=
+  _
+
+theorem DepthS.Interpreter.Script.writes (p : List DepthS.Interpreter.Ins)
+  (x : DepthS.Interpreter.Bits) :
+  Eq (DepthS.Interpreter.Explicit.initial (DepthS.Interpreter.Script.assemble p) x)
+    (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch
+      (List.cons DepthS.Interpreter.Sym.dollar (List.cons DepthS.Interpreter.Sym.dot List.nil))
+      (HAppend.hAppend (List.tail (DepthS.Interpreter.script p))
+        (DepthS.Interpreter.rhs (DepthS.Interpreter.Script.tape x) (OfNat.ofNat 0)))) :=
+  _
+
+theorem DepthS.Interpreter.Script.correct :
+  forall {p : List DepthS.Interpreter.Ins} {n : Nat} {y w : DepthS.Interpreter.Bits},
+  Eq
+      (DepthS.Interpreter.Script.eval p n (OfNat.ofNat 0)
+        (DepthS.Interpreter.load (DepthS.Interpreter.Script.tape w))) (Option.some y) →
+  DepthS.SerialIO.Realizes (OfNat.ofNat 162)
+    (DepthS.Interpreter.Explicit.seed (DepthS.Interpreter.Script.assemble p) w)
+    (Part.some (List.reverse y)) :=
+  _
+
+theorem DepthS.Interpreter.Complement.size :
+  Eq (List.length DepthS.Interpreter.Complement.binary) (OfNat.ofNat 309) :=
+  _
+
+theorem DepthS.Interpreter.Complement.correct (w : DepthS.Interpreter.Bits) :
+  DepthS.SerialIO.Realizes (OfNat.ofNat 162)
+    (DepthS.Interpreter.Explicit.seed DepthS.Interpreter.Complement.binary w)
+    (Part.some (DepthS.Interpreter.Complement.value w)) :=
+  _
+
+theorem DepthS.Interpreter.Complement.last (w : DepthS.Interpreter.Bits) (b : Bool) :
+  DepthS.SerialIO.Realizes (OfNat.ofNat 162)
+    (DepthS.Interpreter.Explicit.seed DepthS.Interpreter.Complement.binary
+      (HAppend.hAppend w (List.cons b List.nil))) (Part.some (List.cons (Bool.not b) List.nil)) :=
+  _
+
+theorem DepthS.Interpreter.Complement.at_redex (w : DepthS.Interpreter.Bits) :
+  Exists
+    (fun (i : Nat) =>
+    And (DepthS.Interpreter.Explicit.fires DepthS.Interpreter.Complement.binary w i)
+      (And
+        (forall (k : Nat),
+        LT.lt k i → Not
+          (DepthS.Interpreter.Explicit.fires DepthS.Interpreter.Complement.binary w k))
+        (forall (j : Nat),
+        GT.gt j i → Eq
+          (DepthS.Interpreter.Explicit.answerAt DepthS.Interpreter.Complement.binary w j)
+          (Option.some (DepthS.Interpreter.Complement.value w))))) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

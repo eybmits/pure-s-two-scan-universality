@@ -59,6 +59,10 @@ class Serial(unittest.TestCase):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.prog = Path(cls.tmp.name) / "run_s"
         cls.file = Path(cls.tmp.name) / "seed"
+        cls.compact = Path(cls.tmp.name) / "run_compact"
+        subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-Wall", "-Wextra",
+                        "-Werror", "-pedantic", "-O2", str(HERE / "run_compact.cpp"),
+                        "-o", str(cls.compact)], check=True)
         subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-Wall", "-Wextra",
                         "-Werror", "-pedantic", "-O2", str(HERE / "run_s.cpp"),
                         "-o", str(cls.prog)], check=True)
@@ -88,6 +92,28 @@ class Serial(unittest.TestCase):
         self.assertEqual(actual["beacon"], "T" in tokens)
         self.assertLessEqual(actual["visits"], 4*actual["steps"]+3)
         return actual
+
+    def test_local_readout(self):
+        tiny = direct(json.loads((HERE / "tiny.json").read_text()))
+        carry = direct(json.loads((HERE / "carry.json").read_text()))
+        p = (HERE / "complement.bits").read_text().strip()
+        cases = [(tiny, 0), (tiny, 5446), (tiny, 5447), (carry, 20000),
+                 (interpreter(FLIP, "0"), 1200000), (interpreter(FLIP, "1"), 5000000),
+                 (interpreter(FLIP, "0", report=False), 700000)]
+        cases += [(binary(p, bit), 1000000) for bit in "01"]
+        for source, limit in cases:
+            original = self.inspect(source, limit, forward=True)
+            slots = compile_s(*source)[0]
+            args = [self.compact, self.file, str(slots), str(limit), "--trace"]
+            actual = json.loads(subprocess.check_output(args))
+            self.assertEqual(actual, {k: original[k] for k in actual})
+        # Other token types, including bad and stop outside a frame.
+        for tok in range(6):
+            source = ([[(0, 0, 0, tok)]], (0, 1, [], []))
+            original = self.inspect(source, 1600, forward=True)
+            args = [self.compact, self.file, "6", "1600", "--trace"]
+            actual = json.loads(subprocess.check_output(args))
+            self.assertEqual(actual, {k: original[k] for k in actual})
 
     def test_tiny(self):
         tiny = direct(json.loads((HERE / "tiny.json").read_text()))

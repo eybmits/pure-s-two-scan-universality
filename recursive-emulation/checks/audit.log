@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-267 local Lean sources
+271 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 638e726c20c0d40532065fa263c9b2c849f180b7337ddbf563296d99666ea797  export.ndjson (100720334 bytes)
-Checked 15403 declarations with no errors
+SHA-256 200bf132a9b4d7ab18cdedb5cb3ccce534577575209dcaa061e7f619e18d16e5  export.ndjson (101377796 bytes)
+Checked 15479 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -475,3 +475,21 @@ DepthS.Head.trace_regular: Classical.choice, Quot.sound, propext
 DepthS.Head.eventual_regular: Classical.choice, Quot.sound, propext
 DepthS.Head.primitive: Classical.choice, Quot.sound, propext
 DepthS.Head.separation: Classical.choice, Quot.sound, propext
+DepthS.Local.strikes: Quot.sound, propext
+DepthS.Local.selects: propext
+DepthS.Local.inspect: Quot.sound, propext
+DepthS.Local.stop_iff: Quot.sound, propext
+DepthS.Local.report: Quot.sound, propext
+DepthS.Local.short_log: Quot.sound, propext
+DepthS.Local.transcript: Classical.choice, Quot.sound, propext
+DepthS.Local.agreement: Classical.choice, Quot.sound, propext
+DepthS.Local.literal_log: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.local_readout: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.online: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Explicit.prefix_languages: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Script.writes: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Script.correct: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Complement.size: Quot.sound, propext
+DepthS.Interpreter.Complement.correct: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Complement.last: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.Complement.at_redex: Classical.choice, Quot.sound, propext

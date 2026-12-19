@@ -1,6 +1,6 @@
 """Cross-check literal compiler output against independent Lean definitions.
 
-Run after 'lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpExplicit' from the recursive project root with
+Run after 'lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpComplement' from the recursive project root with
     lake env python3 -B verification/serial/check_seeds.py
 """
 from pathlib import Path
@@ -46,6 +46,11 @@ def interpreter_cases(directory):
     p = pack(("pushL0", "^", "!", ".", "pushL1", "!", "!", "#"))
     _, edges = compile_s(*binary(p, "101"))
     save(directory / "loader.sdag", edges)
+    program = (HERE / "complement.bits").read_bytes()
+    (directory / "complement.bits").write_bytes(program)
+    for bit in "01":
+        _, edges = compile_s(*binary(program.decode("ascii").strip(), bit))
+        save(directory / f"complement{bit}.sdag", edges)
     actions = [None] + [list(row) for row in itertools.product((None, 0), (0, 1), "LR")]
     guests = [[list(pair)] for pair in itertools.product(actions, repeat=2)]
     guests.append(json.loads((HERE / "reverse.json").read_text()))

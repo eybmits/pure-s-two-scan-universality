@@ -1,0 +1,40 @@
+\pg{One program with two different answers}\label{sec:complement}
+Consider the function that returns the complement of the final bit of a nonempty word, and the empty word on empty input. The six records below are a complete program for this function under the binary interface. An arrow to the next record uses one symbol. A numbered transfer uses a bar and the indicated number of plus signs.
+
+\begin{center}
+\tb\begin{tabular}{@{}clccl@{}}
+\toprule
+Record & Operation & On zero & On one & Effect\\
+\midrule
+0 & \texttt{popR} & next & 0 & Skip four ones and a zero\\
+1 & \texttt{popR} & next & 1 & Skip two ones and a zero\\
+2 & \texttt{popR} & halt & next & Test for data\\
+3 & \texttt{popR} & next & 5 & Read the distinguishing bit\\
+4 & \texttt{pushL1} & halt & halt & Report one\\
+5 & \texttt{pushL0} & halt & halt & Report zero\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Numbered targets are absolute, counting from zero. The packed word is the same for every input.}
+\end{center}
+
+\begin{prop}[A 309-bit program]\label{prop:complement}
+For every binary word $x$, the packed listing realizes the function above. The $13$-bit test succeeds and at the first such contraction the forward reader returns the prescribed word. The answer persists.
+\end{prop}
+\begin{proof}
+The top of the right stack is the right end of the physical tape. The fixed suffix therefore presents $11110\,110$, exactly the two runs consumed in records zero and one. If the input is empty, the next pop returns zero and the left stack remains empty. Otherwise the top starts with $10$ for a final zero or $110$ for a final one. After the first one, the next pop returns precisely that final bit. The corresponding push writes its complement and halts. Earlier bits of $x$ are immaterial.
+
+The formal calculation allows eleven stack instructions. The transfer lemma of Section~\ref{sec:guest} and the terminal scan give the word on the physical machine. Reversal fixes the empty word and singletons. Theorems~\ref{th:exclusive} and~\ref{th:local} transfer this answer to the first successful contraction.
+\end{proof}
+
+\begin{center}
+\tb\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrc@{}}
+\toprule
+Input & Seed pairs & Receipts & Contractions & Frame & Answer\\
+\midrule
+$0$ & 3,179,558 & 999 & 146,583,497 & \texttt{S11T} & $1$\\
+$1$ & 3,179,571 & 1,475 & 318,239,559 & \texttt{S10T} & $0$\\
+\bottomrule
+\end{tabular*}
+\captionof{table}{Measured runs in \lean{check_complement.py}. Each event time also agrees with the recurrence in Section~\ref{sec:time}. The correctness theorem is independent of these measurements.}
+\end{center}
+\checks{\file{InterpRun}{Script.writes}, \file{InterpRun}{Script.correct}, \file{InterpComplement}{Complement.size}, \file{InterpComplement}{Complement.correct}, \file{InterpComplement}{Complement.at_redex}.}
