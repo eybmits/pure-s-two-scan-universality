@@ -1,0 +1,163 @@
+\pg{Leftmost-outermost reduction with one stack}\label{sec:lo}
+Return to the conventional rule of Section~\ref{sec:head}. Contract the root if possible. Otherwise search the left subtree, then the right. There is no depth parameter. We change the seed and allow a deterministic pushdown observer. This section distinguishes the contribution of reduction from that of the observer.
+
+\begin{thm}[Leftmost-outermost universality with pushdown observation]\label{th:lo}
+There is a one-state writer $E$ on $w\#x$ and a fixed partial reader $D$ such that for every partial computable word function $f$ there is $w$ with the following property. For every $x$ the leftmost-outermost orbit $t_0=E(w,x),t_1,\ldots$ is infinite and
+\[
+  f(x)=y \quad\Longleftrightarrow\quad \exists j\quad D(t_j)=y.
+\]
+Once defined, the answer persists. On each tree the reader extracts a signal word by bounded local tests down the left spine. A deterministic pushdown with empty initial stack processes this word, one transition per letter. Each transition replaces the top by at most four symbols. A final scan prints the answer. Equivalently, one can feed the same pushdown at most one signal per contraction as the orbit runs.
+\end{thm}
+
+\begin{thm}[Separation on the same seeds]\label{th:losep}
+For fixed $w$ and any regular tree language $P$, the set of $x$ for which some $t_j$ belongs to $P$ is a regular word language. For one $w$ the domain detected by the pushdown on those same orbits encodes the halting problem.
+\end{thm}
+
+\lead{The resource supplied by the tree}
+Let $u$ be the encoded program and data, written as letters distinct from the three markers $\mathsf M,\mathsf R,\mathsf L$. Reduction generates consecutive blocks, starting at $i=0$,
+\[
+   \mathsf M\ \mathsf R^i\,u\ \mathsf L\ \mathsf R^{i+1}\,u\ \mathsf L .
+\]
+The pushdown loads $u$ once. It ignores all later data letters. The paired lengths let it uncover the bottom part of its stack, operate on it and restore the top part with a controlled change. The two rows therefore supply a counter in addition to the ordinary stack.
+
+\begin{center}
+\tb\begin{tabular}{@{}c@{\qquad}l@{\qquad}l@{\qquad}l@{}}
+\toprule
+Block & First row & Second row & Use\\
+\midrule
+$0$ & $\mathsf M\,u\,\mathsf L$ & $\mathsf R\,u\,\mathsf L$ & Load\\
+$1$ & $\mathsf M\,\mathsf R\,u\,\mathsf L$ & $\mathsf R^2\,u\,\mathsf L$ & First step\\
+$2$ & $\mathsf M\,\mathsf R^2\,u\,\mathsf L$ & $\mathsf R^3\,u\,\mathsf L$ & Second step\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This allocation of work matters. The order and the increasing lengths are independent of the program. The observer implements the finite control of the simulation. The result gives no finite-state detector for these seeds. Its claim about observation differs from the literal substring test in Theorem~\ref{th:det}.
+\checks{\file{SpineUniversal}{SpineUniversal.universal}, \file{SpineUniversal}{persistent}, \file{SpineUniversal}{separation}, \file{SpineRegular}{regular}.}
+
+\pg{How the head generates two rows}\label{sec:loscan}
+Use the five unary terms $U_0=\s$, $U_{j+1}=\s\,U_j$ for $0\le j<4$ as tags for $\mathsf L,\mathsf M,\mathsf R,0,1$ in this order. In this section put $D_b=\s\,\s\,b$ for a tag $b$ and abbreviate the first three such terms by $L,M,N$. Set
+\[
+    Y=\s\,M\,N,\qquad X=\s\,L\,Y,\qquad
+    z_0=D_{u_1}(D_{u_2}(\cdots(D_{u_d}X)\cdots)),\qquad z_{i+1}=N\,z_i.
+\]
+Here $d=|u|$ and $z_0=X$ for $d=0$. The seed is $Y\,z_0$. To form $u$, replace each zero by $01$, each one by $011$ and the separator by $0111$, then append $01101111$. The seed's prefix tree code has a fixed beginning, one fixed piece per emitted bit and a fixed end. This is the one-state writer.
+
+Report $b$ at a contracted redex $\s\,\s\,b\,v$ if $b$ is a tag. All other contractions are silent. With trailing arguments understood, a wrapper opens by
+\[
+ (D_b\,v)\,w\ \longrightarrow\ \s\,v\,(b\,v)\,w
+ \ \longrightarrow\ v\,w\,((b\,v)\,w).
+\]
+Here $v\ne\s$. Thus the first contraction reports $b$ and the second leaves an extra argument. Opening a whole chain in this fashion is called a scan.
+
+\begin{center}
+\tb\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+Active prefix & Next active prefix & Steps & Signals\\
+\midrule
+$M\,z\,v$ & $z\,v$ & $2$ & $\mathsf M$\\
+$z\,v$ & $X\,v$ & $2(i+d)$ & $\mathsf R^i u$\\
+$X\,v$ & $L\,v\,(Y\,v)$ & $1$ & \\
+$L\,v\,(Y\,v)$ & $v\,(Y\,v)$ & $2$ & $\mathsf L$\\
+$v\,(Y\,v)$ & $X\,(Y\,v)$ & $2(i+d+1)$ & $\mathsf R^{i+1}u$\\
+$X\,(Y\,v)$ & $L\,(Y\,v)(Y\,(Y\,v))$ & $1$ & \\
+$L\,(Y\,v)(Y\,(Y\,v))$ & $(Y\,v)(Y\,(Y\,v))$ & $2$ & $\mathsf L$\\
+$(Y\,v)(Y\,(Y\,v))$ & $M\,v\,(N\,v)$ & $1$ & \\
+\bottomrule
+\end{tabular*}
+\end{center}
+Here $z=z_i$ and $v=N\,z$. One silent opening step from the seed reaches the first row. The last line leads back to the first with $i$ increased by one. Every line has another head step, so no accumulated argument is ever visited. This proves infinitude and the exact signal order. The first $n$ blocks end after $1+2n^2+(4d+9)n$ contractions, counting the opening.
+
+\lead{Checking the counts}
+The two scans take $2(i+d)$ and $2(i+d+1)$ steps. The other six lines contribute nine. Summing $4(i+d)+11$ over $0\le i<n$ gives the formula. The extra argument in the last line is $Y\,(Y\,v)$. Each double step contributes one more argument. Old arguments keep their relative order even as new arguments are added on the inside.
+\checks{\file{SpineOrbit}{Seed.physical}, \file{SpineSignals}{ordered}, \file{SpineSignals}{exact}, \file{SpineUniversal}{live}, \file{SpineUniversal}{writes}.}
+
+\pg{Reading a snapshot and using the timing}\label{sec:lotiming}
+\lead{Recovering the past from one tree}
+Walk down the left spine. In the trailing arguments the oldest one is encountered first. For an argument of shape $(b\,v)\,w$ report $b$ precisely when it is a tag and $v$ has shape $(v_1\,v_2)\,v_3$. At the first head redex $\s\,a\,c\,x$ stop the descent. There is one pending letter if $c=b\,v$ passes that same test. This captures the intermediate tree after just the first step of a wrapper.
+
+Every scanned operand passes the shape test. The additional frozen argument $Y\,(Y\,v)$ on the last line fails the tag test. The silent active forms pass neither reporting test. Induction over the preceding table therefore gives the entire past signal word, in order, even inside a block. The test visits a bounded neighbourhood at each spine node. On an arbitrary input tree it produces at most one signal per leaf.
+
+\lead{One stack operation and one counter change}
+Block zero pushes the bits of the first $u$ and ignores the remaining row. At the start of block $i\ge1$ let the physical stack be $C^c s$, top first, with $0\le c\le i$. A step of the machine being simulated reads the zero test for $c$ and the first symbol of $s$ or an empty marker. It changes $s$ to $s'$ by a bounded top replacement and changes the counter by $\delta\in\{-1,0,1\}$, with a decrement at zero treated as no change.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[selected] (p) at (0,0) {$C^c s$};
+\node[pale] (q) at (4.4,0) {$D^{\,i-c}s'$};
+\node[selected] (r) at (9,0) {$C^{c+\delta}s'$};
+\draw[flow] (p) -- node[note,above] {$i$ ticks} (q);
+\draw[flow] (q) -- node[note,above] {$i+1$ ticks} (r);
+\node[note] at (2.1,-.76) {pop $C$, then push $D$};
+\node[note] at (6.6,-.76) {skip $1-\delta$, pop $D$, push $C$};
+\end{tikzpicture}
+\end{center}
+
+At $\mathsf M$ store the zero test. Pop a $C$ per first-row tick until none remains. The first following tick sees the true top of $s$, performs the replacement and pushes a $D$. Each further tick pushes a $D$. If $c=i$, use the first $\mathsf L$ for the replacement with no $D$. In row two skip $1-\delta$ ticks, then pop the $D$ symbols and push a $C$ for each remaining tick. Their number is
+\[
+   (i+1)-(1-\delta)-(i-c)=c+\delta.
+\]
+The next height is at most $i+1$. The last $\mathsf L$ marks a completed step. Only a completed block can yield a fresh answer. The first successful state is held fixed thereafter.
+
+\lead{Example}
+Take $i=5$, $c=2$ and $\delta=-1$. The first two ticks remove the two $C$ symbols. The third tick reads and alters the exposed stack and adds the first $D$. After five ticks the stack is $D^3 s'$. Of the next six ticks, two are skipped and three remove padding. One tick remains to push $C$, giving $C s'$. No height or row length is supplied to the reader.
+\checks{\file{SpineSnapshot}{history}, \file{SpineSnapshot}{Transducer.pass_ok}, \file{SpinePush}{oneBlock}, \file{SpinePush}{simulation}, \file{SpinePush}{prefix_safe}, \file{SpineUniversal}{top_only}, \file{SpineUniversal}{width}.}
+
+\pg{From a counter and a stack to computation}\label{sec:locompile}
+\begin{proof}[Proof of Theorem~\ref{th:lo}]
+Use a finite program of instructions that push or pop either of two binary stacks. A pop of the empty stack returns zero. The returned bit selects one of two destinations, with a special destination for termination. Start at instruction zero with the left stack empty and the right stack containing $u$ in reverse order. At termination take the left stack as the guest's output.
+
+One fixed finite program of this kind suffices. The construction in \file{SpineGuest}{SpineGuest.universal} uses the tape compiler of Sections~\ref{sec:macro}--\ref{sec:fixed}. To see the connection, expand each finite decision tree of stack operations into consecutive instructions with jumps. Following a branch through it is exactly executing that block. The forward implication expands a finite terminating tape computation in this way. For the converse, a finite termination of the interpreter has a first completed block. Each further block uses positive time, so induction on the remaining time gives a terminating stack computation. The fixed program comes from the existence of the universal tape machine. The program word $w$ in the input selects the desired function.
+
+Keep the right stack as it stands. Put the left stack, top first, into the counter by
+\[
+  v(\epsilon)=0,\qquad v(bz)=2v(z)+1+b .
+\]
+For a push, decrement to zero while putting two temporary symbols per unit on top of the right stack. Add $1+b$ more. Return one unit to the counter for each temporary symbol removed. For a nonempty pop, remove one unit and then place one temporary symbol per pair of remaining units, remembering the parity. Restore from the temporary symbols. The parity gives the popped bit. The right stack beneath the temporary symbols is unchanged.
+
+At termination clear the right stack, pop the encoded left stack and push the recovered bits onto the right. This reverses their order. Choose the guest program word for the partial function returning the reverse of $f(x)$. The final stack can now be read top first. In the formal proof every guest step has a finite simulation and takes at least one counter-machine step. The final state is absorbing. Induction on time reflects any visit to it back to a finite guest derivation.
+
+Section~\ref{sec:lotiming} implements one such step per block after loading. Both finite control and stack alphabet admit explicit enumerations given the finite program. The top replacement uses at most three symbols for the counter-machine operation and one padding symbol. On any tree with $s$ leaves there are at most $s$ letters and the stack height is at most $4s$. The guard tests only control and top. Holding at the first successful guard makes the answer persistent since the snapshot word only extends along this orbit.
+\end{proof}
+\checks{\file{SpineGuest}{SpineGuest.universal}, \file{SpineCompile}{Compiler.perform}, \file{SpineCompile}{Compiler.reflect}, \file{SpineCompile}{Compiler.evaluate}, \file{SpineUniversal}{simulation}, \file{SpineUniversal}{stack_bound}, \file{SpineUniversal}{detects}.}
+
+\pg{Why a finite detector misses the answer}\label{sec:loregular}
+\begin{proof}[Proof of Theorem~\ref{th:losep}]
+Fix a bottom-up tree automaton with state set $Q$. An outer list of trailing arguments acts as a function $G:Q\to Q$ on the state of the active tree. Summarize a finite segment of head steps by $(F,H)$. Here $F:Q\to Q$ is the effect of the arguments that the segment adds. The set $H\subseteq Q$ records all states visited before individual steps of the segment, including the first and excluding its endpoint, without the original outer list.
+
+For two consecutive segments the summary is
+\[
+  (F_1,H_1)\cdot(F_2,H_2)
+     =(F_1\circ F_2,\ H_1\cup F_1[H_2]).
+\]
+Indeed the second segment runs inside the arguments that the first left behind. The two steps opening $D_b\,v\,w$ can be summarized directly from the states of $b,v,w$. Thus a finite table $T_z$ indexed by the state of the argument suffices for the scan of $z$. For $X$ each entry is the empty summary. Adding a wrapper composes one new entry with the old one for each possible argument.
+
+Write $[z]$ for the current automaton state of $z$. The block table in Section~\ref{sec:loscan} now computes the summary $(F,H)$ of the entire block and the triple at the next boundary from
+\[
+        ([z_i],T_{z_i},G)\ \longmapsto\ ([z_{i+1}],T_{z_{i+1}},G\circ F).
+\]
+The states seen inside this block are exactly $G[H]$. There are finitely many triples, so stop at the first repetition. This includes every intermediate contraction even though the block lengths grow. Check the original seed separately. Building the first triple is a finite fold over the encoded word from right to left. Fixed beginning and ending pieces can be absorbed into the final test and starting state. This proves regularity on $x$.
+
+Finally compile the partial function returning the empty word just when the program indexed by the input length halts on zero. On unary inputs for valid indices the domain is undecidable. Theorem~\ref{th:lo} therefore separates the two readers on identical seeds.
+\end{proof}
+\lead{A reproducible example}
+Run \lean{python3 -B verification/lo_demo.py 01}. A nine-instruction program complements the last two bits. It displays $10$ at contraction $3{,}044$. The test compares snapshots and online signals through step $3{,}205$, covering $36$ blocks. It supplies the two data bits directly, bypassing the universal program encoding.
+\checks{\file{SpineObserver}{Reader.correct}, \file{SpineObserver}{Reader.seed}, \file{SpineRegular}{regular}, \file{SpineRegular}{separation}, \file{SpineUniversal}{separation}.}
+
+\pg{How strong is the observer alone?}\label{sec:loalone}
+The pushdown is useful because of the constraints that the orbit imposes on its input words. Erase every copy of $u$ after loading. The later letters that matter are the fixed sequence of paired rows. Supplying this same infinite sequence externally would give the reader the same computational power. This observation limits what the result says about instruction selection inside $\s$.
+
+\begin{prop}[A test independent of the orbit]
+Fix a reader of Theorem~\ref{th:lo}. Given a regular set of input trees and a regular set of output words, it is decidable whether the reader on any one of these trees returns a word in the given output set.
+\end{prop}
+\begin{proof}
+Take the product of the input tree automaton and the finite marking of \file{SpineSnapshot}{Transducer.mark}. Compute which states occur at roots of finite trees by closing the leaf state under application. Consider a finite word automaton starting nondeterministically at any accepting realizable root state. At a state choose any realizable pair of child states producing it. The marking determines either a final pending letter, possibly empty, or a letter, possibly empty, followed by descent to the left state. A leaf terminates with no letter. Each successful path can be filled with witness trees for its right children, working back from its last node. Conversely every input tree gives such a path. Thus the extracted signal words form an effectively regular language.
+
+Take the product of its word automaton and the pushdown. When the signal word ends in a reporting state, drain the stack through the finite output test. Emptiness reduces to reachability of acceptance with empty stack. For completeness, tabulate triples $(p,A,q)$ meaning that a run can remove top symbol $A$ from control $p$ and reach control $q$ without inspecting the stack below it. A transition replacing $A$ by $B_1\cdots B_k$ adds a triple when consecutive triples can remove those $k$ symbols in order, starting at its target control. A pop needs no premises. Close this finite table until stationary. Induction on the derivation gives soundness. Splitting a successful run at the first removal of each newly pushed symbol gives completeness. Use a bottom marker to test the initial configuration.
+\end{proof}
+
+This is a paper argument using the verified finite marking and transition table. It also explains why the restriction to trees on an actual orbit changes the question. If the set of all snapshots on one of the halting instances could be supplied effectively as a finite tree automaton uniformly in the input, the same test would decide halting.
+
+\lead{Input convention}
+The verified snapshot procedure has direct access to an ordered tree. One can also implement it with a single stack on a right-first bracketed serialization of a well-formed tree. On the left spine, parse each right subtree using temporary frames above the observer stack. The frames compute its finite marking and disappear when the subtree closes. Keep the last three such markings in finite control, emitting the frozen signal of each older one as it leaves the buffer. At the final head leaf the three retained arguments, in encounter order, are $x,c,a$ for $\s\,a\,c\,x$. Emit only the pending signal of $c$. If there are fewer than three arguments, all remaining arguments supply their ordinary frozen signals. This serialization observation is separate from the formal tree interface. The one-state writer in the theorem writes the usual left-first prefix code.
+\checks{\file{SpineSnapshot}{Transducer.finite}, \file{SpineSnapshot}{Transducer.pass_ok}, \file{SpineSnapshot}{Transducer.regular}, \file{SpineUniversal}{top_only}.}

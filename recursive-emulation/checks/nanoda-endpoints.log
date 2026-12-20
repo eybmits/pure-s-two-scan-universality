@@ -6629,6 +6629,995 @@ theorem Live.Branch.Raw.Uniform.exact_images :
         (Eq (Live.Branch.Raw.Uniform.decode t) J))) (Live.Branch.Raw.Uniform.correct m x J)) :=
   _
 
+theorem Live.Branch.Raw.Uniform.Boundary.word_iff :
+  forall {t : TwoScans.Term} {w : Live.Branch.Raw.History},
+  Iff (Eq (Live.Branch.Raw.Uniform.Boundary.word t) (Option.some w))
+    (Live.Branch.Raw.Uniform.only t w) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.sound :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x)
+    Live.Branch.Raw.Uniform.Boundary.word :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.config_sound :
+  forall {q k : Nat} {t u : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    {a b : Live.Branch.Raw.Uniform.Label},
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → MultiwayObstruction.Reach t
+      u →
+  Eq (Live.Branch.Raw.Uniform.Boundary.config t) (Option.some a) → Eq
+      (Live.Branch.Raw.Uniform.Boundary.config u) (Option.some b) →
+  Exists
+    (fun (y : Live.Branch.Raw.Uniform.Cfg q k) =>
+    Exists
+      (fun (l : Live.Branch.Raw.History) =>
+      And (Eq a (Live.Branch.Raw.Uniform.Label.of q k y))
+        (Eq b (Live.Branch.Raw.Uniform.Label.of q k (DepthS.Branch.Machine₂.walk m y l)))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.silent_iff :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Iff
+    (Live.Branch.Raw.Uniform.Boundary.Silent Live.Branch.Raw.Uniform.Boundary.word t)
+    (Live.Branch.Raw.Uniform.Boundary.forked t) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.forced :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    {R : TwoScans.Term → Option Live.Branch.Raw.History},
+  Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x) R → (forall (w :
+        List Bool),
+    Eq (R (Live.Branch.Raw.Uniform.Boundary.rep m x (DepthS.Branch.chain w))) (Option.some w)) →
+  Live.Branch.Raw.Uniform.Boundary.forked t → Live.Branch.Raw.Uniform.Boundary.Silent R
+    (Live.Branch.Raw.Uniform.Boundary.rep m x
+      (Live.Branch.Raw.Uniform.shape (Live.Branch.Raw.Uniform.decode t))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.unique :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    {R :
+      Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label) → Option
+        Live.Branch.Raw.History},
+  Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x)
+      (Function.comp R Live.Branch.Raw.Uniform.decode) →
+  (forall (w : List Bool),
+    Eq
+      (R
+        (Live.Branch.Raw.Uniform.decode
+          (Live.Branch.Raw.Uniform.Boundary.rep m x (DepthS.Branch.chain w)))) (Option.some w)) →
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Eq
+    (R (Live.Branch.Raw.Uniform.decode t)) (Live.Branch.Raw.Uniform.Boundary.word t)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.unavoidable :
+  forall {s₀ t u v : TwoScans.Term} {w z : Live.Branch.Raw.History}
+    {R : TwoScans.Term → Option Live.Branch.Raw.History},
+  Live.Branch.Raw.Uniform.Boundary.Sound s₀ R → MultiwayObstruction.Reach s₀ u →
+  MultiwayObstruction.Reach s₀ v → Eq (R u) (Option.some w) → Eq (R v) (Option.some z) → Not
+      (Or (List.IsPrefix w z) (List.IsPrefix z w)) →
+  MultiwayObstruction.Reach s₀ t → And
+    (Exists
+      (fun (i : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t i) (Live.Branch.Raw.Uniform.Boundary.Silent R i)))
+    (forall (h : Nat → TwoScans.Term),
+    Live.Branch.Raw.Path t h → Shield.DevelopmentFair h → Exists
+      (fun (n : Nat) => forall (j : Nat), GE.ge j n → Eq (R (h j)) Option.none)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.unavoidable_forks :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → And
+    (Exists
+      (fun (i : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t i) (Live.Branch.Raw.Uniform.Boundary.forked i)))
+    (forall (h : Nat → TwoScans.Term),
+    Live.Branch.Raw.Path t h → Shield.DevelopmentFair h → Exists
+      (fun (n : Nat) =>
+      forall (j : Nat),
+      GE.ge j n → Eq (Live.Branch.Raw.Uniform.Boundary.word (h j)) Option.none)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.streams :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g)
+        (And (Live.Branch.Raw.Uniform.single g)
+          (And (StrictMono j)
+            (forall (i n : Nat),
+            Live.Branch.Raw.Uniform.Boundary.Block j i n → And
+              (Eq (Live.Branch.Raw.Uniform.Boundary.word (g i))
+                (Option.some (DepthS.Branch.stem β n)))
+              (Eq (Live.Branch.Raw.Uniform.Boundary.config (g i))
+                (Option.some
+                  (Live.Branch.Raw.Uniform.state m x (DepthS.Branch.stem β n)))))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.spectrum :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (C : Nat → Option Live.Branch.Raw.History) (strict : Bool),
+  Iff (Live.Branch.Raw.Uniform.Boundary.Samples (Live.Branch.Raw.Uniform.input m x) strict C)
+    (forall (i : Nat),
+    Live.Branch.Raw.Uniform.Boundary.Extends (C i) (C (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Boundary.config_spectrum :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (strict : Bool) (A : Nat → Option Live.Branch.Raw.Uniform.Label),
+  Iff
+    (Exists
+      (fun (g : Nat → TwoScans.Term) =>
+      Exists
+        (fun (f : Nat → Nat) =>
+        And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g)
+          (And (StrictMono f)
+            (And (Eq strict Bool.true → Live.Branch.Raw.Uniform.single g)
+              (forall (i : Nat), Eq (Live.Branch.Raw.Uniform.Boundary.config (g (f i))) (A i)))))))
+    (Exists
+      (fun (D : Nat → Option Live.Branch.Raw.History) =>
+      And
+        (forall (i : Nat),
+        Live.Branch.Raw.Uniform.Boundary.Extends (D i) (D (HAdd.hAdd i (OfNat.ofNat 1))))
+        (forall (i : Nat), Eq (Option.map (Live.Branch.Raw.Uniform.state m x) (D i)) (A i))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Directed.criterion :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Iff
+    (Exists
+      (fun (s₀ : TwoScans.Term) =>
+      Exists
+        (fun (R : TwoScans.Term → Option (Live.Branch.Raw.Uniform.Cfg q k)) =>
+        Live.Branch.Raw.Uniform.Directed.Admissible m x s₀ R)))
+    (Live.Branch.Raw.Uniform.Directed.Joinable m x) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Directed.exact_chains :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Iff
+    (Exists
+      (fun (R :
+          Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label) →
+          Live.Branch.Raw.Uniform.Cfg q k) =>
+      And
+        (Live.Branch.Raw.Uniform.Directed.Admissible m x (Live.Branch.Raw.Uniform.input m x)
+          (fun (t : TwoScans.Term) => Option.some (R (Live.Branch.Raw.Uniform.decode t))))
+        (forall (t : TwoScans.Term) (w : Live.Branch.Raw.History),
+        Eq (Live.Branch.Raw.Uniform.Boundary.word t) (Option.some w) → Eq
+          (R (Live.Branch.Raw.Uniform.decode t)) (Live.Branch.Raw.Uniform.Directed.source m x w))))
+    (Live.Branch.Raw.Uniform.Directed.Joinable m x) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Visible.criterion :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Iff
+    (Exists
+      (fun (R : TwoScans.Term → Live.Branch.Raw.Uniform.Cfg q k) =>
+      Live.Branch.Raw.Uniform.Visible.Physical m x R))
+    (Live.Branch.Raw.Uniform.Visible.Comparable m x)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Visible.image_criterion :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Iff
+    (Exists
+      (fun (R :
+          Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label) →
+          Live.Branch.Raw.Uniform.Cfg q k) =>
+      Live.Branch.Raw.Uniform.Visible.Physical m x
+        (Function.comp R Live.Branch.Raw.Uniform.decode)))
+    (Live.Branch.Raw.Uniform.Visible.Comparable m x)) :=
+  _
+
+theorem DepthS.Memory.Monitor.distinguish :
+  forall {M V I : Type 0} {R : TwoScans.Term → TwoScans.Term → Sort 0}
+    (A : DepthS.Memory.Monitor M R) (s : Prod TwoScans.Term M)
+    (read : Prod TwoScans.Term M → Option V) (future : V → V → Sort 0)
+    [inst._@.DepthMemory.1993351344._hygCtx._hyg.31 : Fintype I],
+  DepthS.Memory.Confluent R → DepthS.Memory.Monitor.Live A s read → DepthS.Memory.Monitor.Sound
+      A s read future →
+  (forall (f : I → V),
+  (forall (i : I),
+    Exists
+      (fun (u : Prod TwoScans.Term M) =>
+      And (DepthS.Memory.Monitor.run A s u) (Eq (read u) (Option.some (f i))))) →
+  (forall (i j : I) (y : V), future (f i) y → future (f j) y → Eq i j) → Exists
+    (fun (z : TwoScans.Term) =>
+    Exists
+      (fun (g : I → M) =>
+      And (Function.Injective g)
+        (forall (i : I),
+        Exists
+          (fun (u : Prod TwoScans.Term M) =>
+          And (DepthS.Memory.Monitor.run A s u)
+            (And (Eq (read u) (Option.some (f i)))
+              (DepthS.Memory.Monitor.run A u (Prod.mk z (g i))))))))) :=
+  _
+
+theorem DepthS.Memory.disjoint :
+  forall {w v : List Bool},
+  Eq (List.length w) (List.length v) → (forall (y :
+      Live.Branch.Raw.Uniform.Cfg (OfNat.ofNat 0) (OfNat.ofNat 2)),
+  DepthS.Memory.follows (DepthS.Memory.written w) y → DepthS.Memory.follows
+      (DepthS.Memory.written v) y →
+  Eq w v) :=
+  _
+
+theorem DepthS.Memory.common_memory :
+  forall {M : Type 0} {R : TwoScans.Term → TwoScans.Term → Sort 0}
+    (A : DepthS.Memory.Monitor M R) (s : Prod TwoScans.Term M)
+    (read :
+      Prod TwoScans.Term M → Option
+        (Live.Branch.Raw.Uniform.Cfg (OfNat.ofNat 0) (OfNat.ofNat 2))),
+  DepthS.Memory.Confluent R → DepthS.Memory.Monitor.Live A s read → DepthS.Memory.Monitor.Sound
+      A s read DepthS.Memory.follows →
+  (forall (n : Nat),
+  (forall (w : List Bool),
+    Eq (List.length w) n → Exists
+      (fun (u : Prod TwoScans.Term M) =>
+      And (DepthS.Memory.Monitor.run A s u)
+        (Eq (read u) (Option.some (DepthS.Memory.written w))))) →
+  Exists
+    (fun (z : TwoScans.Term) =>
+    Exists
+      (fun (g : Fin (HPow.hPow (OfNat.ofNat 2) n) → M) =>
+      And (Function.Injective g)
+        (forall (i : Fin (HPow.hPow (OfNat.ofNat 2) n)),
+        Exists
+          (fun (u : Prod TwoScans.Term M) =>
+          And (DepthS.Memory.Monitor.run A s u)
+            (And (Eq (read u) (Option.some (DepthS.Memory.written (DepthS.Memory.digits n i))))
+              (DepthS.Memory.Monitor.run A u (Prod.mk z (g i))))))))) :=
+  _
+
+theorem DepthS.Memory.lower_bound :
+  forall {M : Type 0} {R : TwoScans.Term → TwoScans.Term → Sort 0}
+    (A : DepthS.Memory.Monitor M R) (s : Prod TwoScans.Term M)
+    (read :
+      Prod TwoScans.Term M → Option (Live.Branch.Raw.Uniform.Cfg (OfNat.ofNat 0) (OfNat.ofNat 2)))
+    [inst._@.DepthMemory.1095654865._hygCtx._hyg.30 : Fintype M],
+  DepthS.Memory.Confluent R → DepthS.Memory.Monitor.Live A s read → DepthS.Memory.Monitor.Sound
+      A s read DepthS.Memory.follows →
+  (forall (n : Nat),
+  (forall (w : List Bool),
+    Eq (List.length w) n → Exists
+      (fun (u : Prod TwoScans.Term M) =>
+      And (DepthS.Memory.Monitor.run A s u)
+        (Eq (read u) (Option.some (DepthS.Memory.written w))))) →
+  LE.le (HPow.hPow (OfNat.ofNat 2) n) (Fintype.card M)) :=
+  _
+
+theorem DepthS.Memory.unrestricted :
+  forall {M : Type 0} {R : TwoScans.Term → TwoScans.Term → Sort 0}
+    (A : DepthS.Memory.Monitor M R) (s : Prod TwoScans.Term M)
+    (read :
+      Prod TwoScans.Term M → Option (Live.Branch.Raw.Uniform.Cfg (OfNat.ofNat 0) (OfNat.ofNat 2)))
+    [inst._@.DepthMemory.3128101891._hygCtx._hyg.30 : Fintype M],
+  Or (Eq R TwoScans.Step) (Eq R DepthS.Inner) → DepthS.Memory.Monitor.Live A s read →
+  DepthS.Memory.Monitor.Sound A s read DepthS.Memory.follows → (forall (w : List Bool),
+    Exists
+      (fun (u : Prod TwoScans.Term M) =>
+      And (DepthS.Memory.Monitor.run A s u)
+        (Eq (read u) (Option.some (DepthS.Memory.written w))))) →
+  False :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.step_iff :
+  forall {t a b t' a' b' : TwoScans.Term},
+  Iff
+    (TwoScans.Step (Live.Branch.Raw.Uniform.Clocks.frame t a b)
+      (Live.Branch.Raw.Uniform.Clocks.frame t' a' b'))
+    (Or (And (TwoScans.Step t t') (And (Eq a a') (Eq b b')))
+      (Or (And (Eq t t') (And (TwoScans.Step a a') (Eq b b')))
+        (And (Eq t t') (And (Eq a a') (TwoScans.Step b b'))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.reach_iff :
+  forall {t a b t' a' b' : TwoScans.Term},
+  Iff
+    (MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.Clocks.frame t a b)
+      (Live.Branch.Raw.Uniform.Clocks.frame t' a' b'))
+    (And (MultiwayObstruction.Reach t t')
+      (And (MultiwayObstruction.Reach a a') (MultiwayObstruction.Reach b b'))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.grow :
+  forall {t : TwoScans.Term} {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → (forall (N : Nat),
+  Exists
+    (fun (u : TwoScans.Term) => And (MultiwayObstruction.Reach t u) (LT.lt N (TwoScans.size u)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.fair_components :
+  forall {t a b : TwoScans.Term} {g : Nat → TwoScans.Term},
+  Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g → Iff
+    (Shield.DevelopmentFair g)
+    (And
+      (Live.Branch.Raw.Uniform.Clocks.CofinalIn t
+        (Function.comp Live.Branch.Raw.Uniform.Clocks.slot₁ g))
+      (And
+        (Live.Branch.Raw.Uniform.Clocks.CofinalIn a
+          (Function.comp Live.Branch.Raw.Uniform.Clocks.slot₂ g))
+        (Live.Branch.Raw.Uniform.Clocks.CofinalIn b
+          (Function.comp Live.Branch.Raw.Uniform.Clocks.slot₃ g)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.fair_checkpoints :
+  forall {t a b : TwoScans.Term} {g h : Nat → TwoScans.Term},
+  Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g → Live.Branch.Raw.Path b
+      h →
+  Shield.DevelopmentFair h → (forall (i : Nat),
+    Exists
+      (fun (n : Nat) =>
+      Exists
+        (fun (t' : TwoScans.Term) =>
+        Exists
+          (fun (a' : TwoScans.Term) =>
+          And (Eq (g n) (Live.Branch.Raw.Uniform.Clocks.frame t' a' (h i)))
+            (And (MultiwayObstruction.Reach (MultiwayChain.full t i) t')
+              (MultiwayObstruction.Reach (MultiwayChain.full a i) a')))))) →
+  Shield.DevelopmentFair g :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Clocks.third_moves :
+  forall {t a b : TwoScans.Term} {g : Nat → TwoScans.Term},
+  Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g → Shield.DevelopmentFair
+      g →
+  Live.Branch.Raw.Uniform.Clocks.Unbounded b → (forall (N : Nat),
+  Exists
+    (fun (n : Nat) =>
+    And (GE.ge n N)
+      (Exists
+        (fun (t' : TwoScans.Term) =>
+        Exists
+          (fun (a' : TwoScans.Term) =>
+          Exists
+            (fun (b' : TwoScans.Term) =>
+            Exists
+              (fun (u : TwoScans.Term) =>
+              And (Eq (g n) (Live.Branch.Raw.Uniform.Clocks.frame t' a' b'))
+                (And
+                  (Eq (g (HAdd.hAdd n (OfNat.ofNat 1)))
+                    (Live.Branch.Raw.Uniform.Clocks.frame t' a' u)) (TwoScans.Step b' u))))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.advance :
+  forall {X Y : Prod TwoScans.Term Live.Branch.Raw.History},
+  DepthS.Memory.Monitor.edge Live.Branch.Raw.Uniform.Causal.machine X Y → Or
+    (Eq (Prod.snd Y) (Prod.snd X))
+    (Exists
+      (fun (d : Bool) =>
+      And (Eq (Prod.snd Y) (HAppend.hAppend (Prod.snd X) (List.cons d List.nil)))
+        (Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.Clocks.slot₁ (Prod.fst Y))
+          (Prod.snd Y)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.visible :
+  forall {q k : Nat} {X : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.Clocks.slot₁ (Prod.fst X))
+    (Prod.snd X) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.sound :
+  forall {q k : Nat} {X : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  Eq (Live.Branch.Raw.Uniform.Causal.display X)
+    (Option.some (Live.Branch.Raw.Uniform.state m x (Prod.snd X)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.local_step :
+  forall {q k : Nat} {X Y : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  DepthS.Memory.Monitor.edge Live.Branch.Raw.Uniform.Causal.machine X Y → Or
+    (And (Eq (Prod.snd Y) (Prod.snd X))
+      (Eq (Live.Branch.Raw.Uniform.Causal.display Y) (Live.Branch.Raw.Uniform.Causal.display X)))
+    (Exists
+      (fun (d : Bool) =>
+      And (Eq (Prod.snd Y) (HAppend.hAppend (Prod.snd X) (List.cons d List.nil)))
+        (Eq (Live.Branch.Raw.Uniform.Causal.display Y)
+          (Option.some
+            (Live.Branch.Raw.Uniform.Label.of q k
+              (DepthS.Branch.Machine₂.move m
+                (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x) (Prod.snd X))
+                d))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.next_choice :
+  forall {q k : Nat} {X : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  (forall (d : Bool),
+  Exists
+    (fun (Y : Prod TwoScans.Term Live.Branch.Raw.History) =>
+    Exists
+      (fun (Z : Prod TwoScans.Term Live.Branch.Raw.History) =>
+      And (DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine X Y)
+        (And (Eq (Prod.snd Y) (Prod.snd X))
+          (And (DepthS.Memory.Monitor.edge Live.Branch.Raw.Uniform.Causal.machine Y Z)
+            (Eq (Prod.snd Z) (HAppend.hAppend (Prod.snd X) (List.cons d List.nil)))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.exact_future :
+  forall {q k : Nat} {X : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  (forall (y : Live.Branch.Raw.Uniform.Label),
+  Iff
+    (Exists
+      (fun (Y : Prod TwoScans.Term Live.Branch.Raw.History) =>
+      And (DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine X Y)
+        (Eq (Live.Branch.Raw.Uniform.Causal.display Y) (Option.some y))))
+    (Exists
+      (fun (v : List Bool) =>
+      Eq
+        (Live.Branch.Raw.Uniform.Label.of q k
+          (DepthS.Branch.Machine₂.walk m
+            (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x) (Prod.snd X)) v))
+        y)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.common_at :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (n : Nat),
+  Exists
+    (fun (z : TwoScans.Term) =>
+    forall (w : Live.Branch.Raw.History),
+    Eq (List.length w) n → DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) (Prod.mk z w)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.fair_from :
+  forall {q k : Nat} {X : Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  DepthS.Memory.Monitor.run Live.Branch.Raw.Uniform.Causal.machine
+      (Live.Branch.Raw.Uniform.Causal.initial m x) X →
+  (forall (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → Prod TwoScans.Term Live.Branch.Raw.History) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And (Live.Branch.Raw.Uniform.Causal.Run X g)
+        (And (Shield.DevelopmentFair (Function.comp Prod.fst g))
+          (And (StrictMono j)
+            (forall (i : Nat),
+            Eq (Prod.snd (g (j i)))
+              (HAppend.hAppend (Prod.snd X) (DepthS.Branch.stem β i)))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.fair_progress :
+  forall {q k : Nat} {g : Nat → Prod TwoScans.Term Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  Live.Branch.Raw.Uniform.Causal.Run (Live.Branch.Raw.Uniform.Causal.initial m x) g →
+  Shield.DevelopmentFair (Function.comp Prod.fst g) → (forall (N : Nat),
+  Exists
+    (fun (n : Nat) => forall (j : Nat), GE.ge j n → LE.le N (List.length (Prod.snd (g j))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.Causal.fair_stream :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → Prod TwoScans.Term Live.Branch.Raw.History) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And (Live.Branch.Raw.Uniform.Causal.Run (Live.Branch.Raw.Uniform.Causal.initial m x) g)
+        (And (Shield.DevelopmentFair (Function.comp Prod.fst g))
+          (And (StrictMono j)
+            (And
+              (forall (i : Nat),
+              And (Eq (Prod.snd (g (j i))) (DepthS.Branch.stem β i))
+                (Eq (Live.Branch.Raw.Uniform.Causal.display (g (j i)))
+                  (Option.some (Live.Branch.Raw.Uniform.state m x (DepthS.Branch.stem β i)))))
+              (forall (n : Nat),
+              And (Eq (Prod.snd (g n)) (DepthS.Branch.stem β (List.length (Prod.snd (g n)))))
+                (Eq (Live.Branch.Raw.Uniform.Causal.display (g n))
+                  (Option.some (Live.Branch.Raw.Uniform.state m x (Prod.snd (g n)))))))))))) :=
+  _
+
+theorem SpineOrbit.Seed.physical (d : SpineOrbit.Seed) (u : SpineOrbit.Seed.Chain)
+  (C : TwoScans.Term → TwoScans.Term) (h : SpineOrbit.Preserves C) :
+  let t : TwoScans.Term := C (SpineOrbit.Seed.W d (SpineOrbit.Seed.chain d u));
+  let n : Nat := HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (SpineOrbit.Seed.weight u)) (OfNat.ofNat 11);
+  And
+    (Eq (Live.HeadOrder.run t n)
+      (C
+        (SpineOrbit.Plan.act TwoScans.Term.app (SpineOrbit.Seed.block d u)
+          (SpineOrbit.Seed.W d (SpineOrbit.Seed.chain d (SpineOrbit.Seed.turn d u))))))
+    (And
+      (forall (i : Nat),
+      LT.lt i n → Eq (Live.HeadOrder.contract (Live.HeadOrder.run t i))
+        (Option.some (Live.HeadOrder.run t (HAdd.hAdd i (OfNat.ofNat 1)))))
+      (forall (v : TwoScans.Term),
+      Iff
+        (Membership.mem
+          (List.map C (SpineOrbit.Plan.hits TwoScans.Term.app (SpineOrbit.Seed.block d u))) v)
+        (Exists (fun (i : Nat) => And (LT.lt i n) (Eq (Live.HeadOrder.run t i) v))))) :=
+  _
+
+theorem SpineOrbit.Seed.classical_example :
+  let A : TwoScans.Term := SpineOrbit.D TwoScans.Term.s;
+  let d : SpineOrbit.Seed := SpineOrbit.Seed.mk TwoScans.Term.s TwoScans.Term.s TwoScans.Term.s;
+  Eq (Live.HeadOrder.run (TwoScans.Term.app (TwoScans.Term.app A A) A) (OfNat.ofNat 7))
+    (TwoScans.Term.app (SpineOrbit.Seed.W d (SpineOrbit.Seed.x d))
+      (TwoScans.Term.app (TwoScans.Term.app TwoScans.Term.s (SpineOrbit.Seed.y d))
+        (SpineOrbit.Seed.x d))) :=
+  _
+
+theorem SpineOrbit.Reader.correct :
+  forall {Q : Type 0} [inst._@.SpineObserver.1666412190._hygCtx._hyg.3 : Fintype Q]
+    [inst._@.SpineObserver.1666412190._hygCtx._hyg.6 : DecidableEq Q] (A : SpineOrbit.Reader Q)
+    (d : SpineOrbit.Seed) {t : TwoScans.Term} {p : SpineOrbit.State Q} (accept : Q → Bool),
+  SpineOrbit.Reader.Models A d t p → Iff
+    (Exists
+      (fun (i : Nat) => Eq (accept (SpineOrbit.Reader.read A (Live.HeadOrder.run t i))) Bool.true))
+    (Eq (SpineOrbit.Reader.detects A d accept p) Bool.true) :=
+  _
+
+theorem SpineOrbit.Reader.seed :
+  forall {Q : Type 0} [inst._@.SpineObserver.3549362030._hygCtx._hyg.3 : Fintype Q]
+    [inst._@.SpineObserver.3549362030._hygCtx._hyg.6 : DecidableEq Q] (A : SpineOrbit.Reader Q)
+    (d : SpineOrbit.Seed) (accept : Q → Bool) (u : SpineOrbit.Seed.Chain),
+  Iff
+    (Exists
+      (fun (i : Nat) =>
+      Eq
+        (accept
+          (SpineOrbit.Reader.read A
+            (Live.HeadOrder.run
+              (TwoScans.Term.app (SpineOrbit.Seed.y d) (SpineOrbit.Seed.chain d u)) i))) Bool.true))
+    (Eq
+      (Bool.or
+        (accept
+          (SpineOrbit.Reader.read A
+            (TwoScans.Term.app (SpineOrbit.Seed.y d) (SpineOrbit.Seed.chain d u))))
+        (SpineOrbit.Reader.detects A d accept (SpineOrbit.Reader.encode A d u id))) Bool.true) :=
+  _
+
+theorem SpineOrbit.Reader.classical :
+  forall {Q : Type 0} [inst._@.SpineObserver.910482613._hygCtx._hyg.3 : Fintype Q]
+    [inst._@.SpineObserver.910482613._hygCtx._hyg.6 : DecidableEq Q] (A : SpineOrbit.Reader Q)
+    (accept : Q → Bool),
+  let a : TwoScans.Term := SpineOrbit.D TwoScans.Term.s;
+  let d : SpineOrbit.Seed := SpineOrbit.Seed.mk TwoScans.Term.s TwoScans.Term.s TwoScans.Term.s;
+  let tail : TwoScans.Term :=
+    TwoScans.Term.app (TwoScans.Term.app TwoScans.Term.s (SpineOrbit.Seed.y d))
+      (SpineOrbit.Seed.x d);
+  Iff
+    (Exists
+      (fun (i : Nat) =>
+      Eq
+        (accept
+          (SpineOrbit.Reader.read A
+            (Live.HeadOrder.run (TwoScans.Term.app (TwoScans.Term.app a a) a) i))) Bool.true))
+    (Or
+      (Exists
+        (fun (i : Fin (OfNat.ofNat 7)) =>
+        Eq
+          (accept
+            (SpineOrbit.Reader.read A
+              (Live.HeadOrder.run (TwoScans.Term.app (TwoScans.Term.app a a) a) (Fin.val i))))
+          Bool.true))
+      (Eq
+        (SpineOrbit.Reader.detects A d accept
+          (SpineOrbit.Reader.encode A d SpineOrbit.Seed.Chain.base
+            (fun (x._@.SpineObserver.910482613._hygCtx._hyg.126 : Q) =>
+            SpineOrbit.Reader.op A x._@.SpineObserver.910482613._hygCtx._hyg.126
+              (SpineOrbit.Reader.read A tail)))) Bool.true)) :=
+  _
+
+theorem SpineRegular.regular (early : Bool) :
+  forall {P : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular P → (forall (w : List Bool),
+  SpineRegular.Recognizable (SpineRegular.eventual early P w)) :=
+  _
+
+theorem SpineRegular.separation (early : Bool) (P : TwoScans.Term → Sort 0)
+  (hp : TwoScans.Automata.Regular P) (w : List Bool) :
+  Not
+    (forall (c : SpineRegular.Program),
+    Iff (SpineRegular.eventual early P w (SpineRegular.data c))
+      (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0)))) :=
+  _
+
+theorem SpineRegular.challenge_pr : Partrec SpineRegular.challenge := _
+
+theorem SpineSignals.ordered :
+  forall {a b : TwoScans.Term} {p : SpineOrbit.Plan TwoScans.Term},
+  SpineOrbit.Executes p a b → (forall (C : TwoScans.Term → TwoScans.Term),
+  SpineOrbit.Preserves C → SpineSignals.Transparent C → Eq
+    (SpineSignals.events (C a) (SpineOrbit.Plan.cost p)) (SpineSignals.reports p)) :=
+  _
+
+theorem SpineSignals.exact (data : List Bool) (n : Nat) :
+  Eq (SpineSignals.events (SpineSignals.input data) (SpineSignals.time data n))
+    (SpineSignals.blocks data n) :=
+  _
+
+theorem SpineSignals.sound (data : List Bool) (t : Nat) :
+  Exists
+    (fun (n : Nat) =>
+    List.IsPrefix (SpineSignals.events (SpineSignals.input data) t) (SpineSignals.blocks data n)) :=
+  _
+
+theorem SpineSignals.head_step (data : List Bool) (t : Nat) :
+  SpineOrbit.Fire (Live.HeadOrder.run (SpineSignals.input data) t)
+    (Live.HeadOrder.run (SpineSignals.input data) (HAdd.hAdd t (OfNat.ofNat 1))) :=
+  _
+
+theorem SpineSignals.live (data : List Bool) (t : Nat) :
+  Eq (Live.HeadOrder.contract (Live.HeadOrder.run (SpineSignals.input data) t))
+    (Option.some (Live.HeadOrder.run (SpineSignals.input data) (HAdd.hAdd t (OfNat.ofNat 1)))) :=
+  _
+
+theorem SpineSnapshot.history (data : List Bool) (t : Nat) :
+  Eq (SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) t))
+    (SpineSignals.events (SpineSignals.input data) t) :=
+  _
+
+theorem SpineSnapshot.exact (data : List Bool) (n : Nat) :
+  Eq
+    (SpineSnapshot.snapshot
+      (Live.HeadOrder.run (SpineSignals.input data) (SpineSignals.time data n)))
+    (SpineSignals.blocks data n) :=
+  _
+
+theorem SpineSnapshot.persistent (data : List Bool) :
+  forall {i j : Nat},
+  LE.le i j → List.IsPrefix
+    (SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) i))
+    (SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) j)) :=
+  _
+
+theorem SpineSnapshot.Transducer.pass_ok (t : TwoScans.Term) :
+  Eq (SpineSnapshot.Transducer.pass t) (SpineSnapshot.snapshot t) :=
+  _
+
+theorem SpineSnapshot.Transducer.regular :
+  forall {Q : Type 0} (step : Q → SpineSignals.Signal → Q)
+    [inst._@.SpineSnapshot.3747482980._hygCtx._hyg.15 : TwoScans.Automata.FinStates Q]
+    [inst._@.SpineSnapshot.3747482980._hygCtx._hyg.18 : DecidableEq Q]
+    [inst._@.SpineSnapshot.3747482980._hygCtx._hyg.21 : Inhabited Q] (q : Q) (accept : Q → Bool),
+  TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) =>
+    Eq (accept (List.foldl step q (SpineSnapshot.snapshot t))) Bool.true) :=
+  _
+
+theorem DepthS.Interpreter.SpineGuest.universal :
+  Exists
+    (fun (p : List DepthS.Interpreter.Ins) =>
+    forall (f : PFun DepthS.Interpreter.Bits DepthS.Interpreter.Bits),
+    Partrec f → Exists
+      (fun (w : DepthS.Interpreter.Bits) =>
+      forall (x y : DepthS.Interpreter.Bits),
+      Iff
+        (DepthS.Interpreter.OpResult p (OfNat.ofNat 0)
+          (DepthS.Interpreter.load (List.reverse (DepthS.Interpreter.SpineGuest.encode w x))) y)
+        (Membership.mem (f x) y))) :=
+  _
+
+theorem SpineCounter.Compiler.perform (p : List DepthS.Interpreter.Ins) :
+  forall {i : DepthS.Interpreter.Ins} {k : Nat},
+  Eq (GetElem?.getElem? p k) (Option.some i) → (forall {x z : DepthS.Interpreter.Stacks}
+    {d : Bool},
+  Eq (DepthS.Interpreter.Stacks.update x (DepthS.Interpreter.Ins.op i)) (Prod.mk d z) →
+  SpineCounter.Compiler.Steps p
+    (SpineCounter.Machine.step (SpineCounter.Compiler.build p) (SpineCounter.Compiler.start p k x))
+    (SpineCounter.Compiler.endAt p
+      (DepthS.Interpreter.Target.dest k (DepthS.Interpreter.Ins.pick i d)) z)) :=
+  _
+
+theorem SpineCounter.Compiler.reaches (p : List DepthS.Interpreter.Ins) :
+  forall {k : Nat} {x : DepthS.Interpreter.Stacks} {y : DepthS.Interpreter.Bits},
+  DepthS.Interpreter.OpResult p k x y → SpineCounter.Compiler.Steps p
+    (SpineCounter.Compiler.start p k x) (SpineCounter.Compiler.final p y) :=
+  _
+
+theorem SpineCounter.Compiler.reflect (p : List DepthS.Interpreter.Ins) :
+  forall {k : Nat} {x : DepthS.Interpreter.Stacks} (i : Nat) {w : SpineCounter.Compiler.Node p},
+  Eq
+      (DirectTerminal.clock (SpineCounter.Machine.step (SpineCounter.Compiler.build p)) i
+        (SpineCounter.Compiler.start p k x)) w →
+  Eq (SpineCounter.Machine.halt (SpineCounter.Compiler.build p) (SpineCounter.Cfg.state w))
+      Bool.true →
+  Exists
+    (fun (y : DepthS.Interpreter.Bits) =>
+    And (DepthS.Interpreter.OpResult p k x y) (Eq w (SpineCounter.Compiler.final p y))) :=
+  _
+
+theorem SpineCounter.Compiler.evaluate (p : List DepthS.Interpreter.Ins)
+  (xs : DepthS.Interpreter.Bits) (w : List SpineCounter.Cell) :
+  Iff
+    (Exists
+      (fun (i : Nat) =>
+      And
+        (Eq
+          (SpineCounter.Machine.halt (SpineCounter.Compiler.build p)
+            (SpineCounter.Cfg.state
+              (SpineCounter.Machine.atTime (SpineCounter.Compiler.build p) xs i))) Bool.true)
+        (And
+          (Eq
+            (SpineCounter.Cfg.count
+              (SpineCounter.Machine.atTime (SpineCounter.Compiler.build p) xs i)) (OfNat.ofNat 0))
+          (Eq
+            (SpineCounter.Cfg.stack
+              (SpineCounter.Machine.atTime (SpineCounter.Compiler.build p) xs i)) w))))
+    (Exists
+      (fun (y : DepthS.Interpreter.Bits) =>
+      And
+        (DepthS.Interpreter.OpResult p (OfNat.ofNat 0) (DepthS.Interpreter.load (List.reverse xs))
+          y) (Eq (List.map SpineCounter.Cell.bit (List.reverse y)) w))) :=
+  _
+
+theorem SpinePush.oneBlock :
+  forall {Q : Type 0} (m : SpineCounter.Machine Q) (v : SpineCounter.Cfg Q) (i : Nat),
+  LE.le (SpineCounter.Cfg.count v) i → (forall (xs : List Bool),
+  Eq (SpinePush.play m (SpinePush.embed v) (SpineSignals.block xs i))
+    (SpinePush.embed (SpineCounter.Machine.step m v))) :=
+  _
+
+theorem SpinePush.simulation :
+  forall {Q : Type 0} (m : SpineCounter.Machine Q) (xs : List Bool) (i : Nat),
+  Eq (SpinePush.play m SpinePush.initial (SpineSignals.blocks xs (HAdd.hAdd i (OfNat.ofNat 1))))
+    (SpinePush.embed (SpineCounter.Machine.atTime m xs i)) :=
+  _
+
+theorem SpinePush.prefix_safe :
+  forall {Q : Type 0} (m : SpineCounter.Machine Q) {xs : List Bool} {n : Nat}
+    {p : List SpineSignals.Signal} {w : List SpineCounter.Cell},
+  List.IsPrefix p (SpineSignals.blocks xs n) → Eq
+      (SpinePush.display m (SpinePush.play m SpinePush.initial p)) (Option.some w) →
+  Exists (fun (i : Nat) => Eq p (SpineSignals.blocks xs (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem SpinePush.answer :
+  forall {Q : Type 0} (m : SpineCounter.Machine Q) (xs : List Bool) (w : List SpineCounter.Cell),
+  Iff
+    (Exists
+      (fun (i : Nat) =>
+      And
+        (Eq
+          (SpineCounter.Machine.halt m
+            (SpineCounter.Cfg.state (SpineCounter.Machine.atTime m xs i))) Bool.true)
+        (And (Eq (SpineCounter.Cfg.count (SpineCounter.Machine.atTime m xs i)) (OfNat.ofNat 0))
+          (Eq (SpineCounter.Cfg.stack (SpineCounter.Machine.atTime m xs i)) w))))
+    (Exists (fun (t : Nat) => Eq (SpinePush.physical m xs t) (Option.some w))) :=
+  _
+
+theorem SpinePush.unique :
+  forall {Q : Type 0} (m : SpineCounter.Machine Q),
+  SpinePush.Absorbing m → (forall (xs : List Bool) {t u : Nat} {w v : List SpineCounter.Cell},
+  Eq (SpinePush.physical m xs t) (Option.some w) → Eq (SpinePush.physical m xs u)
+      (Option.some v) →
+  Eq w v) :=
+  _
+
+theorem SpineUniversal.writes (w x : DepthS.Interpreter.Bits) :
+  Eq (DepthS.SerialIO.Transducer.run SpineUniversal.writer (DepthS.Interpreter.Post.input w x))
+    (Option.some (Shield.Universal.code (SpineUniversal.initial w x))) :=
+  _
+
+theorem SpineUniversal.live (xs : DepthS.Interpreter.Bits) (i : Nat) :
+  Eq (Live.HeadOrder.contract (Live.HeadOrder.run (SpineUniversal.seedOf xs) i))
+    (Option.some (Live.HeadOrder.run (SpineUniversal.seedOf xs) (HAdd.hAdd i (OfNat.ofNat 1)))) :=
+  _
+
+theorem SpineUniversal.history (xs : DepthS.Interpreter.Bits) (i : Nat) :
+  Eq (SpineSnapshot.snapshot (Live.HeadOrder.run (SpineUniversal.seedOf xs) i))
+    (SpineSignals.events (SpineUniversal.seedOf xs) i) :=
+  _
+
+theorem SpineUniversal.persistent (p : List DepthS.Interpreter.Ins) (xs : DepthS.Interpreter.Bits) :
+  forall {i j : Nat} {y : DepthS.Interpreter.Bits},
+  LE.le i j → Eq (SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) i))
+      (Option.some y) →
+  Eq (SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) j)) (Option.some y) :=
+  _
+
+theorem SpineUniversal.simulation (p : List DepthS.Interpreter.Ins)
+  (xs y : DepthS.Interpreter.Bits) :
+  Iff
+    (Exists
+      (fun (i : Nat) =>
+      Eq (SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) i))
+        (Option.some y)))
+    (DepthS.Interpreter.OpResult p (OfNat.ofNat 0) (DepthS.Interpreter.load (List.reverse xs))
+      (List.reverse y)) :=
+  _
+
+theorem SpineUniversal.top_only (p : List DepthS.Interpreter.Ins)
+  (v : SpinePush.St (SpineCounter.Compiler.Phase (List.length p))) (e : SpineSignals.Signal) :
+  Eq (SpineUniversal.advance (SpineCounter.Compiler.build p) v e)
+    (let r :
+      Prod (SpinePush.Mode (SpineCounter.Compiler.Phase (List.length p))) (List SpinePush.Letter) :=
+      SpineUniversal.table p (Prod.fst v) e (List.head? (Prod.snd v));
+    Prod.mk (Prod.fst r) (HAppend.hAppend (Prod.snd r) (List.tail (Prod.snd v)))) :=
+  _
+
+theorem SpineUniversal.width (p : List DepthS.Interpreter.Ins)
+  (q : SpinePush.Mode (SpineCounter.Compiler.Phase (List.length p))) (e : SpineSignals.Signal)
+  (v : Option SpinePush.Letter) :
+  LE.le (List.length (Prod.snd (SpineUniversal.table p q e v))) (OfNat.ofNat 4) :=
+  _
+
+theorem SpineUniversal.stack_bound (p : List DepthS.Interpreter.Ins) (t : TwoScans.Term) :
+  LE.le
+    (List.length
+      (Prod.snd (SpineUniversal.watch (SpineCounter.Compiler.build p) (SpineSnapshot.snapshot t))))
+    (HMul.hMul (OfNat.ofNat 4) (TwoScans.size t)) :=
+  _
+
+theorem SpineUniversal.detects (p : List DepthS.Interpreter.Ins) (t : TwoScans.Term) :
+  let v : SpinePush.St (SpineCounter.Compiler.Phase (List.length p)) :=
+    SpineUniversal.watch (SpineCounter.Compiler.build p) (SpineSnapshot.snapshot t);
+  Eq (SpineUniversal.stop (SpineCounter.Compiler.build p) (Prod.fst v) (List.head? (Prod.snd v)))
+    (Option.isSome (SpineUniversal.reader p t)) :=
+  _
+
+theorem SpineUniversal.universal :
+  And
+    (forall (w x : DepthS.Interpreter.Bits),
+    Eq (DepthS.SerialIO.Transducer.run SpineUniversal.writer (DepthS.Interpreter.Post.input w x))
+      (Option.some (Shield.Universal.code (SpineUniversal.initial w x))))
+    (And
+      (forall (w x : DepthS.Interpreter.Bits) (i : Nat),
+      Eq (Live.HeadOrder.contract (Live.HeadOrder.run (SpineUniversal.initial w x) i))
+        (Option.some
+          (Live.HeadOrder.run (SpineUniversal.initial w x) (HAdd.hAdd i (OfNat.ofNat 1)))))
+      (Exists
+        (fun (p : List DepthS.Interpreter.Ins) =>
+        And
+          (Nonempty
+            (TwoScans.Automata.FinStates
+              (SpinePush.Mode (SpineCounter.Compiler.Phase (List.length p)))))
+          (And (Nonempty (TwoScans.Automata.FinStates SpinePush.Letter))
+            (And
+              (forall (q : SpinePush.Mode (SpineCounter.Compiler.Phase (List.length p)))
+                (e : SpineSignals.Signal) (v : Option SpinePush.Letter),
+              LE.le (List.length (Prod.snd (SpineUniversal.table p q e v))) (OfNat.ofNat 4))
+              (And
+                (forall (w x : DepthS.Interpreter.Bits) (i : Nat),
+                Eq (SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.initial w x) i))
+                  (SpineUniversal.online p (SpineSignals.events (SpineUniversal.initial w x) i)))
+                (forall (f : PFun DepthS.Interpreter.Bits DepthS.Interpreter.Bits),
+                Partrec f → Exists
+                  (fun (w : DepthS.Interpreter.Bits) =>
+                  forall (x : DepthS.Interpreter.Bits),
+                  SpineUniversal.Realizes p (SpineUniversal.initial w x) (f x))))))))) :=
+  _
+
+theorem SpineUniversal.separation :
+  Exists
+    (fun (p : List DepthS.Interpreter.Ins) =>
+    Exists
+      (fun (w : DepthS.Interpreter.Bits) =>
+      And
+        (forall (c : SpineRegular.Program),
+        Iff
+          (Exists
+            (fun (i : Nat) =>
+            Eq
+              (Option.isSome
+                (SpineUniversal.reader p
+                  (Live.HeadOrder.run (SpineUniversal.initial w (SpineRegular.data c)) i)))
+              Bool.true)) (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0))))
+        (forall (P : TwoScans.Term → Sort 0),
+        TwoScans.Automata.Regular P → Not
+          (forall (c : SpineRegular.Program),
+          Iff
+            (Exists
+              (fun (i : Nat) =>
+              P (Live.HeadOrder.run (SpineUniversal.initial w (SpineRegular.data c)) i)))
+            (Part.Dom (Nat.Partrec.Code.eval c (OfNat.ofNat 0))))))) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

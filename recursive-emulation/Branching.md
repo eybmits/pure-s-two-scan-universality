@@ -14,6 +14,19 @@
 | Both permanent silence and a development-fair continuation are available from every reduct. All fair continuations eventually show each finite word permanently. | [`freeze`, `fair_exists`, `exhaustive`](formal/DepthRawFair.lean) |
 | From any reduct every missing word has a subsequent first crossing. The graph of new edges is exactly the reachable machine graph. Restricting the count to single additions gives the same graph. | [`downstream`, `graph`](formal/DepthRawUniform.lean) |
 
+## Retaining just one history
+
+[Sections 39–42](depth-paper/main.pdf#page=39) cover the effect of merging reductions. Three requirements for a reader of the current term are coverage of every reachable machine configuration, a possible future read from every reachable term, and reachability of later reports from earlier ones. No bound on silent delay is imposed.
+
+* [Directed.criterion](formal/DepthRawDirected.lean) gives the exact condition for these requirements. Every two reachable configurations must have a common future. The constructed selector may return a state outside the current picture.
+* [Visible.criterion](formal/DepthRawVisible.lean) treats a total, path-sound selector that reports a visible configuration and agrees with the tip on chains of the unrestricted compiler. The reachable configurations must be pairwise comparable by reachability. Both criteria are existence statements. Their selectors use classical choice and may depend on the machine and input.
+* [Boundary.streams and Boundary.unavoidable](formal/DepthRawBoundary.lean) describe the tradeoff if liveness is dropped. A fixed reader returns the tip on chains and goes permanently silent on a fork. Every prescribed stream has a path on which it is always defined. Every development-fair path eventually enters permanent silence.
+* [Memory.common_memory and Memory.unrestricted](formal/DepthMemory.lean) permit extra memory. For one machine with one state and three symbols, covering all n-bit choices forces at least 2^n distinguishable memory values at a common future term. No finite amount suffices even for that one machine.
+
+The [causal construction](formal/DepthCausal.lean) stores just the word of choices. It uses two independent [clock terms](formal/DepthRawClocks.lean). A contraction in the last clock tests a bit determined by comparing the other two components' sizes. The bit is appended only if the corresponding child is present. Every reachable pair of term and memory admits both next choices, and the reported label always comes from a visible address. A [fair realization](formal/DepthCausalFair.lean) exists for every stream. Every development-fair path progresses without bound. Unfair schedules may stall.
+
+The space statement counts bits retained between steps. Reading a tree may require additional working storage. The simultaneous reader and the partial chain reader can start over from the current term at every observation.
+
 ## Reproduce one ordinary path
 
 Run `python3 -B verification/branch_demo.py` from the directory containing this guide. The [example](verification/branch_demo.py) fixes the two alphabet sizes at two and uses the two action tables at the top of the file. The [log](checks/branch_demo.log) gives the seed digest and the seven crossings. The input is `10` with the head on the first bit and a blank of zero.

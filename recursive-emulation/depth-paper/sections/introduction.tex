@@ -27,6 +27,6 @@ Section~\ref{sec:graph} strengthens the line result. An extended label gives the
 \lead{Unrestricted reduction}
 Theorems~\ref{th:raw} and~\ref{th:rawevents} give a third interpretation using another seed. We allow all redexes. A single reader returns the entire tree of currently visible configurations. An action is observed when a new child first appears. Every edge has a witness adding just that child. Every infinite run lifts to a single physical path. We characterize all sampled images, including arbitrary interruptions, and bound the work of the reader.
 
-Section~\ref{sec:limits} rules out a live single-valued projection in general if all contractions, or all innermost contractions, are permitted. Theorem~\ref{th:comparison} compares input languages when we change the order or the edit.
+Sections~\ref{sec:limits}--\ref{sec:causal} determine the cost of retaining one history under all contractions. Sections~\ref{sec:lo}--\ref{sec:loalone} prove leftmost-outermost universality with pushdown observation and separate it from finite detection on the same seeds.
 \checks{\file{InterpExplicit}{Explicit.universal}, \file{DepthGraph}{multiway},
 \file{DepthEquivalence}{linear_graph}, \file{DepthBranches}{infinite_cuts}, \file{DepthRawSpectrum}{Uniform.exact_traces}.}

@@ -538,6 +538,81 @@ import RecursiveResults
 #check Live.Branch.Raw.Uniform.inclusion
 #check Live.Branch.Raw.Uniform.exact_traces
 #check Live.Branch.Raw.Uniform.exact_images
+#check Live.Branch.Raw.Uniform.Boundary.word_iff
+#check Live.Branch.Raw.Uniform.Boundary.sound
+#check Live.Branch.Raw.Uniform.Boundary.config_sound
+#check Live.Branch.Raw.Uniform.Boundary.silent_iff
+#check Live.Branch.Raw.Uniform.Boundary.forced
+#check Live.Branch.Raw.Uniform.Boundary.unique
+#check Live.Branch.Raw.Uniform.Boundary.unavoidable
+#check Live.Branch.Raw.Uniform.Boundary.unavoidable_forks
+#check Live.Branch.Raw.Uniform.Boundary.streams
+#check Live.Branch.Raw.Uniform.Boundary.spectrum
+#check Live.Branch.Raw.Uniform.Boundary.config_spectrum
+#check Live.Branch.Raw.Uniform.Directed.criterion
+#check Live.Branch.Raw.Uniform.Directed.exact_chains
+#check Live.Branch.Raw.Uniform.Visible.criterion
+#check Live.Branch.Raw.Uniform.Visible.image_criterion
+#check DepthS.Memory.Monitor.distinguish
+#check DepthS.Memory.disjoint
+#check DepthS.Memory.common_memory
+#check DepthS.Memory.lower_bound
+#check DepthS.Memory.unrestricted
+#check Live.Branch.Raw.Uniform.Clocks.step_iff
+#check Live.Branch.Raw.Uniform.Clocks.reach_iff
+#check Live.Branch.Raw.Uniform.Clocks.grow
+#check Live.Branch.Raw.Uniform.Clocks.fair_components
+#check Live.Branch.Raw.Uniform.Clocks.fair_checkpoints
+#check Live.Branch.Raw.Uniform.Clocks.third_moves
+#check Live.Branch.Raw.Uniform.Causal.advance
+#check Live.Branch.Raw.Uniform.Causal.visible
+#check Live.Branch.Raw.Uniform.Causal.sound
+#check Live.Branch.Raw.Uniform.Causal.local_step
+#check Live.Branch.Raw.Uniform.Causal.next_choice
+#check Live.Branch.Raw.Uniform.Causal.exact_future
+#check Live.Branch.Raw.Uniform.Causal.common_at
+#check Live.Branch.Raw.Uniform.Causal.fair_from
+#check Live.Branch.Raw.Uniform.Causal.fair_progress
+#check Live.Branch.Raw.Uniform.Causal.fair_stream
+#check SpineOrbit.Seed.physical
+#check SpineOrbit.Seed.classical_example
+#check SpineOrbit.Reader.correct
+#check SpineOrbit.Reader.seed
+#check SpineOrbit.Reader.classical
+#check SpineRegular.regular
+#check SpineRegular.separation
+#check SpineRegular.challenge_pr
+#check SpineSignals.ordered
+#check SpineSignals.exact
+#check SpineSignals.sound
+#check SpineSignals.head_step
+#check SpineSignals.live
+#check SpineSnapshot.history
+#check SpineSnapshot.exact
+#check SpineSnapshot.persistent
+#check SpineSnapshot.Transducer.pass_ok
+#check SpineSnapshot.Transducer.regular
+#check DepthS.Interpreter.SpineGuest.universal
+#check SpineCounter.Compiler.perform
+#check SpineCounter.Compiler.reaches
+#check SpineCounter.Compiler.reflect
+#check SpineCounter.Compiler.evaluate
+#check SpinePush.oneBlock
+#check SpinePush.simulation
+#check SpinePush.prefix_safe
+#check SpinePush.answer
+#check SpinePush.unique
+#check SpineUniversal.writes
+#check SpineUniversal.live
+#check SpineUniversal.history
+#check SpineUniversal.persistent
+#check SpineUniversal.simulation
+#check SpineUniversal.top_only
+#check SpineUniversal.width
+#check SpineUniversal.stack_bound
+#check SpineUniversal.detects
+#check SpineUniversal.universal
+#check SpineUniversal.separation
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -1077,3 +1152,78 @@ import RecursiveResults
 #print axioms Live.Branch.Raw.Uniform.inclusion
 #print axioms Live.Branch.Raw.Uniform.exact_traces
 #print axioms Live.Branch.Raw.Uniform.exact_images
+#print axioms Live.Branch.Raw.Uniform.Boundary.word_iff
+#print axioms Live.Branch.Raw.Uniform.Boundary.sound
+#print axioms Live.Branch.Raw.Uniform.Boundary.config_sound
+#print axioms Live.Branch.Raw.Uniform.Boundary.silent_iff
+#print axioms Live.Branch.Raw.Uniform.Boundary.forced
+#print axioms Live.Branch.Raw.Uniform.Boundary.unique
+#print axioms Live.Branch.Raw.Uniform.Boundary.unavoidable
+#print axioms Live.Branch.Raw.Uniform.Boundary.unavoidable_forks
+#print axioms Live.Branch.Raw.Uniform.Boundary.streams
+#print axioms Live.Branch.Raw.Uniform.Boundary.spectrum
+#print axioms Live.Branch.Raw.Uniform.Boundary.config_spectrum
+#print axioms Live.Branch.Raw.Uniform.Directed.criterion
+#print axioms Live.Branch.Raw.Uniform.Directed.exact_chains
+#print axioms Live.Branch.Raw.Uniform.Visible.criterion
+#print axioms Live.Branch.Raw.Uniform.Visible.image_criterion
+#print axioms DepthS.Memory.Monitor.distinguish
+#print axioms DepthS.Memory.disjoint
+#print axioms DepthS.Memory.common_memory
+#print axioms DepthS.Memory.lower_bound
+#print axioms DepthS.Memory.unrestricted
+#print axioms Live.Branch.Raw.Uniform.Clocks.step_iff
+#print axioms Live.Branch.Raw.Uniform.Clocks.reach_iff
+#print axioms Live.Branch.Raw.Uniform.Clocks.grow
+#print axioms Live.Branch.Raw.Uniform.Clocks.fair_components
+#print axioms Live.Branch.Raw.Uniform.Clocks.fair_checkpoints
+#print axioms Live.Branch.Raw.Uniform.Clocks.third_moves
+#print axioms Live.Branch.Raw.Uniform.Causal.advance
+#print axioms Live.Branch.Raw.Uniform.Causal.visible
+#print axioms Live.Branch.Raw.Uniform.Causal.sound
+#print axioms Live.Branch.Raw.Uniform.Causal.local_step
+#print axioms Live.Branch.Raw.Uniform.Causal.next_choice
+#print axioms Live.Branch.Raw.Uniform.Causal.exact_future
+#print axioms Live.Branch.Raw.Uniform.Causal.common_at
+#print axioms Live.Branch.Raw.Uniform.Causal.fair_from
+#print axioms Live.Branch.Raw.Uniform.Causal.fair_progress
+#print axioms Live.Branch.Raw.Uniform.Causal.fair_stream
+#print axioms SpineOrbit.Seed.physical
+#print axioms SpineOrbit.Seed.classical_example
+#print axioms SpineOrbit.Reader.correct
+#print axioms SpineOrbit.Reader.seed
+#print axioms SpineOrbit.Reader.classical
+#print axioms SpineRegular.regular
+#print axioms SpineRegular.separation
+#print axioms SpineRegular.challenge_pr
+#print axioms SpineSignals.ordered
+#print axioms SpineSignals.exact
+#print axioms SpineSignals.sound
+#print axioms SpineSignals.head_step
+#print axioms SpineSignals.live
+#print axioms SpineSnapshot.history
+#print axioms SpineSnapshot.exact
+#print axioms SpineSnapshot.persistent
+#print axioms SpineSnapshot.Transducer.pass_ok
+#print axioms SpineSnapshot.Transducer.regular
+#print axioms DepthS.Interpreter.SpineGuest.universal
+#print axioms SpineCounter.Compiler.perform
+#print axioms SpineCounter.Compiler.reaches
+#print axioms SpineCounter.Compiler.reflect
+#print axioms SpineCounter.Compiler.evaluate
+#print axioms SpinePush.oneBlock
+#print axioms SpinePush.simulation
+#print axioms SpinePush.prefix_safe
+#print axioms SpinePush.answer
+#print axioms SpinePush.unique
+#print axioms SpineUniversal.writes
+#print axioms SpineUniversal.live
+#print axioms SpineUniversal.history
+#print axioms SpineUniversal.persistent
+#print axioms SpineUniversal.simulation
+#print axioms SpineUniversal.top_only
+#print axioms SpineUniversal.width
+#print axioms SpineUniversal.stack_bound
+#print axioms SpineUniversal.detects
+#print axioms SpineUniversal.universal
+#print axioms SpineUniversal.separation

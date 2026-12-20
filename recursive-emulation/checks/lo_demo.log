@@ -1,0 +1,3 @@
+Input '01'  Output '10'  First display at LO step 3044
+Checked 3205 single contractions, 1548 signals and 36 complete blocks.
+9 cases passed. Every snapshot, block, counter state and output agreed.

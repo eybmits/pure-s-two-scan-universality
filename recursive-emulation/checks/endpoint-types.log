@@ -2493,6 +2493,410 @@ Live.Branch.Raw.Uniform.exact_images {q k : ℕ}
   (J : Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label)) :
   (∃ t, MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t ∧ Live.Branch.Raw.Uniform.decode t = J) ↔
     Live.Branch.Raw.Uniform.correct m x J
+Live.Branch.Raw.Uniform.Boundary.word_iff {t : TwoScans.Term} {w : Live.Branch.Raw.History} :
+  Live.Branch.Raw.Uniform.Boundary.word t = some w ↔ Live.Branch.Raw.Uniform.only t w
+Live.Branch.Raw.Uniform.Boundary.sound {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x) Live.Branch.Raw.Uniform.Boundary.word
+Live.Branch.Raw.Uniform.Boundary.config_sound {q k : ℕ} {t u : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  {a b : Live.Branch.Raw.Uniform.Label} (r : MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t)
+  (p : MultiwayObstruction.Reach t u) (f : Live.Branch.Raw.Uniform.Boundary.config t = some a)
+  (g : Live.Branch.Raw.Uniform.Boundary.config u = some b) :
+  ∃ y l, a = Live.Branch.Raw.Uniform.Label.of q k y ∧ b = Live.Branch.Raw.Uniform.Label.of q k (m.walk y l)
+Live.Branch.Raw.Uniform.Boundary.silent_iff {q k : ℕ} {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t) :
+  Live.Branch.Raw.Uniform.Boundary.Silent Live.Branch.Raw.Uniform.Boundary.word t ↔
+    Live.Branch.Raw.Uniform.Boundary.forked t
+Live.Branch.Raw.Uniform.Boundary.forced {q k : ℕ} {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  {R : TwoScans.Term → Option Live.Branch.Raw.History}
+  (faith : Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x) R)
+  (copies : ∀ (w : List Bool), R (Live.Branch.Raw.Uniform.Boundary.rep m x (DepthS.Branch.chain w)) = some w) :
+  Live.Branch.Raw.Uniform.Boundary.forked t →
+    Live.Branch.Raw.Uniform.Boundary.Silent R
+      (Live.Branch.Raw.Uniform.Boundary.rep m x (Live.Branch.Raw.Uniform.shape (Live.Branch.Raw.Uniform.decode t)))
+Live.Branch.Raw.Uniform.Boundary.unique {q k : ℕ} {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  {R : Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label) → Option Live.Branch.Raw.History}
+  (faith :
+    Live.Branch.Raw.Uniform.Boundary.Sound (Live.Branch.Raw.Uniform.input m x) (R ∘ Live.Branch.Raw.Uniform.decode))
+  (copies :
+    ∀ (w : List Bool),
+      R (Live.Branch.Raw.Uniform.decode (Live.Branch.Raw.Uniform.Boundary.rep m x (DepthS.Branch.chain w))) = some w)
+  (r : MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t) :
+  R (Live.Branch.Raw.Uniform.decode t) = Live.Branch.Raw.Uniform.Boundary.word t
+Live.Branch.Raw.Uniform.Boundary.unavoidable {s₀ t u v : TwoScans.Term} {w z : Live.Branch.Raw.History}
+  {R : TwoScans.Term → Option Live.Branch.Raw.History} (faith : Live.Branch.Raw.Uniform.Boundary.Sound s₀ R)
+  (a : MultiwayObstruction.Reach s₀ u) (b : MultiwayObstruction.Reach s₀ v) (f : R u = some w) (g : R v = some z)
+  (incompatible : ¬(w <+: z ∨ z <+: w)) (r : MultiwayObstruction.Reach s₀ t) :
+  (∃ i, MultiwayObstruction.Reach t i ∧ Live.Branch.Raw.Uniform.Boundary.Silent R i) ∧
+    ∀ (h : ℕ → TwoScans.Term), Live.Branch.Raw.Path t h → Shield.DevelopmentFair h → ∃ n, ∀ j ≥ n, R (h j) = none
+Live.Branch.Raw.Uniform.Boundary.unavoidable_forks {q k : ℕ} {t : TwoScans.Term}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t) :
+  (∃ i, MultiwayObstruction.Reach t i ∧ Live.Branch.Raw.Uniform.Boundary.forked i) ∧
+    ∀ (h : ℕ → TwoScans.Term),
+      Live.Branch.Raw.Path t h →
+        Shield.DevelopmentFair h → ∃ n, ∀ j ≥ n, Live.Branch.Raw.Uniform.Boundary.word (h j) = none
+Live.Branch.Raw.Uniform.Boundary.streams {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) (β : ℕ → Bool) :
+  ∃ g j,
+    Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g ∧
+      Live.Branch.Raw.Uniform.single g ∧
+        StrictMono j ∧
+          ∀ (i n : ℕ),
+            Live.Branch.Raw.Uniform.Boundary.Block j i n →
+              Live.Branch.Raw.Uniform.Boundary.word (g i) = some (DepthS.Branch.stem β n) ∧
+                Live.Branch.Raw.Uniform.Boundary.config (g i) =
+                  some (Live.Branch.Raw.Uniform.state m x (DepthS.Branch.stem β n))
+Live.Branch.Raw.Uniform.Boundary.spectrum {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (C : ℕ → Option Live.Branch.Raw.History) (strict : Bool) :
+  Live.Branch.Raw.Uniform.Boundary.Samples (Live.Branch.Raw.Uniform.input m x) strict C ↔
+    ∀ (i : ℕ), Live.Branch.Raw.Uniform.Boundary.Extends (C i) (C (i + 1))
+Live.Branch.Raw.Uniform.Boundary.config_spectrum {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) (strict : Bool)
+  (A : ℕ → Option Live.Branch.Raw.Uniform.Label) :
+  (∃ g f,
+      Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g ∧
+        StrictMono f ∧
+          (strict = true → Live.Branch.Raw.Uniform.single g) ∧
+            ∀ (i : ℕ), Live.Branch.Raw.Uniform.Boundary.config (g (f i)) = A i) ↔
+    ∃ D,
+      (∀ (i : ℕ), Live.Branch.Raw.Uniform.Boundary.Extends (D i) (D (i + 1))) ∧
+        ∀ (i : ℕ), Option.map (Live.Branch.Raw.Uniform.state m x) (D i) = A i
+Live.Branch.Raw.Uniform.Directed.criterion {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  (∃ s₀ R, Live.Branch.Raw.Uniform.Directed.Admissible m x s₀ R) ↔ Live.Branch.Raw.Uniform.Directed.Joinable m x
+Live.Branch.Raw.Uniform.Directed.exact_chains {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  (∃ R,
+      (Live.Branch.Raw.Uniform.Directed.Admissible m x (Live.Branch.Raw.Uniform.input m x) fun t =>
+          some (R (Live.Branch.Raw.Uniform.decode t))) ∧
+        ∀ (t : TwoScans.Term) (w : Live.Branch.Raw.History),
+          Live.Branch.Raw.Uniform.Boundary.word t = some w →
+            R (Live.Branch.Raw.Uniform.decode t) = Live.Branch.Raw.Uniform.Directed.source m x w) ↔
+    Live.Branch.Raw.Uniform.Directed.Joinable m x
+Live.Branch.Raw.Uniform.Visible.criterion {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  (∃ R, Live.Branch.Raw.Uniform.Visible.Physical m x R) ↔ Live.Branch.Raw.Uniform.Visible.Comparable m x
+Live.Branch.Raw.Uniform.Visible.image_criterion {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  (∃ R, Live.Branch.Raw.Uniform.Visible.Physical m x (R ∘ Live.Branch.Raw.Uniform.decode)) ↔
+    Live.Branch.Raw.Uniform.Visible.Comparable m x
+DepthS.Memory.Monitor.distinguish {M V I : Type} {R : TwoScans.Term → TwoScans.Term → Prop}
+  (A : DepthS.Memory.Monitor M R) (s : TwoScans.Term × M) (read : TwoScans.Term × M → Option V) (future : V → V → Prop)
+  [Fintype I] (join : DepthS.Memory.Confluent R) (live : A.Live s read) (sound : A.Sound s read future) (f : I → V)
+  (seen : ∀ (i : I), ∃ u, A.run s u ∧ read u = some (f i))
+  (separate : ∀ (i j : I) (y : V), future (f i) y → future (f j) y → i = j) :
+  ∃ z g, Function.Injective g ∧ ∀ (i : I), ∃ u, A.run s u ∧ read u = some (f i) ∧ A.run u (z, g i)
+DepthS.Memory.disjoint {w v : List Bool} (k : w.length = v.length) (y : Live.Branch.Raw.Uniform.Cfg 0 2)
+  (i : DepthS.Memory.follows (DepthS.Memory.written w) y) (j : DepthS.Memory.follows (DepthS.Memory.written v) y) :
+  w = v
+DepthS.Memory.common_memory {M : Type} {R : TwoScans.Term → TwoScans.Term → Prop} (A : DepthS.Memory.Monitor M R)
+  (s : TwoScans.Term × M) (read : TwoScans.Term × M → Option (Live.Branch.Raw.Uniform.Cfg 0 2))
+  (join : DepthS.Memory.Confluent R) (live : A.Live s read) (sound : A.Sound s read DepthS.Memory.follows) (n : ℕ)
+  (seen : ∀ (w : List Bool), w.length = n → ∃ u, A.run s u ∧ read u = some (DepthS.Memory.written w)) :
+  ∃ z g,
+    Function.Injective g ∧
+      ∀ (i : Fin (2 ^ n)),
+        ∃ u, A.run s u ∧ read u = some (DepthS.Memory.written (DepthS.Memory.digits n i)) ∧ A.run u (z, g i)
+DepthS.Memory.lower_bound {M : Type} {R : TwoScans.Term → TwoScans.Term → Prop} (A : DepthS.Memory.Monitor M R)
+  (s : TwoScans.Term × M) (read : TwoScans.Term × M → Option (Live.Branch.Raw.Uniform.Cfg 0 2)) [Fintype M]
+  (join : DepthS.Memory.Confluent R) (live : A.Live s read) (sound : A.Sound s read DepthS.Memory.follows) (n : ℕ)
+  (seen : ∀ (w : List Bool), w.length = n → ∃ u, A.run s u ∧ read u = some (DepthS.Memory.written w)) :
+  2 ^ n ≤ Fintype.card M
+DepthS.Memory.unrestricted {M : Type} {R : TwoScans.Term → TwoScans.Term → Prop} (A : DepthS.Memory.Monitor M R)
+  (s : TwoScans.Term × M) (read : TwoScans.Term × M → Option (Live.Branch.Raw.Uniform.Cfg 0 2)) [Fintype M]
+  (h : R = TwoScans.Step ∨ R = DepthS.Inner) (live : A.Live s read) (sound : A.Sound s read DepthS.Memory.follows)
+  (all : ∀ (w : List Bool), ∃ u, A.run s u ∧ read u = some (DepthS.Memory.written w)) : False
+Live.Branch.Raw.Uniform.Clocks.step_iff {t a b t' a' b' : TwoScans.Term} :
+  TwoScans.Step (Live.Branch.Raw.Uniform.Clocks.frame t a b) (Live.Branch.Raw.Uniform.Clocks.frame t' a' b') ↔
+    TwoScans.Step t t' ∧ a = a' ∧ b = b' ∨ t = t' ∧ TwoScans.Step a a' ∧ b = b' ∨ t = t' ∧ a = a' ∧ TwoScans.Step b b'
+Live.Branch.Raw.Uniform.Clocks.reach_iff {t a b t' a' b' : TwoScans.Term} :
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.Clocks.frame t a b)
+      (Live.Branch.Raw.Uniform.Clocks.frame t' a' b') ↔
+    MultiwayObstruction.Reach t t' ∧ MultiwayObstruction.Reach a a' ∧ MultiwayObstruction.Reach b b'
+Live.Branch.Raw.Uniform.Clocks.grow {t : TwoScans.Term} {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t) (N : ℕ) :
+  ∃ u, MultiwayObstruction.Reach t u ∧ N < TwoScans.size u
+Live.Branch.Raw.Uniform.Clocks.fair_components {t a b : TwoScans.Term} {g : ℕ → TwoScans.Term}
+  (p : Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g) :
+  Shield.DevelopmentFair g ↔
+    Live.Branch.Raw.Uniform.Clocks.CofinalIn t (Live.Branch.Raw.Uniform.Clocks.slot₁ ∘ g) ∧
+      Live.Branch.Raw.Uniform.Clocks.CofinalIn a (Live.Branch.Raw.Uniform.Clocks.slot₂ ∘ g) ∧
+        Live.Branch.Raw.Uniform.Clocks.CofinalIn b (Live.Branch.Raw.Uniform.Clocks.slot₃ ∘ g)
+Live.Branch.Raw.Uniform.Clocks.fair_checkpoints {t a b : TwoScans.Term} {g h : ℕ → TwoScans.Term}
+  (p : Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g) (q : Live.Branch.Raw.Path b h)
+  (f : Shield.DevelopmentFair h)
+  (hits :
+    ∀ (i : ℕ),
+      ∃ n t' a',
+        g n = Live.Branch.Raw.Uniform.Clocks.frame t' a' (h i) ∧
+          MultiwayObstruction.Reach (MultiwayChain.full t i) t' ∧
+            MultiwayObstruction.Reach (MultiwayChain.full a i) a') :
+  Shield.DevelopmentFair g
+Live.Branch.Raw.Uniform.Clocks.third_moves {t a b : TwoScans.Term} {g : ℕ → TwoScans.Term}
+  (p : Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.Clocks.frame t a b) g) (f : Shield.DevelopmentFair g)
+  (big : Live.Branch.Raw.Uniform.Clocks.Unbounded b) (N : ℕ) :
+  ∃ n ≥ N,
+    ∃ t' a' b' u,
+      g n = Live.Branch.Raw.Uniform.Clocks.frame t' a' b' ∧
+        g (n + 1) = Live.Branch.Raw.Uniform.Clocks.frame t' a' u ∧ TwoScans.Step b' u
+Live.Branch.Raw.Uniform.Causal.advance {X Y : TwoScans.Term × Live.Branch.Raw.History}
+  (e : Live.Branch.Raw.Uniform.Causal.machine.edge X Y) :
+  Y.2 = X.2 ∨ ∃ d, Y.2 = X.2 ++ [d] ∧ Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.Clocks.slot₁ Y.1) Y.2
+Live.Branch.Raw.Uniform.Causal.visible {q k : ℕ} {X : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X) :
+  Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.Clocks.slot₁ X.1) X.2
+Live.Branch.Raw.Uniform.Causal.sound {q k : ℕ} {X : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X) :
+  Live.Branch.Raw.Uniform.Causal.display X = some (Live.Branch.Raw.Uniform.state m x X.2)
+Live.Branch.Raw.Uniform.Causal.local_step {q k : ℕ} {X Y : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X)
+  (e : Live.Branch.Raw.Uniform.Causal.machine.edge X Y) :
+  Y.2 = X.2 ∧ Live.Branch.Raw.Uniform.Causal.display Y = Live.Branch.Raw.Uniform.Causal.display X ∨
+    ∃ d,
+      Y.2 = X.2 ++ [d] ∧
+        Live.Branch.Raw.Uniform.Causal.display Y =
+          some (Live.Branch.Raw.Uniform.Label.of q k (m.move (m.walk (DepthS.Branch.Machine₂.point x) X.2) d))
+Live.Branch.Raw.Uniform.Causal.next_choice {q k : ℕ} {X : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X) (d : Bool) :
+  ∃ Y Z,
+    Live.Branch.Raw.Uniform.Causal.machine.run X Y ∧
+      Y.2 = X.2 ∧ Live.Branch.Raw.Uniform.Causal.machine.edge Y Z ∧ Z.2 = X.2 ++ [d]
+Live.Branch.Raw.Uniform.Causal.exact_future {q k : ℕ} {X : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X)
+  (y : Live.Branch.Raw.Uniform.Label) :
+  (∃ Y, Live.Branch.Raw.Uniform.Causal.machine.run X Y ∧ Live.Branch.Raw.Uniform.Causal.display Y = some y) ↔
+    ∃ v, Live.Branch.Raw.Uniform.Label.of q k (m.walk (m.walk (DepthS.Branch.Machine₂.point x) X.2) v) = y
+Live.Branch.Raw.Uniform.Causal.common_at {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) (n : ℕ) :
+  ∃ z,
+    ∀ (w : Live.Branch.Raw.History),
+      List.length w = n → Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) (z, w)
+Live.Branch.Raw.Uniform.Causal.fair_from {q k : ℕ} {X : TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (r : Live.Branch.Raw.Uniform.Causal.machine.run (Live.Branch.Raw.Uniform.Causal.initial m x) X) (β : ℕ → Bool) :
+  ∃ g j,
+    Live.Branch.Raw.Uniform.Causal.Run X g ∧
+      Shield.DevelopmentFair (Prod.fst ∘ g) ∧ StrictMono j ∧ ∀ (i : ℕ), (g (j i)).2 = X.2 ++ DepthS.Branch.stem β i
+Live.Branch.Raw.Uniform.Causal.fair_progress {q k : ℕ} {g : ℕ → TwoScans.Term × Live.Branch.Raw.History}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (p : Live.Branch.Raw.Uniform.Causal.Run (Live.Branch.Raw.Uniform.Causal.initial m x) g)
+  (f : Shield.DevelopmentFair (Prod.fst ∘ g)) (N : ℕ) : ∃ n, ∀ j ≥ n, N ≤ List.length (g j).2
+Live.Branch.Raw.Uniform.Causal.fair_stream {q k : ℕ}
+  (m : DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (zero : m.blank = default)
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) (β : ℕ → Bool) :
+  ∃ g j,
+    Live.Branch.Raw.Uniform.Causal.Run (Live.Branch.Raw.Uniform.Causal.initial m x) g ∧
+      Shield.DevelopmentFair (Prod.fst ∘ g) ∧
+        StrictMono j ∧
+          (∀ (i : ℕ),
+              (g (j i)).2 = DepthS.Branch.stem β i ∧
+                Live.Branch.Raw.Uniform.Causal.display (g (j i)) =
+                  some (Live.Branch.Raw.Uniform.state m x (DepthS.Branch.stem β i))) ∧
+            ∀ (n : ℕ),
+              (g n).2 = DepthS.Branch.stem β (List.length (g n).2) ∧
+                Live.Branch.Raw.Uniform.Causal.display (g n) = some (Live.Branch.Raw.Uniform.state m x (g n).2)
+SpineOrbit.Seed.physical (d : SpineOrbit.Seed) (u : SpineOrbit.Seed.Chain) (C : TwoScans.Term → TwoScans.Term)
+  (h : SpineOrbit.Preserves C) :
+  have t := C (d.W (d.chain u));
+  have n := 2 * SpineOrbit.Seed.weight u + 11;
+  Live.HeadOrder.run t n = C (SpineOrbit.Plan.act TwoScans.Term.app (d.block u) (d.W (d.chain (d.turn u)))) ∧
+    (∀ i < n, Live.HeadOrder.contract (Live.HeadOrder.run t i) = some (Live.HeadOrder.run t (i + 1))) ∧
+      ∀ (v : TwoScans.Term),
+        v ∈ List.map C (SpineOrbit.Plan.hits TwoScans.Term.app (d.block u)) ↔ ∃ i < n, Live.HeadOrder.run t i = v
+SpineOrbit.Seed.classical_example :
+  have A := SpineOrbit.D TwoScans.Term.s;
+  have d := { l := TwoScans.Term.s, m := TwoScans.Term.s, r := TwoScans.Term.s };
+  Live.HeadOrder.run (A ⋆ A ⋆ A) 7 = d.W d.x ⋆ (TwoScans.Term.s ⋆ d.y ⋆ d.x)
+SpineOrbit.Reader.correct {Q : Type} [Fintype Q] [DecidableEq Q] (A : SpineOrbit.Reader Q) (d : SpineOrbit.Seed)
+  {t : TwoScans.Term} {p : SpineOrbit.State Q} (accept : Q → Bool) (r : A.Models d t p) :
+  (∃ i, accept (A.read (Live.HeadOrder.run t i)) = true) ↔ A.detects d accept p = true
+SpineOrbit.Reader.seed {Q : Type} [Fintype Q] [DecidableEq Q] (A : SpineOrbit.Reader Q) (d : SpineOrbit.Seed)
+  (accept : Q → Bool) (u : SpineOrbit.Seed.Chain) :
+  (∃ i, accept (A.read (Live.HeadOrder.run (d.y ⋆ d.chain u) i)) = true) ↔
+    (accept (A.read (d.y ⋆ d.chain u)) || A.detects d accept (A.encode d u id)) = true
+SpineOrbit.Reader.classical {Q : Type} [Fintype Q] [DecidableEq Q] (A : SpineOrbit.Reader Q) (accept : Q → Bool) :
+  have a := SpineOrbit.D TwoScans.Term.s;
+  have d := { l := TwoScans.Term.s, m := TwoScans.Term.s, r := TwoScans.Term.s };
+  have tail := TwoScans.Term.s ⋆ d.y ⋆ d.x;
+  (∃ i, accept (A.read (Live.HeadOrder.run (a ⋆ a ⋆ a) i)) = true) ↔
+    (∃ i, accept (A.read (Live.HeadOrder.run (a ⋆ a ⋆ a) ↑i)) = true) ∨
+      A.detects d accept (A.encode d SpineOrbit.Seed.Chain.base fun x => A.op x (A.read tail)) = true
+SpineRegular.regular (early : Bool) {P : TwoScans.Term → Prop} (hp : TwoScans.Automata.Regular P) (w : List Bool) :
+  SpineRegular.Recognizable (SpineRegular.eventual early P w)
+SpineRegular.separation (early : Bool) (P : TwoScans.Term → Prop) (hp : TwoScans.Automata.Regular P) (w : List Bool) :
+  ¬∀ (c : SpineRegular.Program), SpineRegular.eventual early P w (SpineRegular.data c) ↔ (Nat.Partrec.Code.eval c 0).Dom
+SpineRegular.challenge_pr : Partrec SpineRegular.challenge
+SpineSignals.ordered {a b : TwoScans.Term} {p : SpineOrbit.Plan TwoScans.Term} (e : SpineOrbit.Executes p a b)
+  (C : TwoScans.Term → TwoScans.Term) (h : SpineOrbit.Preserves C) (k : SpineSignals.Transparent C) :
+  SpineSignals.events (C a) p.cost = SpineSignals.reports p
+SpineSignals.exact (data : List Bool) (n : ℕ) :
+  SpineSignals.events (SpineSignals.input data) (SpineSignals.time data n) = SpineSignals.blocks data n
+SpineSignals.sound (data : List Bool) (t : ℕ) :
+  ∃ n, SpineSignals.events (SpineSignals.input data) t <+: SpineSignals.blocks data n
+SpineSignals.head_step (data : List Bool) (t : ℕ) :
+  SpineOrbit.Fire (Live.HeadOrder.run (SpineSignals.input data) t)
+    (Live.HeadOrder.run (SpineSignals.input data) (t + 1))
+SpineSignals.live (data : List Bool) (t : ℕ) :
+  Live.HeadOrder.contract (Live.HeadOrder.run (SpineSignals.input data) t) =
+    some (Live.HeadOrder.run (SpineSignals.input data) (t + 1))
+SpineSnapshot.history (data : List Bool) (t : ℕ) :
+  SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) t) =
+    SpineSignals.events (SpineSignals.input data) t
+SpineSnapshot.exact (data : List Bool) (n : ℕ) :
+  SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) (SpineSignals.time data n)) =
+    SpineSignals.blocks data n
+SpineSnapshot.persistent (data : List Bool) {i j : ℕ} (le : i ≤ j) :
+  SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) i) <+:
+    SpineSnapshot.snapshot (Live.HeadOrder.run (SpineSignals.input data) j)
+SpineSnapshot.Transducer.pass_ok (t : TwoScans.Term) : SpineSnapshot.Transducer.pass t = SpineSnapshot.snapshot t
+SpineSnapshot.Transducer.regular {Q : Type} (step : Q → SpineSignals.Signal → Q) [TwoScans.Automata.FinStates Q]
+  [DecidableEq Q] [Inhabited Q] (q : Q) (accept : Q → Bool) :
+  TwoScans.Automata.Regular fun t => accept (List.foldl step q (SpineSnapshot.snapshot t)) = true
+DepthS.Interpreter.SpineGuest.universal :
+  ∃ p,
+    ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+      Partrec f →
+        ∃ w,
+          ∀ (x y : DepthS.Interpreter.Bits),
+            DepthS.Interpreter.OpResult p 0
+                (DepthS.Interpreter.load (List.reverse (DepthS.Interpreter.SpineGuest.encode w x))) y ↔
+              y ∈ f x
+SpineCounter.Compiler.perform (p : List DepthS.Interpreter.Ins) {i : DepthS.Interpreter.Ins} {k : ℕ}
+  (h : p[k]? = some i) {x z : DepthS.Interpreter.Stacks} {d : Bool} (e : x.update i.op = (d, z)) :
+  SpineCounter.Compiler.Steps p ((SpineCounter.Compiler.build p).step (SpineCounter.Compiler.start p k x))
+    (SpineCounter.Compiler.endAt p (DepthS.Interpreter.Target.dest k (i.pick d)) z)
+SpineCounter.Compiler.reaches (p : List DepthS.Interpreter.Ins) {k : ℕ} {x : DepthS.Interpreter.Stacks}
+  {y : DepthS.Interpreter.Bits} (g : DepthS.Interpreter.OpResult p k x y) :
+  SpineCounter.Compiler.Steps p (SpineCounter.Compiler.start p k x) (SpineCounter.Compiler.final p y)
+SpineCounter.Compiler.reflect (p : List DepthS.Interpreter.Ins) {k : ℕ} {x : DepthS.Interpreter.Stacks} (i : ℕ)
+  {w : SpineCounter.Compiler.Node p}
+  (t : DirectTerminal.clock (SpineCounter.Compiler.build p).step i (SpineCounter.Compiler.start p k x) = w)
+  (h : (SpineCounter.Compiler.build p).halt w.state = true) :
+  ∃ y, DepthS.Interpreter.OpResult p k x y ∧ w = SpineCounter.Compiler.final p y
+SpineCounter.Compiler.evaluate (p : List DepthS.Interpreter.Ins) (xs : DepthS.Interpreter.Bits)
+  (w : List SpineCounter.Cell) :
+  (∃ i,
+      (SpineCounter.Compiler.build p).halt ((SpineCounter.Compiler.build p).atTime xs i).state = true ∧
+        ((SpineCounter.Compiler.build p).atTime xs i).count = 0 ∧
+          ((SpineCounter.Compiler.build p).atTime xs i).stack = w) ↔
+    ∃ y,
+      DepthS.Interpreter.OpResult p 0 (DepthS.Interpreter.load (List.reverse xs)) y ∧
+        List.map SpineCounter.Cell.bit (List.reverse y) = w
+SpinePush.oneBlock {Q : Type} (m : SpineCounter.Machine Q) (v : SpineCounter.Cfg Q) (i : ℕ) (h : v.count ≤ i)
+  (xs : List Bool) : SpinePush.play m (SpinePush.embed v) (SpineSignals.block xs i) = SpinePush.embed (m.step v)
+SpinePush.simulation {Q : Type} (m : SpineCounter.Machine Q) (xs : List Bool) (i : ℕ) :
+  SpinePush.play m SpinePush.initial (SpineSignals.blocks xs (i + 1)) = SpinePush.embed (m.atTime xs i)
+SpinePush.prefix_safe {Q : Type} (m : SpineCounter.Machine Q) {xs : List Bool} {n : ℕ} {p : List SpineSignals.Signal}
+  {w : List SpineCounter.Cell} (h : p <+: SpineSignals.blocks xs n)
+  (r : SpinePush.display m (SpinePush.play m SpinePush.initial p) = some w) : ∃ i, p = SpineSignals.blocks xs (i + 1)
+SpinePush.answer {Q : Type} (m : SpineCounter.Machine Q) (xs : List Bool) (w : List SpineCounter.Cell) :
+  (∃ i, m.halt (m.atTime xs i).state = true ∧ (m.atTime xs i).count = 0 ∧ (m.atTime xs i).stack = w) ↔
+    ∃ t, SpinePush.physical m xs t = some w
+SpinePush.unique {Q : Type} (m : SpineCounter.Machine Q) (a : SpinePush.Absorbing m) (xs : List Bool) {t u : ℕ}
+  {w v : List SpineCounter.Cell} (h : SpinePush.physical m xs t = some w) (g : SpinePush.physical m xs u = some v) :
+  w = v
+SpineUniversal.writes (w x : DepthS.Interpreter.Bits) :
+  SpineUniversal.writer.run (DepthS.Interpreter.Post.input w x) =
+    some (Shield.Universal.code (SpineUniversal.initial w x))
+SpineUniversal.live (xs : DepthS.Interpreter.Bits) (i : ℕ) :
+  Live.HeadOrder.contract (Live.HeadOrder.run (SpineUniversal.seedOf xs) i) =
+    some (Live.HeadOrder.run (SpineUniversal.seedOf xs) (i + 1))
+SpineUniversal.history (xs : DepthS.Interpreter.Bits) (i : ℕ) :
+  SpineSnapshot.snapshot (Live.HeadOrder.run (SpineUniversal.seedOf xs) i) =
+    SpineSignals.events (SpineUniversal.seedOf xs) i
+SpineUniversal.persistent (p : List DepthS.Interpreter.Ins) (xs : DepthS.Interpreter.Bits) {i j : ℕ}
+  {y : DepthS.Interpreter.Bits} (le : i ≤ j)
+  (h : SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) i) = some y) :
+  SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) j) = some y
+SpineUniversal.simulation (p : List DepthS.Interpreter.Ins) (xs y : DepthS.Interpreter.Bits) :
+  (∃ i, SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.seedOf xs) i) = some y) ↔
+    DepthS.Interpreter.OpResult p 0 (DepthS.Interpreter.load (List.reverse xs)) (List.reverse y)
+SpineUniversal.top_only (p : List DepthS.Interpreter.Ins) (v : SpinePush.St (SpineCounter.Compiler.Phase p.length))
+  (e : SpineSignals.Signal) :
+  SpineUniversal.advance (SpineCounter.Compiler.build p) v e =
+    have r := SpineUniversal.table p v.1 e v.2.head?;
+    (r.1, r.2 ++ v.2.tail)
+SpineUniversal.width (p : List DepthS.Interpreter.Ins) (q : SpinePush.Mode (SpineCounter.Compiler.Phase p.length))
+  (e : SpineSignals.Signal) (v : Option SpinePush.Letter) : (SpineUniversal.table p q e v).2.length ≤ 4
+SpineUniversal.stack_bound (p : List DepthS.Interpreter.Ins) (t : TwoScans.Term) :
+  (SpineUniversal.watch (SpineCounter.Compiler.build p) (SpineSnapshot.snapshot t)).2.length ≤ 4 * TwoScans.size t
+SpineUniversal.detects (p : List DepthS.Interpreter.Ins) (t : TwoScans.Term) :
+  have v := SpineUniversal.watch (SpineCounter.Compiler.build p) (SpineSnapshot.snapshot t);
+  SpineUniversal.stop (SpineCounter.Compiler.build p) v.1 v.2.head? = (SpineUniversal.reader p t).isSome
+SpineUniversal.universal :
+  (∀ (w x : DepthS.Interpreter.Bits),
+      SpineUniversal.writer.run (DepthS.Interpreter.Post.input w x) =
+        some (Shield.Universal.code (SpineUniversal.initial w x))) ∧
+    (∀ (w x : DepthS.Interpreter.Bits) (i : ℕ),
+        Live.HeadOrder.contract (Live.HeadOrder.run (SpineUniversal.initial w x) i) =
+          some (Live.HeadOrder.run (SpineUniversal.initial w x) (i + 1))) ∧
+      ∃ p,
+        Nonempty (TwoScans.Automata.FinStates (SpinePush.Mode (SpineCounter.Compiler.Phase p.length))) ∧
+          Nonempty (TwoScans.Automata.FinStates SpinePush.Letter) ∧
+            (∀ (q : SpinePush.Mode (SpineCounter.Compiler.Phase p.length)) (e : SpineSignals.Signal)
+                (v : Option SpinePush.Letter), (SpineUniversal.table p q e v).2.length ≤ 4) ∧
+              (∀ (w x : DepthS.Interpreter.Bits) (i : ℕ),
+                  SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.initial w x) i) =
+                    SpineUniversal.online p (SpineSignals.events (SpineUniversal.initial w x) i)) ∧
+                ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+                  Partrec f →
+                    ∃ w, ∀ (x : DepthS.Interpreter.Bits), SpineUniversal.Realizes p (SpineUniversal.initial w x) (f x)
+SpineUniversal.separation :
+  ∃ p w,
+    (∀ (c : SpineRegular.Program),
+        (∃ i,
+            (SpineUniversal.reader p (Live.HeadOrder.run (SpineUniversal.initial w (SpineRegular.data c)) i)).isSome =
+              true) ↔
+          (Nat.Partrec.Code.eval c 0).Dom) ∧
+      ∀ (P : TwoScans.Term → Prop),
+        TwoScans.Automata.Regular P →
+          ¬∀ (c : SpineRegular.Program),
+              (∃ i, P (Live.HeadOrder.run (SpineUniversal.initial w (SpineRegular.data c)) i)) ↔
+                (Nat.Partrec.Code.eval c 0).Dom
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3031,3 +3435,78 @@ Live.Branch.Raw.Uniform.exact_images {q k : ℕ}
 'Live.Branch.Raw.Uniform.inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Branch.Raw.Uniform.exact_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Branch.Raw.Uniform.exact_images' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.word_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.config_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.silent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.unavoidable_forks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.streams' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Boundary.config_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Directed.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Directed.exact_chains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Visible.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Visible.image_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Memory.Monitor.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Memory.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Memory.common_memory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Memory.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Memory.unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Clocks.step_iff' depends on axioms: [propext]
+'Live.Branch.Raw.Uniform.Clocks.reach_iff' depends on axioms: [propext]
+'Live.Branch.Raw.Uniform.Clocks.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Clocks.fair_components' depends on axioms: [propext, Quot.sound]
+'Live.Branch.Raw.Uniform.Clocks.fair_checkpoints' depends on axioms: [propext, Quot.sound]
+'Live.Branch.Raw.Uniform.Clocks.third_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.visible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.local_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.next_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.exact_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.common_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.fair_from' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.fair_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Causal.fair_stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineOrbit.Seed.physical' depends on axioms: [propext, Quot.sound]
+'SpineOrbit.Seed.classical_example' depends on axioms: [propext]
+'SpineOrbit.Reader.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineOrbit.Reader.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineOrbit.Reader.classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineRegular.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineRegular.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineRegular.challenge_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineSignals.ordered' depends on axioms: [propext, Quot.sound]
+'SpineSignals.exact' depends on axioms: [propext, Quot.sound]
+'SpineSignals.sound' depends on axioms: [propext, Quot.sound]
+'SpineSignals.head_step' depends on axioms: [propext, Quot.sound]
+'SpineSignals.live' depends on axioms: [propext, Quot.sound]
+'SpineSnapshot.history' depends on axioms: [propext, Quot.sound]
+'SpineSnapshot.exact' depends on axioms: [propext, Quot.sound]
+'SpineSnapshot.persistent' depends on axioms: [propext, Quot.sound]
+'SpineSnapshot.Transducer.pass_ok' depends on axioms: [propext]
+'SpineSnapshot.Transducer.regular' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.SpineGuest.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineCounter.Compiler.perform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineCounter.Compiler.reaches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineCounter.Compiler.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineCounter.Compiler.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinePush.oneBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinePush.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinePush.prefix_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinePush.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpinePush.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineUniversal.writes' depends on axioms: [propext]
+'SpineUniversal.live' depends on axioms: [propext, Quot.sound]
+'SpineUniversal.history' depends on axioms: [propext, Quot.sound]
+'SpineUniversal.persistent' depends on axioms: [propext, Quot.sound]
+'SpineUniversal.simulation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineUniversal.top_only' depends on axioms: [propext, Quot.sound]
+'SpineUniversal.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineUniversal.stack_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineUniversal.detects' depends on axioms: [propext, Quot.sound]
+'SpineUniversal.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SpineUniversal.separation' depends on axioms: [propext, Classical.choice, Quot.sound]

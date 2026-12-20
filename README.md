@@ -1,6 +1,6 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 43-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 52-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
@@ -14,6 +14,10 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 
 **All ordinary contractions.** A separate compiler for total binary-choice machines permits every S redex. A [single reader](recursive-emulation/formal/DepthRawFrame.lean) takes the current tree and returns all visible histories together with their configurations. The [exact trace theorem](recursive-emulation/formal/DepthRawSpectrum.lean) characterizes every sequence observable at strictly increasing times. All increasing sequences of correctly labelled finite rooted trees occur. The same holds if the witnessing path adds at most one history per step. See [the proof guide](recursive-emulation/Branching.md) and Sections 32–38 of the paper. A [runnable example](recursive-emulation/verification/branch_demo.py) checks seven isolated additions through [674,111 single contractions](recursive-emulation/checks/branch_demo.log).
 
+**One state through a merge.** [Sections 39–42](recursive-emulation/depth-paper/main.pdf#page=39) give two exact criteria for readers of the current term and a [memory lower bound](recursive-emulation/formal/DepthMemory.lean). A single-valued, live and path-sound observer in general needs at least $2^n$ distinguishable memory states to preserve all $n$ choices on an irreversible writer. A [causal reader](recursive-emulation/formal/DepthCausal.lean) keeps the choice word, displays one configuration after every contraction, and can realize [every infinite stream fairly](recursive-emulation/formal/DepthCausalFair.lean).
+
+**Conventional leftmost-outermost reduction.** [Sections 43–48](recursive-emulation/depth-paper/main.pdf#page=43) give a separate [universality theorem](recursive-emulation/formal/SpineUniversal.lean) with a one-state writer and a fixed deterministic pushdown observer. S generates pairs of rows of increasing length. The observer uses their timing to operate a counter in addition to its stack. On these exact seeds [every regular tree detector](recursive-emulation/formal/SpineRegular.lean) has a regular eventual-hit language. See the [proof guide and executable example](recursive-emulation/Leftmost.md).
+
 | Question | Formal result |
 | --- | --- |
 | Is the order fixed across all programs? | [Closed period-290 theorem](recursive-emulation/formal/InterpExplicit.lean), [one-state variant with a fixed existential preamble](recursive-emulation/formal/InterpFixed.lean) |
@@ -25,10 +29,11 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 | How much does that reader do? | [At most one displayed vertex per S leaf](recursive-emulation/formal/DepthRawFrame.lean) and a [polynomial navigation and lookup budget](recursive-emulation/formal/DepthRawBudget.lean), valid also for malformed inputs |
 | Must the display keep growing? | [Both a permanently silent and a development-fair continuation exist](recursive-emulation/formal/DepthRawFair.lean) after every finite prefix. Every fair continuation eventually displays every word. |
 | Why distinguish a single configuration from a tree? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
-| Does leftmost-outermost work? | [Order separation](recursive-emulation/formal/DepthOrderGap.lean). On these seeds no token appears. For each fixed program, [any property of the entire finite-state trace](recursive-emulation/formal/InterpCompare.lean) gives a regular input language for the comparison family. |
+| What happens to the period-290 seeds under leftmost-outermost reduction? | [No token appears](recursive-emulation/formal/DepthOrderGap.lean). For each fixed program, [any property of the finite-state trace](recursive-emulation/formal/InterpCompare.lean) gives a regular input language for the comparison family. |
+| Which single-valued readers can survive all contractions? | [Common futures](recursive-emulation/formal/DepthRawDirected.lean) for weak soundness, [comparability](recursive-emulation/formal/DepthRawVisible.lean) for total visible agreement on chains and [one retained bit per choice](recursive-emulation/formal/DepthCausal.lean) in the general causal model |
 | How large and how slow? | [Quadratic serial timing and unbounded step gaps](recursive-emulation/formal/DepthBounds.lean), [expanded and shared space](recursive-emulation/formal/DepthSpace.lean) |
 
-The line and interleaving relations restrict the available innermost choices. The unrestricted theorem uses another seed and a tree-valued observation. It identifies equal machine configurations when counting edges. A raw contraction can reveal zero, one or several histories. The general leftmost-outermost problem for other seeds remains open here. We make no claim of raw graph isomorphism, prize acceptance or priority.
+The line and interleaving relations restrict the available innermost choices. The unrestricted tree theorem uses another seed and a simultaneous observation. It identifies equal machine configurations when counting edges. A raw contraction can reveal zero, one or several histories. Universality with a regular detector under conventional leftmost-outermost reduction remains open for other seed families. We make no claim of raw graph isomorphism, prize acceptance or priority.
 
 ### Run a computation
 

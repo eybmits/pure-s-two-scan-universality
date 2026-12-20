@@ -43,6 +43,11 @@ jobs:
           python3 -B verification/branch_demo.py > "$RUNNER_TEMP/branch.log"
           cmp checks/branch_demo.log "$RUNNER_TEMP/branch.log"
           python3 verification/check_sweep_bound.py
+      - name: Replay individual leftmost-outermost contractions and the pushdown
+        run: |
+          python3 -B verification/lo_demo.py 01 > "$RUNNER_TEMP/lo.log"
+          python3 -B verification/lo_demo.py --test >> "$RUNNER_TEMP/lo.log"
+          cmp checks/lo_demo.log "$RUNNER_TEMP/lo.log"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
@@ -62,6 +67,8 @@ jobs:
           Mathlib.Data.Finset.Lattice.Fold
           Mathlib.Data.Finset.Max
           Mathlib.Data.Fintype.Card
+          Mathlib.Data.Fintype.Pi
+          Mathlib.Data.Fintype.Prod
           Mathlib.Data.Fintype.EquivFin
           Mathlib.Data.Nat.Find
           Mathlib.Logic.Relation

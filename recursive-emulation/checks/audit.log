@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-290 local Lean sources
+309 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 57c24dd0434a35c5aa895fe76de3213bb50dc13cc35617505a9234947361bb72  export.ndjson (106135945 bytes)
-Checked 15975 declarations with no errors
+SHA-256 beed20a4541c955cf82e7526e8e2bc136d988e627d7ca383eef404a8ba0db4a8  export.ndjson (115108972 bytes)
+Checked 17101 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -544,3 +544,78 @@ Live.Branch.Raw.Uniform.well_formed: Classical.choice, Quot.sound, propext
 Live.Branch.Raw.Uniform.inclusion: Classical.choice, Quot.sound, propext
 Live.Branch.Raw.Uniform.exact_traces: Classical.choice, Quot.sound, propext
 Live.Branch.Raw.Uniform.exact_images: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.word_iff: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.sound: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.config_sound: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.silent_iff: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.forced: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.unique: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.unavoidable: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.unavoidable_forks: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.streams: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.spectrum: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Boundary.config_spectrum: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Directed.criterion: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Directed.exact_chains: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Visible.criterion: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Visible.image_criterion: Classical.choice, Quot.sound, propext
+DepthS.Memory.Monitor.distinguish: Classical.choice, Quot.sound, propext
+DepthS.Memory.disjoint: Classical.choice, Quot.sound, propext
+DepthS.Memory.common_memory: Classical.choice, Quot.sound, propext
+DepthS.Memory.lower_bound: Classical.choice, Quot.sound, propext
+DepthS.Memory.unrestricted: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Clocks.step_iff: propext
+Live.Branch.Raw.Uniform.Clocks.reach_iff: propext
+Live.Branch.Raw.Uniform.Clocks.grow: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Clocks.fair_components: Quot.sound, propext
+Live.Branch.Raw.Uniform.Clocks.fair_checkpoints: Quot.sound, propext
+Live.Branch.Raw.Uniform.Clocks.third_moves: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.advance: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.visible: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.sound: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.local_step: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.next_choice: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.exact_future: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.common_at: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.fair_from: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.fair_progress: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Causal.fair_stream: Classical.choice, Quot.sound, propext
+SpineOrbit.Seed.physical: Quot.sound, propext
+SpineOrbit.Seed.classical_example: propext
+SpineOrbit.Reader.correct: Classical.choice, Quot.sound, propext
+SpineOrbit.Reader.seed: Classical.choice, Quot.sound, propext
+SpineOrbit.Reader.classical: Classical.choice, Quot.sound, propext
+SpineRegular.regular: Classical.choice, Quot.sound, propext
+SpineRegular.separation: Classical.choice, Quot.sound, propext
+SpineRegular.challenge_pr: Classical.choice, Quot.sound, propext
+SpineSignals.ordered: Quot.sound, propext
+SpineSignals.exact: Quot.sound, propext
+SpineSignals.sound: Quot.sound, propext
+SpineSignals.head_step: Quot.sound, propext
+SpineSignals.live: Quot.sound, propext
+SpineSnapshot.history: Quot.sound, propext
+SpineSnapshot.exact: Quot.sound, propext
+SpineSnapshot.persistent: Quot.sound, propext
+SpineSnapshot.Transducer.pass_ok: propext
+SpineSnapshot.Transducer.regular: Quot.sound, propext
+DepthS.Interpreter.SpineGuest.universal: Classical.choice, Quot.sound, propext
+SpineCounter.Compiler.perform: Classical.choice, Quot.sound, propext
+SpineCounter.Compiler.reaches: Classical.choice, Quot.sound, propext
+SpineCounter.Compiler.reflect: Classical.choice, Quot.sound, propext
+SpineCounter.Compiler.evaluate: Classical.choice, Quot.sound, propext
+SpinePush.oneBlock: Classical.choice, Quot.sound, propext
+SpinePush.simulation: Classical.choice, Quot.sound, propext
+SpinePush.prefix_safe: Classical.choice, Quot.sound, propext
+SpinePush.answer: Classical.choice, Quot.sound, propext
+SpinePush.unique: Classical.choice, Quot.sound, propext
+SpineUniversal.writes: propext
+SpineUniversal.live: Quot.sound, propext
+SpineUniversal.history: Quot.sound, propext
+SpineUniversal.persistent: Quot.sound, propext
+SpineUniversal.simulation: Classical.choice, Quot.sound, propext
+SpineUniversal.top_only: Quot.sound, propext
+SpineUniversal.width: Classical.choice, Quot.sound, propext
+SpineUniversal.stack_bound: Classical.choice, Quot.sound, propext
+SpineUniversal.detects: Quot.sound, propext
+SpineUniversal.universal: Classical.choice, Quot.sound, propext
+SpineUniversal.separation: Classical.choice, Quot.sound, propext

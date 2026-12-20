@@ -1,0 +1,88 @@
+\pg{Exactly when a single state suffices}\label{sec:boundary}
+A machine can branch without separating its futures. Write $a\preceq b$ if $b$ is reachable from $a$ in zero or more machine steps. Call the reachable configurations \emph{directed} if every pair has a common upper bound. Call them \emph{comparable} if for every pair one is reachable from the other. The second condition implies the first.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.73cm, every node/.style={font=\small}]
+\foreach \x in {0,4,8}{
+\node at (\x,0) (o\x) {$a$};
+\node at (\x-.82,-1) (l\x) {$b$};
+\node at (\x+.82,-1) (r\x) {$c$};
+\draw[flow] (o\x) -- (l\x);
+\draw[flow] (o\x) -- (r\x);}
+\node at (4,-2) (d) {$d$};
+\draw[flow] (l4) -- (d);
+\draw[flow] (r4) -- (d);
+\draw[flow] (l8) -- (r8);
+\node[note] at (0,-2.75) {disjoint futures};
+\node[note] at (4,-2.75) {directed};
+\node[note] at (8,-2.75) {comparable};
+\end{tikzpicture}
+\end{center}
+In these examples an arrow means reachability. Omitted loops let terminal states persist. In the middle picture the two histories arriving at $b$ and $c$ may share the answer $d$ later, but their union need not yet contain a witness to $d$.
+
+\begin{thm}[Two criteria for single-valued observation]\label{th:criteria}
+Fix a binary machine and initial tape as in Section~\ref{sec:raw}.
+\begin{enumerate}[leftmargin=1.6em]
+\item There exist a seed and a partial function of the current term covering every reachable configuration, live and sound in the sense of Section~\ref{sec:limits}, exactly when the reachable configurations are directed.
+\item On the unrestricted seed of Section~\ref{sec:raw}, impose three conditions. The function always selects a configuration actually visible in the current picture, agrees with the tip on every chain, and is sound along paths. Such a function exists exactly when the configurations are comparable.
+\end{enumerate}
+Both existence statements allow dependence on the machine and input. The formal selectors use classical choice.
+\end{thm}
+\begin{proof}
+For part 1, confluence and liveness give a common future of any two covered configurations. Conversely, by directedness choose $b_n$ above all configurations at depths at most $n$, with $b_{n+1}$ also above $b_n$. Each choice involves finitely many configurations. Use the simultaneous reader. On a chain take the tip. On a fork of maximum depth $n$ take $b_n$, possibly outside the picture. A fork persists and depths never decrease. Thus every change is sound. Every finite chain is attainable, giving coverage.
+
+For part 2 use the canonical representatives from Section~\ref{sec:rawproof}. Each of two chains leads to the representative of their union. Its displayed value must be above both tips by soundness, and lie on one of the two chains by visibility. Hence it is also below that tip. The tips are comparable. Conversely choose a greatest visible configuration, taking the tip on chains. The finite picture has a greatest element up to mutual reachability. Persistence puts the old choice below the new one.
+\end{proof}
+
+\lead{What is being characterized}
+These criteria use only reachability soundness. A change may skip many machine steps. Existence of a selector gives no fixed computational budget and no guarantee of a prescribed next move. We obtain both next moves in Section~\ref{sec:causal} by letting the observer retain its past choices.
+\checks{\file{DepthRawDirected}{Directed.criterion}, \file{DepthRawDirected}{Directed.exact_chains}, \file{DepthRawVisible}{Visible.criterion}, \file{DepthRawVisible}{Visible.image_criterion}.}
+
+\pg{How much history must survive a merge?}\label{sec:memlimit}
+\lead{A partial solution requiring no memory}
+Read the unique longest word when the picture is a chain. Otherwise return $\bot$. This is a fixed algorithm. An undefined answer is permanent. Every infinite choice stream still occurs on a path with a defined answer at every contraction, by the chain construction in Section~\ref{sec:rawlimits}. Each change on that path appends one bit.
+
+This rule is forced among functions of the picture that are sound for histories and agree on chains. Indeed the canonical representative of a fork lies above two incompatible chains. No word extends both. More generally, if any sound function of the raw term attains two incompatible histories, a common reduct and every successor of it must remain silent. Confluence makes this region reachable after every finite prefix. Every development-fair continuation eventually enters it.
+
+At strictly increasing sample times the possible sequences for the chain reader are precisely the prefix-increasing words, with an optional permanent tail of $\bot$. To realize the tail, extend the last chain to the full binary tree through at least depth one, then retain that picture. Theorem~\ref{th:raw} applies even when each step may reveal at most one new vertex.
+
+\begin{thm}[Memory at a common reduct]\label{th:memory}
+Consider a one-state machine that writes one of two nonblank symbols according to its choice bit and moves right on an initially blank tape. Let an observer store a state in a set $M$. Its updates may depend on both endpoints of a contraction, and must allow every physical contraction. Require path soundness and the possibility of some future read from every reachable pair of term and memory. If all $2^n$ configurations after $n$ choices are covered, some single term is reachable with at least $2^n$ different memory states. This holds for unrestricted reduction and for the relation of all innermost steps.
+\end{thm}
+\begin{proof}
+The written word, in reverse, is the nonblank part to the left of the head. It is never overwritten. Distinct equal-length words have disjoint future cones, even modulo blank padding. Choose one observation for each word. By finitely many applications of confluence, the underlying terms have a common reduct $z$. Lift each path to $z$ with memory, which is possible because no step is vetoed. If two memories coincide there, use the same live continuation from that pair. Its next display would be in both cones.
+\end{proof}
+
+For example, after three writes there are eight incompatible futures. A shared physical term must accommodate all eight memories, even if the corresponding observations occurred at different times. This is a lower bound on distinctions that the observer has to retain across contractions. It need not have stored them in any prescribed format.
+
+The proof even allows nondeterministic updates. Arbitrary inspection of the current term cannot replace the missing bits of the path.
+\checks{\file{DepthRawBoundary}{Boundary.unique}, \file{DepthRawBoundary}{unavoidable}, \file{DepthRawBoundary}{streams}, \file{DepthRawBoundary}{spectrum}, \file{DepthMemory}{Monitor.distinguish}, \file{DepthMemory}{common_memory}, \file{DepthMemory}{lower_bound}, \file{DepthMemory}{unrestricted}.}
+
+\pg{A live reader with one bit per choice}\label{sec:causal}
+\begin{thm}[Causal reading of all contractions]\label{th:causal}
+For each binary machine and input there is a seed with a fixed deterministic observer. Its only persistent memory is the choice word $w$. At every step the observer displays the actual configuration at $w$. Each contraction either leaves $w$ unchanged or appends one bit. From every reached pair of term and word, either next bit can be obtained after finitely many unchanged readings. Every infinite action stream can be realized on a development-fair path. Every development-fair path makes infinitely many choices.
+\end{thm}
+
+Write $[a,b]=\s\,a\,b$. Use the seed $[[t,a],b]$ where $t$ is the unrestricted compiler and $a,b$ are independent copies of its fixed one-state, one-symbol example. Neither enclosing pair can contract. Let $|t|$ count leaves. Initially $w=\epsilon$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[selected,minimum width=3.0cm] (t) at (0,0) {machine tree $t$};
+\node[pale] (a) at (4.0,0) {clock $a$};
+\node[pale] (b) at (8,0) {clock $b$};
+\node[note] (c) at (2,-1.1) {prepare $d=\mathbf 1\{|t|>|a|\}$};
+\node[note] (d) at (8,-1.1) {a step here tests $wd$};
+\draw[flow] (t) -- (c);
+\draw[flow] (a) -- (c);
+\draw[flow] (b) -- (d);
+\draw[flow] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+Only a contraction in $b$ can change the memory. At such a contraction append $d$ if $wd$ is visible in $t$. Otherwise keep $w$. Read the label at the resulting word. The rule has no access to the machine table or to a desired stream.
+
+\begin{proof}
+Every contraction acts in just one component. Persistence ensures that the retained word stays visible. To request $d$, first reduce $t$ until $wd$ is present. Both $t$ and $a$ can grow beyond any size from any reduct since arbitrarily deep words can be exposed. Grow $t$ for a one or $a$ for a zero until the strict comparison has the required value. One step in $b$ commits the bit.
+
+To realize a stream fairly, use consecutive steps of a fair path in $b$. Before preparing bit $i$, take $t$ and $a$ past the $i$th complete developments of their respective initial terms, using confluence. The resulting interleaving is cofinal in all three components, hence fair. Conversely, if $w$ ever stopped growing on a fair path, both its children would eventually be present. The third component must keep moving by cofinality and unbounded size. Its next step forces a change.
+\end{proof}
+At a common term all length-$n$ memories can coexist. Induct on $n$. From a common representative first prepare either choice separately for each old memory. Use the same single step in $b$ for every case. Join the finitely many resulting data components by confluence, and do the same for the second component. These joins preserve the new memories since $b$ is held fixed. This matches Theorem~\ref{th:memory} in retained choice bits. Working space to inspect a tree is separate. An unfair path can avoid commitments forever.
+\checks{\file{DepthCausal}{local_step}, \file{DepthCausal}{exact_future}, \file{DepthCausal}{common_at}, \file{DepthCausalFair}{fair_from}, \file{DepthCausalFair}{fair_stream}, \file{DepthCausalFair}{fair_progress}.}
