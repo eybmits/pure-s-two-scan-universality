@@ -48,6 +48,8 @@ jobs:
           python3 -B verification/lo_demo.py 01 > "$RUNNER_TEMP/lo.log"
           python3 -B verification/lo_demo.py --test >> "$RUNNER_TEMP/lo.log"
           cmp checks/lo_demo.log "$RUNNER_TEMP/lo.log"
+          python3 -B verification/closed/run_lo.py > "$RUNNER_TEMP/closed.log"
+          cmp verification/closed/run_lo.log "$RUNNER_TEMP/closed.log"
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:
           auto-config: false
@@ -77,6 +79,14 @@ jobs:
           lake build +DepthBisim +DepthCache +InterpShared +InterpHaltPost +InterpComplement
           lake env python3 -B verification/serial/check_seeds.py > "$RUNNER_TEMP/seeds.log"
           cmp verification/serial/seeds.log "$RUNNER_TEMP/seeds.log"
+      - name: Check the fixed LO program, binary loading and three raw snapshots against Lean
+        run: |
+          lake build +ClosedExample
+          lake env lean verification/closed/ExportLO.lean
+          cmp program.csv verification/closed/program.csv
+          cmp samples.csv verification/closed/samples.csv
+          lake env lean -s 65536 verification/closed/ProbeDemo.lean > "$RUNNER_TEMP/probe.log"
+          cmp verification/closed/ProbeDemo.log "$RUNNER_TEMP/probe.log"
       - name: Rebuild the recursive proof and replay Lean and Nanoda
         run: lake env python3 -u verify.py --packages .lake/packages
 

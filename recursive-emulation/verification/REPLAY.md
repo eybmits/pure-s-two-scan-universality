@@ -24,7 +24,7 @@ For offline replay with an existing checkout of the pinned dependencies use the 
 python3 verify.py --packages /absolute/path/to/.lake/packages --lean-bin /absolute/path/to/lean/bin
 ```
 
-Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 309 local modules were built from source and 613 endpoints were selected for export. The 143-module, 251-endpoint figures in the earlier parallel paper describe the archived version of that paper.
+Use `--exporter` or `--nanoda` for alternative executable paths. The script creates a fresh local project, builds all local modules, verifies the dependency revisions and checks for tracked Lean or Lake configuration changes. It disables Git’s optional file monitor for the diff command so the check works without a background file-monitor process. The recorded validation used a cache of pinned dependencies. All 316 local modules were built from source and 635 endpoints were selected for export. The 143-module, 251-endpoint figures in the earlier parallel paper describe the archived version of that paper.
 
 The script checks the named theorem types and axiom lists. It replays the imports of `RecursiveResults` using `leanchecker --fresh --verbose`. It then exports the named declarations and dependencies for Nanoda. Only `propext`, `Classical.choice` and `Quot.sound` are permitted as axioms. The Nanoda step checks that each requested theorem was printed. Fresh logs go in `replay-checks/` by default.
 
@@ -39,6 +39,20 @@ cd ../..
 ```
 
 These tests use Python 3.10+ and a C++17 compiler. The optional Wolfram Language check has its own instructions in the same guide.
+
+For the ordinary leftmost-outermost construction, run the following in the project root after the Lake build. The export writes two CSVs in the current directory. Use a fresh checkout for this command.
+
+```sh
+python3 -B verification/lo_demo.py 01
+python3 -B verification/lo_demo.py --test
+lake env lean -s 65536 verification/closed/ProbeDemo.lean
+lake env lean verification/closed/ExportLO.lean
+cmp program.csv verification/closed/program.csv
+cmp samples.csv verification/closed/samples.csv
+python3 -B verification/closed/run_lo.py
+```
+
+[The guide](../Leftmost.md) distinguishes the two programs. The nine-instruction program replays single contractions. The exported 23,081-instruction table runs the fixed interpreter and tests the program and input encoding at the two-stack level.
 
 The S equation is verified inside Lean. As a separate diagnostic, `python3 verification/check_matrix.py` compares the supplied matrix with the finite functions in `StarlingAlgebra.lean` and tests all triples. The matrix text is explanatory material. The Lean proof relies on its own definitions.
 

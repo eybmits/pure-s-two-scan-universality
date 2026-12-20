@@ -2,14 +2,22 @@
 
 [Theorems 37 and 38](depth-paper/main.pdf#page=43) use the ordinary [root, left subtree, right subtree](formal/HeadOrder.lean) search, one contraction at a time. The order never consults the observer. The theorem concerns a fixed pushdown observer and a separate seed family.
 
-## Two results on the same trees
+## A fully specified observer
+
+[Theorem 40](depth-paper/main.pdf#page=49) gives the [explicit version](formal/ClosedUniversal.lean) of both results below. The [21-state writer](formal/ClosedWriter.lean) loads the same program and input as the serial construction. Two additional states load a [mirrored forty-state interpreter](formal/ClosedTape.lean) so the data are read in the correct direction. The choice of a universal source machine in the existence argument enters the binary program. All definitions of the writer, reduction rule and observer are closed. For any fixed program, [regular tree detection still gives only regular languages](formal/ClosedRegular.lean).
+
+Run `python3 -B verification/closed/run_lo.py` from this directory. The [table](verification/closed/program.csv) contains all 23,081 instructions of the fixed two-stack program before conversion to the pushdown. The test reads the [Lean samples](verification/closed/samples.csv), checks their loading independently and executes the table. The [results](verification/closed/run_lo.log) count two-stack instructions. The [309-bit binary program](formal/InterpComplement.lean) gives the complement of the final bit, or the empty word on empty input. [ClosedLO.example_correct](formal/ClosedExample.lean) proves this for every input on the actual orbit with the explicit reader. The executable table test omits the much longer expansion to individual S contractions.
+
+To try a binary input yourself, run `python3 -B verification/closed/run_lo.py --input 1010`. It returns `1`. The optional `--program` takes the same packed binary program as the serial interpreter. The default limit of one million stack instructions per run can be changed with `--limit`. Reaching a limit leaves the outcome undecided.
+
+## The construction with a one-state writer
 
 * [SpineUniversal.universal](formal/SpineUniversal.lean) gives one finite program table fixed before the choice of partial computable function. For each function a binary word selects it. A one-state writer reads that word, a separator and the input in order. The first successful observation returns the exact output. Every later observation returns it as well. If the function diverges there is never a successful observation.
 * [SpineUniversal.separation](formal/SpineUniversal.lean) supplies a program for which the one-stack reader detects the halting language. No regular tree detector detects this language on the same inputs. In fact [SpineRegular.regular](formal/SpineRegular.lean) gives a finite right-to-left word recognizer for eventual detection at any fixed program and regular tree target.
 
 The second result rules out a finite-state replacement on this family. It leaves the possibility of a different construction with a regular detector open.
 
-## A small example
+## A small example with individual contractions
 
 Run these commands from this directory using Python 3.
 
@@ -18,7 +26,7 @@ python3 -B verification/lo_demo.py 01
 python3 -B verification/lo_demo.py --test
 ```
 
-The [example](verification/lo_demo.py) uses a nine-instruction program complementing the last two bits. Its [recorded run](checks/lo_demo.log) first reads `10` at contraction 3,044, and verifies the state through contraction 3,205. The direct computation, counter simulation and one-stack simulation agree. An independent snapshot at every single step agrees with the redex signal history. The tests include an empty output. This example takes data bits directly. The universal finite program used in the theorem is obtained by an existence proof. The Python script does not instantiate it.
+The [example](verification/lo_demo.py) uses a nine-instruction program complementing the last two bits. Its [recorded run](checks/lo_demo.log) first reads `10` at contraction 3,044, and verifies the state through contraction 3,205. The direct computation, counter simulation and one-stack simulation agree. An independent snapshot at every single step agrees with the redex signal history. The tests include an empty output. This example takes data bits directly. It bypasses the universal table. For this same small program, [Lean](verification/closed/ProbeDemo.lean) directly evaluates the trees one step before the first hit, at the hit and at step 3,205. The [results](verification/closed/ProbeDemo.log) agree with Python.
 
 ## Where the computation takes place
 

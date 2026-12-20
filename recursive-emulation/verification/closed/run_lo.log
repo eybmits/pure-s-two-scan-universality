@@ -1,0 +1,9 @@
+ClosedLO.program has 23081 instructions
+Complement.binary has 309 bits
+input,seed_bits,stack_instructions,expected,observed
+,415,20753,,
+0,424,23882,1,1
+1,429,35585,0,0
+01,438,35972,0,0
+10,438,24484,1,1
+All 5 loading and output checks passed.

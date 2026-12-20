@@ -2897,6 +2897,139 @@ SpineUniversal.separation :
           ¬∀ (c : SpineRegular.Program),
               (∃ i, P (Live.HeadOrder.run (SpineUniversal.initial w (SpineRegular.data c)) i)) ↔
                 (Nat.Partrec.Code.eval c 0).Dom
+DepthS.Interpreter.ClosedLO.size :
+  DepthS.Interpreter.ClosedLO.source.states.items.length = 42 ∧
+    DepthS.Interpreter.ClosedLO.source.alpha.items.length = 21
+DepthS.Interpreter.ClosedLO.loaded (w : DepthS.Interpreter.W) :
+  StateTransition.Reaches DepthS.Interpreter.ClosedLO.source.δ
+    (DepthS.Interpreter.ClosedLO.source.begin (DepthS.Interpreter.ClosedLO.tape w))
+    (DepthS.Interpreter.ClosedLO.mirror
+      (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot]
+        w))
+DepthS.Interpreter.ClosedLO.mirror_step (c : DepthS.Interpreter.Config)
+  (h : c.control.state ≠ DepthS.Interpreter.State.start) :
+  DepthS.Interpreter.ClosedLO.source.δ (DepthS.Interpreter.ClosedLO.mirror c) =
+    some (DepthS.Interpreter.ClosedLO.mirror (DepthS.Interpreter.step c))
+DepthS.Interpreter.ClosedLO.mirror_halt (c : DepthS.Interpreter.Config)
+  (h : c.control.state = DepthS.Interpreter.State.start) :
+  DepthS.Interpreter.ClosedLO.source.δ (DepthS.Interpreter.ClosedLO.mirror c) = none
+DepthS.Interpreter.ClosedLO.simulate {c d : DepthS.Interpreter.Config} (q : DepthS.Interpreter.Quiet c d) :
+  StateTransition.Reaches DepthS.Interpreter.ClosedLO.source.δ (DepthS.Interpreter.ClosedLO.mirror c)
+    (DepthS.Interpreter.ClosedLO.mirror d)
+DepthS.Interpreter.ClosedLO.loaded_iff (w : DepthS.Interpreter.W) :
+  (StateTransition.eval DepthS.Interpreter.ClosedLO.source.δ
+        (DepthS.Interpreter.ClosedLO.source.begin (DepthS.Interpreter.ClosedLO.tape w))).Dom ↔
+    ∃ n,
+      (DirectTerminal.clock DepthS.Interpreter.step n
+              (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch
+                [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot] w)).control.state =
+        DepthS.Interpreter.State.start
+DepthS.Interpreter.ClosedLO.copy {c t : DepthS.Interpreter.Config} {y : DepthS.Interpreter.Bits}
+  (f :
+    DepthS.Interpreter.ClosedLO.source.net.At DepthS.Interpreter.Macro.Label.erase
+      (DepthS.Interpreter.ClosedLO.source.trimmed (DepthS.Interpreter.ClosedLO.mirror c)) t)
+  (h : DepthS.Interpreter.Printed c (Live.Stream.frame y)) (q : c.control.state = DepthS.Interpreter.State.start)
+  (d : c.control.rightward = true) : DepthS.Interpreter.Gives t y
+DepthS.Interpreter.ClosedLO.stops {c : DepthS.Interpreter.Config} {n : ℕ}
+  (h : (DirectTerminal.clock DepthS.Interpreter.step n c).control.state = DepthS.Interpreter.State.start) :
+  ∃ k, DepthS.Interpreter.out (DirectTerminal.clock DepthS.Interpreter.step k c) = Live.Stream.Token.stop
+DepthS.Interpreter.ClosedLO.orient {c t : DepthS.Interpreter.Config} (h : DepthS.Interpreter.Quiet c t)
+  (d : c.control.state ≠ DepthS.Interpreter.State.start) (s : t.control.state = DepthS.Interpreter.State.start) :
+  t.control.rightward = true
+DepthS.Interpreter.ClosedLO.splitPrint {c : DepthS.Interpreter.Config} {y : DepthS.Interpreter.Bits}
+  (g : DepthS.Interpreter.Gives c y) :
+  ∃ t,
+    DepthS.Interpreter.Quiet c t ∧
+      t.control.state = DepthS.Interpreter.State.start ∧ DepthS.Interpreter.Printed t (Live.Stream.frame y)
+DepthS.Interpreter.ClosedLO.writer_states : Fintype.card DepthS.Interpreter.Explicit.Phase = 21
+DepthS.Interpreter.ClosedLO.writes (p x : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.ClosedLO.writer.run (DepthS.Interpreter.Post.input p x) =
+    some (Shield.Universal.code (DepthS.Interpreter.ClosedLO.seed p x))
+DepthS.Interpreter.ClosedLO.transfer {w : DepthS.Interpreter.W} {y : DepthS.Interpreter.Bits}
+  (g :
+    DepthS.Interpreter.Gives
+      (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot]
+        w)
+      y) :
+  DepthS.Interpreter.Gives (DepthS.Interpreter.ClosedLO.source.init (DepthS.Interpreter.ClosedLO.tape w)) y
+DepthS.Interpreter.ClosedLO.back {w : DepthS.Interpreter.W} {y : DepthS.Interpreter.Bits}
+  (g : DepthS.Interpreter.Gives (DepthS.Interpreter.ClosedLO.source.init (DepthS.Interpreter.ClosedLO.tape w)) y) :
+  ∃ k,
+    DepthS.Interpreter.out
+        (DirectTerminal.clock DepthS.Interpreter.step k
+          (DepthS.Interpreter.rt DepthS.Interpreter.State.fetch
+            [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot] w)) =
+      Live.Stream.Token.stop
+DepthS.Interpreter.ClosedLO.transport {Q : Type} [DecidableEq Q] (m : DepthS.Interpreter.Macro.Net Q)
+  (w : DepthS.Interpreter.Bits) {r : DepthS.Interpreter.W}
+  (e :
+    DepthS.Interpreter.rt DepthS.Interpreter.State.fetch [DepthS.Interpreter.Sym.dollar, DepthS.Interpreter.Sym.dot] r =
+      m.init w)
+  (y : DepthS.Interpreter.Bits) :
+  DepthS.Interpreter.Gives (DepthS.Interpreter.ClosedLO.source.init (DepthS.Interpreter.ClosedLO.tape r)) y ↔
+    DepthS.Interpreter.OpResult m.code 0 (DepthS.Interpreter.load w) y
+DepthS.Interpreter.ClosedLO.output (p x y : DepthS.Interpreter.Bits) :
+  (∃ i,
+      SpineUniversal.reader DepthS.Interpreter.ClosedLO.program
+          (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed p x) i) =
+        some y) ↔
+    DepthS.Interpreter.Gives
+      (DepthS.Interpreter.ClosedLO.source.init
+        (DepthS.Interpreter.ClosedLO.tape
+          (DepthS.Interpreter.Explicit.unpack 0 p ++ List.flatMap DepthS.Interpreter.Post.data x ++
+            DepthS.Interpreter.Post.endWord)))
+      (List.reverse y)
+DepthS.Interpreter.ClosedLO.compile {P : Type} [Inhabited P] [TwoScans.Automata.FinStates P] [DecidableEq P]
+  (M : Shield.Universal.TM P) (p x y : DepthS.Interpreter.Bits) :
+  (∃ i,
+      SpineUniversal.reader DepthS.Interpreter.ClosedLO.program
+          (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed (DepthS.Interpreter.Explicit.program M p) x) i) =
+        some y) ↔
+    DepthS.Interpreter.OpResult (DepthS.Interpreter.Post.compile M).net.code 0
+      (DepthS.Interpreter.load (List.reverse (DepthS.Interpreter.SpineGuest.encode p x))) (List.reverse y)
+DepthS.Interpreter.ClosedLO.functions (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits) (hf : Partrec f) :
+  ∃ p,
+    ∀ (x : DepthS.Interpreter.Bits),
+      SpineUniversal.Realizes DepthS.Interpreter.ClosedLO.program (DepthS.Interpreter.ClosedLO.seed p x) (f x)
+DepthS.Interpreter.ClosedLO.universal :
+  (∀ (p x : DepthS.Interpreter.Bits),
+      DepthS.Interpreter.ClosedLO.writer.run (DepthS.Interpreter.Post.input p x) =
+        some (Shield.Universal.code (DepthS.Interpreter.ClosedLO.seed p x))) ∧
+    (∀ (p x : DepthS.Interpreter.Bits) (i : ℕ),
+        Live.HeadOrder.contract (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed p x) i) =
+          some (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed p x) (i + 1))) ∧
+      (∀ (q : SpinePush.Mode (SpineCounter.Compiler.Phase DepthS.Interpreter.ClosedLO.program.length))
+          (e : SpineSignals.Signal) (v : Option SpinePush.Letter),
+          (SpineUniversal.table DepthS.Interpreter.ClosedLO.program q e v).2.length ≤ 4) ∧
+        (∀ (p x : DepthS.Interpreter.Bits) (i : ℕ),
+            SpineUniversal.reader DepthS.Interpreter.ClosedLO.program
+                (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed p x) i) =
+              SpineUniversal.online DepthS.Interpreter.ClosedLO.program
+                (SpineSignals.events (DepthS.Interpreter.ClosedLO.seed p x) i)) ∧
+          ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+            Partrec f →
+              ∃ p,
+                ∀ (x : DepthS.Interpreter.Bits),
+                  SpineUniversal.Realizes DepthS.Interpreter.ClosedLO.program (DepthS.Interpreter.ClosedLO.seed p x)
+                    (f x)
+DepthS.Interpreter.ClosedLO.regular {P : TwoScans.Term → Prop} (hp : TwoScans.Automata.Regular P)
+  (p : DepthS.Interpreter.Bits) : SpineRegular.Recognizable (DepthS.Interpreter.ClosedLO.event P p)
+DepthS.Interpreter.ClosedLO.separation :
+  ∃ p,
+    (∀ (c : SpineRegular.Program),
+        (∃ i,
+            (SpineUniversal.reader DepthS.Interpreter.ClosedLO.program
+                  (Live.HeadOrder.run (DepthS.Interpreter.ClosedLO.seed p (SpineRegular.data c)) i)).isSome =
+              true) ↔
+          (Nat.Partrec.Code.eval c 0).Dom) ∧
+      ∀ (P : TwoScans.Term → Prop),
+        TwoScans.Automata.Regular P →
+          ¬∀ (c : SpineRegular.Program),
+              DepthS.Interpreter.ClosedLO.event P p (SpineRegular.data c) ↔ (Nat.Partrec.Code.eval c 0).Dom
+DepthS.Interpreter.ClosedLO.example_correct (x : DepthS.Interpreter.Bits) :
+  SpineUniversal.Realizes DepthS.Interpreter.ClosedLO.program
+    (DepthS.Interpreter.ClosedLO.seed DepthS.Interpreter.Complement.binary x)
+    (Part.some (DepthS.Interpreter.Complement.value x))
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3510,3 +3643,25 @@ SpineUniversal.separation :
 'SpineUniversal.detects' depends on axioms: [propext, Quot.sound]
 'SpineUniversal.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SpineUniversal.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.size' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.loaded' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.mirror_step' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.mirror_halt' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.simulate' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.loaded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.stops' depends on axioms: [propext]
+'DepthS.Interpreter.ClosedLO.orient' depends on axioms: [propext]
+'DepthS.Interpreter.ClosedLO.splitPrint' depends on axioms: [propext]
+'DepthS.Interpreter.ClosedLO.writer_states' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.writes' depends on axioms: [propext, Quot.sound]
+'DepthS.Interpreter.ClosedLO.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.compile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.functions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Interpreter.ClosedLO.example_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

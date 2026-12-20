@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-309 local Lean sources
+316 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 beed20a4541c955cf82e7526e8e2bc136d988e627d7ca383eef404a8ba0db4a8  export.ndjson (115108972 bytes)
-Checked 17101 declarations with no errors
+SHA-256 85a1d3535c0e162d2bc469b5ab9c968b67c3618be70039748ca16cdba8dce8fb  export.ndjson (116375342 bytes)
+Checked 17186 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -619,3 +619,25 @@ SpineUniversal.stack_bound: Classical.choice, Quot.sound, propext
 SpineUniversal.detects: Quot.sound, propext
 SpineUniversal.universal: Classical.choice, Quot.sound, propext
 SpineUniversal.separation: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.size: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.loaded: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.mirror_step: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.mirror_halt: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.simulate: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.loaded_iff: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.copy: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.stops: propext
+DepthS.Interpreter.ClosedLO.orient: propext
+DepthS.Interpreter.ClosedLO.splitPrint: propext
+DepthS.Interpreter.ClosedLO.writer_states: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.writes: Quot.sound, propext
+DepthS.Interpreter.ClosedLO.transfer: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.back: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.transport: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.output: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.compile: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.functions: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.universal: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.regular: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.separation: Classical.choice, Quot.sound, propext
+DepthS.Interpreter.ClosedLO.example_correct: Classical.choice, Quot.sound, propext

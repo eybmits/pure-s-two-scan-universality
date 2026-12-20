@@ -20,3 +20,5 @@ import DepthRawSpectrum
 import DepthRawVisible
 import DepthCausalFair
 import SpineUniversal
+import ClosedExample
+import ClosedRegular

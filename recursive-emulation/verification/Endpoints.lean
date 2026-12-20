@@ -613,6 +613,28 @@ import RecursiveResults
 #check SpineUniversal.detects
 #check SpineUniversal.universal
 #check SpineUniversal.separation
+#check DepthS.Interpreter.ClosedLO.size
+#check DepthS.Interpreter.ClosedLO.loaded
+#check DepthS.Interpreter.ClosedLO.mirror_step
+#check DepthS.Interpreter.ClosedLO.mirror_halt
+#check DepthS.Interpreter.ClosedLO.simulate
+#check DepthS.Interpreter.ClosedLO.loaded_iff
+#check DepthS.Interpreter.ClosedLO.copy
+#check DepthS.Interpreter.ClosedLO.stops
+#check DepthS.Interpreter.ClosedLO.orient
+#check DepthS.Interpreter.ClosedLO.splitPrint
+#check DepthS.Interpreter.ClosedLO.writer_states
+#check DepthS.Interpreter.ClosedLO.writes
+#check DepthS.Interpreter.ClosedLO.transfer
+#check DepthS.Interpreter.ClosedLO.back
+#check DepthS.Interpreter.ClosedLO.transport
+#check DepthS.Interpreter.ClosedLO.output
+#check DepthS.Interpreter.ClosedLO.compile
+#check DepthS.Interpreter.ClosedLO.functions
+#check DepthS.Interpreter.ClosedLO.universal
+#check DepthS.Interpreter.ClosedLO.regular
+#check DepthS.Interpreter.ClosedLO.separation
+#check DepthS.Interpreter.ClosedLO.example_correct
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -1227,3 +1249,25 @@ import RecursiveResults
 #print axioms SpineUniversal.detects
 #print axioms SpineUniversal.universal
 #print axioms SpineUniversal.separation
+#print axioms DepthS.Interpreter.ClosedLO.size
+#print axioms DepthS.Interpreter.ClosedLO.loaded
+#print axioms DepthS.Interpreter.ClosedLO.mirror_step
+#print axioms DepthS.Interpreter.ClosedLO.mirror_halt
+#print axioms DepthS.Interpreter.ClosedLO.simulate
+#print axioms DepthS.Interpreter.ClosedLO.loaded_iff
+#print axioms DepthS.Interpreter.ClosedLO.copy
+#print axioms DepthS.Interpreter.ClosedLO.stops
+#print axioms DepthS.Interpreter.ClosedLO.orient
+#print axioms DepthS.Interpreter.ClosedLO.splitPrint
+#print axioms DepthS.Interpreter.ClosedLO.writer_states
+#print axioms DepthS.Interpreter.ClosedLO.writes
+#print axioms DepthS.Interpreter.ClosedLO.transfer
+#print axioms DepthS.Interpreter.ClosedLO.back
+#print axioms DepthS.Interpreter.ClosedLO.transport
+#print axioms DepthS.Interpreter.ClosedLO.output
+#print axioms DepthS.Interpreter.ClosedLO.compile
+#print axioms DepthS.Interpreter.ClosedLO.functions
+#print axioms DepthS.Interpreter.ClosedLO.universal
+#print axioms DepthS.Interpreter.ClosedLO.regular
+#print axioms DepthS.Interpreter.ClosedLO.separation
+#print axioms DepthS.Interpreter.ClosedLO.example_correct

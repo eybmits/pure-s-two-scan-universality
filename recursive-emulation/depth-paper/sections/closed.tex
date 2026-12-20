@@ -1,0 +1,69 @@
+\pg{An explicit observer for the ordinary order}\label{sec:closed}
+The table in Theorem~\ref{th:lo} includes a universal machine chosen by an existence theorem. A second implementation places that choice entirely in the program bits. This makes the observer available for direct inspection. The change costs a slightly larger writer.
+
+\begin{thm}[Explicit leftmost-outermost construction]\label{th:closed}
+There is a specified 21-state writer and a specified deterministic pushdown observer satisfying the conclusion of Theorem~\ref{th:lo}. The separation of Theorem~\ref{th:losep} holds on this new family as well. The same 309-bit program as in Section~\ref{sec:complement} complements the last bit and gives empty output on the empty word.
+\end{thm}
+
+\lead{What is fixed}
+The binary input $p\#x$ has the same interpretation as for the serial interpreter in Section~\ref{sec:loader}. Write $w$ for the physical word to the right of the initial dot, including the end markers. The writer cycles through twenty values on the program and uses a single state on the data. The tree now supplies the scans of Section~\ref{sec:loscan} with a different data word $u$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+\node[selected] (p) at (0,0) {$p\#x$};
+\node[pale] (w) at (3.3,0) {dot followed by $w$};
+\node[pale] (u) at (7.2,0) {bits $u$};
+\node[selected] (s) at (10.4,0) {tree $Y\,z_0$};
+\draw[flow] (p)--(w);
+\draw[flow] (w)--node[above,note]{code cells}(u);
+\draw[flow] (u)--node[above,note]{wrap}(s);
+\node[note] at (5.2,-.77) {The writer can produce all three transformations from left to right.};
+\end{tikzpicture}
+\end{center}
+
+Adjoin one new symbol, the empty-cell marker, to the twenty tape symbols. For each symbol of index $j$ beginning at zero, put $0\,1^{j+1}$ into $u$. Loading a stack by pushes reverses the order of the cells and the order of the bits within each cell. Thus the first cell accessible to the interpreter is the last cell of $w$, in the required stack code $1^{j+1}0$. The marker is distinct from an explicitly stored blank.
+
+\lead{Restoring the starting position}
+Add two control states to the forty-state machine. Sweep right over the reversed tape, copying each cell, until the empty-cell marker is seen. Write a dollar sign and turn left. In the second new state write the dot and move left once more. This leaves $w$ in the focus list and the dot followed by the dollar sign on the opposite side. The orientation is reversed. For the rest of the computation reverse every specified move. The two tape lists then agree with the original interpreter after each step, up to wrapping each symbol in the enlarged alphabet. This follows by considering whether the new move preserves the current orientation or switches it.
+
+\lead{An example of the cell order}
+In the enlarged alphabet the indices of a zero data symbol, a one data symbol and the dot are $2,3,6$, respectively. Consider a segment containing the dot, a zero and a one. Its contribution to $u$ is
+\[
+  \underbrace{0\,1^{7}}_{\rm dot}\quad
+  \underbrace{0\,1^{3}}_{\rm zero}\quad
+  \underbrace{0\,1^{4}}_{\rm one}.
+\]
+Within the loaded stack this becomes $1^{4}0\,1^{3}0\,1^{7}0$, with the top to the left. The sweep reads the one, the zero and finally the dot. Its return move restores the intended reading direction.
+
+\checks{\file{ClosedTape}{size}, \file{ClosedTape}{loaded}, \file{ClosedTape}{mirror_step}, \file{ClosedWriter}{writer_states}, \file{ClosedWriter}{writes}.}
+
+\pg{Why the explicit observer gives the same answer}\label{sec:closedproof}
+\begin{proof}[Proof of Theorem~\ref{th:closed}]
+Stop the mirrored machine when the original first reaches the printing state \lean{start}. The only transition into this state moves right on the original tape. The mirrored machine therefore faces left. In this orientation the terminal routine of the stack compiler erases the workspace and skips the first cell on the opposite side. This removes the dollar sign. Copying the remaining bits to the left stack reverses them, exactly cancelling the reversal in the printing frame.
+
+Conversely, termination of the compiled stack program implies that the mirrored machine stopped. By the step correspondence the original reached \lean{start}. From there the printing sweep consumes a finite list, hence reaches a stop token. The reflection theorem for the original interpreter gives a terminating guest computation. Applying the forward direction to that computation and using determinism identifies the output in both directions. The final stack display of Section~\ref{sec:locompile} reverses its argument, so compile the function $x\mapsto\operatorname{reverse}(f(x))$.
+
+For a fixed program the new data word is a constant prefix followed by a fixed substitution on input bits and a constant suffix. The finite fold of Section~\ref{sec:loregular} therefore still applies. Taking the same partial function defined on halting instances gives the separation. Finally, the verified program of Section~\ref{sec:complement} prints at most one bit. Its answer is unchanged by the last reversal.
+\end{proof}
+
+\lead{The complete interface}
+Here \lean{program} names the fixed two-stack instruction list compiled from the 42-state machine. The lower-case $p$ in the quantifiers selects the function. The writer, seed, order and observer all have explicit definitions.
+\lstinputlisting[style=leanpaper,firstline=88,lastline=95]{../formal/ClosedUniversal.lean}
+
+\lead{What can be run}
+The supplied Lean export has $23{,}081$ two-stack instructions, with absolute jump addresses. This counts instructions before the conversion to a pushdown. The separate table test executes these instructions on five inputs. It does not expand the resulting $\s$ trees. The smaller example in Section~\ref{sec:loregular} tests the individual tree contractions.
+
+\begin{center}
+\tb\begin{tabular*}{.90\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Input $x$ & $\epsilon$ & $0$ & $1$ & $01$ & $10$\\
+\midrule
+Length of $u$ & 415 & 424 & 429 & 438 & 438\\
+Instructions executed & 20,753 & 23,882 & 35,585 & 35,972 & 24,484\\
+Output & $\epsilon$ & $1$ & $0$ & $0$ & $1$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Run \lean{python3 verification/closed/run_lo.py} to reproduce the counts. Notice that $01$ and $10$ have the same encoded length but different running times.
+
+\checks{\file{ClosedOutput}{orient}, \file{ClosedCopy}{copy}, \file{ClosedUniversal}{transport}, \file{ClosedUniversal}{universal}, \file{ClosedRegular}{regular}, \file{ClosedRegular}{separation}, \file{ClosedExample}{example_correct}.}

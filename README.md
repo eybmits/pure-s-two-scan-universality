@@ -1,6 +1,6 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 52-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 54-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
@@ -16,7 +16,7 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 
 **One state through a merge.** [Sections 39–42](recursive-emulation/depth-paper/main.pdf#page=39) give two exact criteria for readers of the current term and a [memory lower bound](recursive-emulation/formal/DepthMemory.lean). A single-valued, live and path-sound observer in general needs at least $2^n$ distinguishable memory states to preserve all $n$ choices on an irreversible writer. A [causal reader](recursive-emulation/formal/DepthCausal.lean) keeps the choice word, displays one configuration after every contraction, and can realize [every infinite stream fairly](recursive-emulation/formal/DepthCausalFair.lean).
 
-**Conventional leftmost-outermost reduction.** [Sections 43–48](recursive-emulation/depth-paper/main.pdf#page=43) give a separate [universality theorem](recursive-emulation/formal/SpineUniversal.lean) with a one-state writer and a fixed deterministic pushdown observer. S generates pairs of rows of increasing length. The observer uses their timing to operate a counter in addition to its stack. On these exact seeds [every regular tree detector](recursive-emulation/formal/SpineRegular.lean) has a regular eventual-hit language. See the [proof guide and executable example](recursive-emulation/Leftmost.md).
+**Conventional leftmost-outermost reduction.** [Sections 43–48](recursive-emulation/depth-paper/main.pdf#page=43) give a separate [universality theorem](recursive-emulation/formal/SpineUniversal.lean) with a one-state writer and a fixed deterministic pushdown observer. S generates pairs of rows of increasing length. The observer uses their timing to operate a counter in addition to its stack. On these exact seeds [every regular tree detector](recursive-emulation/formal/SpineRegular.lean) has a regular eventual-hit language. [Theorem 40](recursive-emulation/depth-paper/main.pdf#page=49) makes the observer [explicit](recursive-emulation/formal/ClosedUniversal.lean) with a 21-state writer. The source machine has 40 interpreter states and two loading states. Its [23,081 two-stack instructions](recursive-emulation/verification/closed/program.csv) are fixed across all programs. The [same separation](recursive-emulation/formal/ClosedRegular.lean) holds on this encoding. See the [proof guide and both examples](recursive-emulation/Leftmost.md).
 
 | Question | Formal result |
 | --- | --- |
