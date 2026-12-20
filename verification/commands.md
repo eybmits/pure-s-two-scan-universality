@@ -1,6 +1,6 @@
 # Verification commands and transcripts
 
-The release uses Lean 4.35.0, the Mathlib commit in `lake-manifest.json` and Nanoda 0.4.19. Run these commands from an extracted project root using the dependency-cache instructions in `README.md`. The build project, the Lean replay project and the Nanoda project initially had separate empty local build directories. Only pinned external library caches were reused.
+The release uses Lean 4.35.0, the Mathlib commit in `lake-manifest.json` and Nanoda 0.4.19. Run these commands from an extracted project root using the [two-scan cache instructions](../TWO_SCAN.md#reproduce-the-result) in this checkout or the included README in the standalone archive. The build project, the Lean replay project and the Nanoda project initially had separate empty local build directories. Only pinned external library caches were reused.
 
 | Command | Captured output |
 | --- | --- |

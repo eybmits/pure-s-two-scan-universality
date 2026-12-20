@@ -1,19 +1,30 @@
+# Local toolchains and caches
 .lake/
-__pycache__/
 *.olean
 *.ilean
-paper/*.aux
-paper/*.log
-paper/*.fls
-paper/*.fdb_latexmk
-paper/*.out
+__pycache__/
 .DS_Store
-paper/*.bbl
-paper/*.blg
-paper/*Notes.bib
-paper/*.synctex.gz
-recursive-emulation/paper/build/
-recursive-emulation/replay-checks/
-recursive-emulation/depth-paper/build/
-recursive-emulation/depth-paper/context/
+
+# Typesetting and paper-writing scratch files
+/paper/*.aux
+/paper/*.log
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.out
+/paper/*.bbl
+/paper/*.blg
+/paper/*Notes.bib
+/paper/*.synctex.gz
+/recursive-emulation/paper/build/
+/recursive-emulation/depth-paper/build/
+/recursive-emulation/depth-paper/context/
+/recursive-emulation/referee/build/
+
+# Local replay output and compiled demos
 *.sdag
+/recursive-emulation/replay-checks/
+/recursive-emulation/program.csv
+/recursive-emulation/samples.csv
+/recursive-emulation/verification/serial/run_s
+/recursive-emulation/verification/serial/run_compact
+/recursive-emulation/verification/serial/reproduced.log

@@ -38,7 +38,7 @@ In `Certified.universality`, the finite machine is chosen before the function. I
 
 ## Replay
 
-From the extracted directory, first install the pinned dependencies using the cache command in [README.md](README.md). Then run either line below independently. The first builds all modules, prints all endpoint types and axiom dependencies, replays the Lean kernel and runs the six examples. The second builds the export and verifies it in the Rust checker.
+From the extracted directory, first install the pinned dependencies using the [two-scan cache command](TWO_SCAN.md#reproduce-the-result) in this checkout or the included README in the standalone archive. Then run either line below independently. The first builds all modules, prints all endpoint types and axiom dependencies, replays the Lean kernel and runs the six examples. The second builds the export and verifies it in the Rust checker.
 
 ```sh
 lake --quiet build && lake env lean verification/Endpoints.lean && lake env python3 verify.py --fresh --examples
