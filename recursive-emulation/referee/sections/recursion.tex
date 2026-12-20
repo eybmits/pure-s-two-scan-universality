@@ -1,0 +1,31 @@
+\pg{How the next call is made}
+For clarity we describe the simulation lemma used below. The full term definitions and inductive proofs are in~\cite{parallel}, Sections 7--13. A configuration consists of a state, the previous direction of motion and two lists $U,V$. The first list starts at the head and extends in that direction. The second starts one cell behind. An empty list supplies a blank. After writing $w$, the new lists must be
+\begin{equation}\label{eq:tape}
+ (U',V')=
+ \begin{cases}
+  (\tail U,w::V)&\text{continuing straight},\\
+  (V,w::\tail U)&\text{turning around}.
+ \end{cases}
+\end{equation}
+The tail of an empty list is empty. Each list has a normal descriptor. The opposite descriptor also carries the state and direction. Let $u,v$ be the two encoded descriptors.
+
+\lead{Passing the old data}
+A physical call is $\C(u)\,\C(v)$. Set $m=\C(v)$, $b=[u,m]$, $a=[v,b]$ and $H=[v,a]$. By~\eqref{eq:cell} and the pair contraction, the protected calls along $\R\R\R\R\LL$ are
+\[
+ \C(u)\,m\ \leadsto\ m\,b\ \leadsto\ b\,a\
+ \leadsto\ m\,a\ \leadsto\ a\,H\ \leadsto\ v\,H .
+\]
+Each arrow includes reduction and a projection. The library inside $v$ gives the table applied to $H$. One bank uses the opposite tag, the other the focus tag. As in Section~\ref{sec:router}, only the matching command is visible at each designated probe. The argument $z$ reaching the command contains both selected commands and $H$, nested by $(K,X)\mapsto[c,[K,X]]$.
+
+\lead{Writing without erasing}
+The command for the pair of tags stores the header $J$ prescribed by the source transition. It must install $d=[J,z]$. Define $A=\s\,\s$, $B=\s\,(\s\,c)$, $M=[[A,B],B]$ and $F(g,k)=[\s\,k,g]$. Two uses of the identity
+\[
+ F(g,k)\,z\pr [k,z]\,(g\,z)\pr (k\,(g\,z))(z\,(g\,z))
+\]
+take $F(\s\,J,F(\s,M))\,z$ to a fork from which $\LL\LL$ exposes $M\,X$, $X=\s\,d$. Put $n=B\,X=\C(d)$. Then
+\[
+ M\,X\pr ([A,B]\,X)\,n\pr ((A\,X)\,n)\,n
+       \pr [n,X\,n]\,n\pr (n\,n)((X\,n)\,n).
+\]
+The right child contracts to $(d\,n)(n\,n)$. Thus $d\,\C(d)$ is exposed. To find the next focus, structural gates in $J$ select the old opposite on a turn, or the tail of the old focus on a straight move. Tail lookup either ends at a base record or descends to an older descriptor by~\eqref{eq:tape}. This recovers the next physical call. The fixed search can inspect gates and descend, but cannot apply a transition to a tape.
+\checks{\lean{Live.install}, \lean{Live.dispatch}, \lean{Live.Store.pop}, \lean{Live.Store.continuation}.}

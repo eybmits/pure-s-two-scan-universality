@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-316 local Lean sources
+340 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 85a1d3535c0e162d2bc469b5ab9c968b67c3618be70039748ca16cdba8dce8fb  export.ndjson (116375342 bytes)
-Checked 17186 declarations with no errors
+SHA-256 72fcb2d74b38b56e4722d05077cbf57e7c62090ccdfab9c48d6db4b74fe6cd5b  export.ndjson (124422426 bytes)
+Checked 18103 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -641,3 +641,21 @@ DepthS.Interpreter.ClosedLO.universal: Classical.choice, Quot.sound, propext
 DepthS.Interpreter.ClosedLO.regular: Classical.choice, Quot.sound, propext
 DepthS.Interpreter.ClosedLO.separation: Classical.choice, Quot.sound, propext
 DepthS.Interpreter.ClosedLO.example_correct: Classical.choice, Quot.sound, propext
+StandardS.verified: Classical.choice, Quot.sound, propext
+StandardS.parallel_innermost: Classical.choice, Quot.sound, propext
+StandardS.streaming: Classical.choice, Quot.sound, propext
+StandardS.dynamic: Classical.choice, Quot.sound, propext
+StandardS.main: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.Deterministic.all_orders: Classical.choice, Quot.sound, propext
+Live.Branch.OneRoute.universal: Classical.choice, Quot.sound, propext
+Live.Branch.OneRoute.joint: Classical.choice, Quot.sound, propext
+PureSerial.verified: Classical.choice, Quot.sound, propext
+DepthS.Passive.orbit: Quot.sound, propext
+DepthS.Passive.bounded: Classical.choice, Quot.sound, propext
+DepthS.Passive.regular: Classical.choice, Quot.sound, propext
+DepthS.Passive.separation: Classical.choice, Quot.sound, propext
+DepthS.Flexible.universal: Classical.choice, Quot.sound, propext
+DepthS.Flexible.periodic_variation: Classical.choice, Quot.sound, propext
+DepthS.Flexible.timing: Classical.choice, Quot.sound, propext
+StandardS.fair_progress: Classical.choice, Quot.sound, propext
+StandardS.address_fair: Classical.choice, Quot.sound, propext

@@ -1,7 +1,7 @@
-\pg{Leftmost-outermost reduction with one stack}\label{sec:lo}
-Return to the conventional rule of Section~\ref{sec:head}. Contract the root if possible. Otherwise search the left subtree, then the right. There is no depth parameter. We change the seed and allow a deterministic pushdown observer. This section distinguishes the contribution of reduction from that of the observer.
+\pg{Observer separation under leftmost-outermost reduction}\label{sec:lo}
+Return to the conventional rule of Section~\ref{sec:head}. Contract the root if possible. Otherwise search the left subtree, then the right. There is no depth parameter. We change the seed and allow a deterministic pushdown observer. The observer supplies the program-dependent control. We compare it with a regular detector on exactly these seeds.
 
-\begin{thm}[Leftmost-outermost universality with pushdown observation]\label{th:lo}
+\begin{thm}[A pushdown simulation on growing blocks]\label{th:lo}
 There is a one-state writer $E$ on $w\#x$ and a fixed partial reader $D$ such that for every partial computable word function $f$ there is $w$ with the following property. For every $x$ the leftmost-outermost orbit $t_0=E(w,x),t_1,\ldots$ is infinite and
 \[
   f(x)=y \quad\Longleftrightarrow\quad \exists j\quad D(t_j)=y.

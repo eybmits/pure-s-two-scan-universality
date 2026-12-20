@@ -1,4 +1,24 @@
-# Pure S computation with serial and parallel orders
+# Pure S computation under standard parallel reduction
+
+**Markus Baumann** · [Ten-page paper](referee/main.pdf) · [Lean statement](formal/StandardSpec.lean) · [Proof guide](Standard.md) · [Download all papers and proofs](Pure_S_Universality_with_Lean.zip) · [Replay](verification/REPLAY.md)
+
+Every snapshot that reports a word is correct, under **every sequence of ordinary S contractions**. Every later snapshot reports the same word. For defined inputs the report eventually appears under parallel innermost reduction, parallel outermost reduction and repeated complete developments. These orders need no priority table.
+
+[Theorem 1](referee/main.pdf#page=2) characterizes the partial recursive word functions exactly. Print a fixed prefix, substitute one of two fixed blocks for each input bit, and append a suffix chosen once per function. A fixed finite tree automaton detects completion. A finite control follows one descending path and emits the output bits in order. The order and reader are identical for all programs.
+
+| Question | Checked statement |
+| --- | --- |
+| What is the smallest statement to review? | [StandardS.parallel_innermost](formal/StandardCorollaries.lean) gives the equivalence using parallel innermost alone. [StandardS.verified](formal/StandardCorollaries.lean) includes safety and the uniform bound. |
+| Can the order change? | [Yes](formal/StandardDynamic.lean). A single bound per defined computation works for arbitrary maximal disjoint rounds with any finite additional contractions. |
+| Do ordinary individual steps suffice? | [Yes under a sufficient fairness condition](formal/StandardFairSpec.lean). No innermost redex may stay unchanged forever at the same address. [Proof](formal/StandardFair.lean). An unfair path can starve the computation. |
+| Can one read a deterministic run in the unrestricted branching seed? | [Yes](formal/BranchHistory.lean). Duplicate each instruction. One fixed arm recovers a growing configuration prefix. The final word has a separate finite reader on the same seed. |
+| What does the observer see? | A finite labeling of the tree and one path. Only the matching command responds at the designated probe. The [worked example](referee/main.pdf#page=4) also finds other commands away from that probe. |
+
+The [Wolfram Language router](verification/wolfram/README.md) checks both parallel strategies. The [end-to-end Wolfram Language examples](verification/serial/Paths.wls) compile and execute a two-state machine under the separate serial order. The recorded Wolfram Language runs used Mathics3. No licensed Wolfram kernel was available.
+
+**Scope.** The parallel theorem uses a regular tree detector. The ten-bit substring test belongs to the serial construction. Single-valued branching with incompatible futures faces a [confluence obstruction](formal/DepthLimits.lean). Conventional leftmost-outermost reduction with a regular detector on other seeds remains open here. The paper compares prior submissions on page 10. Prize priority and acceptance remain for the committee.
+
+## Serial and branching companion
 
 The [serial and branching paper](depth-paper/main.pdf) presents a compiler using one innermost S contraction per step. The [explicit theorem](formal/InterpExplicit.lean) uses one order of period 290 for every program. A [21-state encoder](formal/InterpLoader.lean) reads `program#input` and a finite-state transducer reads the tree in prefix syntax. The [fixed forty-state interpreter](formal/InterpTable.lean) also runs the binary guest examples. The [five-state reader](formal/InterpOnline.lean) also recovers the answer solely from the beginnings of the chosen redexes. See the [complete 309-bit example](formal/InterpComplement.lean). The [formal proof map](Serial.md) links the mechanism, whole-tree exclusivity, literal detector, time bounds, finite and infinite branches, exact configuration quotient and the confluence obstruction. [Run the new examples](verification/serial/README.md) with Python 3 and C++17 or inspect the [Wolfram Language package](verification/serial/DepthS.wl).
 
@@ -6,14 +26,14 @@ The [serial and branching paper](depth-paper/main.pdf) presents a compiler using
 
 **New results on order and memory.** [Sections 39–42](depth-paper/main.pdf#page=39) classify single-valued readers under unrestricted reduction. The [causal construction](formal/DepthCausalFair.lean) uses one bit of persistent memory per action. [Sections 43–48](depth-paper/main.pdf#page=43) treat ordinary leftmost-outermost reduction on another seed. The [fixed pushdown observer](formal/SpineUniversal.lean) computes all partial computable word functions while [all regular tree detectors on these seeds](formal/SpineRegular.lean) have regular eventual-hit languages. [Sections 49–50](depth-paper/main.pdf#page=49) give the [explicit observer](formal/ClosedUniversal.lean), an exported instruction table and a second [separation theorem](formal/ClosedRegular.lean). [Try both examples](Leftmost.md).
 
-The [combined proof archive](Pure_S_Universality_with_Lean.zip) includes the two papers, source, check logs and diagnostics in this directory. The [replay guide](verification/REPLAY.md) describes the pinned build and independent checking. To typeset the serial paper, keep the Lean sources in place and run the following from the project root.
+The [combined proof archive](Pure_S_Universality_with_Lean.zip) includes the three papers, source, check logs and diagnostics in this directory. The [replay guide](verification/REPLAY.md) describes the pinned build and independent checking. To typeset the serial paper, keep the Lean sources in place and run the following from the project root.
 
 ~~~sh
 cd depth-paper
 latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex
 ~~~
 
-The remainder of this guide describes the earlier **parallel** compiler. It has a different observation rule. The off-position alternatives described below concern that compiler. Section 10 of the new paper proves whole-tree exclusivity for the new serial construction.
+The remainder of this guide describes the earlier **parallel** compiler. It has a different observation rule. The off-position alternatives described below concern that compiler. Section 10 of the serial companion proves whole-tree exclusivity for the new serial construction.
 
 ## Earlier paper — Universal computation by pure S reduction with a regular detector
 

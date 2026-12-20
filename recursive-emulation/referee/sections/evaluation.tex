@@ -1,0 +1,25 @@
+\pg{From physical calls to the partial function}
+A sweep $F$ maps each term to a reduct, takes a unique immediate successor whenever there is one, and acts separately on both children of a protected fork. We use this flexible definition to prove progress for many schedules at once.
+
+\begin{lem}[Simulation and observation, from~\cite{parallel}]\label{lem:sim}
+There is a fixed finite source machine, compiled into the seed, for which the following hold. A successful selection of call $i$ on any reduct returns a reduct of physical call $i$. Success persists under reduction. Every finite prefix of the calls and their true output ports eventually appears under iteration of any sweep. The corresponding token reader is implementable by a bottom-up finite labeling and one descent.
+\end{lem}
+\noindent Here are the two issues in applying this lemma. First, the selected subtree may already have reduced. For a route $P$ from $s$ to $t$, progress has the form
+\[
+             P(F^{d+k}s)=F^{h+k}t\qquad(k\ge0).
+\]
+The right side allows an initial age $h$. Successive routes with offsets $(d,h)$ and $(e,j)$ compose with offsets $(d+e,h+j)$ by substitution. Protected forks preserve previous successes. False gates stay blocked on the entire cone of reducts. Induction over the tape records of Section 5, followed by induction over the number of calls, gives the required finite-prefix statement.
+
+Second, an incomplete collection of ports cannot be treated as an answer. The source machine prints a frame of the form
+\[
+ \xt{go}^{\,r}\ \xt{start}\ \xt{bit}(1)\
+ \xt{bit}(b_m)\cdots\xt{bit}(b_1)\ \xt{stop}.
+\]
+It sweeps across the output cells after signalling. Each port contributes at most one token. A missing port suspends the read. The first complete frame is unique and persists. A fixed finite labeling records successful probes and routes. The descending control skips the header, emits the payload bits and stops at the terminator. For any finite word automaton one can propagate, for each entry control and word state, failure or the resulting word state up the tree. This proves regularity of all inverse images.
+
+\lead{Forward implication of Theorem~\ref{th:main}}
+Choose the source program for $x\mapsto f(x^{\rm rev})^{\rm rev}$, reversing only defined values. The physical input is stored in reverse order by the blocks in~\eqref{eq:code}. The two reversals cancel the input and frame conventions. Thus $D$ emits $f(x)$ in path order, with no output buffer. The finite source is obtained from the universal program construction in Mathlib and the source simulation of~\cite{parallel}. This is an existence proof. No table of evaluated universal reader states is needed for the theorem.
+
+\lead{Converse}
+Parse a candidate code by a right-to-left stack fold. A leaf pushes, an application joins two operands. Valid codes have a unique parse. Parsing, a parallel round and a read are primitive recursive on finite codes. Unbounded search for the first successful round computes exactly the graph~\eqref{eq:value}. This also proves the converse for any primitive recursive prefix writer with valid seeds.
+\checks{\lean{StandardS.Bridge.robust}, \lean{StandardS.Executable.converse}, \lean{StandardS.streaming}.}

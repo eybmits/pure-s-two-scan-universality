@@ -1,0 +1,26 @@
+\pg{A gate built entirely out of S}
+The forward implication uses the parallel compiler of~\cite{parallel}. We give its essential calculations before proving the stronger schedule guarantee. All brackets below stand for literal trees. Set $[a,b]=\s\,a\,b$.
+
+\lead{Recognizing a fork that cannot disappear}
+Use the 35-element algebra of~\cite{dance}, with $\chi(\s)=0$ and $\chi(l\,r)=\chi(l)*\chi(r)$. The complete table is supplied in \lean{verification/head-algebra.txt}. Its finite certificate is
+\begin{align*}
+ ((0*a)*b)*x&=(a*x)*(b*x),\\
+ 34*x=23*x&=34,\qquad 0*a\ne34,\qquad (0*a)*b\ne34.
+\end{align*}
+The first identity makes $\chi$ invariant under contraction in every context. Call color 34 dark. A dark term can never become $\s$, $\s\,a$ or $\s\,a\,b$. Thus if $l$ is dark, $l\,r$ can only reduce to $l'\,r'$ with $l\clos l'$ and $r\clos r'$. We call this a protected fork. The operations $\LL,\R$ follow a left or right edge only at such a fork. At any other node they fail.
+
+\lead{Two forced steps}
+Let $\ell=[[[[\s,\s],\s],\s],\s]$, $c=[\ell,\s]$ and $\C(u)=[\s\,c,\s\,u]$. Since $\chi(\ell)=23$, every $\ell\,x$ is dark. So is $c\,x$, by its contraction to $(\ell\,x)(\s\,x)$. Say $a$ is hot when every $a\,x$ is dark. For normal $u,x$,
+\begin{equation}\label{eq:cell}
+ \C(u)\,x\pr [c,x]\,[u,x]\pr (c\,[u,x])\,(x\,[u,x]).
+\end{equation}
+Only one step is possible at each arrow. The final fork is protected. Its right child is an actual application of $x$ to stored data. The same calculation shows that $\C(u)$ is hot even without normality, since the two contractions are still available.
+
+\lead{Send or block}
+Take $G_1=\C(c)$ and $G_0=[\s,\s\,c]$. At a normal argument $x=[K,H]$, with $K$ hot, the computations differ as follows.
+\begin{align*}
+ G_0\,x&\pr [x,[c,x]],\\
+ G_1\,x&\pr [c,x]\,[c,x]\pr (c\,[c,x])\,(x\,[c,x]).
+\end{align*}
+The first result is normal. Its entire two-term history blocks a protected right move. In the second line the right child contracts to $(K\,[c,x])(H\,[c,x])$. The protected path $\R\LL$ now exposes $K\,[c,[K,H]]$. Once exposed, its reducts remain at that path. The reader need only follow edges. The rule has already supplied the command's argument.
+\checks{\lean{StarlingAlgebra.model}, \lean{Shield.Dark.cone}, \lean{Live.cell}, \lean{Live.gate_off}, \lean{Live.send}.}

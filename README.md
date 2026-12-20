@@ -1,4 +1,24 @@
-# Serial universality and branching computation in the pure S calculus
+# Pure S computation under standard parallel reduction
+
+**Markus Baumann** · [Ten-page paper](recursive-emulation/referee/main.pdf) · [Lean statement](recursive-emulation/formal/StandardSpec.lean) · [Proof guide](recursive-emulation/Standard.md) · [Download all papers and proofs](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay](recursive-emulation/verification/REPLAY.md)
+
+Every snapshot that reports a word is correct, under **every sequence of ordinary S contractions**. Every later snapshot reports the same word. For defined inputs the report eventually appears under parallel innermost reduction, parallel outermost reduction and repeated complete developments. These orders need no priority table.
+
+[Theorem 1](recursive-emulation/referee/main.pdf#page=2) characterizes the partial recursive word functions exactly. Print a fixed prefix, substitute one of two fixed blocks for each input bit, and append a suffix chosen once per function. A fixed finite tree automaton detects completion. A finite control follows one descending path and emits the output bits in order. The order and reader are identical for all programs.
+
+| Question | Checked statement |
+| --- | --- |
+| What is the smallest statement to review? | [StandardS.parallel_innermost](recursive-emulation/formal/StandardCorollaries.lean) gives the equivalence using parallel innermost alone. [StandardS.verified](recursive-emulation/formal/StandardCorollaries.lean) includes safety and the uniform bound. |
+| Can the order change? | [Yes](recursive-emulation/formal/StandardDynamic.lean). A single bound per defined computation works for arbitrary maximal disjoint rounds with any finite additional contractions. |
+| Do ordinary individual steps suffice? | [Yes under a sufficient fairness condition](recursive-emulation/formal/StandardFairSpec.lean). No innermost redex may stay unchanged forever at the same address. [Proof](recursive-emulation/formal/StandardFair.lean). An unfair path can starve the computation. |
+| Can one read a deterministic run in the unrestricted branching seed? | [Yes](recursive-emulation/formal/BranchHistory.lean). Duplicate each instruction. One fixed arm recovers a growing configuration prefix. The final word has a separate finite reader on the same seed. |
+| What does the observer see? | A finite labeling of the tree and one path. Only the matching command responds at the designated probe. The [worked example](recursive-emulation/referee/main.pdf#page=4) also finds other commands away from that probe. |
+
+The [Wolfram Language router](recursive-emulation/verification/wolfram/README.md) checks both parallel strategies. The [end-to-end Wolfram Language examples](recursive-emulation/verification/serial/Paths.wls) compile and execute a two-state machine under the separate serial order. The recorded Wolfram Language runs used Mathics3. No licensed Wolfram kernel was available.
+
+**Scope.** The parallel theorem uses a regular tree detector. The ten-bit substring test belongs to the serial construction. Single-valued branching with incompatible futures faces a [confluence obstruction](recursive-emulation/formal/DepthLimits.lean). Conventional leftmost-outermost reduction with a regular detector on other seeds remains open here. The paper compares prior submissions on page 10. Prize priority and acceptance remain for the committee.
+
+## Technical companion on serial reduction and branching
 
 **Markus Baumann** · [Read the 54-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
@@ -16,9 +36,9 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 
 **One state through a merge.** [Sections 39–42](recursive-emulation/depth-paper/main.pdf#page=39) give two exact criteria for readers of the current term and a [memory lower bound](recursive-emulation/formal/DepthMemory.lean). A single-valued, live and path-sound observer in general needs at least $2^n$ distinguishable memory states to preserve all $n$ choices on an irreversible writer. A [causal reader](recursive-emulation/formal/DepthCausal.lean) keeps the choice word, displays one configuration after every contraction, and can realize [every infinite stream fairly](recursive-emulation/formal/DepthCausalFair.lean).
 
-**Conventional leftmost-outermost reduction.** [Sections 43–48](recursive-emulation/depth-paper/main.pdf#page=43) give a separate [universality theorem](recursive-emulation/formal/SpineUniversal.lean) with a one-state writer and a fixed deterministic pushdown observer. S generates pairs of rows of increasing length. The observer uses their timing to operate a counter in addition to its stack. On these exact seeds [every regular tree detector](recursive-emulation/formal/SpineRegular.lean) has a regular eventual-hit language. [Theorem 40](recursive-emulation/depth-paper/main.pdf#page=49) makes the observer [explicit](recursive-emulation/formal/ClosedUniversal.lean) with a 21-state writer. The source machine has 40 interpreter states and two loading states. Its [23,081 two-stack instructions](recursive-emulation/verification/closed/program.csv) are fixed across all programs. The [same separation](recursive-emulation/formal/ClosedRegular.lean) holds on this encoding. See the [proof guide and both examples](recursive-emulation/Leftmost.md).
+**Observer separation under leftmost-outermost reduction.** [Sections 43–48](recursive-emulation/depth-paper/main.pdf#page=43) give a separate [simulation](recursive-emulation/formal/SpineUniversal.lean) with a one-state writer and a fixed deterministic pushdown observer. S generates pairs of rows of increasing length. The observer uses their timing to operate a counter in addition to its stack. On these exact seeds [every regular tree detector](recursive-emulation/formal/SpineRegular.lean) has a regular eventual-hit language. [Theorem 40](recursive-emulation/depth-paper/main.pdf#page=49) makes the observer [explicit](recursive-emulation/formal/ClosedUniversal.lean) with a 21-state writer. The source machine has 40 interpreter states and two loading states. Its [23,081 two-stack instructions](recursive-emulation/verification/closed/program.csv) are fixed across all programs. The [same separation](recursive-emulation/formal/ClosedRegular.lean) holds on this encoding. See the [proof guide and both examples](recursive-emulation/Leftmost.md).
 
-| Question | Formal result |
+| Question about the companion | Formal result |
 | --- | --- |
 | Is the order fixed across all programs? | [Closed period-290 theorem](recursive-emulation/formal/InterpExplicit.lean), [one-state variant with a fixed existential preamble](recursive-emulation/formal/InterpFixed.lean) |
 | How much work do the interfaces do? | [One pass from left to right](recursive-emulation/formal/InterpLoader.lean) through `program#input` and [one pass](recursive-emulation/formal/DepthTransducer.lean) through the raw prefix word. The latter buffers at most nineteen prior bits. |

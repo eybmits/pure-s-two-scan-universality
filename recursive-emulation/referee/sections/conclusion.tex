@@ -1,0 +1,22 @@
+\pg{Scope, comparison and verification}
+\lead{Uniform programs}
+A short corollary clarifies the role of the suffix in Theorem~\ref{th:main}. Apply the theorem once to a universal partial recursive evaluator on words. Encode each program bit $z$ as $0z$, end the program with $1$ and append the input. This header can be parsed without ambiguity. The evaluator's $a,d,b$ now stay fixed. A writer on $p\#x$ prints $a$, substitutes $d(0)d(z)$ for each program bit, prints $d(1)$ at the separator, substitutes $d(z)$ for each input bit and ends with $b$. It needs only to distinguish the two phases. This mathematical corollary does not tabulate the resulting constants.
+
+\lead{Other proposed solutions}
+Jofré Asenjo~\cite{jofre} reports a submission on 28 September 2026 using a fixed 3,104-state selector, binary tags and structural decoding on a selected path. Tumarkin~\cite{tumarkin} reports submissions on 12 and 13 December 2026. His innermost result uses a fixed two-hole pattern and a computable reader returning the halted tape and state. His other construction uses unrestricted reachability and a regular test. Our emphasis is a fixed finite tree reader returning the word, permanence under unrestricted reduction and one progress bound allowing arbitrary maximal disjoint choices. The serial compiler instead obtains a literal substring test under its own order.
+
+The earlier direct manuscript in this repository is recorded on 25 November 2026. The parallel and serial developments are recorded on 19 December. Repository dates document versions. They establish neither prize submission dates nor priority. Only the committee can determine acceptance under the published rules~\cite{wolfram}.
+
+\lead{Verification}
+Read \fref{StandardSpec} first. It imports only Mathlib. Check \lean{StandardS.verified} against \lean{StandardS.Result}, then see \fref{StandardFairSpec}. Run \lean{python3 verify.py} with the pinned dependencies and tools in the archive. The proof uses the standard Lean principles of propositional extensionality, classical choice and quotient soundness. The executable examples test finite instances. AI systems assisted with the proofs, implementation, exposition and internal checks. No independent specialist endorsement is claimed.
+
+\begingroup\fontsize{10.1}{11.8}\selectfont
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{dance} H. Barendregt, J. Endrullis, J. W. Klop and J. Waldmann. \href{https://doi.org/10.1007/978-3-319-68732-2_5}{Dance of the Starlings}. In \emph{Raymond Smullyan on Self Reference}, 2018, 67--111.
+\bibitem{parallel} M. Baumann. \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/main/recursive-emulation/paper/main.pdf}{Universal computation by pure S reduction with a regular detector}. Companion construction and Lean proofs, 2026.
+\bibitem{serial} M. Baumann. \href{https://github.com/eybmits/pure-s-two-scan-universality/blob/main/recursive-emulation/depth-paper/main.pdf}{Serial universality and branching computation in the pure S calculus}. Technical companion, 2026.
+\bibitem{jofre} M. Jofré Asenjo. \href{https://doi.org/10.5281/zenodo.23019058}{Weak-Path Computational Universality of the S Combinator}. Zenodo preprint, 2026.
+\bibitem{tumarkin} B. Tumarkin. \href{https://github.com/Boris-Tumarkin/s-combinator-tape}{Universal computation in pure S, two machine-checked results}. Manuscripts and supplements, 2026.
+\bibitem{wolfram} S. Wolfram. \href{https://writings.stephenwolfram.com/2021/06/1920-2020-and-a-20000-prize-announcing-the-s-combinator-challenge/}{Announcing the S Combinator Challenge}, 8 June 2021. See also the \href{https://www.combinatorprize.org/}{official prize rules}.
+\end{thebibliography}
+\endgroup

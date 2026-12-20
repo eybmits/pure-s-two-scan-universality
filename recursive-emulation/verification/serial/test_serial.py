@@ -93,6 +93,19 @@ class Serial(unittest.TestCase):
         self.assertLessEqual(actual["visits"], 4*actual["steps"]+3)
         return actual
 
+    def test_wolfram_paths(self):
+        """Check the two end-to-end Paths.wls cases independently."""
+        table = [[(1, 0, 1, 4), (0, 1, 1, 0)], [(0, 0, 1, 2), (1, 1, 1, 3)]]
+        for k, count, steps, answer in ((1, 15334, 3646, "0"), (2, 15347, 5042, "01")):
+            source = (table, (0, 1, [0] + [1]*k + [0, 1], []))
+            n, edges = compile_s(*source)
+            self.assertEqual((n, len(edges)//2), (10, count))
+            before = self.inspect(source, steps-1)
+            self.assertFalse(before["beacon"])
+            seen = self.inspect(source, 7000)
+            self.assertEqual((seen["steps"], seen["answer"]), (steps, answer))
+            self.assertEqual(seen["tokens"], "S" + "1"*k + "0T")
+
     def test_local_readout(self):
         tiny = direct(json.loads((HERE / "tiny.json").read_text()))
         carry = direct(json.loads((HERE / "carry.json").read_text()))

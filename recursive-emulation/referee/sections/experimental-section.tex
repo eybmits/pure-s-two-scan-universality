@@ -1,0 +1,26 @@
+\pg{A different order buys whole-tree exclusivity}
+The parallel proof tolerates other calls away from the probed positions. The serial compiler of~\cite{serial} answers a different question. Can one count \emph{all} instruction applications, including those in discarded branches, and see exactly one executed instruction per transition? Here we isolate the argument and its extra hypothesis.
+
+\lead{Order}
+At a node at depth $d$, search both children in priority order, then the node. Contract the first redex and restart at the root. Give the right child priority when $d\bmod 290$ lies in
+\[
+  \{0,2,6,8,10,12\text{--}14,16,17,19,21\text{--}24,26\text{--}28,30,32\text{--}50,53,62,63\}.
+\]
+The ranges include their endpoints. This table is specific to the serial construction. It plays no role in Theorem~\ref{th:main}.
+
+\lead{Two recognizable events}
+For normal $z,k$ set $L(z)=[\s\,(\s\,z),\s]$ and $J(z,k)=[L(z),k]$. A pending event is any occurrence of $J(z,k)\,X$, and a receipt is $L(z)\,X$. At commitment the sole contraction is
+\[
+           J(z,k)\,X\pr (L(z)\,X)(k\,X).
+\]
+The right child stays active. The left receipt remains untouched. For $z=\s$, prefix coding gives $\bits(L(\s))=110101000$. Thus the receipt begins with \beac. The serial word lemma proves the converse for every occurrence of this substring.
+
+\begin{prop}[Exclusive execution for the single-copy serial seed]
+Every transition has exactly one pending occurrence over the entire run, counting time and place. It is contracted next. The list of receipts at each time is a prefix of the actual transition record.
+\end{prop}
+\begin{proof}
+At time $j$ list all receipts in inorder as $R_j$. Insert the pending events in the same traversal to form $E_j$, retaining each label and its actual argument. The route proof in~\cite{serial}, Sections 4--10, verifies three local conditions for the compiled calls. A noncommitting step adds no event. A descent leaves an event-free sibling and creates no event across its parent. In particular a right descent checks the normal left operand for \emph{both} forbidden shapes. Finally a commitment converts one pending event to a receipt and keeps the continuation preferred.
+
+Induct on a route ending at an active event-free call. These conditions give $R_{j+1}=E_j$, $E_j$ a prefix of $E_{j+1}$, and at most one pending occurrence, struck next if present. At successive full calls $E$ equals the prescribed history. Each exhibited commitment raises $|R|$ from $i$ to $i+1$. Any additional pending event at that count would force another such increase, impossible by monotonicity. The argument counts occurrences even when equal subtrees share storage in a demo.
+\end{proof}
+\checks{\fref{SerialSpec}, \lean{PureSerial.verified}, \lean{DepthS.Codebook.exactly_once}.}

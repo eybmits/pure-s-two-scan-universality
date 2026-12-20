@@ -1,5 +1,13 @@
 # Unrestricted S contractions and a simultaneous reader
 
+## Deterministic machines
+
+[OneRoute.joint](formal/BranchHistory.lean) puts two observations on the same unrestricted seed. Duplicate the machine instruction on both branches. All visible configurations at depth i are the deterministic configuration at time i, for every reduct. Following the all-zero arm gives an actual displayed tape and a nondecreasing clock, with the exact prefix up to that clock. From every reduct, every development-fair continuation and repeated complete developments eventually show each finite prefix permanently. [A second reader](formal/BranchUniversal.lean) recovers the answer with finite labels and one descending path. Its charge is at most four times the leaf count minus two. This cost refers only to the answer reader.
+
+[Deterministic.all_orders](formal/DepthRawDeterministic.lean) proves the deepest-visible version for the finite-dimension wrapper. Neither progress theorem covers arbitrary starvation. On the [standard parallel encoding](Standard.md), the stronger schedule-independent threshold counts maximal disjoint rounds.
+
+## Nondeterministic machines
+
 [Sections 32–38 of the paper](depth-paper/main.pdf) use a different compiler from the periodic serial construction. Start with a total write-and-move machine with two actions per state and symbol. Both actions may do the same thing. Use states `0,…,q`, symbols `0,…,k` and blank `0`. Write `y(w)` for the ordinary configuration after following the bits of a word `w`. A picture is a finite rooted binary tree whose node at `w` is labelled `y(w)`.
 
 **The reader gets one untyped S term.** The seed stores the two dimensions in a passive unary header. [DepthRawFrame](formal/DepthRawFrame.lean) defines `Live.Branch.Raw.Uniform.decode`. It returns an entire image without a word argument. The route to each child is determined by the protected forks, before reading state or tape markers. The transition table is in the seed. [DepthRawFair](formal/DepthRawFair.lean) proves that a displayed label is read from an actual subterm reached by reduction of that machine call.

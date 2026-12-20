@@ -7891,6 +7891,368 @@ theorem DepthS.Interpreter.ClosedLO.example_correct (x : DepthS.Interpreter.Bits
     (Part.some (DepthS.Interpreter.Complement.value x)) :=
   _
 
+theorem StandardS.verified : StandardS.Result := _
+
+theorem StandardS.parallel_innermost :
+  Exists
+    (fun (q : Nat) =>
+    Exists
+      (fun (i : Nat) =>
+      Exists
+        (fun (m : StandardS.Reader q i) =>
+        Exists
+          (fun (a : StandardS.Word) =>
+          Exists
+            (fun (d : Bool → StandardS.Word) =>
+            And
+              (StandardS.Regular
+                (fun (t : StandardS.Term) =>
+                Eq (Option.isSome (StandardS.Reader.visit m t (StandardS.Reader.start m)))
+                  Bool.true))
+              (forall (f : PFun StandardS.Word StandardS.Word),
+              Iff (Partrec f)
+                (Exists
+                  (fun (b : StandardS.Word) =>
+                  forall (x : StandardS.Word),
+                  Exists
+                    (fun (t : StandardS.Term) =>
+                    And
+                      (Eq (StandardS.code t)
+                        (HAppend.hAppend (HAppend.hAppend a (List.flatMap d x)) b))
+                      (forall (y : StandardS.Word),
+                      Iff
+                        (Exists
+                          (fun (n : Nat) =>
+                          Eq
+                            (StandardS.Reader.visit m (Nat.iterate StandardS.inner n t)
+                              (StandardS.Reader.start m)) (Option.some y)))
+                        (Membership.mem (f x) y))))))))))) :=
+  _
+
+theorem StandardS.streaming :
+  Exists
+    (fun (q : Nat) =>
+    Exists
+      (fun (i : Nat) =>
+      Exists
+        (fun (m : StandardS.Reader q i) =>
+        Exists
+          (fun (a : StandardS.Word) =>
+          Exists
+            (fun (d : Bool → StandardS.Word) =>
+            And
+              (StandardS.Regular
+                (fun (t : StandardS.Term) =>
+                Eq (Option.isSome (StandardS.Reader.emit m t)) Bool.true))
+              (And (StandardS.RegularTests (StandardS.Reader.emit m))
+                (forall (f : PFun StandardS.Word StandardS.Word),
+                Iff (Partrec f)
+                  (Exists
+                    (fun (b : StandardS.Word) =>
+                    forall (x : StandardS.Word),
+                    Exists
+                      (fun (t : StandardS.Term) =>
+                      And
+                        (Eq (StandardS.code t)
+                          (HAppend.hAppend (HAppend.hAppend a (List.flatMap d x)) b))
+                        (And (StandardS.Graph (StandardS.Reader.emit m) t (f x))
+                          (And (StandardS.Robust (StandardS.Reader.emit m) t (f x))
+                            (StandardS.Uniform (StandardS.Reader.emit m) t (f x)))))))))))))) :=
+  _
+
+theorem StandardS.dynamic : StandardS.DynamicClaim := _
+
+theorem StandardS.main : StandardS.Claim := _
+
+theorem Live.Branch.Raw.Uniform.Deterministic.all_orders :
+  forall {q k : Nat}
+    (δ :
+      Live.Branch.Raw.Uniform.Letters q → Live.Branch.Raw.Uniform.Letters k →
+      DirectMemory.Instruction (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  And
+    (Eq
+      (Live.Branch.Raw.Uniform.Deterministic.time
+        (Live.Branch.Raw.Uniform.Deterministic.start δ x)) (OfNat.ofNat 0))
+    (forall (t : TwoScans.Term),
+    MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.Deterministic.start δ x) t → And
+      (Eq (Live.Branch.Raw.Uniform.Deterministic.now t)
+        (Live.Branch.Raw.Uniform.Deterministic.trace δ x
+          (Live.Branch.Raw.Uniform.Deterministic.time t)))
+      (And
+        (Eq
+          (Live.Branch.Raw.Uniform.readAt t
+            (Live.Branch.Raw.Uniform.Deterministic.deepest (Live.Branch.Raw.Uniform.decode t)))
+          (Option.some (Live.Branch.Raw.Uniform.Deterministic.now t)))
+        (And
+          (forall (w : Live.Branch.Raw.History),
+          Live.Branch.Raw.Uniform.present t w → And
+            (LE.le (List.length w) (Live.Branch.Raw.Uniform.Deterministic.time t))
+            (Eq (Live.Branch.Raw.Uniform.readAt t w)
+              (Option.some (Live.Branch.Raw.Uniform.Deterministic.trace δ x (List.length w)))))
+          (And
+            (forall (i : Nat),
+            Eq (Live.Branch.Raw.Uniform.Deterministic.earlier t i)
+              (ite (LE.le i (Live.Branch.Raw.Uniform.Deterministic.time t))
+                (Option.some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i)) Option.none))
+            (And
+              (forall (u : TwoScans.Term),
+              MultiwayObstruction.Reach t u → LE.le (Live.Branch.Raw.Uniform.Deterministic.time t)
+                (Live.Branch.Raw.Uniform.Deterministic.time u))
+              (And
+                (forall (g : Nat → TwoScans.Term),
+                Live.Branch.Raw.Path t g → Shield.DevelopmentFair g → (forall (N : Nat),
+                Exists
+                  (fun (n : Nat) =>
+                  forall (j : Nat),
+                  GE.ge j n → And (LE.le N (Live.Branch.Raw.Uniform.Deterministic.time (g j)))
+                    (forall (i : Nat),
+                    LE.le i N → Eq (Live.Branch.Raw.Uniform.Deterministic.earlier (g j) i)
+                      (Option.some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i))))))
+                (forall (N : Nat),
+                Exists
+                  (fun (n : Nat) =>
+                  forall (j : Nat),
+                  GE.ge j n → And
+                    (LE.le N (Live.Branch.Raw.Uniform.Deterministic.time (MultiwayChain.full t j)))
+                    (forall (i : Nat),
+                    LE.le i N → Eq
+                      (Live.Branch.Raw.Uniform.Deterministic.earlier (MultiwayChain.full t j) i)
+                      (Option.some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i))))))))))) :=
+  _
+
+theorem Live.Branch.OneRoute.universal :
+  Exists
+    (fun (E : Live.Reader.Word → Live.Reader.Word → TwoScans.Term) =>
+    Exists
+      (fun (d : DepthS.Dictionary) =>
+      Exists
+        (fun (I : Type 0) =>
+        Exists
+          (fun (Q : Type 0) =>
+          Exists
+            (fun (x._@.BranchUniversal.1239558737._hygCtx._hyg.75 :
+                TwoScans.Automata.FinStates I) =>
+            Exists
+              (fun (x._@.BranchUniversal.1239558737._hygCtx._hyg.83 :
+                  TwoScans.Automata.FinStates Q) =>
+              Exists
+                (fun (m : Live.Reader.Machine I Q) =>
+                And
+                  (forall (p x : DepthS.Word),
+                  Eq
+                    (DepthS.SerialIO.Transducer.run (DepthS.SerialIO.writer d)
+                      (DepthS.SerialIO.wire p x)) (Option.some (Shield.Universal.code (E p x))))
+                  (And
+                    (forall (t : TwoScans.Term),
+                    LE.le (HAdd.hAdd (Prod.snd (Live.Reader.Machine.run m t)) (OfNat.ofNat 2))
+                      (HMul.hMul (OfNat.ofNat 4) (TwoScans.size t)))
+                    (And
+                      (TwoScans.Automata.Regular
+                        (fun (t : TwoScans.Term) =>
+                        Eq (Option.isSome (Prod.fst (Live.Reader.Machine.run m t))) Bool.true))
+                      (And
+                        (forall (B : Type 0)
+                          [inst._@.BranchUniversal.1239558737._hygCtx._hyg.173 :
+                            TwoScans.Automata.FinStates B] (δ : B → Bool → B) (b : B)
+                          (a : B → Bool),
+                        TwoScans.Automata.Regular
+                          (fun (t : TwoScans.Term) =>
+                          Exists
+                            (fun (w : Live.Reader.Word) =>
+                            And (Eq (Prod.fst (Live.Reader.Machine.run m t)) (Option.some w))
+                              (Eq (a (List.foldl δ b w)) Bool.true))))
+                        (forall (f : PFun Live.Reader.Word Live.Reader.Word),
+                        Partrec f → Exists
+                          (fun (p : Live.Reader.Word) =>
+                          forall (x : Live.Reader.Word),
+                          Live.Branch.OneRoute.Robust
+                            (fun (t : TwoScans.Term) => Prod.fst (Live.Reader.Machine.run m t))
+                            (E p x) (f x))))))))))))) :=
+  _
+
+theorem Live.Branch.OneRoute.joint :
+  Exists
+    (fun (P : Type 0) =>
+    Exists
+      (fun (fp : TwoScans.Automata.FinStates P) =>
+      Exists
+        (fun (dp : DecidableEq P) =>
+        Exists
+          (fun (st : Inhabited P) =>
+          Exists
+            (fun (M : Turing.TM0.Machine TwoScans.UniversalPost.Cell P) =>
+            Exists
+              (fun (d : DepthS.Dictionary) =>
+              Exists
+                (fun (I : Type 0) =>
+                Exists
+                  (fun (Q : Type 0) =>
+                  Exists
+                    (fun (x._@.BranchHistory.1082015091._hygCtx._hyg.96 :
+                        TwoScans.Automata.FinStates I) =>
+                    Exists
+                      (fun (x._@.BranchHistory.1082015091._hygCtx._hyg.104 :
+                          TwoScans.Automata.FinStates Q) =>
+                      Exists
+                        (fun (m : Live.Reader.Machine I Q) =>
+                        And
+                          (forall (p x : DepthS.Word),
+                          Eq
+                            (DepthS.SerialIO.Transducer.run (DepthS.SerialIO.writer d)
+                              (DepthS.SerialIO.wire p x))
+                            (Option.some
+                              (Shield.Universal.code (Live.Branch.OneRoute.encode M p x))))
+                          (And
+                            (forall (t : TwoScans.Term),
+                            LE.le
+                              (HAdd.hAdd (Prod.snd (Live.Reader.Machine.run m t)) (OfNat.ofNat 2))
+                              (HMul.hMul (OfNat.ofNat 4) (TwoScans.size t)))
+                            (And
+                              (TwoScans.Automata.Regular
+                                (fun (t : TwoScans.Term) =>
+                                Eq (Option.isSome (Prod.fst (Live.Reader.Machine.run m t)))
+                                  Bool.true))
+                              (And
+                                (forall (B : Type 0)
+                                  [inst._@.BranchUniversal.1239558737._hygCtx._hyg.173 :
+                                    TwoScans.Automata.FinStates B] (δ : B → Bool → B) (b : B)
+                                  (a : B → Bool),
+                                TwoScans.Automata.Regular
+                                  (fun (t : TwoScans.Term) =>
+                                  Exists
+                                    (fun (w : Live.Reader.Word) =>
+                                    And
+                                      (Eq (Prod.fst (Live.Reader.Machine.run m t)) (Option.some w))
+                                      (Eq (a (List.foldl δ b w)) Bool.true))))
+                                (And
+                                  (forall (p x : Live.Reader.Word),
+                                  Live.Branch.OneRoute.Configurations
+                                    (DirectTerminal.extend (DirectPost.instruction M))
+                                    (Live.Stream.origin P (List.reverse p) (List.reverse x))
+                                    (Live.Branch.OneRoute.encode M p x))
+                                  (forall (f : PFun Live.Reader.Word Live.Reader.Word),
+                                  Partrec f → Exists
+                                    (fun (p : Live.Reader.Word) =>
+                                    forall (x : Live.Reader.Word),
+                                    Live.Branch.OneRoute.Robust
+                                      (fun (t : TwoScans.Term) =>
+                                      Prod.fst (Live.Reader.Machine.run m t))
+                                      (Live.Branch.OneRoute.encode M p x) (f x)))))))))))))))))) :=
+  _
+
+theorem PureSerial.verified : PureSerial.Claim := _
+
+theorem DepthS.Passive.orbit :
+  forall {I B Q : Type 0} (R : DepthS.Passive.Rule I B) (A : TwoScans.Automata.Fold Q) (i : I)
+    (t : TwoScans.Term) (n : Nat),
+  Eq
+    (Prod.snd
+      (DepthS.Passive.evaluate
+        (Prod.snd (Nat.iterate (DepthS.Passive.update R A) n (DepthS.Passive.record R A i t)))))
+    (TwoScans.Automata.Fold.run A (Nat.iterate (DepthS.Passive.step R i) n t)) :=
+  _
+
+theorem DepthS.Passive.bounded :
+  forall {I B : Type 0} (R : DepthS.Passive.Rule I B)
+    [inst._@.Passive.2980847219._hygCtx._hyg.10 : Fintype I]
+    [inst._@.Passive.2980847219._hygCtx._hyg.13 : Fintype B] (i : I) {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → Exists
+    (fun (C : Nat) =>
+    forall (t : TwoScans.Term),
+    Iff (DepthS.Passive.eventual R i L t)
+      (Exists
+        (fun (n : Nat) => And (LT.lt n C) (L (Nat.iterate (DepthS.Passive.step R i) n t))))) :=
+  _
+
+theorem DepthS.Passive.regular :
+  forall {I B : Type 0} (R : DepthS.Passive.Rule I B)
+    [inst._@.Passive.3747482980._hygCtx._hyg.10 : TwoScans.Automata.FinStates I]
+    [inst._@.Passive.3747482980._hygCtx._hyg.13 : TwoScans.Automata.FinStates B] (i : I)
+    {L : TwoScans.Term → Sort 0},
+  TwoScans.Automata.Regular L → TwoScans.Automata.Regular (DepthS.Passive.eventual R i L) :=
+  _
+
+theorem DepthS.Passive.separation :
+  Exists
+    (fun (N : Nat) =>
+    And (REPred (DepthS.Hit N))
+      (And (Not (ComputablePred (DepthS.Hit N)))
+        (forall (I B : Type 0)
+          [inst._@.Passive.1957059679._hygCtx._hyg.31 : TwoScans.Automata.FinStates I]
+          [inst._@.Passive.1957059679._hygCtx._hyg.34 : TwoScans.Automata.FinStates B]
+          (R : DepthS.Passive.Rule I B) (i : I) (L : TwoScans.Term → Sort 0),
+        TwoScans.Automata.Regular L → And
+          (PrimrecPred (Shield.Universal.Copier.coded (DepthS.Passive.eventual R i L)))
+          (Not
+            (ManyOneReducible (DepthS.Hit N)
+              (Shield.Universal.Copier.coded (DepthS.Passive.eventual R i L))))))) :=
+  _
+
+theorem DepthS.Flexible.universal :
+  And
+    (forall (p x : DepthS.Interpreter.Bits),
+    Eq (DepthS.SerialIO.Transducer.run DepthS.Flexible.writer (DepthS.Interpreter.Post.input p x))
+      (Option.some (Shield.Universal.code (DepthS.Flexible.seed p x))))
+    (And
+      (forall (p x : DepthS.Interpreter.Bits) (ρ : DepthS.Flexible.Policy) (i : Nat),
+      let r : Nat → TwoScans.Term :=
+        DepthS.Flexible.orbit (OfNat.ofNat 162) (OfNat.ofNat 0) ρ (DepthS.Flexible.seed p x);
+      DepthS.Flexible.First (OfNat.ofNat 162) (OfNat.ofNat 0) ρ (r i)
+        (r (HAdd.hAdd i (OfNat.ofNat 1))))
+      (forall (f : PFun DepthS.Interpreter.Bits DepthS.Interpreter.Bits),
+      Partrec f → Exists
+        (fun (p : DepthS.Interpreter.Bits) =>
+        forall (x : DepthS.Interpreter.Bits) (ρ : DepthS.Flexible.Policy),
+        DepthS.Flexible.Returns
+          (DepthS.Flexible.orbit (OfNat.ofNat 162) (OfNat.ofNat 0) ρ (DepthS.Flexible.seed p x))
+          (f x)))) :=
+  _
+
+theorem DepthS.Flexible.periodic_variation (p x : DepthS.Word) (k : Nat) :
+  Exists
+    (fun (c : Nat) =>
+    Exists
+      (fun (f : (Fin k → Bool) → List Bool) =>
+      And (LT.lt (OfNat.ofNat 0) c)
+        (Function.Injective
+          (fun (i : Fin k → Bool) =>
+          DepthS.Flexible.orbit (OfNat.ofNat 162) (OfNat.ofNat 0)
+            (DepthS.Flexible.cycle (HMul.hMul c (OfNat.ofNat 290)) (f i))
+            (DepthS.Flexible.seed p x))))) :=
+  _
+
+theorem DepthS.Flexible.timing (p x : DepthS.Word) (ρ σ : DepthS.Flexible.Policy) (i : Nat) :
+  let r : DepthS.Flexible.Policy → TwoScans.Term :=
+    fun (ν : DepthS.Flexible.Policy) =>
+    DepthS.Flexible.orbit (OfNat.ofNat 162) (OfNat.ofNat 0) ν (DepthS.Flexible.seed p x) i;
+  And (Eq (TwoScans.size (r ρ)) (TwoScans.size (r σ)))
+    (And (Eq (DepthS.receipts (r ρ)) (DepthS.receipts (r σ)))
+      (And
+        (Eq (DepthS.slide (Shield.Universal.code (r ρ)))
+          (DepthS.slide (Shield.Universal.code (r σ))))
+        (And
+          (Iff (List.IsInfix DepthS.beacon (Shield.Universal.code (r ρ)))
+            (List.IsInfix DepthS.beacon (Shield.Universal.code (r σ))))
+          (Eq (DepthS.SerialIO.Transducer.run DepthS.SerialIO.reader (Shield.Universal.code (r ρ)))
+            (DepthS.SerialIO.Transducer.run DepthS.SerialIO.reader
+              (Shield.Universal.code (r σ))))))) :=
+  _
+
+theorem StandardS.fair_progress : StandardS.FairClaim := _
+
+theorem StandardS.address_fair :
+  forall {read : StandardS.Term → Option StandardS.Word} {t : StandardS.Term}
+    {o : Part StandardS.Word},
+  StandardS.Robust read t o → StandardS.Uniform read t o → (forall {g : Nat → StandardS.Term},
+  Eq (g (OfNat.ofNat 0)) t → (forall (j : Nat),
+    StandardS.Reach (g j) (g (HAdd.hAdd j (OfNat.ofNat 1)))) →
+  StandardS.AddressFair g → (forall (y : StandardS.Word),
+  Iff (Exists (fun (i : Nat) => forall (j : Nat), GE.ge j i → Eq (read (g j)) (Option.some y)))
+    (Membership.mem o y))) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

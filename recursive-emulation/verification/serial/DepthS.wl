@@ -132,11 +132,17 @@ scan[l_,r_,h_,root_] := Module[{stack={root},t,g,out={}},
 
 process[{n_Integer,pairs_List},limit_Integer] := Catch[Module[
   {l,r,h,app,count=0,steps=0,a,b,c,x,y,go,slot,trail,t,side,other,
+   page,ctx="DepthS`Private`Arena" <> ToString[$ModuleNumber] <> "Page",
    halted=False,received={},detected,tokens,frames=0},
-  h[0] = 0; l[0] = 0; r[0] = 0;
+  (* Constant-size pages avoid long definition lookups on interpreters.
+     Each entry stores one immutable application with its head class. *)
+  page[j_] := Symbol[ctx <> ToString[Quotient[j,32]]];
+  l[j_] := page[j][j][[1]];
+  r[j_] := page[j][j][[2]];
+  h[j_] := page[j][j][[3]];
+  page[0][0] = {0,0,0};
   app[left_Integer,right_Integer] := Module[{id=++count},
-    l[id]=left; r[id]=right;
-    h[id]=If[h[left] < 2 && h[right] < 3,1+h[left],3];
+    With[{lh = h[left]},page[id][id]={left,right,If[lh < 2 && h[right] < 3,1+lh,3]}];
     id
   ];
   Do[If[!MatchQ[p,{_Integer,_Integer}] || Min[p] < 0 || Max[p] > count,
@@ -166,6 +172,7 @@ process[{n_Integer,pairs_List},limit_Integer] := Catch[Module[
     t = If[side,app[other,t],app[t,other]]];
   tokens = scan[l,r,h,t];
   If[limit > 0 && received =!= tokens,bad["inconsistent final scan"]];
+  Do[With[{b=page[j]},Clear[b]],{j,0,count,32}];
   {steps,DecodeTokens[tokens],tokens}
 ]];
 

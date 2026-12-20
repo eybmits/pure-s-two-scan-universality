@@ -1,0 +1,91 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[left=29.5mm,right=29.5mm,top=27mm,bottom=26mm,headheight=26pt,headsep=13pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.92]{sourcesanspro}
+\usepackage[scaled=.9]{zi4}
+\usepackage{booktabs,tabularx,microtype,fancyhdr,titlesec,enumitem}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{caption,listings,hyperref,bookmark}
+\definecolor{navy}{HTML}{112E40}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{456072}
+\definecolor{oxide}{HTML}{974025}
+\definecolor{rulegray}{HTML}{BCCED2}
+\definecolor{ice}{HTML}{EFF6F5}
+\definecolor{dots}{HTML}{DCE9EA}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdftitle={Pure S computation under standard parallel reduction},
+  pdfauthor={Markus Baumann},pdfsubject={A characterization of the partial recursive word functions},
+  pdfkeywords={combinatory logic, S combinator, tree automata, universality, Lean}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Markus Baumann}
+\fancyhead[R]{\small\sffamily\color{muted}Standard parallel \textsf{S} reduction}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\titleformat{\section}{\normalfont\fontsize{17}{20}\selectfont\bfseries\color{navy}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{navy}}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{11pt}{9pt}
+\titlespacing*{\subsection}{0pt}{10pt}{3pt}
+\newtheoremstyle{result}{8pt}{7pt}{\itshape}{}{\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}\newtheorem{defn}[thm]{Definition}
+\renewcommand{\qedsymbol}{\textcolor{teal}{\ensuremath{\square}}}
+\setlist{leftmargin=1.65em,topsep=5pt,itemsep=3pt,parsep=0pt}
+\setlength{\parindent}{1.2em}\setlength{\parskip}{2pt}
+\renewcommand{\baselinestretch}{1.042}
+\setlength{\emergencystretch}{1em}
+\captionsetup{hypcap=false,font=small,labelfont={bf,color=navy},labelsep=period,skip=5pt}
+\widowpenalty=10000\clubpenalty=10000\raggedbottom
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\checks}[1]{\par\smallskip\noindent\begingroup\small\color{muted}\raggedright\textsf{\textbf{\color{teal}Lean}}\enspace #1\par\endgroup}
+\newcommand{\pg}[1]{\clearpage\section{#1}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\T}{\mathcal T}
+\newcommand{\s}{\mathsf{S}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\W}{\{0,1\}^{*}}
+\newcommand{\nf}{\mathsf{nf}}
+\newcommand{\go}{\longrightarrow^{*}}
+\newcommand{\R}{\mathsf R}
+\newcommand{\LL}{\mathsf L}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\bits}{\operatorname{code}}
+\newcommand{\scan}{\operatorname{scan}}
+\newcommand{\tagg}{\operatorname{tag}}
+\newcommand{\head}{\operatorname{head}}
+\newcommand{\tail}{\operatorname{tail}}
+\newcommand{\feed}{\operatorname{feed}}
+\newcommand{\xt}[1]{\mathsf{#1}}
+\newcommand{\beac}{{\upshape\texttt{1110101000}}}
+
+\newcommand{\port}[1]{\mathsf{#1}}
+\newcommand{\pr}{\mathrel{\longrightarrow}}
+\newcommand{\boxline}{\noindent\textcolor{rulegray}{\rule{\linewidth}{.6pt}}}
+\newcommand{\clos}{\mathrel{\longrightarrow^*}}
+\newcommand{\prog}{\mathcal P}
+\newcommand{\machine}{\mathcal M}
+\newcommand{\yes}{\textsf{yes}}
+\newcommand{\cl}[1]{\textcolor{teal}{\sffamily\bfseries #1}}
+\newcommand{\fref}[1]{\href{https://github.com/eybmits/pure-s-two-scan-universality/blob/main/recursive-emulation/formal/#1.lean}{\lean{#1.lean}}}
+\begin{document}
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/methodology}
+\input{sections/recursion}
+\input{sections/evaluation}
+\input{sections/fairness}
+\input{sections/experimental-section}
+\input{sections/related-work}
+\input{sections/conclusion}
+\end{document}

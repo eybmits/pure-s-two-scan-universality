@@ -1,0 +1,31 @@
+\pg{The theorem and its quantifiers}
+Write $W=\W$. A term is either $\s$ or an ordered pair of terms $l\,r$. Encode it by $\bits(\s)=0$ and $\bits(l\,r)=1\bits(l)\bits(r)$. Let $\clos$ denote zero or more single contractions at arbitrary positions. A redex is an occurrence of the rule's left side.
+
+\lead{The order}
+For $I$, contract simultaneously every redex that contains no proper redex. For $O$, take every redex contained in no other redex. In each case the chosen occurrences are disjoint. They can be contracted in any sequence. Neither operation uses auxiliary labels, phase information or input parameters.
+
+\lead{The reader}
+A finite table gives a state to $\s$ and combines two child states into the parent's state. A second finite table, indexed by a control state and the current node's label, either fails, stops successfully or follows one child in a new state, optionally emitting one bit. An attempted move at a leaf fails. Output is the concatenation along a successful path, in visit order. Write $D(t)=\bot$ on failure. Caching the labels and testing the domain before emission avoids tentative output. The tables operate on a tree. A flat prefix stream may require a stack to parse it.
+
+\begin{thm}[Standard parallel computation]\label{th:main}
+There are a reader $D$, a word $a$ and two words $d(0),d(1)$ such that $D^{-1}(L)$ is a regular tree language for every regular word language $L$, including $W$. For every partial function $f:W\rightharpoonup W$,
+\[
+ f\ \text{is partial recursive}\quad\Longleftrightarrow\quad
+ \exists b\in W\ \forall x=x_1\cdots x_m\in W\ \exists t_x
+\]
+where the witnesses on the right must satisfy
+\begin{align}
+  \bits(t_x)&=a\,d(x_1)\cdots d(x_m)\,b, \label{eq:code}\\
+  f(x)=y &\quad\Longleftrightarrow\quad
+    \exists n\ge0\quad D(I^n t_x)=y \qquad(y\in W). \label{eq:value}
+\end{align}
+For every partial recursive $f$ the same witnesses can be chosen so that
+\begin{enumerate}
+\item if $t_x\clos u$ and $D(u)=y\in W$, then $f(x)=y$ and $D(v)=y$ for every $u\clos v$,
+\item if $f(x)=y$, there is an $N$ such that \emph{every} history containing $N$ maximal disjoint rounds, with arbitrary finite extra reductions, ends with $D=y$.
+\end{enumerate}
+In particular the chosen witnesses work for $O$ as well.
+\end{thm}
+
+\noindent The writer in~\eqref{eq:code} substitutes one fixed block per input bit. The suffix is chosen once per function, before the input is given. Undefinedness means silence throughout the entire reduction cone.
+\checks{\lean{StandardS.verified} and \lean{StandardS.parallel_innermost}.}

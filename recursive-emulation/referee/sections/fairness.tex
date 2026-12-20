@@ -1,0 +1,24 @@
+\pg{One bound for all maximal disjoint choices}
+A round contracts an inclusion-maximal set of pairwise disjoint redexes. Equivalently, contract the root if it is chosen. Otherwise take a round in each child, with the proviso that an innermost redex at the root cannot be skipped. This permits different choices in two equal subtrees. Count only whole rounds. Any finite extra contractions may intervene.
+
+\lead{A comparison map}
+Define $F$ recursively. At a protected fork apply $F$ to both children. Elsewhere take the unique immediate successor if one exists, and leave the term alone otherwise. This is a sweep. Indeed at a protected fork with just one successor, only one child can move, and that child has just one successor. Induction gives the required step. The construction uses $F$ solely to compare histories.
+
+\begin{lem}[One round suffices to catch up]
+If $t\clos u$ and one round sends $u$ to $v$, then $F(t)\clos v$.
+\end{lem}
+\begin{proof}
+Induct on $t$. At a protected fork the earlier reductions act separately in the two children. The root stays protected. Maximality forces a round in each child, so the two induction hypotheses combine. Elsewhere, if $F(t)=t$, the given history suffices. In the remaining case $t$ has just one immediate successor $t'$. A nonempty earlier history must begin with $t'$. If the earlier history is empty, the round must contain a contraction, and its serialization must begin with $t'$. In either case $t'\clos v$.
+\end{proof}
+Iterating the lemma, any endpoint reached through $n$ counted rounds is a reduct of $F^n(t_x)$. Lemma~\ref{lem:sim} supplies one $N$ at which the latter has the entire frame. Persistence proves Theorem~\ref{th:main}. The bound is uniform over choices for this defined input. It bounds neither the extra contractions nor the tree size.
+
+\lead{Complete developments}
+Develop the original redexes recursively, including those in the operands of a contracted root. In particular
+\[
+  \Delta(\s\,a\,b\,x)=(\Delta a\,\Delta x)(\Delta b\,\Delta x).
+\]
+An outermost round followed by ordinary contractions reaches $\Delta t$. At a contracted root, develop both copies of $x$ and the other operands. Elsewhere combine the child derivations. Each development therefore counts for at least one round.
+
+\lead{Single contractions}
+Suppose no innermost redex remains literally unchanged forever at the same address. Every sufficiently late snapshot then admits a derivation containing one whole round. A root contraction suffices. If none occurs, project the history to the children, induct on the initial term and commute the independent moves to align their rounds. The only possible obstruction is an innermost root redex at alignment. Both children would then be frozen, violating the hypothesis. Repeat on the remaining history for any finite number of rounds. This is a statement about alternative derivations of the same snapshots. It implies eventual correctness on the original path.
+\checks{\lean{StandardS.Dynamic.catches}, \lean{StandardS.fair_progress}, \lean{StandardS.address_fair}.}

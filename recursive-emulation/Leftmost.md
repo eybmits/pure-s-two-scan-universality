@@ -1,4 +1,6 @@
-# Conventional leftmost-outermost reduction
+# A separation between observers under leftmost-outermost reduction
+
+**Scope.** The growing blocks supply timing. The pushdown observer supplies program-dependent control. This is a separation between observation models on a particular seed family. Universality with a fixed regular tree detector under conventional leftmost-outermost reduction remains open in this work. For a finite tree reader under standard parallel reduction, see [Theorem 1](referee/main.pdf#page=2).
 
 [Theorems 37 and 38](depth-paper/main.pdf#page=43) use the ordinary [root, left subtree, right subtree](formal/HeadOrder.lean) search, one contraction at a time. The order never consults the observer. The theorem concerns a fixed pushdown observer and a separate seed family.
 

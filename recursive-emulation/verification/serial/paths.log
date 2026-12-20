@@ -1,0 +1,11 @@
+OK True
+OK False
+OK {10, 15334}
+OK {3646, {0}, {4, 3, 2, 0}}
+OK None
+OK {0}
+OK {10, 15347}
+OK {5042, {0, 1}, {4, 3, 3, 2, 0}}
+OK None
+OK {0, 1}
+Both pure S computations passed.

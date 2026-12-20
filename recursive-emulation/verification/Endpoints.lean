@@ -635,6 +635,24 @@ import RecursiveResults
 #check DepthS.Interpreter.ClosedLO.regular
 #check DepthS.Interpreter.ClosedLO.separation
 #check DepthS.Interpreter.ClosedLO.example_correct
+#check StandardS.verified
+#check StandardS.parallel_innermost
+#check StandardS.streaming
+#check StandardS.dynamic
+#check StandardS.main
+#check Live.Branch.Raw.Uniform.Deterministic.all_orders
+#check Live.Branch.OneRoute.universal
+#check Live.Branch.OneRoute.joint
+#check PureSerial.verified
+#check DepthS.Passive.orbit
+#check DepthS.Passive.bounded
+#check DepthS.Passive.regular
+#check DepthS.Passive.separation
+#check DepthS.Flexible.universal
+#check DepthS.Flexible.periodic_variation
+#check DepthS.Flexible.timing
+#check StandardS.fair_progress
+#check StandardS.address_fair
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -1271,3 +1289,21 @@ import RecursiveResults
 #print axioms DepthS.Interpreter.ClosedLO.regular
 #print axioms DepthS.Interpreter.ClosedLO.separation
 #print axioms DepthS.Interpreter.ClosedLO.example_correct
+#print axioms StandardS.verified
+#print axioms StandardS.parallel_innermost
+#print axioms StandardS.streaming
+#print axioms StandardS.dynamic
+#print axioms StandardS.main
+#print axioms Live.Branch.Raw.Uniform.Deterministic.all_orders
+#print axioms Live.Branch.OneRoute.universal
+#print axioms Live.Branch.OneRoute.joint
+#print axioms PureSerial.verified
+#print axioms DepthS.Passive.orbit
+#print axioms DepthS.Passive.bounded
+#print axioms DepthS.Passive.regular
+#print axioms DepthS.Passive.separation
+#print axioms DepthS.Flexible.universal
+#print axioms DepthS.Flexible.periodic_variation
+#print axioms DepthS.Flexible.timing
+#print axioms StandardS.fair_progress
+#print axioms StandardS.address_fair

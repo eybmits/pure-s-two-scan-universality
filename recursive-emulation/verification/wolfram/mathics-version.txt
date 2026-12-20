@@ -1,0 +1,3 @@
+Mathics3 10.0.1
+Running on darwin CPython 3.13.2 | packaged by Anaconda, Inc. | (main, Feb  6 2025, 12:55:35) [Clang 14.0.6 ]
+using SymPy 1.14.0, mpmath 1.3.0, numpy 2.5.5, cython Not installed, scipy 1.18.1, skimage Not installed

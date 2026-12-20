@@ -119,6 +119,23 @@ The supplied bits select among **legal nondeterministic choices**. They never na
 
 ## Wolfram Language
 
+### Two complete computations
+
+From this directory run `wolframscript -file Paths.wls` or `mathics -q -f Paths.wls`. [Paths.wls](Paths.wls) builds the pure S application DAG directly from a machine table and initial tape. It then passes only the DAG and slot count to the serial evaluator. Its final scan reconstructs the complete token list and compares it with the incremental observation. Separate tests of `BeaconQ` exercise the literal substring predicate. [Recorded output](paths.log) uses Mathics3 10.0.1. A native Wolfram kernel run remains unverified.
+
+Both cases use the same two states, two symbols and rightward motion. On the first zero the source enters its second state and emits start. It copies ones as bit 1. The next zero emits bit 0 and returns to the first state. A final one emits stop. The leading 1 is the frame marker. The remainder is reversed at decoding.
+
+| Initial focus | DAG application records | Contractions | Tokens | Answer |
+| --- | ---: | ---: | --- | --- |
+| `0101` | 15,334 | 3,646 | `S10T` | `0` |
+| `01101` | 15,347 | 5,042 | `S110T` | `01` |
+
+The direct table has 10 slots, so these runs use period 138. They exercise the parameterized serial compiler. The separate binary interpreter uses period 290. The [standard parallel demonstration](../wolfram/README.md) runs both innermost and outermost rounds.
+
+The evaluator stores immutable applications in small pages. For each contraction it rebuilds only the affected path. On the test machine the individual Mathics runs took about four and six minutes, including compilation. The exact wall time varies. The test `python3 -B -m unittest -v test_serial.Serial.test_wolfram_paths` independently compiles the table, checks an external tape simulation, runs the C++ reducer, and verifies the literal marker one step before and at the stop.
+
+### Minimal smoke test
+
 [DepthS.wl](DepthS.wl) implements the serial compiler, evaluator, receipt reader, frame decoder and raw substring test. A minimal run in a Wolfram Language session is
 
 ~~~wolfram

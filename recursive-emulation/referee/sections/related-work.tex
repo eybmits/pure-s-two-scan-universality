@@ -1,0 +1,17 @@
+\pg{What the schedule and observer contribute}\label{sec:boundary}
+\begin{thm}[Passive replacements]
+Fix any finite-state priority on addresses and any regular predicate of eligible subtrees. Search children before their parent, restarting at the root after each edit. At a selected site replace the subtree by a finite template containing at least one copy of the \emph{entire} subtree. Other parts of the template can be arbitrary constants. The template can depend on the address state and a finite tree classification of the site. For any regular detector the eventual-hit language of starting trees is regular and all first hits have a uniform finite bound.
+\end{thm}
+\begin{proof}
+Combine the classification, eligibility and detector automata into a finite color set $C$. At the chosen site record the address state, its color $c$ and the map $h:C\to C$ induced by its ancestors and their other children. The root color is $h(c)$. Also remember if no site exists, in which case the tree stays fixed.
+
+No proper descendant of the chosen site was eligible. At each hole of the template we therefore know the entire answer to a fresh search, for every entering address state. A bottom-up fold over the template computes the next choice and its local context map $g$. Some site remains eligible because a full copy survives. All ancestor choices stay unchanged, so the new surrounding map is $h\circ g$. Thus one finite record determines the next. The initial record is computed bottom up by storing the result for every entering state. A first hit must precede repetition of a record. This proves both claims.
+\end{proof}
+The rule $\s\,a\,b\,x\pr(a\,x)(b\,x)$ rearranges the operands and need not retain the full redex. The theorem covers copying and leaf splitting. Separately, a two-copy serial construction permits arbitrary fixed address choices at depth $1\bmod290$. For every $k$, periodic choices yield at least $2^k$ distinct trajectories on each fixed seed, all with identical receipt and detection times. Other phases remain fixed. Dormant copies preclude transferring the preceding exclusivity claim.
+
+\lead{Branching and individual steps}
+The unrestricted branching construction in~\cite{serial} displays finite trees of histories. For a deterministic machine duplicate the instruction on both arms. Every visible label at depth $i$ is then configuration $i$. Following one fixed arm gives an exact nondecreasing prefix, unbounded along development-fair continuations from every reduct. A separate finite reader on this same seed gives final answers. This avoids the disjoint-futures obstruction on page 1 by restricting the source to deterministic transitions.
+
+\lead{Leftmost outermost}
+Taking one leftmost outermost redex may starve a protected right child. The pushdown example of~\cite{serial} separates observer resources on a different family of seeds. Its growing blocks support a stack-based simulation, while regular detection on those seeds has a regular eventual-hit language. General finite-state detection for this serial order remains unresolved here.
+\checks{\lean{DepthS.Passive.regular}, \lean{DepthS.Flexible.timing}, \lean{Live.Branch.OneRoute.joint}.}

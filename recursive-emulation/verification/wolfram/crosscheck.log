@@ -1,0 +1,7 @@
+PI key 0 agrees, rounds 0 through 14
+PO key 0 agrees, rounds 0 through 14
+PI key 1 agrees, rounds 0 through 15
+PO key 1 agrees, rounds 0 through 15
+PI key 2 agrees, rounds 0 through 16
+PO key 2 agrees, rounds 0 through 16
+All six results match port_demo.py.

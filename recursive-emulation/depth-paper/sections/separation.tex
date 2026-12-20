@@ -17,6 +17,6 @@ For copying, let a bottom-up detector use states $Q$ and combination $\mu$. At a
 \]
 Normal trees stay fixed. These records are finite. A bottom-up automaton computes the initial record for each possible incoming phase. Iteration on a finite set gives a uniform bound, hence a regular acceptance test on the starting tree. Standard prefix parsing gives the coded predicate.
 \end{proof}
-A related finite-context argument works for replacing a chosen leaf by a fixed tree depending on a finite address state. These tests rule out two specific explanations based on passive growth. They leave open how other rewrite rules interact with this scheduler.
+A related finite-context argument works for replacing a chosen leaf by a fixed tree depending on a finite address state. The short companion, Section 9, extends the argument to regular eligibility and any template retaining a copy of the selected subtree. See \file{Passive}{regular}.
 \checks{\file{InterpIndex}{Post.complete}, \file{InterpHaltWord}{Decision.complete}, \file{DepthRE}{regular_re}, \file{DepthChooser}{same_scheduler},
 \file{DepthControl}{Control.separation}, \file{DepthSplit}{Split.regular}.}

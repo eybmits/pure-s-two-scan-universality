@@ -38,6 +38,7 @@ jobs:
         run: |
           python3 verification/check_matrix.py
           python3 verification/port_demo.py
+          python3 -B verification/wolfram/tests/compare.py verification
           python3 verification/live_demo.py 110
           python3 verification/test_live_demo.py
           python3 -B verification/branch_demo.py > "$RUNNER_TEMP/branch.log"

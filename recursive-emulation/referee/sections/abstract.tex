@@ -1,0 +1,29 @@
+\thispagestyle{plain}
+\begin{center}
+{\fontsize{24}{28}\selectfont\bfseries\color{navy}
+Pure S computation under\\[2pt]standard parallel reduction\par}
+\vspace{11pt}
+{\large Markus Baumann\par}
+\vspace{3pt}
+{\small Department of Computer Science, Ludwig-Maximilians-Universität München\\
+\href{mailto:markus.baumann@ifi.lmu.de}{\texttt{markus.baumann@ifi.lmu.de}}\par}
+\vspace{5pt}
+{\small\itshape Preprint, 20 December 2026\par}
+\end{center}
+\begin{quotation}\small
+\noindent\textbf{Abstract.}
+We characterize the partial recursive functions on binary words by iterating parallel innermost reduction on finite trees made of $\s$ and application. A fixed finite tree automaton detects completion. A fixed finite control then follows one descending path and emits the answer in order. Only a constant suffix of the initial tree code depends on the function. Every answer seen after \emph{any} sequence of ordinary contractions is correct and permanent. For each defined value there is a uniform number of maximal disjoint rounds after which the answer is present, even if the choices change from round to round and arbitrary contractions intervene. This includes parallel outermost reduction and repeated complete developments. We give a separate progress criterion for individual steps. The proofs are formalized in Lean~4.
+\end{quotation}
+\section{What counts as computing a word?}
+There is just one rule, with juxtaposition associating to the left,
+\[
+                 \s\,a\,b\,x\ \pr\ (a\,x)(b\,x).
+\]
+Our criterion is first successful observation. Given an input word, write a tree, perform the prescribed rounds and test each snapshot. On success return the word read there. If the function is undefined the test must never succeed. The tree may continue to grow after success.
+
+\lead{Two questions in the challenge}
+Wolfram~\cite{wolfram} asks whether some evaluation order can carry out deterministic computation and also discusses emulation of a nondeterministic multiway system. The first is our main question. We require correctness even away from the prescribed path. For the second, a difficulty already arises with a machine that makes a single irreversible choice. If two reachable trees display the two choices, confluence joins them. Any later single display compatible with both paths must lie in both futures. Those futures are disjoint. Thus a live, path-sound display of one configuration from the current tree cannot in general realize both choices. Section~\ref{sec:boundary} states what is retained.
+
+\par\medskip\boxline\par\smallskip
+\noindent{\small\sffamily\color{muted}\textbf{Formal statement}\quad
+\fref{StandardSpec}\quad\textbf{Proof}\quad\fref{StandardCorollaries}\par}

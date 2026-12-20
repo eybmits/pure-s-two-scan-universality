@@ -3030,6 +3030,152 @@ DepthS.Interpreter.ClosedLO.example_correct (x : DepthS.Interpreter.Bits) :
   SpineUniversal.Realizes DepthS.Interpreter.ClosedLO.program
     (DepthS.Interpreter.ClosedLO.seed DepthS.Interpreter.Complement.binary x)
     (Part.some (DepthS.Interpreter.Complement.value x))
+StandardS.verified : StandardS.Result
+StandardS.parallel_innermost :
+  ∃ q i m a d,
+    (StandardS.Regular fun t => (m.visit t m.start).isSome = true) ∧
+      ∀ (f : StandardS.Word →. StandardS.Word),
+        Partrec f ↔
+          ∃ b,
+            ∀ (x : StandardS.Word),
+              ∃ t,
+                StandardS.code t = a ++ List.flatMap d x ++ b ∧
+                  ∀ (y : StandardS.Word), (∃ n, m.visit (StandardS.inner^[n] t) m.start = some y) ↔ y ∈ f x
+StandardS.streaming :
+  ∃ q i m a d,
+    (StandardS.Regular fun t => (m.emit t).isSome = true) ∧
+      StandardS.RegularTests m.emit ∧
+        ∀ (f : StandardS.Word →. StandardS.Word),
+          Partrec f ↔
+            ∃ b,
+              ∀ (x : StandardS.Word),
+                ∃ t,
+                  StandardS.code t = a ++ List.flatMap d x ++ b ∧
+                    StandardS.Graph m.emit t (f x) ∧ StandardS.Robust m.emit t (f x) ∧ StandardS.Uniform m.emit t (f x)
+StandardS.dynamic : StandardS.DynamicClaim
+StandardS.main : StandardS.Claim
+Live.Branch.Raw.Uniform.Deterministic.all_orders {q k : ℕ}
+  (δ :
+    Live.Branch.Raw.Uniform.Letters q →
+      Live.Branch.Raw.Uniform.Letters k →
+        DirectMemory.Instruction (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+  (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)) :
+  Live.Branch.Raw.Uniform.Deterministic.time (Live.Branch.Raw.Uniform.Deterministic.start δ x) = 0 ∧
+    ∀ (t : TwoScans.Term),
+      MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.Deterministic.start δ x) t →
+        Live.Branch.Raw.Uniform.Deterministic.now t =
+            Live.Branch.Raw.Uniform.Deterministic.trace δ x (Live.Branch.Raw.Uniform.Deterministic.time t) ∧
+          Live.Branch.Raw.Uniform.readAt t
+                (Live.Branch.Raw.Uniform.Deterministic.deepest (Live.Branch.Raw.Uniform.decode t)) =
+              some (Live.Branch.Raw.Uniform.Deterministic.now t) ∧
+            (∀ (w : Live.Branch.Raw.History),
+                Live.Branch.Raw.Uniform.present t w →
+                  List.length w ≤ Live.Branch.Raw.Uniform.Deterministic.time t ∧
+                    Live.Branch.Raw.Uniform.readAt t w =
+                      some (Live.Branch.Raw.Uniform.Deterministic.trace δ x (List.length w))) ∧
+              (∀ (i : ℕ),
+                  Live.Branch.Raw.Uniform.Deterministic.earlier t i =
+                    if i ≤ Live.Branch.Raw.Uniform.Deterministic.time t then
+                      some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i)
+                    else none) ∧
+                (∀ (u : TwoScans.Term),
+                    MultiwayObstruction.Reach t u →
+                      Live.Branch.Raw.Uniform.Deterministic.time t ≤ Live.Branch.Raw.Uniform.Deterministic.time u) ∧
+                  (∀ (g : ℕ → TwoScans.Term),
+                      Live.Branch.Raw.Path t g →
+                        Shield.DevelopmentFair g →
+                          ∀ (N : ℕ),
+                            ∃ n,
+                              ∀ j ≥ n,
+                                N ≤ Live.Branch.Raw.Uniform.Deterministic.time (g j) ∧
+                                  ∀ i ≤ N,
+                                    Live.Branch.Raw.Uniform.Deterministic.earlier (g j) i =
+                                      some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i)) ∧
+                    ∀ (N : ℕ),
+                      ∃ n,
+                        ∀ j ≥ n,
+                          N ≤ Live.Branch.Raw.Uniform.Deterministic.time (MultiwayChain.full t j) ∧
+                            ∀ i ≤ N,
+                              Live.Branch.Raw.Uniform.Deterministic.earlier (MultiwayChain.full t j) i =
+                                some (Live.Branch.Raw.Uniform.Deterministic.trace δ x i)
+Live.Branch.OneRoute.universal :
+  ∃ E d I Q x x m,
+    (∀ (p x : DepthS.Word),
+        (DepthS.SerialIO.writer d).run (DepthS.SerialIO.wire p x) = some (Shield.Universal.code (E p x))) ∧
+      (∀ (t : TwoScans.Term), (m.run t).2 + 2 ≤ 4 * TwoScans.size t) ∧
+        (TwoScans.Automata.Regular fun t => (m.run t).1.isSome = true) ∧
+          (∀ (B : Type) [TwoScans.Automata.FinStates B] (δ : B → Bool → B) (b : B) (a : B → Bool),
+              TwoScans.Automata.Regular fun t => ∃ w, (m.run t).1 = some w ∧ a (List.foldl δ b w) = true) ∧
+            ∀ (f : Live.Reader.Word →. Live.Reader.Word),
+              Partrec f →
+                ∃ p, ∀ (x : Live.Reader.Word), Live.Branch.OneRoute.Robust (fun t => (m.run t).1) (E p x) (f x)
+Live.Branch.OneRoute.joint :
+  ∃ P fp dp st M d I Q x x m,
+    (∀ (p x : DepthS.Word),
+        (DepthS.SerialIO.writer d).run (DepthS.SerialIO.wire p x) =
+          some (Shield.Universal.code (Live.Branch.OneRoute.encode M p x))) ∧
+      (∀ (t : TwoScans.Term), (m.run t).2 + 2 ≤ 4 * TwoScans.size t) ∧
+        (TwoScans.Automata.Regular fun t => (m.run t).1.isSome = true) ∧
+          (∀ (B : Type) [TwoScans.Automata.FinStates B] (δ : B → Bool → B) (b : B) (a : B → Bool),
+              TwoScans.Automata.Regular fun t => ∃ w, (m.run t).1 = some w ∧ a (List.foldl δ b w) = true) ∧
+            (∀ (p x : Live.Reader.Word),
+                Live.Branch.OneRoute.Configurations (DirectTerminal.extend (DirectPost.instruction M))
+                  (Live.Stream.origin P (List.reverse p) (List.reverse x)) (Live.Branch.OneRoute.encode M p x)) ∧
+              ∀ (f : Live.Reader.Word →. Live.Reader.Word),
+                Partrec f →
+                  ∃ p,
+                    ∀ (x : Live.Reader.Word),
+                      Live.Branch.OneRoute.Robust (fun t => (m.run t).1) (Live.Branch.OneRoute.encode M p x) (f x)
+PureSerial.verified : PureSerial.Claim
+DepthS.Passive.orbit {I B Q : Type} (R : DepthS.Passive.Rule I B) (A : TwoScans.Automata.Fold Q) (i : I)
+  (t : TwoScans.Term) (n : ℕ) :
+  (DepthS.Passive.evaluate ((DepthS.Passive.update R A)^[n] (DepthS.Passive.record R A i t)).2).2 =
+    A.run ((DepthS.Passive.step R i)^[n] t)
+DepthS.Passive.bounded {I B : Type} (R : DepthS.Passive.Rule I B) [Fintype I] [Fintype B] (i : I)
+  {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) :
+  ∃ C, ∀ (t : TwoScans.Term), DepthS.Passive.eventual R i L t ↔ ∃ n < C, L ((DepthS.Passive.step R i)^[n] t)
+DepthS.Passive.regular {I B : Type} (R : DepthS.Passive.Rule I B) [TwoScans.Automata.FinStates I]
+  [TwoScans.Automata.FinStates B] (i : I) {L : TwoScans.Term → Prop} (h : TwoScans.Automata.Regular L) :
+  TwoScans.Automata.Regular (DepthS.Passive.eventual R i L)
+DepthS.Passive.separation :
+  ∃ N,
+    REPred (DepthS.Hit N) ∧
+      ¬ComputablePred (DepthS.Hit N) ∧
+        ∀ (I B : Type) [TwoScans.Automata.FinStates I] [TwoScans.Automata.FinStates B] (R : DepthS.Passive.Rule I B)
+          (i : I) (L : TwoScans.Term → Prop),
+          TwoScans.Automata.Regular L →
+            PrimrecPred (Shield.Universal.Copier.coded (DepthS.Passive.eventual R i L)) ∧
+              ¬DepthS.Hit N ≤₀ Shield.Universal.Copier.coded (DepthS.Passive.eventual R i L)
+DepthS.Flexible.universal :
+  (∀ (p x : DepthS.Interpreter.Bits),
+      DepthS.Flexible.writer.run (DepthS.Interpreter.Post.input p x) =
+        some (Shield.Universal.code (DepthS.Flexible.seed p x))) ∧
+    (∀ (p x : DepthS.Interpreter.Bits) (ρ : DepthS.Flexible.Policy) (i : ℕ),
+        have r := DepthS.Flexible.orbit 162 0 ρ (DepthS.Flexible.seed p x);
+        DepthS.Flexible.First 162 0 ρ (r i) (r (i + 1))) ∧
+      ∀ (f : DepthS.Interpreter.Bits →. DepthS.Interpreter.Bits),
+        Partrec f →
+          ∃ p,
+            ∀ (x : DepthS.Interpreter.Bits) (ρ : DepthS.Flexible.Policy),
+              DepthS.Flexible.Returns (DepthS.Flexible.orbit 162 0 ρ (DepthS.Flexible.seed p x)) (f x)
+DepthS.Flexible.periodic_variation (p x : DepthS.Word) (k : ℕ) :
+  ∃ c f,
+    0 < c ∧
+      Function.Injective fun i =>
+        DepthS.Flexible.orbit 162 0 (DepthS.Flexible.cycle (c * 290) (f i)) (DepthS.Flexible.seed p x)
+DepthS.Flexible.timing (p x : DepthS.Word) (ρ σ : DepthS.Flexible.Policy) (i : ℕ) :
+  have r := fun ν => DepthS.Flexible.orbit 162 0 ν (DepthS.Flexible.seed p x) i;
+  TwoScans.size (r ρ) = TwoScans.size (r σ) ∧
+    DepthS.receipts (r ρ) = DepthS.receipts (r σ) ∧
+      DepthS.slide (Shield.Universal.code (r ρ)) = DepthS.slide (Shield.Universal.code (r σ)) ∧
+        (DepthS.beacon <:+: Shield.Universal.code (r ρ) ↔ DepthS.beacon <:+: Shield.Universal.code (r σ)) ∧
+          DepthS.SerialIO.reader.run (Shield.Universal.code (r ρ)) =
+            DepthS.SerialIO.reader.run (Shield.Universal.code (r σ))
+StandardS.fair_progress : StandardS.FairClaim
+StandardS.address_fair {read : StandardS.Term → Option StandardS.Word} {t : StandardS.Term} {o : Part StandardS.Word}
+  (rob : StandardS.Robust read t o) (uni : StandardS.Uniform read t o) {g : ℕ → StandardS.Term} (start : g 0 = t)
+  (h : ∀ (i : ℕ), StandardS.Reach (g i) (g (i + 1))) (fair : StandardS.AddressFair g) (y : StandardS.Word) :
+  (∃ i, ∀ j ≥ i, read (g j) = some y) ↔ y ∈ o
 'Paper.main' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Live.Reader.main' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3665,3 +3811,21 @@ DepthS.Interpreter.ClosedLO.example_correct (x : DepthS.Interpreter.Bits) :
 'DepthS.Interpreter.ClosedLO.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.Interpreter.ClosedLO.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DepthS.Interpreter.ClosedLO.example_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.parallel_innermost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.streaming' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.dynamic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.Raw.Uniform.Deterministic.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.OneRoute.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Live.Branch.OneRoute.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PureSerial.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Passive.orbit' depends on axioms: [propext, Quot.sound]
+'DepthS.Passive.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Passive.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Passive.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Flexible.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Flexible.periodic_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DepthS.Flexible.timing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.fair_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StandardS.address_fair' depends on axioms: [propext, Classical.choice, Quot.sound]
