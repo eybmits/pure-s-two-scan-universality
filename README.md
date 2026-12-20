@@ -1,6 +1,6 @@
 # Serial universality and branching computation in the pure S calculus
 
-**Markus Baumann** · [Read the 36-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
+**Markus Baumann** · [Read the 43-page paper](recursive-emulation/depth-paper/main.pdf) · [Download the papers, Lean proofs and examples](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [Replay the proof](recursive-emulation/verification/REPLAY.md)
 
 The only rewrite rule is $S\,a\,b\,x\longrightarrow (a\,x)(b\,x)$. Can a computation run one instruction at a time even though every rewrite keeps both arms?
 
@@ -12,6 +12,8 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 
 **Where the choice occurs.** Delays in the stored symbols determine which directory row reduction enters. The [exclusivity theorem](recursive-emulation/formal/DepthExclusive.lean) counts applied instructions throughout the tree. Each transition has exactly one such occurrence, contracted on the next step. The other rows remain wrapped. The test for completion and the decoder have no role in selecting that step.
 
+**All ordinary contractions.** A separate compiler for total binary-choice machines permits every S redex. A [single reader](recursive-emulation/formal/DepthRawFrame.lean) takes the current tree and returns all visible histories together with their configurations. The [exact trace theorem](recursive-emulation/formal/DepthRawSpectrum.lean) characterizes every sequence observable at strictly increasing times. All increasing sequences of correctly labelled finite rooted trees occur. The same holds if the witnessing path adds at most one history per step. See [the proof guide](recursive-emulation/Branching.md) and Sections 32–38 of the paper. A [runnable example](recursive-emulation/verification/branch_demo.py) checks seven isolated additions through [674,111 single contractions](recursive-emulation/checks/branch_demo.log).
+
 | Question | Formal result |
 | --- | --- |
 | Is the order fixed across all programs? | [Closed period-290 theorem](recursive-emulation/formal/InterpExplicit.lean), [one-state variant with a fixed existential preamble](recursive-emulation/formal/InterpFixed.lean) |
@@ -19,11 +21,14 @@ The [forty-state interpreter](recursive-emulation/formal/InterpTable.lean) is fi
 | How hard is eventual detection? | [Computably enumerable completeness at periods 290](recursive-emulation/formal/InterpIndex.lean) and [282](recursive-emulation/formal/InterpHaltWord.lean) and [comparison with copying under the same scheduler](recursive-emulation/formal/DepthControl.lean) |
 | Can a single tree retain multiple futures? | [Exact finite cuts](recursive-emulation/formal/DepthGraph.lean) and [infinite runs](recursive-emulation/formal/DepthBranches.lean) under a specified interleaving relation |
 | What if different paths merge? | [Exact configuration graph](recursive-emulation/formal/DepthBisim.lean) for the line relation, with a reader independent of the transition table |
-| Why restrict the available steps? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
+| Which edges occur with no restriction? | The [graph of newly visible children](recursive-emulation/formal/DepthRawUniform.lean) is exactly the reachable configuration graph, even counting only singleton additions. Every infinite action stream lifts to one path. |
+| How much does that reader do? | [At most one displayed vertex per S leaf](recursive-emulation/formal/DepthRawFrame.lean) and a [polynomial navigation and lookup budget](recursive-emulation/formal/DepthRawBudget.lean), valid also for malformed inputs |
+| Must the display keep growing? | [Both a permanently silent and a development-fair continuation exist](recursive-emulation/formal/DepthRawFair.lean) after every finite prefix. Every fair continuation eventually displays every word. |
+| Why distinguish a single configuration from a tree? | [Confluence obstruction](recursive-emulation/formal/DepthLimits.lean) to a live, single-valued simulation of arbitrary nondeterminism, even with all innermost choices |
 | Does leftmost-outermost work? | [Order separation](recursive-emulation/formal/DepthOrderGap.lean). On these seeds no token appears. For each fixed program, [any property of the entire finite-state trace](recursive-emulation/formal/InterpCompare.lean) gives a regular input language for the comparison family. |
 | How large and how slow? | [Quadratic serial timing and unbounded step gaps](recursive-emulation/formal/DepthBounds.lean), [expanded and shared space](recursive-emulation/formal/DepthSpace.lean) |
 
-Both branching relations use ordinary innermost S contractions. They restrict the permitted choices. The graph theorem identifies terms by their observed machine configuration, with silent steps allowed. The general leftmost-outermost problem for other seeds remains open here. We make no claim of raw graph isomorphism, prize acceptance or priority.
+The line and interleaving relations restrict the available innermost choices. The unrestricted theorem uses another seed and a tree-valued observation. It identifies equal machine configurations when counting edges. A raw contraction can reveal zero, one or several histories. The general leftmost-outermost problem for other seeds remains open here. We make no claim of raw graph isomorphism, prize acceptance or priority.
 
 ### Run a computation
 

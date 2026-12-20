@@ -40,6 +40,8 @@ jobs:
           python3 verification/port_demo.py
           python3 verification/live_demo.py 110
           python3 verification/test_live_demo.py
+          python3 -B verification/branch_demo.py > "$RUNNER_TEMP/branch.log"
+          cmp checks/branch_demo.log "$RUNNER_TEMP/branch.log"
           python3 verification/check_sweep_bound.py
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
         with:

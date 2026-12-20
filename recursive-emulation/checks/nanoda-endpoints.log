@@ -5972,6 +5972,663 @@ theorem DepthS.Interpreter.Complement.at_redex (w : DepthS.Interpreter.Bits) :
           (Option.some (DepthS.Interpreter.Complement.value w))))) :=
   _
 
+theorem Live.Branch.Raw.first_change :
+  forall {t u : TwoScans.Term} {P : TwoScans.Term → Sort 0},
+  MultiwayObstruction.Reach t u → Not (P t) → P u → Exists
+    (fun (i : TwoScans.Term) =>
+    Exists
+      (fun (j : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t i)
+        (And (TwoScans.Step i j) (And (MultiwayObstruction.Reach j u) (And (Not (P i)) (P j)))))) :=
+  _
+
+theorem Live.Branch.Raw.graph :
+  forall {Q Γ : Type 0} [inst._@.DepthRawGraph.3028016837._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawGraph.3028016837._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (x : DirectMemory.Tape Q Γ) [inst._@.DepthRawGraph.3028016837._hygCtx._hyg.26 : Inhabited Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (strict : Bool)
+    (y : Turing.TM0.Cfg Γ Q) (b : Bool) (z : Turing.TM0.Cfg Γ Q),
+  Iff
+    (Live.Branch.Raw.edge a
+      (Live.Branch.seed a (DepthS.Branch.Machine₂.delta m) (DepthS.Branch.Machine₂.blank m) x)
+      strict y b z)
+    (And
+      (Exists
+        (fun (w : List Bool) =>
+        Eq (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x) w) y))
+      (Eq (DepthS.Branch.Machine₂.move m y b) z))) :=
+  _
+
+theorem Live.Branch.Raw.later :
+  forall {Q Γ : Type 0} [inst._@.DepthRawGraph.696599861._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawGraph.696599861._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    {w : Live.Branch.Raw.History} (a : MultiwayFork.Tags Q Γ) (δ : Live.Branch.Rules Q Γ)
+    (blank : Γ) (x : DirectMemory.Tape Q Γ),
+  MultiwayObstruction.Reach (Live.Branch.seed a δ blank x) t → Not
+      (Live.Branch.Raw.view a t w) →
+  Exists
+    (fun (i : TwoScans.Term) =>
+    Exists
+      (fun (j : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t i)
+        (And (TwoScans.Step i j) (Live.Branch.Raw.change a i j w)))) :=
+  _
+
+theorem Live.Branch.Raw.isolated :
+  forall {Q Γ : Type 0} [inst._@.DepthRawGraph.2535524487._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawGraph.2535524487._hygCtx._hyg.7 : DecidableEq Γ] {w : Live.Branch.Raw.History}
+    (a : MultiwayFork.Tags Q Γ) (δ : Live.Branch.Rules Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ) {c : Live.Branch.Cut},
+  Live.Branch.Cut.seen c w → (forall (b : Bool),
+  Not (Live.Branch.Cut.seen c (HAppend.hAppend w (List.cons b List.nil))) → Exists
+    (fun (i : TwoScans.Term) =>
+    Exists
+      (fun (j : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Branch.realize a δ blank x c) i)
+        (And (TwoScans.Step i j)
+          (And (Eq (Live.Branch.Raw.view a i) (Live.Branch.Cut.seen c))
+            (And (Live.Branch.Raw.change a i j (HAppend.hAppend w (List.cons b List.nil)))
+              (Live.Branch.Raw.alone a i j (HAppend.hAppend w (List.cons b List.nil))))))))) :=
+  _
+
+theorem Live.Branch.Raw.interpolate :
+  forall {Q Γ : Type 0} [inst._@.DepthRawAtomic.3924156109._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawAtomic.3924156109._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ)
+    {c e : Live.Branch.Raw.Front},
+  Eq (DepthS.Branch.Cut.contains c List.nil) Bool.true → DepthS.Branch.Cut.Includes c e →
+  Live.Branch.Raw.Many a (Live.Branch.Raw.target a δ blank x c)
+    (Live.Branch.Raw.target a δ blank x e) :=
+  _
+
+theorem Live.Branch.Raw.concatenate :
+  forall {X : Type 0} {s : X} {R : X → X → Sort 0} (F : Nat → X),
+  Relation.ReflTransGen R s (F (OfNat.ofNat 0)) → (forall (i : Nat),
+    Relation.ReflTransGen R (F i) (F (HAdd.hAdd i (OfNat.ofNat 1)))) →
+  (forall (i : Nat), Exists (fun (j : Nat) => And (GE.ge j i) (Ne (F j) (F i)))) → Exists
+    (fun (g : Nat → X) =>
+    Exists
+      (fun (times : Nat → Nat) =>
+      And (Eq (g (OfNat.ofNat 0)) s)
+        (And (forall (n : Nat), R (g n) (g (HAdd.hAdd n (OfNat.ofNat 1))))
+          (And (Monotone times)
+            (And (forall (n : Nat), Exists (fun (i : Nat) => LE.le n (times i)))
+              (forall (i : Nat), Eq (g (times i)) (F i))))))) :=
+  _
+
+theorem Live.Branch.Raw.changed : forall {t u : TwoScans.Term}, TwoScans.Step t u → Ne t u := _
+
+theorem Live.Branch.Raw.wait_at :
+  forall {Q Γ : Type 0} [inst._@.DepthRawIdle.1559879641._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawIdle.1559879641._hygCtx._hyg.7 : DecidableEq Γ] {t : TwoScans.Term}
+    (a : MultiwayFork.Tags Q Γ) (δ : Live.Branch.Rules Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ),
+  MultiwayObstruction.Reach (Live.Branch.seed a δ blank x) t → Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    And (Live.Branch.Raw.Path t g)
+      (And (forall (i : Nat), Eq (Live.Branch.Raw.view a (g i)) (Live.Branch.Raw.view a t))
+        (forall (i : Nat), Live.Branch.Raw.atomic a (g i) (g (HAdd.hAdd i (OfNat.ofNat 1)))))) :=
+  _
+
+theorem Live.Branch.Raw.Delay.projects :
+  forall {Q Γ : Type 0} [inst._@.DepthRawDelay.3943106813._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawDelay.3943106813._hygCtx._hyg.7 : DecidableEq Γ] {t u : TwoScans.Term}
+    (e : Live.Store Q Γ) (h : DirectMemory.Heap Q Γ),
+  MultiwayObstruction.Reach (Live.Store.call e h) t → TwoScans.Step t u → Or
+    (Eq (Live.Branch.Raw.Delay.rest e h t) (Live.Branch.Raw.Delay.rest e h u))
+    (TwoScans.Step (Live.Branch.Raw.Delay.rest e h t) (Live.Branch.Raw.Delay.rest e h u)) :=
+  _
+
+theorem Live.Branch.Raw.Delay.transfer :
+  forall {Q Γ : Type 0} [inst._@.DepthRawDelay.3313736518._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawDelay.3313736518._hygCtx._hyg.7 : DecidableEq Γ] {t u l : TwoScans.Term}
+    (e : Live.Store Q Γ) (h : DirectMemory.Heap Q Γ) (a : MultiwayFork.Tags Q Γ),
+  Shield.Dark l → MultiwayObstruction.Reach (Live.Store.call e h) t → Live.Branch.Raw.Many a t
+      u →
+  And
+    (Live.Branch.Raw.Many a (TwoScans.Term.app l (Live.Branch.Raw.Delay.rest e h t))
+      (TwoScans.Term.app l (Live.Branch.Raw.Delay.rest e h u)))
+    (MultiwayObstruction.Reach (Live.Store.call e h) u) :=
+  _
+
+theorem Live.Branch.Raw.schedule :
+  forall {Q Γ : Type 0} [inst._@.DepthRawReplay.1575259296._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawReplay.1575259296._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ)
+    {c : Nat → Live.Branch.Raw.Front},
+  Live.Branch.Raw.Schedule c → Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (times : Nat → Nat) =>
+      Live.Branch.Raw.Replay a (Live.Branch.seed a δ blank x) g times c)) :=
+  _
+
+theorem Live.Branch.Raw.serialize :
+  forall {Q Γ : Type 0} [inst._@.DepthRawReplay.2417947823._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawReplay.2417947823._hygCtx._hyg.7 : DecidableEq Γ] {g : Nat → TwoScans.Term}
+    (a : MultiwayFork.Tags Q Γ) (δ : Live.Branch.Rules Q Γ) (blank : Γ)
+    (x : DirectMemory.Tape Q Γ),
+  Live.Branch.Raw.Path (Live.Branch.seed a δ blank x) g → Exists
+    (fun (h : Nat → TwoScans.Term) =>
+    Exists
+      (fun (times : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.seed a δ blank x) h)
+        (And (forall (i : Nat), Live.Branch.Raw.atomic a (h i) (h (HAdd.hAdd i (OfNat.ofNat 1))))
+          (And (StrictMono times)
+            (And (forall (n : Nat), Exists (fun (i : Nat) => LE.le n (times i)))
+              (And
+                (forall (i : Nat),
+                Eq (Live.Branch.Raw.view a (h (times i))) (Live.Branch.Raw.view a (g i)))
+                (forall (i : Nat) (w : List Bool),
+                Eq (Live.Branch.inspect a w (h (times i))) (Live.Branch.inspect a w (g i))))))))) :=
+  _
+
+theorem Live.Branch.Raw.all_trees :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTrees.553018278._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTrees.553018278._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ)
+    (P : Live.Branch.Raw.History → Sort 0),
+  Iff
+    (Exists
+      (fun (g : Nat → TwoScans.Term) =>
+      And (Live.Branch.Raw.Path (Live.Branch.seed a δ blank x) g)
+        (forall (w : Live.Branch.Raw.History), Iff (Live.Branch.Raw.union a g w) (P w))))
+    (And (P List.nil) (Live.Branch.Raw.Closed P)) :=
+  _
+
+theorem Live.Branch.Raw.has_branch :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTrees.3092530062._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTrees.3092530062._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    {g : Nat → TwoScans.Term},
+  Live.Branch.Raw.Productive a g → Exists
+    (fun (β : Nat → Bool) =>
+    forall (n : Nat),
+    Live.Branch.Raw.union a g (DepthS.Branch.stem β n)) :=
+  _
+
+theorem Live.Branch.Raw.one_path :
+  forall {Q Γ : Type 0} [inst._@.DepthRawRuns.3858017456._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawRuns.3858017456._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (δ : Live.Branch.Rules Q Γ) (blank : Γ) (x : DirectMemory.Tape Q Γ) (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.seed a δ blank x) g)
+        (And (StrictMono j)
+          (And (forall (i : Nat), Live.Branch.Raw.atomic a (g i) (g (HAdd.hAdd i (OfNat.ofNat 1))))
+            (forall (n : Nat),
+            And (Live.Branch.Raw.tip a (g (j n)) (DepthS.Branch.stem β n))
+              (Live.Branch.Raw.tip a (g (HAdd.hAdd (j n) (OfNat.ofNat 1)))
+                (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1))))))))) :=
+  _
+
+theorem Live.Branch.Raw.config_paths :
+  forall {Q Γ : Type 0} [inst._@.DepthRawRuns.3576102434._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawRuns.3576102434._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (x : DirectMemory.Tape Q Γ) [inst._@.DepthRawRuns.3576102434._hygCtx._hyg.35 : Inhabited Γ]
+    (m : DepthS.Branch.Machine₂ Q Γ),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And
+        (Live.Branch.Raw.Path
+          (Live.Branch.seed a (DepthS.Branch.Machine₂.delta m) (DepthS.Branch.Machine₂.blank m)
+            x) g)
+        (And (StrictMono j)
+          (And (forall (i : Nat), Live.Branch.Raw.atomic a (g i) (g (HAdd.hAdd i (OfNat.ofNat 1))))
+            (forall (n : Nat),
+            And (Live.Branch.Raw.tip a (g (j n)) (DepthS.Branch.stem β n))
+              (And
+                (Live.Branch.Raw.tip a (g (HAdd.hAdd (j n) (OfNat.ofNat 1)))
+                  (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1))))
+                (And
+                  (Eq (Live.Branch.Raw.vertex a (g (j n)) (DepthS.Branch.stem β n))
+                    (Option.some
+                      (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x)
+                        (DepthS.Branch.stem β n))))
+                  (Eq
+                    (Live.Branch.Raw.vertex a (g (HAdd.hAdd (j n) (OfNat.ofNat 1)))
+                      (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1))))
+                    (Option.some
+                      (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x)
+                        (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1)))))))))))))) :=
+  _
+
+theorem Live.Branch.Raw.separate :
+  forall {t u v : TwoScans.Term} {n m : Nat},
+  Eq (Live.Branch.choose n m Bool.false t) (Option.some u) → Eq
+      (Live.Branch.choose n m Bool.true t) (Option.some v) →
+  LT.lt (HAdd.hAdd (TwoScans.size u) (TwoScans.size v)) (TwoScans.size t) :=
+  _
+
+theorem Live.Branch.Raw.exact_read :
+  forall {Y : Type 0} (label : TwoScans.Term → Y) (n m : Nat) (t : TwoScans.Term)
+    (w : Live.Branch.Raw.History),
+  Eq (Live.Branch.Raw.Image.lookup (Live.Branch.Raw.render label n m t) w)
+    (Option.map label (Live.Branch.walk n m w t)) :=
+  _
+
+theorem Live.Branch.Raw.count_bound :
+  forall {Y : Type 0} (label : TwoScans.Term → Y) (n m : Nat) (t : TwoScans.Term),
+  LE.le (Live.Branch.Raw.Image.count (Live.Branch.Raw.render label n m t)) (TwoScans.size t) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.bounded (t : TwoScans.Term) :
+  LE.le (Live.Branch.Raw.Image.count (Live.Branch.Raw.Uniform.decode t)) (TwoScans.size t) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.graph :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (strict : Bool) (y : Live.Branch.Raw.Uniform.Label) (b : Bool)
+    (z : Live.Branch.Raw.Uniform.Label),
+  Iff (Live.Branch.Raw.Uniform.arc (Live.Branch.Raw.Uniform.input m x) strict y b z)
+    (Exists
+      (fun (w : Live.Branch.Raw.History) =>
+      And (Eq y (Live.Branch.Raw.Uniform.state m x w))
+        (Eq z
+          (Live.Branch.Raw.Uniform.Label.of q k
+            (DepthS.Branch.Machine₂.move m
+              (DepthS.Branch.Machine₂.walk m (DepthS.Branch.Machine₂.point x) w) b)))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.sound_all :
+  forall {q k : Nat} {t : TwoScans.Term} {w : Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t →
+  Live.Branch.Raw.Uniform.present t w → Eq (Live.Branch.Raw.Uniform.readAt t w)
+    (Option.some (Live.Branch.Raw.Uniform.state m x w))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.downstream :
+  forall {q k : Nat} {t : TwoScans.Term} {w : Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Not
+      (Live.Branch.Raw.Uniform.present t w) →
+  Exists
+    (fun (i : TwoScans.Term) =>
+    Exists
+      (fun (j : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach t i)
+        (And (TwoScans.Step i j) (Live.Branch.Raw.Uniform.event i j w)))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.lift_path :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (β : Nat → Bool),
+  Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (j : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g)
+        (And (StrictMono j)
+          (And
+            (forall (i : Nat) (w v : Live.Branch.Raw.History),
+            Live.Branch.Raw.Uniform.event (g i) (g (HAdd.hAdd i (OfNat.ofNat 1))) w →
+            Live.Branch.Raw.Uniform.event (g i) (g (HAdd.hAdd i (OfNat.ofNat 1))) v → Eq w v)
+            (forall (n : Nat),
+            And (Live.Branch.Raw.Uniform.only (g (j n)) (DepthS.Branch.stem β n))
+              (And
+                (Live.Branch.Raw.Uniform.only (g (HAdd.hAdd (j n) (OfNat.ofNat 1)))
+                  (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1))))
+                (And
+                  (Eq (Live.Branch.Raw.Uniform.readAt (g (j n)) (DepthS.Branch.stem β n))
+                    (Option.some (Live.Branch.Raw.Uniform.state m x (DepthS.Branch.stem β n))))
+                  (Eq
+                    (Live.Branch.Raw.Uniform.readAt (g (HAdd.hAdd (j n) (OfNat.ofNat 1)))
+                      (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1))))
+                    (Option.some
+                      (Live.Branch.Raw.Uniform.state m x
+                        (DepthS.Branch.stem β (HAdd.hAdd n (OfNat.ofNat 1)))))))))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.present_regular (q k : Nat) (w : Live.Branch.Raw.History) :
+  TwoScans.Automata.Regular
+    (fun (t : TwoScans.Term) =>
+    Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.wrap q k t) w) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.pruned :
+  forall {t u : TwoScans.Term} (q k : Nat),
+  Eq (Live.prune t) (Live.prune u) → (forall (w : Live.Branch.Raw.History),
+  Iff (Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.wrap q k t) w)
+    (Live.Branch.Raw.Uniform.present (Live.Branch.Raw.Uniform.wrap q k u) w)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.persistent :
+  forall {q k : Nat} {t u : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → MultiwayObstruction.Reach t
+      u →
+  (forall (w : Live.Branch.Raw.History),
+  Live.Branch.Raw.Uniform.present t w → Live.Branch.Raw.Uniform.present u w) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.all_trees :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (P : Live.Branch.Raw.History → Sort 0),
+  Iff
+    (Exists
+      (fun (g : Nat → TwoScans.Term) =>
+      And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g)
+        (forall (w : Live.Branch.Raw.History), Iff (Live.Branch.Raw.Uniform.ever g w) (P w))))
+    (And (P List.nil) (Live.Branch.Raw.Closed P)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.schedule :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    {c : Nat → Live.Branch.Raw.Front},
+  Live.Branch.Raw.Schedule c → Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    Exists
+      (fun (f : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g)
+        (And (Live.Branch.Raw.Uniform.single g)
+          (And (StrictMono f)
+            (And (forall (n : Nat), Exists (fun (i : Nat) => LE.le n (f i)))
+              (forall (i : Nat) (w : Live.Branch.Raw.History),
+              Iff (Live.Branch.Raw.Uniform.present (g (f i)) w)
+                (Eq (DepthS.Branch.Cut.contains (c i) w) Bool.true))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.serialize :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    {g : Nat → TwoScans.Term},
+  Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) g → Exists
+    (fun (h : Nat → TwoScans.Term) =>
+    Exists
+      (fun (f : Nat → Nat) =>
+      And (Live.Branch.Raw.Path (Live.Branch.Raw.Uniform.input m x) h)
+        (And (Live.Branch.Raw.Uniform.single h)
+          (And (StrictMono f)
+            (And (forall (n : Nat), Exists (fun (i : Nat) => LE.le n (f i)))
+              (forall (i : Nat),
+              Eq (Live.Branch.Raw.Uniform.decode (h (f i)))
+                (Live.Branch.Raw.Uniform.decode (g i)))))))) :=
+  _
+
+theorem Live.Branch.Raw.Query.Code.measured (P : Live.Branch.Raw.Query.Code) (x : TwoScans.Term) :
+  Eq (Live.Branch.Raw.Query.Code.execute P x)
+    (Prod.mk (Live.Branch.Raw.Query.Code.run P x) (Live.Branch.Raw.Query.Code.visits P x)) :=
+  _
+
+theorem Live.Branch.Raw.Query.Code.limit (P : Live.Branch.Raw.Query.Code) (x : TwoScans.Term) :
+  LE.le (Live.Branch.Raw.Query.Code.visits P x) (Live.Branch.Raw.Query.Code.weight P) :=
+  _
+
+theorem Live.Branch.Raw.Query.evaluate :
+  forall {B a n m : Nat} {Y : Type 0} (label : TwoScans.Term → Y) (charge : TwoScans.Term → Nat)
+    (P : Live.Branch.Raw.Query.Program B n m),
+  (forall (z : TwoScans.Term), LE.le (TwoScans.size z) B → LE.le (charge z) a) → (forall (j :
+      Nat) (t : TwoScans.Term),
+  LE.le (TwoScans.size t) B → LE.le (TwoScans.size t) j → And
+    (Eq
+      (Prod.fst
+        (Live.Branch.Raw.Query.build label charge (Live.Branch.Raw.Query.Program.code P) j t))
+      (Live.Branch.Raw.render label n m t))
+    (LE.le
+      (Prod.snd
+        (Live.Branch.Raw.Query.build label charge (Live.Branch.Raw.Query.Program.code P) j t))
+      (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Live.Branch.Raw.Query.bound B n m)) a)
+        (Live.Branch.Raw.Image.count (Live.Branch.Raw.render label n m t))))) :=
+  _
+
+theorem Live.Branch.Raw.Query.budget :
+  forall {B a n m : Nat} {Y : Type 0} (label : TwoScans.Term → Y) (charge : TwoScans.Term → Nat)
+    (P : Live.Branch.Raw.Query.Program B n m),
+  (forall (z : TwoScans.Term), LE.le (TwoScans.size z) B → LE.le (charge z) a) → (forall (t :
+      TwoScans.Term),
+  LE.le (TwoScans.size t) B → And
+    (Eq
+      (Prod.fst
+        (Live.Branch.Raw.Query.build label charge (Live.Branch.Raw.Query.Program.code P) B t))
+      (Live.Branch.Raw.render label n m t))
+    (LE.le
+      (Prod.snd
+        (Live.Branch.Raw.Query.build label charge (Live.Branch.Raw.Query.Program.code P) B t))
+      (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Live.Branch.Raw.Query.bound B n m)) a)
+        B))) :=
+  _
+
+theorem Live.Branch.Raw.Labels.fast :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTape.3612172419._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTape.3612172419._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    (t : TwoScans.Term),
+  Eq (Live.Branch.Raw.Labels.lookup a t) (DirectMemory.Decode.lookup a t) :=
+  _
+
+theorem Live.Branch.Raw.Labels.scan_eq :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTape.2635750170._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTape.2635750170._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    {t : TwoScans.Term} {B : Nat},
+  LE.le (TwoScans.size t) B → Eq (Live.Branch.Raw.Labels.scan a B t) (Live.stack a t) :=
+  _
+
+theorem Live.Branch.Raw.Labels.read_eq :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTape.3115715626._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTape.3115715626._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    {t : TwoScans.Term} {B : Nat},
+  LE.le (TwoScans.size t) B → Eq (Live.Branch.Raw.Labels.read a B t) (Live.readCall a t) :=
+  _
+
+theorem Live.Branch.Raw.Labels.label_bound :
+  forall {Q Γ : Type 0} [inst._@.DepthRawTape.3969244757._hygCtx._hyg.4 : DecidableEq Q]
+    [inst._@.DepthRawTape.3969244757._hygCtx._hyg.7 : DecidableEq Γ] (a : MultiwayFork.Tags Q Γ)
+    {t : TwoScans.Term} {x : DirectMemory.Tape Q Γ},
+  Eq (Live.readCall a t) (Option.some x) → And
+    (LE.le (List.length (DirectMemory.Tape.focus x)) (TwoScans.size t))
+    (LE.le (List.length (DirectMemory.Tape.opposite x)) (TwoScans.size t)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.key_count (q k : Nat) :
+  Eq (List.length (DirectMemory.Alphabet.items (Live.Branch.Raw.Uniform.keys q k)))
+    (Live.Branch.Raw.Uniform.tags q k) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.evaluation :
+  forall {t : TwoScans.Term} {B : Nat} (q k : Nat),
+  LE.le (TwoScans.size t) B → And
+    (Eq (Prod.fst (Live.Branch.Raw.Uniform.meter q k B t)) (Live.Branch.Raw.Uniform.body q k t))
+    (LE.le (Prod.snd (Live.Branch.Raw.Uniform.meter q k B t))
+      (Live.Branch.Raw.Uniform.allowance B (Live.Branch.Raw.Uniform.tags q k))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.polynomial (t : TwoScans.Term) :
+  And (Eq (Prod.fst (Live.Branch.Raw.Uniform.run t)) (Live.Branch.Raw.Uniform.decode t))
+    (LE.le (Prod.snd (Live.Branch.Raw.Uniform.run t))
+      (Live.Branch.Raw.Uniform.poly (TwoScans.size t))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.encoded_size :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  let T : Nat :=
+    TwoScans.size
+      (Live.Store.tab
+        (Live.Branch.memory (Live.Branch.Raw.Uniform.keys q k) (DepthS.Branch.Machine₂.delta m)
+          (DepthS.Branch.Machine₂.blank m)));
+  LE.le (TwoScans.size (Live.Branch.Raw.Uniform.input m x))
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 2148) q) k)
+          (HMul.hMul (OfNat.ofNat 1254) (Live.Branch.Raw.Uniform.tags q k)))
+        (HMul.hMul (OfNat.ofNat 2) T))
+      (HMul.hMul
+        (HAdd.hAdd
+          (HAdd.hAdd (OfNat.ofNat 715)
+            (HMul.hMul (OfNat.ofNat 418) (Live.Branch.Raw.Uniform.tags q k))) T)
+        (HAdd.hAdd (List.length (DirectMemory.Tape.focus x))
+          (List.length (DirectMemory.Tape.opposite x))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.fair_iff :
+  forall {t : TwoScans.Term} {g : Nat → TwoScans.Term},
+  Live.Branch.Raw.Path t g → Iff (Shield.DevelopmentFair g)
+    (forall (u : TwoScans.Term),
+    MultiwayObstruction.Reach t u → Exists
+      (fun (j : Nat) => MultiwayObstruction.Reach u (g j))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.material :
+  forall {q k : Nat} {t : TwoScans.Term} {w : Live.Branch.Raw.History}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t →
+  Live.Branch.Raw.Uniform.present t w → Exists
+    (fun (h :
+        DirectMemory.Heap (Live.Branch.Raw.Uniform.Letters q)
+          (Live.Branch.Raw.Uniform.Letters k)) =>
+    Exists
+      (fun (u : TwoScans.Term) =>
+      Exists
+        (fun (y :
+            DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q)
+              (Live.Branch.Raw.Uniform.Letters k)) =>
+        And (TwoScans.Occ u t)
+          (And
+            (MultiwayObstruction.Reach
+              (Live.Branch.call (Live.Branch.Raw.Uniform.keys q k)
+                (DepthS.Branch.Machine₂.delta m) (DepthS.Branch.Machine₂.blank m) h) u)
+            (And (DirectMemory.Heap.Represents h y)
+              (And (Eq (Live.readCall (Live.Branch.Raw.Uniform.keys q k) u) (Option.some y))
+                (Eq (Live.Branch.Raw.Uniform.readAt t w)
+                  (Option.some
+                    (Live.Branch.Raw.Uniform.Label.of q k
+                      (DepthS.Branch.Machine₂.point y)))))))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.freeze :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    And (Live.Branch.Raw.Path t g)
+      (forall (i : Nat),
+      Eq (Live.Branch.Raw.Uniform.decode (g i)) (Live.Branch.Raw.Uniform.decode t))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.fair_exists :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k))
+    (x : DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Exists
+    (fun (g : Nat → TwoScans.Term) =>
+    And (Live.Branch.Raw.Path t g) (Shield.DevelopmentFair g)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.exhaustive :
+  forall {q k : Nat} {t : TwoScans.Term} {g : Nat → TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → Live.Branch.Raw.Path t g →
+  Shield.DevelopmentFair g → (forall (w : Live.Branch.Raw.History),
+  Exists
+    (fun (n : Nat) =>
+    forall (j : Nat),
+    GE.ge j n → And (Live.Branch.Raw.Uniform.present (g j) w)
+      (Eq (Live.Branch.Raw.Uniform.readAt (g j) w)
+        (Option.some (Live.Branch.Raw.Uniform.state m x w)))))) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.well_formed :
+  forall {q k : Nat} {t : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t →
+  Live.Branch.Raw.Uniform.correct m x (Live.Branch.Raw.Uniform.decode t)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.inclusion :
+  forall {q k : Nat} {t u : TwoScans.Term}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k)),
+  MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t → MultiwayObstruction.Reach t
+      u →
+  Live.Branch.Raw.Uniform.extendsImage (Live.Branch.Raw.Uniform.decode t)
+    (Live.Branch.Raw.Uniform.decode u)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.exact_traces :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (strict : Bool) (I : Nat → Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label)),
+  Iff (Live.Branch.Raw.Uniform.samples (Live.Branch.Raw.Uniform.input m x) strict I)
+    (Live.Branch.Raw.Uniform.grows m x I)) :=
+  _
+
+theorem Live.Branch.Raw.Uniform.exact_images :
+  forall {q k : Nat}
+    (m :
+      DepthS.Branch.Machine₂ (Live.Branch.Raw.Uniform.Letters q)
+        (Live.Branch.Raw.Uniform.Letters k)),
+  Eq (DepthS.Branch.Machine₂.blank m) Inhabited.default → (forall (x :
+      DirectMemory.Tape (Live.Branch.Raw.Uniform.Letters q) (Live.Branch.Raw.Uniform.Letters k))
+    (J : Live.Branch.Raw.Image (Option Live.Branch.Raw.Uniform.Label)),
+  Iff
+    (Exists
+      (fun (t : TwoScans.Term) =>
+      And (MultiwayObstruction.Reach (Live.Branch.Raw.Uniform.input m x) t)
+        (Eq (Live.Branch.Raw.Uniform.decode t) J))) (Live.Branch.Raw.Uniform.correct m x J)) :=
+  _
+
 axiom propext {a b : Sort 0} : Iff a b → Eq a b
 
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :

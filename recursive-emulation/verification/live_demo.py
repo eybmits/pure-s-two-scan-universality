@@ -90,8 +90,8 @@ START = (0, 1)  # state 0, rightward
 EMPTY = ("baseEmpty", START, None, 1)
 
 
-def compile_seed(table, word):
-    """Live.input with the full table and the initial opposite stack empty."""
+def compile_seed(table, word, *, second=None):
+    """Live.input, or Live.Branch.seed with two action tables if supplied."""
     app = cache(Term)
 
     def pair(a, b):
@@ -149,18 +149,24 @@ def compile_seed(table, word):
         return t
 
     @cache
-    def leaf(i, j):
+    def leaf(i, j, side=0):
         if j[1] is None:
             tag = ZERO
         else:
             state, right = j[1]
-            new, y, move = table[state][i[2] or 0]
+            rows = second if side else table
+            new, y, move = rows[state][i[2] or 0]
             turn = move != right
             tag = ("turn" if turn else "straight", (new, move), y,
                    i[3] if turn else j[2] is None)
         return feed(app(S, head(tag, i[3])), feed(S, maker))
 
-    tab = bank(V, tuple(bank(U, tuple(leaf(i, j) for i in TAGS)) for j in TAGS))
+    def entry(i, j):
+        if second is None:
+            return leaf(i, j)
+        return pair(leaf(i, j), leaf(i, j, 1))
+
+    tab = bank(V, tuple(bank(U, tuple(entry(i, j) for i in TAGS)) for j in TAGS))
     zero = pair(head(ZERO), S)
     library = pair(tab, cell(zero))
     empty = pair(head(EMPTY), pair(library, cell(zero)))

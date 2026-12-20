@@ -20,9 +20,9 @@ Projection of a tape update is a write followed by the specified move. To check 
 \draw[flow] (v) to[bend left=22] node[note,above]{$1$} (r);
 \draw[flow] (r) to[bend left=22] node[note,below]{$0,1$} (v);
 \end{tikzpicture}
-\captionof{figure}{A one-symbol tape, with choice labels only. Histories \texttt{00} and \texttt{11} return to $q_0$ after $1{,}579$ and $1{,}446$ contractions. The stored orientations differ. Both have the same two successors.}
+\captionof{figure}{A one-symbol tape, with choice labels only. Histories \texttt{00} and \texttt{11} return to $q_0$ after $1{,}579$ and $1{,}446$ contractions. The stored orientations differ. Both have the same two successors.}\label{fig:merge}
 \end{center}
 \lead{What merges}
-The machine in Figure~2 has a blank tape. From $q_0$, the left choice moves left into $q_1$, the right choice moves right into $q_2$. From either of those states, choice $0$ moves right and choice $1$ moves left, returning to $q_0$ in both cases. After \texttt{00} the last move was right, after \texttt{11} it was left. The receipt lists and arrival times still distinguish the two reductions. Their projected tapes and control states coincide. Choosing $0$ from either representative gives the same target $q_1$ with a blank tape, at total times $2{,}864$ and $2{,}731$ respectively. The file \lean{merge.json} gives the two tables.
+The machine in Figure~\ref{fig:merge} has a blank tape. From $q_0$, the left choice moves left into $q_1$, the right choice moves right into $q_2$. From either of those states, choice $0$ moves right and choice $1$ moves left, returning to $q_0$ in both cases. After \texttt{00} the last move was right, after \texttt{11} it was left. The receipt lists and arrival times still distinguish the two reductions. Their projected tapes and control states coincide. Choosing $0$ from either representative gives the same target $q_1$ with a blank tape, at total times $2{,}864$ and $2{,}731$ respectively. The file \lean{merge.json} gives the two tables.
 \checks{\file{DepthCanonical}{single_contraction}, \file{DepthCanonical}{source_future},
 \file{DepthBisim}{realize_from}, \file{DepthBisim}{configuration_graph}, \file{DepthBisim}{configuration_runs}.}

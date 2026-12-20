@@ -1,11 +1,11 @@
 Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 nanoda_bin 0.4.19
-271 local Lean sources
+290 local Lean sources
 Fresh local Lake build.
 Source build passed. All dependency revisions matched the manifest.
 leanchecker --fresh --verbose RecursiveResults passed.
-SHA-256 200bf132a9b4d7ab18cdedb5cb3ccce534577575209dcaa061e7f619e18d16e5  export.ndjson (101377796 bytes)
-Checked 15479 declarations with no errors
+SHA-256 57c24dd0434a35c5aa895fe76de3213bb50dc13cc35617505a9234947361bb72  export.ndjson (106135945 bytes)
+Checked 15975 declarations with no errors
 Paper.main: Classical.choice, Quot.sound, propext
 Live.Reader.certificate: Classical.choice, Quot.sound, propext
 Live.Reader.main: Classical.choice, Quot.sound, propext
@@ -493,3 +493,54 @@ DepthS.Interpreter.Complement.size: Quot.sound, propext
 DepthS.Interpreter.Complement.correct: Classical.choice, Quot.sound, propext
 DepthS.Interpreter.Complement.last: Classical.choice, Quot.sound, propext
 DepthS.Interpreter.Complement.at_redex: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.first_change: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.graph: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.later: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.isolated: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.interpolate: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.concatenate: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.changed: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.wait_at: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Delay.projects: Quot.sound, propext
+Live.Branch.Raw.Delay.transfer: Quot.sound, propext
+Live.Branch.Raw.schedule: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.serialize: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.all_trees: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.has_branch: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.one_path: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.config_paths: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.separate: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.exact_read: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.count_bound: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.bounded: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.graph: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.sound_all: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.downstream: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.lift_path: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.present_regular: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.pruned: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.persistent: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.all_trees: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.schedule: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.serialize: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Query.Code.measured: Quot.sound, propext
+Live.Branch.Raw.Query.Code.limit: propext
+Live.Branch.Raw.Query.evaluate: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Query.budget: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Labels.fast: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Labels.scan_eq: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Labels.read_eq: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Labels.label_bound: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.key_count: Quot.sound, propext
+Live.Branch.Raw.Uniform.evaluation: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.polynomial: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.encoded_size: Quot.sound, propext
+Live.Branch.Raw.Uniform.fair_iff: propext
+Live.Branch.Raw.Uniform.material: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.freeze: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.fair_exists: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.exhaustive: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.well_formed: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.inclusion: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.exact_traces: Classical.choice, Quot.sound, propext
+Live.Branch.Raw.Uniform.exact_images: Classical.choice, Quot.sound, propext

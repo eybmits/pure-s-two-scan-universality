@@ -1,4 +1,38 @@
-## Binary histories with the recursive reader
+# Unrestricted S contractions and a simultaneous reader
+
+[Sections 32–38 of the paper](depth-paper/main.pdf) use a different compiler from the periodic serial construction. Start with a total write-and-move machine with two actions per state and symbol. Both actions may do the same thing. Use states `0,…,q`, symbols `0,…,k` and blank `0`. Write `y(w)` for the ordinary configuration after following the bits of a word `w`. A picture is a finite rooted binary tree whose node at `w` is labelled `y(w)`.
+
+**The reader gets one untyped S term.** The seed stores the two dimensions in a passive unary header. [DepthRawFrame](formal/DepthRawFrame.lean) defines `Live.Branch.Raw.Uniform.decode`. It returns an entire image without a word argument. The route to each child is determined by the protected forks, before reading state or tape markers. The transition table is in the seed. [DepthRawFair](formal/DepthRawFair.lean) proves that a displayed label is read from an actual subterm reached by reduction of that machine call.
+
+| Result with all redexes available | Lean source in `Live.Branch.Raw.Uniform` |
+| --- | --- |
+| The images of all reducts are exactly the pictures. Every step preserves every previous vertex and label. | [`exact_images`, `inclusion`](formal/DepthRawSpectrum.lean) |
+| The sequences that occur at strictly increasing times are exactly the increasing sequences of pictures, repetitions allowed. The same sequences are possible on paths adding at most one word per step. | [`exact_traces`](formal/DepthRawSpectrum.lean) |
+| Every actual path has a replay from the same seed, preserving its entire sequence of images at strictly increasing checkpoints and adding at most one word per step. | [`serialize`](formal/DepthRawAll.lean) |
+| Unions over infinite paths give all nonempty prefix-closed sets, even finite ones. | [`all_trees`](formal/DepthRawAll.lean) |
+| Each prescribed infinite choice stream lifts along one physical path, with each new edge on a single contraction. | [`lift_path`](formal/DepthRawUniform.lean) |
+| Both permanent silence and a development-fair continuation are available from every reduct. All fair continuations eventually show each finite word permanently. | [`freeze`, `fair_exists`, `exhaustive`](formal/DepthRawFair.lean) |
+| From any reduct every missing word has a subsequent first crossing. The graph of new edges is exactly the reachable machine graph. Restricting the count to single additions gives the same graph. | [`downstream`, `graph`](formal/DepthRawUniform.lean) |
+
+## Reproduce one ordinary path
+
+Run `python3 -B verification/branch_demo.py` from the directory containing this guide. The [example](verification/branch_demo.py) fixes the two alphabet sizes at two and uses the two action tables at the top of the file. The [log](checks/branch_demo.log) gives the seed digest and the seven crossings. The input is `10` with the head on the first bit and a blank of zero.
+
+The schedule requests `1`, `0`, `10`, `11`, `01`, `00`, `101` in that order. It may inspect protected routes to decide where to spend work. This witnesses one path under the unrestricted relation. Each edit is an ordinary single-occurrence S rewrite. A slot stores a local occurrence under a protected fork. Independently allocated slots prevent an edit from changing another occurrence of a shared subtree. The check compares the immutable trees on the two sides of each crossing and verifies the unchanged sibling along the entire changed address.
+
+The image reader starts from the root with zero pending rounds. It has no history argument and scans both branches. All displayed states, tape heads and tape sides are compared with an ordinary dictionary-based machine simulation after the snapshots are taken. At history `10` the initial configuration recurs. The simulation also verifies that `101` and `1` have equal labels. This is a finite executable check. The Lean proof applies to arbitrary finite dimensions and paths.
+
+## What counts as a machine edge
+
+For one ordinary contraction from `t` to `u`, take all histories `wb` displayed in `u` and absent in `t`. Record the edge with bit `b` from the label at `w` to the label at `wb`. Both can be read in `u`. In the singleton version the parent must already be readable in `t` and `wb` must be the only addition. These predicates have no machine transition function as an argument. Equal configurations are identified after reading the histories. This preserves merges and self-loops.
+
+The proof of completeness uses chosen representatives. From an arbitrary reduct the first appearance of a requested word can coincide with other appearances. The theorem does not assert isolated extension from every arbitrary reduct, exclusive execution of one instruction on raw paths or an isomorphism of the two unobserved graphs. [Confluence](formal/DepthLimits.lean) rules out a live single-valued display of machines with disjoint futures under unrestricted reduction.
+
+## Reader budget
+
+[DepthRawRead](formal/DepthRawRead.lean) proves disjoint descent into the two children. There are at most `B` displayed vertices for `B` S leaves. [DepthRawQuery](formal/DepthRawQuery.lean), [DepthRawPorts](formal/DepthRawPorts.lean) and [DepthRawCost](formal/DepthRawCost.lean) implement both routes in a bounded navigation language. [DepthRawTape](formal/DepthRawTape.lean) validates marker lookup by length and proves the two stack bounds. The [executable metered reader](formal/DepthRawBudget.lean) agrees with the original on every input, including malformed ones. The count covers navigation instructions on the size- and colour-annotated tree and reserved descriptor lookups. Its upper bound has degree five in `B` and is quadratic for fixed dimensions. This concerns a single snapshot. Expanded terms can grow very rapidly.
+
+## The underlying guarded construction
 
 Let each pair of control state and scanned symbol have two labelled instructions, indexed by a bit. Both instructions are total. Their effects may coincide. A finite cut is a finite nonempty prefix-closed set of bit strings. The empty string is the root.
 

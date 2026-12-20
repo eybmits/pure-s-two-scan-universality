@@ -1,0 +1,195 @@
+\pg{Keeping every contraction}\label{sec:raw}
+What remains if no redex is ever excluded? We change the compiler and the observation together. The reader now returns a finite labelled tree, with both children wherever both can be seen. It takes the current $\s$ term as its only argument. In particular it receives no history, no transition table and no record of previous reductions.
+
+Take a finite binary-choice machine as in Section~\ref{sec:branch}, with states $0,\ldots,q$, symbols $0,\ldots,k$ and blank $0$. Write $y_\epsilon$ for the initial configuration and $y_{wb}=M_b(y_w)$ for the configuration after history $wb$, where $b$ is a bit. Use the ordinary two-sided tape from Section~\ref{sec:graph}. The labels on machine edges in this section are the choice bits. A \emph{picture} is a finite rooted subtree of $\W$ whose vertex $w$ carries $y_w$. Write $I\subseteq J$ when $J$ retains every vertex of $I$ with its label.
+
+\begin{thm}[All contractions, simultaneous observation]\label{th:raw}
+There are a pure $\s$ seed $A$ for the machine and initial tape, and one fixed reader $V$, with the following properties. Use the full relation $\to$ of individual $\s$ contractions.
+\begin{enumerate}[leftmargin=1.6em]
+\item The images of all reducts of $A$ are exactly the pictures. For every $t\to u$ reachable from $A$, $V(t)\subseteq V(u)$.
+\item A sequence $I_0,I_1,\ldots$ occurs at strictly increasing times on one infinite reduction from $A$ if and only if every $I_i$ is a picture and $I_i\subseteq I_{i+1}$. The same equivalence holds if each individual contraction on the witnessing path must add at most one vertex.
+\item The unions along infinite reductions are exactly the nonempty prefix-closed sets of histories, with the indicated labels. They may be finite. Every infinite stream of choices has a path on which only its prefixes appear.
+\end{enumerate}
+\end{thm}
+The existential times in part 2 may skip intermediate pictures. For instance, one may prescribe the successive domains
+\[
+  \{\epsilon\},\quad \{\epsilon,1\},\quad
+  \{\epsilon,1\},\quad \{\epsilon,1,0,10\}.
+\]
+The two middle observations require distinct physical times. The final interval can contain separate additions of $0$ and $10$. In contrast, any later picture that omits $1$ is impossible. The constraint comes from the actual contractions, even if $y_0=y_1$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  pt/.style={circle,draw=muted,text=navy,fill=white,inner sep=1pt,minimum size=6.4mm,font=\small},
+  added/.style={pt,draw=teal,fill=ice,very thick}]
+\foreach \x/\i in {0/0,3.8/1,7.6/2,11.4/3}{
+  \node[note] at (\x,.8) {$I_{\i}$};
+  \node[pt] (a\i) at (\x,0) {$\epsilon$};}
+\foreach \x/\i in {3.8/1,7.6/2,11.4/3}{
+  \node[pt] (b\i) at (\x+.82,-.98) {$1$};
+  \draw[wire] (a\i)--(b\i);}
+\node[added] at (b1) {$1$};
+\node[added] (z) at (10.58,-.98) {$0$};
+\node[added] (zz) at (11.4,-1.96) {$10$};
+\draw[wire] (a3)--(z) (b3)--(zz);
+\foreach \x in {0,3.8,7.6}{\draw[flow] (\x+1.04,0)--(\x+2.7,0);}
+\node[note] at (5.7,-.36) {silent};
+\node[note] at (9.5,-.36) {two additions};
+\end{tikzpicture}
+\captionof{figure}{Four observations of one reduction. Numbers are addresses. A heavy outline marks a newly visible address. Every arrow spans one or more genuine contractions.}
+\end{center}
+\checks{\file{DepthRawSpectrum}{Uniform.exact_images}, \file{DepthRawSpectrum}{Uniform.inclusion},
+\file{DepthRawSpectrum}{Uniform.exact_traces}, \file{DepthRawAll}{Uniform.all_trees}.}
+
+\pg{The guarded fork and its two successors}\label{sec:rawseed}
+We use the guarded memory of~\cite{previous} with a pair of instructions in the selected row. We recall the ingredients from the accompanying proofs in \lean{BranchLive} through \lean{BranchExact}. The exclusivity theorem of Section~\ref{sec:exclusive} applies to the serial construction only.
+
+\lead{The seed}
+Write $[a,b]=\s\,a\,b$. The recursive memory stores two descriptors, for the focus and opposite stacks. A descriptor contains a tag, a library or links to older records, and control signals. Two switches use the opposite and focus tags in turn. At an entry $(i,j)$, put $[L_0(i,j),L_1(i,j)]$, where $L_b$ installs the head for the instruction indexed by $b$ and uses the original memory continuation. Applied to the boxed environment $H$, this pair contracts to
+\[
+              (L_0(i,j)\,H)(L_1(i,j)\,H).
+\]
+The saved wrapper records the pair, so the two new calls have the same descriptor convention. The switches have the same inputs for both bits. This is where the two genuine alternatives separate.
+
+\lead{Protected subterms}
+A fixed 35-state algebra colours a leaf by $0$ and an application by a table product. The table satisfies the $\s$ identity. Call colour $34$ dark. A dark term $d$ stays dark under reduction, $d\,v$ is dark, and $\s\,a\,b$ is never dark. Thus a contraction of $d\,v$ acts within one child. A navigation step can follow a child only across such a protected fork. The guard signals open a route to the selected row. At each earlier row the corresponding route stays blocked under every reduction. This is a property of the route. Work elsewhere in the tree is possible.
+
+\lead{The two facts needed about a call}
+A route for a bit passes through both switches, takes that child of the fork and follows installation and memory access. The guarded memory lemmas give the following induction. If a sequence of routes succeeds in a reduct, it reaches a literal subtree which is a reduct of the call for that history. Its two stored stacks read back that tape. Under further reductions the route keeps succeeding and its target evolves by reduction. The induction composes these properties at each bit, starting with the original call. A completed route to $w$ thus gives $y_w$ at every subsequent time. For every finite list of words some reduct exposes them all. This last assertion follows by taking a sufficiently late common sweep and using persistence.
+\lead{Cost of the seed}
+Let $T$ count the leaves of the compiled switch table, $n$ count the descriptor tags and $a$ be the sum of the initial stack lengths. For fixed machine dimensions and table, the seed has linear size in $a$. The checked bound, including the header of the next section, is
+\[
+ |A|\le 2148+q+k+1254n+2T+(715+418n+T)a.
+\]
+It follows by induction on the initial lists. A further cell adds one head, its library and fixed wrappers. This bound retains the cost of the literal table. That cost can dominate even a short input.
+\checks{\file{DepthRawBudget}{Uniform.encoded_size}, \file{ShieldCore}{kept}, \file{ShieldCore}{Dark.split}, \file{LiveRouter}{row_block},
+\file{BranchLive}{one_step}, \file{BranchGraph}{physical}, \file{BranchGraph}{persist}, \file{BranchGraph}{sweep_family}, \file{DepthRawFair}{Uniform.material}.}
+
+
+\pg{One reader for all histories}\label{sec:rawreader}
+Put $h_0=\s$, $h_{i+1}=\s\,h_i$ and enclose the initial call $t$ in
+\[
+                        [[h_q,h_k],t].
+\]
+The two numbers give the largest state and symbol indices. The frame and numerals are normal. The frame can neither contract at its root nor acquire a redex in its left part. Every contraction is inside $t$, and conversely every contraction of $t$ lifts. Reading the sizes of the two unary terms and subtracting one therefore recovers $q,k$ at all times.
+
+\lead{Simultaneous descent}
+From these dimensions enumerate the descriptor tags in a fixed order. They have five kinds, an optional oriented state, an optional symbol and one bit. There are
+\[
+              n=10\bigl(2(q+1)+1\bigr)(k+2)
+\]
+entries. Let $m\le n$ count distinct entries. Write $P_b(t)$ for the partial one-edge route of Section~\ref{sec:rawseed}. On the payload, the reader forms the tree
+\[
+  V_{q,k}(t)=\operatorname{node}
+   \bigl(\operatorname{label}_{q,k}(t),\,
+           V_{q,k}^{?}(P_0(t)),\,V_{q,k}^{?}(P_1(t))\bigr).
+\]
+Here a failed route gives an empty child. A label reads the two descriptors of the current call and projects to an ordinary tape. It can fail on malformed input. On reachable input every displayed label succeeds, by the physical call property. No label is used in deciding which children to visit. In fact, replace every subtree whose root is not a protected fork by a single leaf, recursing at protected forks. Equal results of this pruning give identical domains for fixed $q,k$. The original payload supplies the labels. For each fixed $q,k,w$ the set of payloads displaying $w$ is regular.
+
+\begin{lem}[Disjoint children]\label{lem:disjoint}
+For any payload $t$, the sum of the sizes of the successful child results is strictly less than $|t|$, counting $\s$ leaves. The full image has at most as many vertices as there are leaves in the input.
+\end{lem}
+\begin{proof}
+Both routes first perform the same preparation, which reaches a proper subtree. When both succeed, they take opposite children there, then descend within their respective children. This gives the strict inequality. With a single success use strict descent. Positivity handles no successes. Summing the induction bounds at the two children leaves one unit for the root.
+\end{proof}
+\checks{\file{DepthRawFrame}{Uniform.decode}, \file{DepthRawRead}{separate}, \file{DepthRawRead}{exact_read},
+\file{DepthRawFrame}{Uniform.bounded}, \file{DepthRawAll}{Uniform.present_regular}, \file{DepthRawAll}{Uniform.pruned}.}
+
+\pg{A work bound for the simultaneous reader}\label{sec:rawbudget}
+We give a second implementation of $V$ and count its operations. Set $B$ to the leaf count of the whole input, including its header. Annotate each node with its size and its 35-state colour in one bottom-up pass. An instruction of the navigation language is failure, identity, guarded descent to one child, composition, fallback on failure or a success test followed by another query at the original node. Charge one unit for each instruction visited. A separate unit is reserved per descriptor lookup.
+
+\begin{prop}[Uniform budget]\label{th:budget}
+Write $N=10(2(B+1)+1)(B+2)$ and $W(B,n,m)=202B+180+(26n+54)m$. On every input, the metered implementation returns the same image as $V$. Its charge is at most
+\[
+                 B\bigl(2W(B,N,N)+2B+1\bigr).
+\]
+For a well-formed header one may use $n$ in place of $N$. The full tree observation uses polynomially many operations, quadratic for fixed dimensions.
+\end{prop}
+\begin{proof}
+The compiler unrolls each local memory loop $B$ times. A continuation always moves to a strictly smaller term. Thus unrolling cannot discard a successful result. Composition, fallback and testing use at most the sum of the two program sizes plus one. The two switches use segments of lengths $3$ and $8$. A port with segment length $l$ costs at most $2(l+1)(n+1)+9$. Searching $m$ ports costs at most $m$ times this bound plus $5m+1$. The search for the library costs at most $50B+11$ including its access path. The continuation costs at most $152B+150$. Adding the remaining descents gives $W$ per child. A direct induction over the navigation program bounds executed instructions by program size, including unsuccessful queries.
+
+Each stack follows a single chain of proper subtrees. Reserve $B$ lookups per stack, plus one for the control. A lookup uses the size of a unary marker to index the tag list, then checks the candidate marker. This agrees with a full search even on invalid markers. Each stack contains at most $B$ cells. Apply Lemma~\ref{lem:disjoint} and $m\le n\le N$. An unmatched frame returns the empty tree.
+\end{proof}
+The count excludes preprocessing and counts a lookup as one operation. Even a list implementation scans at most $n$ tags for indexing or finding the candidate's rank and compares a unary marker of at most $n$ leaves. The bound concerns a snapshot, whose size can itself be very large.
+\lstinputlisting[style=leanpaper,firstline=74,lastline=81]{../formal/DepthRawBudget.lean}
+The first projection is the image. The second projection reports the charge. The program and its counter share the results of their intermediate queries.
+\checks{\file{DepthRawQuery}{Code.measured}, \file{DepthRawPorts}{chooseFits}, \file{DepthRawCost}{Query.budget}, \file{DepthRawTape}{Labels.fast}, \file{DepthRawTape}{Labels.label_bound}, \file{DepthRawBudget}{Uniform.polynomial}.}
+
+
+\pg{Which single contractions count as edges?}\label{sec:rawevents}
+For $t\to u$ reachable from $A$, let $\Delta(t,u)$ be the set of addresses in $V(u)$ absent from $V(t)$. The empty word is always present. For each $wb\in\Delta(t,u)$ record the edge
+\[
+                        V(u)_w \xrightarrow{\,b\,} V(u)_{wb}.
+\]
+The two labels are read in the later picture because the parent might itself be new. A second rule counts only \emph{isolated} events, requiring $\Delta(t,u)=\{wb\}$ and reading the parent already in $V(t)$. Both rules use only the two images. Equal configurations are identified across histories.
+
+\begin{thm}[Exact event graph]\label{th:rawevents}
+Either rule gives exactly the edges $y_w\xrightarrow{b}M_b(y_w)$ of the reachable machine graph. From every reduct, each missing word can be made to appear on a subsequent single contraction, possibly together with other words.
+\end{thm}
+\begin{proof}
+Soundness follows from the actual calls and the ordinary tape interpretation. For the last assertion, reach a common reduct with a term exposing the requested word, using confluence. Visibility persists. Take the first crossing on the finite path from the given reduct.
+
+\lead{How to arrange an isolated crossing}
+For completeness we need a stronger fact about chosen representatives. For each finite rooted domain $C$, the socket construction gives a reduct $F(C)$ displaying precisely $C$. A socket for a fresh call $b$ from $a$ is a context $K$ with $a\go K[b]$. Reductions lift through $K$ and the route in $K[v]$ returns $v$ for each reduct $v$ of $b$. Such contexts compose. At a memory gate reduce the signal side alone until it opens and leave the payload fresh. Blocked earlier rows stay blocked. At the selected fork expose both command arms, then install sockets recursively just in the requested arms. An uninstalled arm has no completed route to its child. This constructs $F(C)$ by induction, with the same contexts for common prefixes.
+
+Consequently $F(C)\go F(C\cup\{wb\})$ when $w\in C$ and $wb\notin C$. Only the extra arm needs to run. Every intermediate picture lies between these two by persistence. The first occurrence of $wb$ is therefore isolated. Taking $C$ to be the prefixes of $w$ realizes each required edge, including self-loops.
+\end{proof}
+Isolation here is existential. The theorem does not require that a specified child can be exposed alone from an arbitrary partially executed term.
+\lstinputlisting[style=leanpaper,firstline=22,lastline=27]{../formal/DepthRawUniform.lean}
+\lstinputlisting[style=leanpaper,firstline=57,lastline=59]{../formal/DepthRawUniform.lean}
+\checks{\file{BranchPlug}{Socket}, \file{BranchMemory}{gate_socket}, \file{BranchExact}{local_extension}, \file{DepthRawGraph}{isolated}, \file{DepthRawUniform}{Uniform.downstream}, \file{DepthRawUniform}{Uniform.graph}.}
+
+\pg{Realizing an entire sequence on one path}\label{sec:rawproof}
+\begin{proof}[Proof of Theorem~\ref{th:raw}, parts 1 and 2]
+Persistence and the label property prove necessity. For sufficiency write $C_i$ for the domain of $I_i$. Start with the one-vertex domain and add the words of $C_0$ in order of increasing length. Do the same for $C_{i+1}\setminus C_i$. Each addition can be realized by the finite path between the chosen representatives from Section~\ref{sec:rawevents}. The initial seed reaches the one-vertex representative without acquiring any extra word. Concatenation so far gives at most one addition per step. A difficulty remains. If the sequence becomes constant we might have prescribed only finitely many physical steps.
+
+\lead{The independent left subtree}
+Work inside the fixed header. Put $D(a)=[\s\,c,\s\,a]$, with $c$ the normal guard called \lean{cap}. Given the focus and opposite descriptors $u,v$, put $H=[u,D(v)]$. The first two steps are forced, since the operands are normal.
+\[
+    D(u)\,D(v)\ \longrightarrow\ [c,D(v)]\,H
+       \ \longrightarrow\ (c\,H)(D(v)\,H).
+\]
+The left term $c\,H$ is dark. Every subsequent contraction lies in one subtree. Each dark term has a redex, since no normal term is dark. Choose an infinite reduction $d_0\to d_1\to\cdots$ starting at $c\,H$. No $\s$ contraction fixes a finite term. At the root, equality would force $\s\,a=a$ by comparing the left children twice. Contexts preserve inequality.
+
+For a reduct $z$ let $r(z)$ be its right child after the forced prefix, and $D(v)\,H$ before then. Every contraction projects to equality or one contraction of $r(z)$. For any dark $d$, the visible domain in $d\,r(z)$ is exactly that in $z$. Indeed all nonempty routes begin by going right, and the first two steps expose no child. For representatives omit the common header and take
+\[
+                         G_i=d_i\,r(F(C_i)).
+\]
+From $G_i$ replay only the right steps of the chosen segment, then take one left step. The initial steps reach $G_0$ by the same projection. Domain equality preserves the bound of one addition, and labels agree by reachability. Consecutive $G_i$ are distinct. Their finite connecting paths thus concatenate to one infinite sequence with strictly increasing checkpoint times. Constant sequences give part 1 as well.
+\end{proof}
+\lead{The quantifiers in Lean}
+Here \lean{Path} requires an ordinary contraction at each time. The Boolean \lean{strict} controls the singleton requirement. Both values require strictly increasing sampling times. The condition \lean{zero} identifies the blank with the default symbol.
+\lstinputlisting[style=leanpaper,firstline=69,lastline=75]{../formal/DepthRawSpectrum.lean}
+For example, sample every step of an arbitrary path. Apply the reverse implication with \lean{strict} set to true. A second path then reproduces every original image in order with at most one addition per step. This argument changes the physical path and preserves the entire observed sequence as a subsequence.
+\checks{\file{DepthRawAtomic}{interpolate}, \file{DepthRawDelay}{Delay.transfer}, \file{DepthRawGlue}{concatenate}, \file{DepthRawReplay}{schedule}, \file{DepthRawAll}{Uniform.serialize}.}
+
+\pg{Infinite limits and fairness}\label{sec:rawlimits}
+\begin{proof}[Proof of Theorem~\ref{th:raw}, part 3]
+The union of the domains along a path contains the root and is prefix-closed. Conversely, for any such set $P$ take $C_i=\{w\in P:|w|\le i\}$ and attach the prescribed labels. Part 2 realizes these pictures on one path. Strictly increasing checkpoint times are unbounded, so persistence rules out any extra word even between checkpoints. This also covers a finite $P$. The existence statement for an arbitrary $P$ makes no computability assumption about its membership predicate.
+
+For an infinite bit stream $\beta$, take $P$ to be all its finite prefixes. Between the checkpoints for lengths $n$ and $n+1$ precisely one word is added. At the first crossing the parent is present in the source picture and its successor in the target picture. The crossings have strictly increasing indices. This lifts an entire machine run using actual single contractions of the same path. Conversely, every path with unbounded visible depths has at least one infinite branch in its union. At a node with descendants of unbounded depth, at least one child has that property. Choose such a child repeatedly.
+\end{proof}
+
+\begin{prop}[Two possible futures after every finite prefix]\label{th:rawfair}
+Every reachable tree has an infinite continuation keeping its entire picture fixed. It also has a development-fair continuation. On every such fair continuation every finite history is eventually present forever.
+\end{prop}
+\begin{proof}
+For the first continuation finish the forced prefix if necessary, then reduce only the dark left subtree. For the second, a complete development $d(t)$ contracts the original redexes of $t$, including residuals inside copied arguments. Fairness requires that for every time $i$ there is $j\ge i$ with $d(t_i)\go t_j$.
+
+The triangle property used in Section~\ref{sec:limits} implies $t\go u\Rightarrow d(t)\go d(u)$ and $t\to u\Rightarrow u\go d(t)$. Thus every finite reduct of $t$ reaches some $d^n(t)$, by induction. A fair path catches up with every $d^n(t)$ by the first implication. Conversely a path cofinal among the reducts is fair. Serialize the successive complete developments into single steps. They cannot stabilize, since no finite term displays all words and every missing word is reachable. The resulting infinite path is cofinal. Persistence proves the last assertion.
+\end{proof}
+\lead{An executable path}
+The script \lean{verification/branch_demo.py} builds a two-state, two-symbol seed for initial tape $10$. A schedule requests the following seven children. An independent scan of the immutable snapshots supplies all visible labels just before and after each crossing. Its input has no request field.
+\begin{center}
+\begingroup\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+History added & $1$ & $0$ & $10$ & $11$ & $01$ & $00$ & $101$\\
+\midrule
+Contraction & $131902$ & $131937$ & $301450$ & $301512$ & $447474$ & $447536$ & $674111$\\
+Redex depth & $2115$ & $2113$ & $4297$ & $4304$ & $4296$ & $4303$ & $6539$\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+The seed has $5{,}839{,}283{,}273$ leaves and is stored with $133{,}871$ application records. After $10$ the initial configuration recurs, and after $101$ the label equals that at $1$. These are finite checks of the code. The theorem covers all histories.
+\checks{\file{DepthRawUniform}{Uniform.lift_path}, \file{DepthRawTrees}{has_branch}, \file{DepthRawFair}{Uniform.freeze}, \file{DepthRawFair}{Uniform.fair_iff}, \file{DepthRawFair}{Uniform.fair_exists}, \file{DepthRawFair}{Uniform.exhaustive}.}

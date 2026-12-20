@@ -487,6 +487,57 @@ import RecursiveResults
 #check DepthS.Interpreter.Complement.correct
 #check DepthS.Interpreter.Complement.last
 #check DepthS.Interpreter.Complement.at_redex
+#check Live.Branch.Raw.first_change
+#check Live.Branch.Raw.graph
+#check Live.Branch.Raw.later
+#check Live.Branch.Raw.isolated
+#check Live.Branch.Raw.interpolate
+#check Live.Branch.Raw.concatenate
+#check Live.Branch.Raw.changed
+#check Live.Branch.Raw.wait_at
+#check Live.Branch.Raw.Delay.projects
+#check Live.Branch.Raw.Delay.transfer
+#check Live.Branch.Raw.schedule
+#check Live.Branch.Raw.serialize
+#check Live.Branch.Raw.all_trees
+#check Live.Branch.Raw.has_branch
+#check Live.Branch.Raw.one_path
+#check Live.Branch.Raw.config_paths
+#check Live.Branch.Raw.separate
+#check Live.Branch.Raw.exact_read
+#check Live.Branch.Raw.count_bound
+#check Live.Branch.Raw.Uniform.bounded
+#check Live.Branch.Raw.Uniform.graph
+#check Live.Branch.Raw.Uniform.sound_all
+#check Live.Branch.Raw.Uniform.downstream
+#check Live.Branch.Raw.Uniform.lift_path
+#check Live.Branch.Raw.Uniform.present_regular
+#check Live.Branch.Raw.Uniform.pruned
+#check Live.Branch.Raw.Uniform.persistent
+#check Live.Branch.Raw.Uniform.all_trees
+#check Live.Branch.Raw.Uniform.schedule
+#check Live.Branch.Raw.Uniform.serialize
+#check Live.Branch.Raw.Query.Code.measured
+#check Live.Branch.Raw.Query.Code.limit
+#check Live.Branch.Raw.Query.evaluate
+#check Live.Branch.Raw.Query.budget
+#check Live.Branch.Raw.Labels.fast
+#check Live.Branch.Raw.Labels.scan_eq
+#check Live.Branch.Raw.Labels.read_eq
+#check Live.Branch.Raw.Labels.label_bound
+#check Live.Branch.Raw.Uniform.key_count
+#check Live.Branch.Raw.Uniform.evaluation
+#check Live.Branch.Raw.Uniform.polynomial
+#check Live.Branch.Raw.Uniform.encoded_size
+#check Live.Branch.Raw.Uniform.fair_iff
+#check Live.Branch.Raw.Uniform.material
+#check Live.Branch.Raw.Uniform.freeze
+#check Live.Branch.Raw.Uniform.fair_exists
+#check Live.Branch.Raw.Uniform.exhaustive
+#check Live.Branch.Raw.Uniform.well_formed
+#check Live.Branch.Raw.Uniform.inclusion
+#check Live.Branch.Raw.Uniform.exact_traces
+#check Live.Branch.Raw.Uniform.exact_images
 
 #print axioms Paper.main
 #print axioms Live.Reader.certificate
@@ -975,3 +1026,54 @@ import RecursiveResults
 #print axioms DepthS.Interpreter.Complement.correct
 #print axioms DepthS.Interpreter.Complement.last
 #print axioms DepthS.Interpreter.Complement.at_redex
+#print axioms Live.Branch.Raw.first_change
+#print axioms Live.Branch.Raw.graph
+#print axioms Live.Branch.Raw.later
+#print axioms Live.Branch.Raw.isolated
+#print axioms Live.Branch.Raw.interpolate
+#print axioms Live.Branch.Raw.concatenate
+#print axioms Live.Branch.Raw.changed
+#print axioms Live.Branch.Raw.wait_at
+#print axioms Live.Branch.Raw.Delay.projects
+#print axioms Live.Branch.Raw.Delay.transfer
+#print axioms Live.Branch.Raw.schedule
+#print axioms Live.Branch.Raw.serialize
+#print axioms Live.Branch.Raw.all_trees
+#print axioms Live.Branch.Raw.has_branch
+#print axioms Live.Branch.Raw.one_path
+#print axioms Live.Branch.Raw.config_paths
+#print axioms Live.Branch.Raw.separate
+#print axioms Live.Branch.Raw.exact_read
+#print axioms Live.Branch.Raw.count_bound
+#print axioms Live.Branch.Raw.Uniform.bounded
+#print axioms Live.Branch.Raw.Uniform.graph
+#print axioms Live.Branch.Raw.Uniform.sound_all
+#print axioms Live.Branch.Raw.Uniform.downstream
+#print axioms Live.Branch.Raw.Uniform.lift_path
+#print axioms Live.Branch.Raw.Uniform.present_regular
+#print axioms Live.Branch.Raw.Uniform.pruned
+#print axioms Live.Branch.Raw.Uniform.persistent
+#print axioms Live.Branch.Raw.Uniform.all_trees
+#print axioms Live.Branch.Raw.Uniform.schedule
+#print axioms Live.Branch.Raw.Uniform.serialize
+#print axioms Live.Branch.Raw.Query.Code.measured
+#print axioms Live.Branch.Raw.Query.Code.limit
+#print axioms Live.Branch.Raw.Query.evaluate
+#print axioms Live.Branch.Raw.Query.budget
+#print axioms Live.Branch.Raw.Labels.fast
+#print axioms Live.Branch.Raw.Labels.scan_eq
+#print axioms Live.Branch.Raw.Labels.read_eq
+#print axioms Live.Branch.Raw.Labels.label_bound
+#print axioms Live.Branch.Raw.Uniform.key_count
+#print axioms Live.Branch.Raw.Uniform.evaluation
+#print axioms Live.Branch.Raw.Uniform.polynomial
+#print axioms Live.Branch.Raw.Uniform.encoded_size
+#print axioms Live.Branch.Raw.Uniform.fair_iff
+#print axioms Live.Branch.Raw.Uniform.material
+#print axioms Live.Branch.Raw.Uniform.freeze
+#print axioms Live.Branch.Raw.Uniform.fair_exists
+#print axioms Live.Branch.Raw.Uniform.exhaustive
+#print axioms Live.Branch.Raw.Uniform.well_formed
+#print axioms Live.Branch.Raw.Uniform.inclusion
+#print axioms Live.Branch.Raw.Uniform.exact_traces
+#print axioms Live.Branch.Raw.Uniform.exact_images

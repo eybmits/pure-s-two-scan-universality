@@ -1,0 +1,12 @@
+Seed: 5,839,283,273 S leaves, 133,871 application pairs
+S-DAG-1 SHA-256 e601369ffc9068a8c528eb0e1fb753448b498ed45965eea7538ec558dfb3c502
+time  depth  word  (state, left, head, right)
+0 - root (0, (), 1, ())
+131902 2115 1 (0, (1,), 0, ())
+131937 2113 0 (1, (), 0, ())
+301450 4297 10 (0, (), 1, ())
+301512 4304 11 (1, (1, 1), 0, ())
+447474 4296 01 (0, (), 0, ())
+447536 4303 00 (1, (), 0, (1,))
+674111 6539 101 (0, (1,), 0, ())
+All seven single-contraction crossings and complete pictures agree.

@@ -16,3 +16,4 @@ import InterpHaltWord
 import InterpShared
 import InterpExplicit
 import InterpComplement
+import DepthRawSpectrum
