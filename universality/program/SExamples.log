@@ -1,0 +1,6 @@
+0. A very small machine. The blank is the only symbol, state 1 announces the digit 1, and state 2 the end.
+  leaves of the term: 735369889
+  states read from the term: {1, 2}
+  visible after round:       {130, 1766}
+  same states in a direct simulation: True
+  the reader finds: None after 1765 rounds, 1 after 1766 rounds

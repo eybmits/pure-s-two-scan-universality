@@ -1,0 +1,317 @@
+\section{Proof of \texorpdfstring{\cref{thm:one}}{Theorem 1}}\label{sec:proofone}
+We first prove the addendum. Let $Q$ be a finite set of states, each with one of the labels $\cdot$, $0$, $1$, $\#$, and let $\Gamma$ be a finite set of symbols with a blank. This is all we need to know the tags, their number $N$ and the routes in \cref{tab:program}.
+
+\subsection{The reader}\label{sec:reader}
+On a term $t$ the reader $D$ works as follows. It starts at the root in mode $\mode{call}$. Whenever it is in mode $\mode{call}$, it looks for the first $j$ for which $\theta_j$ is open. If there is none, or if the tag $j$ has no mark, then $D$ fails. Otherwise the tag $j$ names a state. If the label of this state is $0$ or $1$, then $D$ writes this bit. If the label is $\#$, then $D$ stops. In mode $\mode{call}$, after this, and in every other mode $D$ takes the first route in \cref{tab:program} that is open, goes to its end and changes to the next mode. If no route is open, then $D$ fails.
+
+This is a finite reader. Let $P$ be the finite set of all paths $\theta_j$, all paths and lamps in \cref{tab:program}, and all words that remain if one deletes some letters at the beginning of one of these. The set $P(t)$ of those $p\in P$ that are open in $t$ is determined for $t=l\,r$ by $P(l)$, $P(r)$ and by whether $l$ is dark. So a finite tree automaton can label every subterm $t$ with its colour and with $P(t)$. This label tells the control which routes are open. The control then follows the chosen path edge by edge and keeps the rest of the path in its state. It writes its bit, if any, on the first edge.
+
+\subsection{The encoder}\label{sec:encoder}
+Only now let a deterministic machine $M$ with the states $Q$ and the symbols $\Gamma$ and its start state be given. We form all terms and tables in \cref{sec:machine,sec:step} for this machine. Let $m_0$ be the mark that consists of the start state and the direction to the right. For a word $w=g_1g_2\cdots g_k$ over $\Gamma$ let
+\[
+  \underline w=\cons_{m_0}(g_1,\cons_{m_0}(g_2,\dots\cons_{m_0}(g_k,\nil_{m_0})\dots)).
+\]
+The pair $(\underline w,\nil_{m_0})$ represents the configuration in which $M$ is started on $w$. This configuration does not change if we add a blank at the end of $w$. For $x\in\Gamma^*$ let
+\[
+  A_x=\cell(\enc{\underline{x\,\blank}})\;\cell(\enc{\nil_{m_0}}).
+\]
+
+We have to show that the code of $A_x$ has the form \cref{eq:code}. First note that $\code([p,q])=110\,\code(p)\,\code(q)$. So $\code(\cell(p))=\gamma\,\code(p)$, where $\gamma=110\,10\,\code(c)\,10$ is a constant word. Let $g$ be a symbol, and let $t$ be a record with $\List(t)\neq\eps$. Then the tag $k_g$ of $\cons_{m_0}(g,t)$ does not depend on $t$, because its last component is $0$. So by \cref{eq:enc}
+\[
+  \code(\enc{\cons_{m_0}(g,t)})=d_g\,\code(\enc t)\qquad\text{with}\qquad d_g=110\,\code(J(k_g,0))\,110\,\code(L)\,\gamma.
+\]
+Because of the additional blank this applies to every letter of $x$. We obtain
+\[
+  \code(A_x)=a\,d_{x_1}\cdots d_{x_m}\,b\qquad\text{with}\qquad a=1\,\gamma,\qquad b=\code(\enc{\underline{\blank}})\,\code(\cell(\enc{\nil_{m_0}})).
+\]
+These words do not depend on $x$. The instructions of $M$ are in the library $L$, which is a part of every $\enc{\cons_{m_0}(g,t)}$.
+
+\subsection{Proof of the addendum}\label{sec:proofadd}
+Let $x\in\Gamma^*$ and $A=A_x$. We start with $(u_0,v_0)=(\underline{x\,\blank},\nil_{m_0})$ and obtain from \cref{prop:step} a pair of records $(u_n,v_n)$ for every $n$. Let $C_n=\cell(\enc{u_n})\,\cell(\enc{v_n})$. So $C_0=A$, and the state in the tag of $v_n$ is the state $q_n$ of $M$ after $n$ steps.
+
+(a) Let $t$ be a reduct of $A$. On its way through $t$ the reader passes through the same modes as in \cref{prop:step}, as long as it finds an open route. We claim that at each point of the way the subterm of $t$ at which it has arrived is a reduct of the corresponding term in \cref{prop:step}. This is true at the start. If it is true at some point, then only one route can be open there, since the others are blocked. If this route is open, then by (L1) the claim is true at its end. In particular, when $D$ is in mode $\mode{call}$ for the $n$-th time, counted from $0$, then it is at a reduct of $C_n$. There $\theta_j$ can only be open for $j=\tagop(v_n)$, and so $D$ sees the label of $q_n$ or fails. Now suppose that $D(t)=y$. Then the labels of $q_0,q_1,\dots$, without the dots, begin with $y\,\#$. Hence $M$ announces $y$. If $u$ is a reduct of $t$, then all paths that were open for $D$ in $t$ are open in $u$, by \cref{lem:open}. The other routes are blocked. So $D$ goes the same way in $u$, and $D(u)=y$.
+
+(b) Let $M$ announce $y$, and let $q_n$ be the first state with the label $\#$. The way of the reader from $A$ to $C_n$ is a product of finitely many links. By \cref{lem:compose} the product of these routes up to $C_k$ leads from $A$ to $C_k$ for each $k\leq n$, and the path $\theta_{\tagop(v_k)}$ leads on from there. So by (L2) and \cref{lem:open} there is a number $N_0$ such that everything the reader needs is open in $F^{N_0}(A)$. Then $D(F^{N_0}(A))=y$. If $t$ is reached from $A$ by a reduction with at least $N_0$ rounds, then $F^{N_0}(A)\red t$ by \cref{lem:yardstick}\,(d), and so $D(t)=y$ by (a).
+
+(c) Let $M$ announce $y$ and let $N_0$ be as in (b). A cofinal reduction from $A$ contains a reduct of $F^{N_0}(A)$. From there on $D$ has the value $y$, by (a). This completes the proof of the addendum.
+
+\subsection{Proof of the theorem}
+We fix a deterministic machine $U$ whose states carry labels and that has the following property. \emph{For every computable partial function $f$ from $\words$ to $\words$ there is a word $p_f$ over the symbols of $U$ such that $U$, started on the word $x\,p_f$ with $x\in\words$, announces $f(x)$ if $f(x)$ is defined and never enters a state with the label $\#$ otherwise.} It is easy to turn any universal Turing machine into such a machine. It computes $f(x)$ from $x$ and a program for $f$. Once the result stands on the tape between two markers, it walks along the result and shows by its state which symbol it has just read.
+
+The addendum provides a finite reader $D$ and words $a$, $d_g$ and $b_0$ for $U$, where $b_0$ is the word at the end. Let $f$ be computable and $p_f=g_1\cdots g_k$. We put
+\[
+  b=d_{g_1}\cdots d_{g_k}\,b_0.
+\]
+Then for $x=x_1\cdots x_m\in\words$ the word $a\,d_{x_1}\cdots d_{x_m}\,b$ is the code of the term that the addendum assigns to the word $x\,p_f$. This is the term $A_x$ of the theorem. Since $U$, started on $x\,p_f$, announces $y$ if and only if $f(x)=y$, the statements (a), (b) and (c) of the addendum are those of the theorem. The words $a$, $d_0$ and $d_1$ depend only on $U$, and $b$ only on $f$.
+
+The equivalence \cref{eq:main} follows from (a) and (b), since $I^n(A_x)$ is reached from $A_x$ by $n$ rounds.
+
+It remains to prove the converse. Let $b$ be a word for which \cref{eq:main} holds for all $x$. To compute $f(x)$, write down the word $a\,d_{x_1}\cdots d_{x_m}\,b$ and decode it to the term $A_x$. A code determines its term, as one sees by reading it from the left. Then compute $D(I^n(A_x))$ for $n=0,1,2,\dots$ until a value appears. By \cref{eq:main} this value is $f(x)$, and none appears if $f(x)$ is undefined. So $f$ is computable. This proves \cref{thm:one}.\qed
+
+\subsection{Proof of \texorpdfstring{\cref{cor:two}}{Corollary 2}}
+Let $\mathcal A$ be the set of terms for which $D$ is defined. It is regular by \cref{sec:automata}. Let $f$ be a computable partial function whose domain is undecidable. The term $A_x$ can be computed from $x$. By \cref{eq:main} and (a) the following are equivalent: $f(x)$ is defined; $I^n(A_x)\in\mathcal A$ for some $n$; $A_x$ has a reduct in $\mathcal A$. So neither of the last two can be decided.\qed
+
+\section{Nondeterministic machines}\label{sec:nondet}
+
+\subsection{Two commands in one entry}
+Let $M$ be a machine with two instructions $\delta_0$ and $\delta_1$ for each state and symbol. We form the terms of \cref{sec:machine} as before and change one thing. The entry for the tags $i$ and $j$ now holds two commands,
+\begin{equation}\label{eq:two}
+  K_{ij}=[K^0_{ij},K^1_{ij}]\qquad\text{with}\qquad K^b_{ij}=\pput(J^b_{ij})\quad\text{and}\quad J^b_{ij}=J(\nextop_b(i,j),e(i)),
+\end{equation}
+where $\nextop_b$ is the function $\nextop$ for the instruction $\delta_b$. This term is again normal and hot. In \cref{tab:program} the mode $\mode{write}$ now has two routes, namely
+\[
+  \L\,\L\L\R\L\ \text{ for the choice }0\qquad\text{and}\qquad\R\,\L\L\R\L\ \text{ for the choice }1.
+\]
+Let $s_b=[J^b_{ij},z]$ for a normal term $z$. By \cref{lem:basic}\,(a) and \cref{lem:put} the two routes lead from $K_{ij}\,z$ to $s_0\,\cell(s_0)$ and to $s_1\,\cell(s_1)$. For $z=E(u,v)$ the term $s_b$ is the encoding of the record that $M$ writes if it takes instruction $b$. Both new records contain the same term $E(u,v)$, and so both contain the pair of commands. Therefore \cref{prop:step} holds for $M$ and for each instruction $\delta_b$, if the reader takes the route for the choice $b$ in mode $\mode{write}$. The other routes on the way are blocked as before.
+
+\subsection{The map \texorpdfstring{$V$}{V}}\label{sec:mapV}
+Let $w=b_1\cdots b_n$ be a word of bits. The \emph{walk for $w$} on a term $t$ begins at the root in mode $\mode{call}$. In each mode it takes the first route that is open. When it is in mode $\mode{write}$ for the $i$-th time, it takes the route for the choice $b_i$, if this is open. It fails if there is no such route. The walk ends when it is in mode $\mode{call}$ and all $n$ choices have been made. If this happens, then $w$ is a vertex of $V(t)$, and we write $t_w$ for the subterm where the walk ends. So $\eps$ is always a vertex, and $t_\eps=t$. The set of vertices contains with $wb$ also $w$. It is finite, because every route in \cref{tab:program} goes down at least one edge.
+
+The label of a vertex is given by the next lemma.
+
+\begin{lemma}\label{lem:decode}
+Let $u$ and $v$ be records, and let $t$ be a reduct of $\cell(\enc u)\,\cell(\enc v)$. Then $\enc u$ and $\enc v$ can be read off from $t$, and from these the lists $\List(u)$ and $\List(v)$ and the mark of $v$.
+\end{lemma}
+\begin{proof}
+Let $s=\cell(\enc v)$ and $h=[\enc u,s]$. The reduction of $\cell(\enc u)\,s$ begins with the two forced steps
+\[
+  \cell(\enc u)\,s\;\to\;[c,s]\,h\;\to\;(c\,h)(s\,h).
+\]
+So $t$ is one of the first two terms, or it has the form $l\,r$ with $c\,h\red l$. In the third case the left child of $t$ is dark. In the first two cases it is $\Sc\,(\Sc\,c)\,(\Sc\,\enc u)$ or $\Sc\,c\,s$, and it is not dark. Since $\Sc\,c\neq c$, one can tell the three cases apart. In the first two cases $\enc u$ and $\enc v$ can be read directly. In the third case note that $c\,h=[\ell,\Sc]\,h\to(\ell\,h)(\Sc\,h)$. This term is protected, and $\Sc\,h$ is normal. So either $l=c\,h$ or $l=l'\,(\Sc\,h)$ for some dark $l'$. Since $c$ is not dark, one can tell these two apart as well. In both of them $h$ can be read off, and so $\enc u$ and $\enc v$.
+
+The header of $\enc u$ ends with $\Sc\,n_k$, which gives the tag $k=\tagop(u)$. From the tag one knows the kind, the mark and the first symbol of $u$. If $u$ is made from other records, then $\enc u$ contains their encodings at fixed places. So $\List(u)$ can be computed by recursion from its definition, and the same is true for $\List(v)$.
+\end{proof}
+
+This proof describes a procedure that can be applied to every term $t$. It fails if it does not find what it needs, that is, if at one of the places where it looks there is no term $\Sc\,n_k$ for a tag $k$, or if this tag has no symbol or no mark where one is needed. If the procedure succeeds, then the state comes from the mark of $v$, and the two lists together with the direction in the mark give the tape. We call this configuration the \emph{label of the term $t$}. If the procedure fails, let the label of $t$ be some fixed configuration. The vertex $w$ of $V(t)$ gets the label of the term $t_w$. This completes the definition of $V$. It depends on $Q$ and $\Gamma$, but not on the instructions of $M$.
+
+\subsection{Finite automata can check what \texorpdfstring{$V$}{V} shows}\label{sec:check-V}
+Let $q\in Q$. \emph{The terms whose label has the state $q$ form a regular set.} To see this, note first that a finite tree automaton can recognize the finitely many terms $\Sc\,n_k$, and that it can remember what it has found near the root of a term, down to any fixed depth. So it can find out which of the cases in the proof of \cref{lem:decode} applies, and which tag the procedure sees first on its way through each of the two lists. Whether it comes to the end of a list without a failure depends only on the tag that it sees and on the same question for the next record, which is a smaller term at a fixed place. So a finite tree automaton can answer this question for all subterms, from the leaves to the root. Finally, the state is a part of the tag of $v$, or it is the state of the fixed configuration if the procedure fails.
+
+Now let $\lang$ be a regular set of words, and take a finite automaton for $\lang$. Let $P$ be as in \cref{sec:reader}, without the $\theta_j$. For a term $t$ we ask finitely many questions. Which $p\in P$ are open in $t$? And for each $p\in P$ that is open in $t$, for each mode $\mu$ and for each state $\xi$ of the automaton for $\lang$: is there a word $w'$ that leads the automaton from $\xi$ to an accepting state, such that the walk that begins at $t\at p$ in mode $\mu$ and makes the choices $w'$ ends at a term whose label has the state $q$? For $t=l\,r$ the answers are determined by the answers for $l$ and $r$, by whether $l$ is dark, and by whether the label of $t$ has the state $q$. Indeed, if $p$ is not empty, then the question for $p$ is one about $l$ or $r$. If $p=\eps$, then either the walk ends at once, or it first takes a route from \cref{tab:program}, whose path is not empty. So a finite tree automaton can answer all these questions. For $p=\eps$, the mode $\mode{call}$ and the initial state of the automaton for $\lang$ the answer says whether $V(t)$ has a vertex in $\lang$ whose label has the state $q$. This proves the first property in \cref{thm:three}.
+
+The tapes in the labels can be read by finite readers. By definition $\List(u)$ is obtained in the following way. At each record its symbol is written, until a record without a symbol is reached. The way goes from $\cons_m(g,t)$ to $t$, from $\straight_m(g,u',v')$ to $v'$ and from $\turn_m(g,u',v')$ to $u'$, but in the last case the symbol of the next record is left out. A finite tree automaton can recognize the finitely many headers. So each of the two lists is the output of a finite reader that writes symbols from $\Gamma$ instead of bits.
+
+\subsection{Proof of (a), (b) and (e)}
+Let $x\in\Gamma^*$, let $m_0$ consist of the start state and the direction to the right, and let $A=\cell(\enc{\underline{x\,\blank}})\,\cell(\enc{\nil_{m_0}})$. The code of $A$ has the required form, as in \cref{sec:encoder}. For a word $w$ let $(u_w,v_w)$ be the pair of records that arises from $(\underline{x\,\blank},\nil_{m_0})$ by \cref{prop:step} with the choices $w$. It represents $y_w$. Let $C_w=\cell(\enc{u_w})\,\cell(\enc{v_w})$, and let $\rho_w$ be the product of the routes on the way. So $\rho_w$ leads from $A$ to $C_w$.
+
+Let $t$ be a reduct of $A$. As in \cref{sec:proofadd}, the walk for $w$ on $t$ can only take the routes that make up $\rho_w$. So
+\begin{equation}\label{eq:vertex}
+  w\text{ is a vertex of }V(t)\quad\Longleftrightarrow\quad\rho_w\text{ is open in }t,
+\end{equation}
+and in this case $t_w=t\at\rho_w$ is a reduct of $C_w$. By \cref{lem:decode} its label is $y_w$. This proves (a). If $\rho_w$ is open in $t$, then it is open in all reducts of $t$. This proves (b). By (L2) there is a number $N_0$ such that $\rho_w$ is open in $F^{N_0}(A)$. By \cref{lem:yardstick}\,(d) it is open in all terms that are reached from $A$ by a reduction with at least $N_0$ rounds, and a cofinal reduction reaches a reduct of $F^{N_0}(A)$. This proves (e).
+
+\subsection{Terms that display a given part}
+In this subsection a part is a finite set of words that contains $\eps$ and with $wb$ also $w$. The labels are determined by (a). For a part $\prt$ and a bit $b$ let $b^{-1}\prt=\{w:bw\in\prt\}$. This is again a part, or it is empty.
+
+\begin{lemma}\label{lem:parts}
+For every part $\prt$ there is a reduct $A_\prt$ of $A$ such that $V(A_\prt)$ has exactly the vertices $\prt$. We have $A_{\{\eps\}}=A$. If $\prt$ and $\prt\cup\{w\}$ are parts, then $A_\prt\red A_{\prt\cup\{w\}}$. Let $s=\cell(\enc{\nil_{m_0}})$ and $h=[\enc{\underline{x\,\blank}},s]$. If $\prt\neq\{\eps\}$, then $A_\prt=(c\,h)\,r_\prt$ for a reduct $r_\prt$ of $s\,h$, and only the right child is changed in the reduction from $A_\prt$ to $A_{\prt\cup\{w\}}$.
+\end{lemma}
+\begin{proof}
+More generally we define terms $C_\prt$ for every call $C=\cell(\enc u)\,\cell(\enc v)$ of a pair $(u,v)$ that represents a configuration. Let $z=E(u,v)$, and let $K=[K^0,K^1]$ be the pair of commands \cref{eq:two} for the tags of $u$ and $v$. Let $\rho$ be the product of the routes from $C$ to $K\,z$ in mode $\mode{write}$. For $b\in\{0,1\}$ let $C^b$ be the call after the choice $b$, and let $\rho^b$ be the product of the routes from $K^b\,z$ to $C^b$. It begins with $\L\L\R\L$.
+
+By (L3) there is a reduct of $C$ in which $\rho$ is open and leads to $K\,z$ itself. We contract $K\,z$ there and obtain a term $\bar C$ in which $\rho$ leads to the protected application
+\[
+  (K^0\,z)\,(K^1\,z).
+\]
+We think of the two children as two arms, which can now be reduced independently. For $b\in\{0,1\}$ let $\bar K^b$ be a reduct of $K^b\,z$ in which $\rho^b$ is open and leads to $C^b$ itself.
+
+Let $C_{\{\eps\}}=C$. For any other part $\prt$ let $C_\prt$ arise from $\bar C$ in the following way. If $b\notin \prt$, then arm $b$ remains $K^b\,z$. If $b\in \prt$, then arm $b$ is replaced by $\bar K^b$, and in it $C^b$ is replaced by $(C^b)_{b^{-1}\prt}$. This is a definition by recursion, since $b^{-1}\prt$ has fewer elements than $\prt$. By \cref{lem:open}\,(b), $C_\prt$ is a reduct of $C$.
+
+\emph{The vertices of $V(C_\prt)$ are the elements of $\prt$.} For $\prt=\{\eps\}$ note that $C$ is a redex. Its left child is not dark, so no path except $\eps$ is open in $C$. For other $\prt$ the walk for $bw$ on $C_\prt$ follows $\rho$ and then enters arm $b$. If $b\notin \prt$, then this arm is the redex $K^b\,z$, in which no path except $\eps$ is open, and the walk fails. If $b\in \prt$, then the walk goes on to $(C^b)_{b^{-1}\prt}$. By induction it comes to its end if and only if $w\in b^{-1}\prt$, that is, $bw\in \prt$.
+
+\emph{If $\prt$ and $\prt'=\prt\cup\{w\}$ are parts and $w\notin \prt$, then $C_\prt\red C_{\prt'}$.} Let first $w=b$ be a single letter. If $\prt=\{\eps\}$, then $C\red\bar C\red C_{\prt'}$. Otherwise only arm $b$ is different, and $K^b\,z\red\bar K^b$. If $w=bw'$ is longer, then $b\in \prt$, and by induction $(C^b)_{b^{-1}\prt}\red(C^b)_{b^{-1}\prt\cup\{w'\}}$.
+
+For the last statement of the lemma let $C=A$. The way from $A$ begins with the path $\R$, which leads to $s\,h$ by the forced steps $A\to[c,s]\,h\to(c\,h)(s\,h)$. In the proof of \cref{lem:compose} everything else takes place in the right child. So $\bar C$ can be chosen of the form $(c\,h)\,r$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  \newcommand{\parttree}[4]{% name, position, filled vertices, unused
+    \begin{scope}[shift={#2}]
+      \draw[black!55,rounded corners=2pt] (-.95,-1.02) rectangle (.95,.38);
+      \coordinate (e) at (0,.12); \coordinate (0) at (-.42,-.32); \coordinate (1) at (.42,-.32);
+      \coordinate (00) at (-.64,-.76); \coordinate (01) at (-.2,-.76); \coordinate (10) at (.2,-.76); \coordinate (11) at (.64,-.76);
+      \draw[black!55] (e)--(0)--(00) (0)--(01) (e)--(1)--(10) (1)--(11);
+      \foreach \v in {e,0,1,00,01,10,11} \draw[black!55,fill=white] (\v) circle (1.7pt);
+      \foreach \v in {#3} \fill[ink] (\v) circle (2.1pt);
+      \coordinate (#1w) at (-.95,-.32); \coordinate (#1e) at (.95,-.32);
+    \end{scope}}
+  \parttree{a}{(0,0)}{e}{}
+  \parttree{b}{(3.1,1.05)}{e,0}{}
+  \parttree{c}{(3.1,-1.05)}{e,1}{}
+  \parttree{d}{(6.2,1.05)}{e,0,01}{}
+  \parttree{f}{(6.2,-1.05)}{e,0,1}{}
+  \parttree{g}{(9.3,0)}{e,0,1,01}{}
+  \foreach \x/\y in {a/b,a/c,b/d,b/f,c/f,d/g,f/g} \draw[flow,ink] (\x e) -- (\y w);
+\end{tikzpicture}
+\caption{Some reducts of $A$. The small tree in a frame shows the first three levels of the computation tree, and the filled vertices are those that the term displays. Reductions can explore different branches first. They can always be continued until they meet, since the parts can be united.}\label{fig:parts}
+\end{figure}
+
+\subsection{Proof of (d)}
+Let $t\to u$ be reducts of $A$ and let $w$ be a word with the properties in (d). By (a) the labels are $y=y_w$ and $z=y_{wb}=M_b(y_w)$. So $y$ is reachable, and $y\xrightarrow{b}z$ is a transition.
+
+Conversely, let $y=y_w$ and $z=M_b(y)$. Let $\prt$ consist of all prefixes of $w$, and let $\prt'=\prt\cup\{wb\}$. By \cref{lem:parts} there is a reduction from $A_\prt$ to $A_{\prt'}$. By (b) every term in it displays either $\prt$ or $\prt'$. So at one of its contractions the vertex $wb$ appears, and it is the only vertex that appears there. The labels are $y_w=y$ and $y_{wb}=z$ by (a).
+
+\subsection{Proof of (c)}
+We use the notation of \cref{lem:parts} and put $r_{\{\eps\}}=s\,h$. The term $c\,h$ is dark, because $c$ is hot. A dark term is not normal, and its reducts are dark. So there is an infinite reduction $c\,h=l_0\to l_1\to l_2\to\cdots$. We will use it as a clock. All paths in mode $\mode{call}$ begin with $\R$. So for every part $\prt$ and every $k$ the term $l_k\,r_\prt$ displays the same vertices as $l_0\,r_\prt$, and these are the elements of $\prt$. (For $\prt=\{\eps\}$ note that $s\,h$ is a redex.)
+
+Let $\prt_0\subseteq \prt_1\subseteq\cdots$ be parts of $\tree$. The reduction begins with the two steps from $A$ to $l_0\,r_{\{\eps\}}$. Then we reduce the right child until we reach $l_0\,r_{\prt_0}$. To do so, we add the elements of $\prt_0$ one after the other, shorter words first, and use \cref{lem:parts} each time. Then we make the one step $l_0\to l_1$ and arrive at $l_1\,r_{\prt_0}$, which we call $t_{n_0}$. Next we reduce the right child in the same way to $r_{\prt_1}$ and make the step $l_1\to l_2$. This gives $t_{n_1}=l_2\,r_{\prt_1}$. We go on like this. Then $n_0<n_1<\cdots$, and $V(t_{n_i})=\prt_i$. By (b) at most one vertex is added in each contraction, since a term between $l_k\,r_\prt$ and $l_k\,r_{\prt\cup\{w\}}$ displays either $\prt$ or $\prt\cup\{w\}$. This completes the proof of \cref{thm:three}.\qed
+
+\section{Proofs of the two limits}\label{sec:limits}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:four}}{Theorem 4}}\label{sec:prooffour}
+Suppose that all three statements are true. By (a) there are $t_1$ and $t_2$ with $A\red t_1$ and $A\red t_2$ such that $D(t_1)$ is in state $1$ and $D(t_2)$ is in state $2$. By confluence there is a $v$ with $t_1\red v$ and $t_2\red v$. By (b) there is a $u$ with $v\red u$ for which $D(u)$ is defined. By (c) Latch can get from $D(t_1)$ to $D(u)$, and so $D(u)$ is in state $1$. In the same way it is in state $2$. This is a contradiction.\qed
+
+\subsection{Proof of \texorpdfstring{\cref{prop:five}}{Proposition 5}}
+By taking a product we may assume that one finite tree automaton decides both which subterms are active and which terms belong to $\mathcal A$. Let $\kappa(t)$ be the label that it gives to $t$. We call $t$ a \emph{site} if $t$ is active and has no active proper subterm. So $R$ replaces every site $s$ in a term by $P_\alpha[s]$, where $\alpha=\kappa(s)$ and where $P_\alpha[s]$ is the tree $P_\alpha$ with $s$ in every hole.
+
+\emph{The label $\kappa(R^n(s))$ of a site $s$ depends only on $n$ and on $\kappa(s)$.} We use induction on $n$. For $n=0$ there is nothing to prove. Let $\alpha=\kappa(s)$. We have $R^{n+1}(s)=R^n(P_\alpha[s])$. Every subterm of $P_\alpha[s]$ that lies strictly above a hole contains the active term $s$ as a proper subterm. It is not a site, and it never becomes one, because replacing a site leaves a copy of the site. So the rounds act separately on the copies of $s$ and on the largest subtrees $u$ of $P_\alpha$ without holes. Hence $R^n(P_\alpha[s])$ arises from $P_\alpha$ by putting $R^n(s)$ in the holes and $R^n(u)$ in the places of the subtrees $u$. The labels $\kappa(R^n(u))$ depend only on $n$ and $\alpha$, and by induction the same is true for $\kappa(R^n(s))$. Therefore it is true for $\kappa(R^{n+1}(s))$.
+
+So for every $n$ there is a map $\pi_n$ from labels to labels with $\kappa(R^n(s))=\pi_n(\kappa(s))$ for all sites $s$. Now let $t$ be any term. Its sites are pairwise disjoint. For the same reason as before $R^n(t)$ arises from $t$ by replacing each site $s$ by $R^n(s)$. So one obtains $\kappa(R^n(t))$ by labelling $t$ from the leaves to the root as usual, except that a site with the label $\alpha$ gets the label $\pi_n(\alpha)$. For a fixed map $\pi$ in place of $\pi_n$ a finite tree automaton can do this. It keeps track of $\kappa$, of whether an active subterm has occurred, and of the changed label. So the set $\mathcal A_\pi$ of all terms whose changed label belongs to $\mathcal A$ is regular. The set in the proposition is the union of the sets $\mathcal A_{\pi_n}$ for $n\geq0$. There are only finitely many maps from labels to labels, so this is a finite union of regular sets, and it is regular. The argument also shows how to compute $\pi_{n+1}$ from $\pi_n$. So all the maps that occur can be found, and with them the automaton.\qed
+
+\subsection{One redex at a time}\label{sec:onebyone}
+\Cref{thm:one} covers every order that proceeds in rounds, and every order that contracts one innermost redex at a time and leaves none out forever. It does not cover every order that contracts one redex at a time. Consider leftmost outermost reduction, which always contracts the leftmost of the redexes that are contained in no other. It takes $A_x$ in two steps to a protected application $(c\,h)(s\,h)$, as in the proof of \cref{lem:decode}. From then on there is always a redex in the left child, which is dark and has no normal reduct. So this order never touches the right child, where the reader has to look, and our terms do not compute under it. We do not know whether other $\Sc$-terms compute under this order with a finite reader. None of the readings in \cref{tab:readings} asks for one particular order.
+
+\section{How to check the results}\label{sec:check}
+
+\subsection{The formal proof}\label{sec:formal}
+All results of \cref{sec:results}, that is, the five numbered ones and the addendum to \cref{thm:one}, have been verified in Lean~4~\cite{lean} on the basis of its mathematical library Mathlib~\cite{mathlib}. The files are in the directory
+\begin{center}\lean{recursive-emulation/formal}\end{center}
+of the branch \lean{s-combinator-universal} of the repository
+\begin{center}\url{https://github.com/eybmits/pure-s-two-scan-universality}.\end{center}
+To see what has been proved it is enough to read two short files, \lean{StandardSpec.lean} and \lean{MainSpec.lean}. They contain the definitions and the statements, 424 lines in all, and use nothing else but Mathlib. The file \lean{MainTheorems.lean} proves the statements. \Cref{tab:lean} gives the names, and \cref{fig:lean} shows \cref{thm:one} as it stands in the file.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+in this paper & in \lean{MainSpec.lean} & in \lean{MainTheorems.lean}\\
+\midrule
+\cref{thm:one} & \lean{Theorem1} & \lean{theorem1}\\
+the addendum to \cref{thm:one} & \lean{Addendum}, \lean{Announces} & \lean{addendum}\\
+\cref{cor:two} & \lean{Corollary2} & \lean{corollary2}\\
+\cref{thm:three} & \lean{Theorem3}, \lean{Emulates} & \lean{theorem3}\\
+\cref{thm:four} & \lean{Theorem4} & \lean{theorem4}\\
+\cref{prop:five} & \lean{Proposition5} & \lean{proposition5}\\\addlinespace[2pt]
+the two usual orders are rounds (\cref{sec:terms}) & \lean{Orders} & \lean{orders}\\
+$\{t:D(t)\in\lang\}$ is regular (\cref{sec:automata}) & \lean{ReaderRegular} & \lean{reader\_regular}\\
+confluence of $\Sc$ (\cref{sec:twolimits}) & \lean{Confluence} & \lean{confluence}\\
+\bottomrule
+\end{tabular}
+\caption{The results in Lean. All are in the namespace \lean{StandardS}.}\label{tab:lean}
+\end{table}
+
+\begin{figure}[ht]
+\lstinputlisting[style=lean,firstline=52,lastline=68]{../../recursive-emulation/formal/MainSpec.lean}
+\caption{\cref{thm:one} in Lean. A partial function is written \lean{Word}\,$\to$\lean{.}\,\lean{Word}, and \lean{y}\,$\in$\,\lean{f x} means that $f(x)$ is defined and equal to $y$. \lean{D.emit t} is $D(t)$, \lean{inner} is $I$, \lean{x.flatMap d} is $d_{x_1}\cdots d_{x_m}$, and \lean{Through n A t} says that $t$ is reached from $A$ by a reduction containing $n$ rounds.}\label{fig:lean}
+\end{figure}
+
+The command \lean{lake build MainTheorems}, given in the directory \lean{recursive-emulation}, checks everything and prints the axioms that were used. These are the three standard axioms of Lean, \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. We used Lean~4.35.0 and the version \lean{56a0058} of Mathlib. The compiled proof was also replayed from scratch in Lean's kernel with \lean{leanchecker -{}-fresh}, and it was checked with the independent program nanoda, which accepted all $11\,115$ declarations on which the results in \cref{tab:lean} depend. In Lean, ``computable'' means partial recursive in the sense of Mathlib~\cite{carneiro}, and the existence of a universal machine is not assumed but proved.
+
+The formal proof uses the same gates, tables, headers, records and routes as this paper. It is organized differently in some details. For example, it stores the input of \cref{thm:one} in reverse order and frames the output in a slightly different way, and it proves the addendum with the terms of \cref{sec:nondet} for two equal instructions. It treats \cref{thm:one} and the addendum separately. That one and the same reader has both properties follows from the addendum as in \cref{sec:proofone}. The lemmas of \cref{sec:protected,sec:links,sec:tables,sec:machine,sec:step,sec:proofone,sec:nondet} are therefore not verified one by one in the form in which they are printed here. Remarks outside the results in \cref{tab:lean} have not been formalized either. The written proof and the formal proof do not depend on each other.
+
+\subsection{A program and two examples}\label{sec:program}
+The program in \cref{app:program} builds the term $A$ for a given machine and input, applies parallel innermost reduction and runs the reader. It is a direct transcription of the definitions in \cref{sec:links,sec:tables,sec:machine,sec:step,sec:proofone,sec:nondet}. The terms are too large to be written down, but they have few different subterms, and the two children of a protected application can be treated separately. So the program only follows the paths it needs.
+
+The package in \cref{app:wolfram} does the same in the Wolfram Language, for deterministic machines. Its reader is fixed by the states with their labels and the symbols. Only then the compiler takes a Turing machine and its tape, in the form of the built-in function \lean{TuringMachine}. We had no Wolfram kernel and tested the package with the free interpreter Mathics, which is slow and can only treat small machines. For these the package gave the same numbers as the program in \cref{app:program}.
+
+\emph{Example 1.} Let $f(x)$ be the binary successor of $x$, where numbers are written with the lowest digit first, and let $f$ be undefined for the empty word. For a single function no universal machine is needed, and we use the addendum directly. A machine with five states and the symbols $0$, $1$ and $\blank$ is enough. It walks once over the input, carries, announces the digits of the result and then enters a state with the label $\#$. There are $N=440$ tags and $193\,600$ commands. For $x=111$, which stands for $7$, the term $A_x$ has $123\,568\,563\,607$ leaves, but only $609\,638$ different subterms besides $\Sc$. \Cref{tab:successor} shows what the reader finds. The value $D(I^n(A_x))$ is $0001$, which stands for $8$, for all $n\geq32\,527$, and it is undefined for all smaller $n$. For the empty word the reader finds nothing in the first $325\,270$ rounds, and by the addendum it never will.
+
+The reader does not know that it reads a successor. Let us keep the states, their labels and the symbols, and take other instructions, namely those of a machine that exchanges the digits $0$ and $1$. The same reader then finds $000$ for $x=111$, in $I^n(A_x)$ for all $n\geq26\,416$. Only the term is different.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+steps of the machine & 0 & 1 & 2 & 3 & 4 & 5\\
+label of the state & $\cdot$ & 0 & 0 & 0 & 1 & \#\\
+visible in $I^n(A_x)$ for all $n\geq{}$ & 434 & 7\,296 & 13\,572 & 19\,857 & 26\,304 & 32\,527\\
+\bottomrule
+\end{tabular}
+\caption{The successor of $x=111$, as read from the terms $I^n(A_x)$.}\label{tab:successor}
+\end{table}
+
+\emph{Example 2.} The machine with a single state and the symbols $0$ and $1$ that writes in each step the choice $b$ and moves to the right has the computation tree in which the tape at the vertex $w$ contains the word $w$. Here the symbol $0$ is the blank, we have $N=90$, and the term $A$ for the empty input has $953\,241\,473$ leaves and $26\,877$ different subterms besides $\Sc$. \Cref{tab:levels} shows when the levels of the tree become visible. The single term $I^{7985}(A)$ displays all $127$ words of length at most $6$, each one on its own tape.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+length of $w$ & 1 & 2 & 3 & 4 & 5 & 6\\
+number of vertices & 2 & 4 & 8 & 16 & 32 & 64\\
+all visible in $I^n(A)$ for all $n\geq{}$ & 1\,314 & 2\,625 & 3\,947 & 5\,281 & 6\,627 & 7\,985\\
+\bottomrule
+\end{tabular}
+\caption{The levels of the computation tree in Example 2.}\label{tab:levels}
+\end{table}
+
+\emph{Tests.} We ran the program on random machines with two symbols and at most two states and compared the results with a direct simulation. There were no errors.
+\begin{itemize}
+\item All $42\,875$ instances of \cref{eq:algebra} and the other statements of \cref{lem:algebra} hold.
+\item For tables with at most four rows and all keys, whole terms were reduced in 250 random ways. As \cref{lem:table} says, only the port of the key opened.
+\item In Example 1, $D$ finds the successor of $x$ for all $30$ words $x$ of length $1$ to $4$.
+\item For $24$ deterministic machines with three random inputs each, the state and the tape were read correctly after each of the first $14$ steps. In every mode exactly one route opened.
+\item For $6$ further machines and four steps this was repeated under five kinds of reduction: parallel innermost, parallel outermost, rounds with random maximal sets of redexes, the same with random further contractions, and the map $F$ of \cref{sec:protected}. No state became visible later than under $F$.
+\item For $9$ machines with two instructions all vertices of length at most $4$ had the right labels. For each of $36$ random parts of their computation trees a term was reached that displays exactly this part, as in \cref{lem:parts}.
+\end{itemize}
+Both programs, the tests, a script that prints all numbers in the two examples, and the source of this paper are in the directory \lean{universality} of the same branch. The proof does not depend on them.
+
+\section{Related work}\label{sec:related}
+\emph{The combinator $\Sc$.} Waldmann~\cite{waldmann} proved that the set of $\Sc$-terms with a normal form is regular, so that one can decide whether a term belongs to it. The survey by Barendregt, Endrullis, Klop and Waldmann~\cite{starlings} collects what is known about $\Sc$ and asks many questions. We have taken the algebra in \cref{lem:algebra} from it.
+
+\emph{Can $\Sc$ replace $\Kc$?} Vatan~\cite{vatan} proved that $\Kc$ cannot be expressed by $\Sc$ alone, and regarded this as a negative answer to Wolfram's question. There is no contradiction to our results. That theorem is about terms that act on all arguments in a prescribed way. The question here is whether terms can carry out computations while they evolve. For this nothing has to be deleted, as long as the reader can tell the result from everything else.
+
+\emph{Other solutions with a control.} Several solutions were proposed in 2026. As far as we know none of them has been refereed yet, and we have not checked their proofs. In the main theorems of the preprints of Filin~\cite{filin} (14~September), the earliest one that we know of, of Jofré Asenjo~\cite{jofre} (28~September) and of Wen~\cite{wen} (26~November), a finite automaton looks at the term and selects the redex that is contracted next. Wen states that with such a control even the rule $\Sc\to\Sc\,\Sc$ is universal \cite[Theorem~5.2 of version~1]{wen}. In the present paper nothing is selected. The order is parallel innermost, or any other order that proceeds in rounds, and by \cref{prop:five} rules that only copy whole subterms are not universal under parallel innermost replacement.
+
+\emph{Solutions without a control.} Our submission of 25~November 2026~\cite{baumann}, whose first version has been public since 24~November (UTC), proves universality for parallel innermost reduction. There the terms produce candidates for whole computations and bring corresponding cells of the tape together, and a finite automaton checks the rules of a universal machine on these cells. The manuscript~\cite{direct} simulates Turing machines step by step, with a finite reader that does not know their instructions. Tumarkin's two papers~\cite{tumarkin} (12 and 13~December) treat parallel innermost reduction and all fair innermost orders. In the first one a finite automaton that contains the instructions of the machine detects that the machine has halted and reads its output. A second regular set can be reached by some reduction, of any kind, if and only if the machine halts. A supplement to this paper, which is not machine-checked, announces two fixed tests that do not contain the instructions of the machine and detect the halt, one in innermost and one in arbitrary reductions, and a fixed decoder that reads the final tape without the instructions. In the second paper a fixed pattern detects the halt, and a function that does not know the instructions reads the final tape.
+
+\emph{Nondeterministic machines.} Filin's Theorem~5 needs no controller. It is close to (a) and (b) and to parts of (c), (d) and (e) in \cref{thm:three}. It holds for all reductions, and every finite computation appears along every cofinal reduction. There the terms list all candidates for computations, whatever the machine is, and a fixed checker, which reads the instructions of the machine from the term, decides which candidates are correct. The checker always halts, in polynomial time, but it compares whole rows of the tape and is not a finite automaton. In \cref{thm:three} the map $V$ does not know the instructions, finite automata can check what it shows, and by (e) every vertex also appears in all orders that proceed in rounds. In Section~7.6 of the first paper Tumarkin shows that the finite computations of a nondeterministic machine are exactly those that a finite automaton can read from the reducts of one term. There, a computation that can be read from a term need not be readable from the reducts of this term. The obstruction in \cref{thm:four} is similar to Theorem~4 in~\cite{filin}. That theorem is about functions $D$ that are defined everywhere, and about every machine that can make choices that exclude each other.
+
+\emph{Copying rules.} The appendix of~\cite{baumann} contains a decision procedure for the rule that turns $t$ into $\Sc\,t\,t$. The supplement to Tumarkin's first paper announces that one can decide whether a regular set can be reached with a rule that splits leaves, and also with a rule that has the left side of \cref{eq:S} and copies and rotates the arguments. \Cref{prop:five} is about all copying rules.
+
+\emph{What is new.} As far as we know, the following is new. First, one finite reader, which is the same for all functions and is fixed before the instructions of the machine, reads the result in every order that proceeds in rounds, with a common bound on the number of rounds, and what it reads is correct and permanent in every order of reduction, not only in innermost ones. Second, no copying rule is universal in this sense, whichever finite automaton is used. Third, the reducts of a single term display the computation tree of a nondeterministic machine in such a way that nothing is ever lost, every growing sequence of parts occurs, and finite automata that do not know the instructions can check what is displayed.
+
+\section*{Contributions and use of AI}
+The author directed the research. OpenAI Codex assisted extensively in finding and formalizing the proofs. Claude (Anthropic) rebuilt and checked the formal proof, wrote the files \lean{MainSpec.lean} and \lean{MainTheorems.lean} and the programs, simplified the written proof and drafted this text. The author is responsible for the content.
+
+\appendix
+\crefalias{section}{appendix}
+\section{The table of \texorpdfstring{\cref{lem:algebra}}{Lemma 6}}\label{app:table}
+\Cref{tab:algebra} contains the operation $\acts$ of \cref{lem:algebra}. The digits \texttt0 to \texttt9 and \texttt a to \texttt y stand for the numbers $0$ to $34$. Row $a$ and column $b$, both counted from $0$, contain $a\acts b$. So the first two digits of row $0$ say that $0\acts0=1$ and $0\acts1=2$, and the rows $23$ and $34$ consist only of the digit \texttt y for $34$.
+
+\begin{table}[h!]
+\lstset{basicstyle=\ttfamily\fontsize{8.4}{9.2}\selectfont,columns=fixed,basewidth=.53em,numbers=left,aboveskip=0pt,belowskip=0pt,
+  numberstyle=\footnotesize\color{black!60},numbersep=9pt,stepnumber=1}
+\hspace*{\fill}\begin{minipage}[t]{.42\textwidth}
+\lstinputlisting[lastline=18,firstnumber=0]{../program/algebra.txt}
+\end{minipage}\hspace*{\fill}\begin{minipage}[t]{.42\textwidth}
+\lstinputlisting[firstline=19,firstnumber=18]{../program/algebra.txt}
+\end{minipage}\hspace*{\fill}
+\caption{The operation $\acts$ on $\{0,\dots,34\}$.}\label{tab:algebra}
+\end{table}
+
+\section{The construction as a program}\label{app:program}
+The following program is written in Python~3 and needs no libraries. It reads \cref{tab:algebra} from the file \lean{algebra.txt}. A path is a word over the letters \lean{L} and \lean{R}, a direction is one of these two letters, and the blank in Example 1 is written as an underscore. The file in the repository is called \lean{s\_universal.py}.
+
+\medskip
+\lstinputlisting[language=Python,keywordstyle=\bfseries,commentstyle=\color{black!60},stringstyle={}]{../program/s_universal.py}
+
+\section{The construction in the Wolfram Language}\label{app:wolfram}
+The package below contains a compiler from Turing machines to terms, the evolution, the detector and the decoder. In the repository it is called \lean{SUniversal.wl}. Here is an example, a machine that adds one in unary notation. The first line fixes the reader. State~1 announces the digit~1, state~2 announces the end, and there are two symbols. Only then the machine is given, with the number~1 on its tape. The comments show the values, as computed with the program in \cref{app:program}.
+
+\medskip
+\begin{lstlisting}[style=wolfram]
+SReader[{"1", "#"}, 2];
+rules = {{1, 1} -> {1, 1, 1}, {1, 0} -> {2, 1, 1}, {2, 0} -> {2, 0, 1}, {2, 1} -> {2, 1, 1}};
+a = SCompile[rules, {1, {{1}, 0}}];
+SLeaves[a]                           (* the term has 3288965267 leaves *)
+SRead[a, 4811]                       (* None, nothing can be read after 4811 rounds *)
+SRead[a, 4812]                       (* "11", the result after 4812 rounds and forever *)
+\end{lstlisting}
+\medskip
+
+\noindent The package itself follows.
+
+\medskip
+\lstinputlisting[style=wolfram]{../program/SUniversal.wl}

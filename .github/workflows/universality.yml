@@ -1,0 +1,49 @@
+name: Check the universality paper
+on:
+  push:
+    branches: [s-combinator-universal]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: 2
+      MATHLIB_NO_CACHE_ON_UPDATE: 1
+    defaults:
+      run:
+        working-directory: recursive-emulation
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch the pinned version of Mathlib
+        run: lake exe cache get
+      - name: Compile the proof, replay it in the kernel and check it with nanoda
+        run: |
+          lake env python3 -u ../universality/lean/check.py --packages .lake/packages --out "$RUNNER_TEMP/lean"
+          grep "^StandardS\|^SHA-256" ../universality/lean/certificate.log > "$RUNNER_TEMP/expected"
+          grep "^StandardS\|^SHA-256" "$RUNNER_TEMP/lean/certificate.log" > "$RUNNER_TEMP/found"
+          cmp "$RUNNER_TEMP/expected" "$RUNNER_TEMP/found"
+
+  program:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: universality/program
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Compute all numbers in the two examples
+        run: |
+          python3 -B examples.py > "$RUNNER_TEMP/examples.log"
+          cmp examples.log "$RUNNER_TEMP/examples.log"
+      - name: Run the shorter tests (all tests take several hours)
+        run: python3 -B -u tests.py algebra table successor nondeterministic

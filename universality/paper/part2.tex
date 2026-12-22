@@ -1,0 +1,502 @@
+\section{Protected applications}\label{sec:protected}
+
+\subsection{Colours}
+We need a simple way to see that a term will never turn into a term of the form $\Sc\,a\,b$. A finite algebra provides it.
+
+\begin{lemma}\label{lem:algebra}
+There is a binary operation $\acts$ on $\{0,1,\dots,34\}$ such that for all $a,b,x$
+\begin{gather}
+  ((0\acts a)\acts b)\acts x=(a\acts x)\acts(b\acts x),\label{eq:algebra}\\
+  34\acts x=23\acts x=34,\qquad 0\acts a\neq34,\qquad (0\acts a)\acts b\neq34,\label{eq:dark}
+\end{gather}
+and such that $(0\acts0)\acts0=6$, $(0\acts6)\acts0=26$, $(0\acts26)\acts0=25$ and $(0\acts25)\acts0=23$.
+\end{lemma}
+\begin{proof}
+The table of $\acts$ is printed in \cref{app:table}. The first identity amounts to $35^3=42\,875$ comparisons, and the other statements are read off from the table.
+\end{proof}
+
+The operation is due to Barendregt, Endrullis, Klop and Waldmann \cite[Fig.~14]{starlings}, who write $\infty$ for $34$. We use nothing about it except \cref{lem:algebra}.
+
+The \emph{colour} $\chi(t)$ of a term is given by $\chi(\Sc)=0$ and $\chi(a\,b)=\chi(a)\acts\chi(b)$. By \cref{eq:algebra} a redex $\Sc\,a\,b\,x$ and the term $a\,x\,(b\,x)$ have the same colour. It follows by induction on the surrounding term that a contraction, wherever it takes place, does not change the colour of a term. We call $t$ \emph{dark} if $\chi(t)=34$. Then \cref{eq:dark} says the following.
+\begin{enumerate}[label=\textup{(D\arabic*)},leftmargin=3em]
+\item If one reduct of a term is dark, then the term and all its reducts are dark.
+\item If $a$ is dark, then $a\,x$ is dark for all $x$.
+\item Terms of the form $\Sc$, $\Sc\,a$ and $\Sc\,a\,b$ are not dark.
+\end{enumerate}
+A normal term has one of the forms in (D3), since $\Sc$ with three or more arguments contains a redex. So a normal term is not dark, and by (D1) a dark term has no normal reduct.
+
+\subsection{Protected applications and paths}\label{sec:paths}
+In \cref{sec:how} we called $l\,r$ protected if $l$ can never turn into a term of the form $\Sc\,a\,b$. By (D1) and (D3) this is the case if $l$ is dark. From now on we use this simple criterion as the definition and call an application $l\,r$ \emph{protected} if $l$ is dark. The left child of a redex has the form $\Sc\,a\,b$. So a protected application is not a redex, and it will never be one. Its reducts are exactly the terms
+\begin{equation}\label{eq:reducts}
+  l'\,r'\quad\text{with}\quad l\red l'\text{ and }r\red r',
+\end{equation}
+and they are again protected. The two children evolve independently of each other forever.
+
+A \emph{path} is a word over the letters $\L$ and $\R$. We write $t\at p$ for the subterm of $t$ that is reached by following $p$, where $\L$ stands for the left child and $\R$ for the right child, and where only protected applications may be passed. So $t\at\eps=t$, and if $l$ is dark, then
+\[
+  (l\,r)\at\L p=l\at p,\qquad (l\,r)\at\R p=r\at p.
+\]
+In all other cases $t\at p$ is undefined. We say that $p$ is \emph{open} in $t$ if $t\at p$ is defined.
+
+\begin{lemma}\label{lem:open}
+Let the path $p$ be open in $t$.
+\begin{enumerate}
+\item If $t\red u$, then $p$ is open in $u$ and $t\at p\red u\at p$.
+\item If $t\at p\red s$, then the term that arises from $t$ by putting $s$ in place of $t\at p$ is a reduct $t'$ of $t$ with $t'\at p=s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Both statements follow by induction on the length of $p$ from \cref{eq:reducts}.
+\end{proof}
+
+\subsection{A yardstick for reductions}\label{sec:yardstick}
+We want to prove statements about all orders of reduction at once. For this we compare them with one particular map $F$ from terms to terms, which does only what cannot be avoided. Let $F(\Sc)=\Sc$. If $l$ is dark, let $F(l\,r)=F(l)\,F(r)$. If $l$ is not dark and $l\,r$ contains exactly one redex, let $F(l\,r)$ be the result of contracting it. In all other cases let $F(l\,r)=l\,r$.
+
+\begin{lemma}\label{lem:yardstick}
+Let $t,u,v$ be terms with $t\red u$.
+\begin{enumerate}
+\item $t\red F(t)$, and if $p$ is open in $t$, then $F(t)\at p=F(t\at p)$.
+\item $F(t)\red F(u)$.
+\item If $v$ arises from $u$ by a round, then $F(t)\red v$.
+\item If the reduction $t\red u$ contains $n$ rounds, then $F^n(t)\red u$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) is clear from the definition of $F$. We prove (b) and (c) together by induction on $t$. In (b) let $v=F(u)$. In both cases $u\red v$.
+
+Suppose that $t=l\,r$ is protected. Then $u=l'\,r'$ as in \cref{eq:reducts}, and $v=l''\,r''$, where $l''$ and $r''$ arise from $l'$ and $r'$ in the same way as $v$ from $u$. For (b) this is the definition of $F$. For (c) it is true because $l'\,r'$ is not a redex, so that a maximal set of disjoint redexes of $l'\,r'$ consists of one of $l'$ and one of $r'$. By induction $F(l)\red l''$ and $F(r)\red r''$, and so $F(t)=F(l)\,F(r)\red v$.
+
+Suppose that $t$ is not protected. If $F(t)=t$, then $F(t)=t\red u\red v$. Otherwise $t$ contains exactly one redex, and $F(t)$ is the only term that arises from $t$ by one contraction. If the reduction from $t$ to $u$ is not empty, then it begins with $t\to F(t)$, and so $F(t)\red u\red v$. If it is empty, then $u=t$. In (b) we get $v=F(t)$. In (c) the round contracts a maximal set of redexes of $t$, that is, the only redex there is, and again $v=F(t)$.
+
+(d) follows from (c) by induction on $n$. Contractions between the rounds do no harm, because $F^k(t)\red u'$ and $u'\red u''$ imply $F^k(t)\red u''$.
+\end{proof}
+
+By (d) a path that is open in $F^n(t)$ is open in every term that is reached from $t$ by a reduction with at least $n$ rounds.
+
+\section{Links}\label{sec:links}
+
+\subsection{Routes}
+A \emph{route} is a pair $\rho=(\Lambda,p)$ of a finite set $\Lambda$ of paths, which we call \emph{lamps}, and a path $p$. We say that $\rho$ is \emph{open} in $t$ if $p$ and all lamps in $\Lambda$ are open in $t$, and then we put $t\at\rho=t\at p$. So a route leads to the end of its path $p$, but it can only be taken when all of its lamps are lit, that is, open. We write $p$ for the route $(\emptyset,p)$. The product of two routes $\rho=(\Lambda,p)$ and $\rho'=(\Lambda',p')$ is $\rho\rho'=(\Lambda\cup p\Lambda',\,pp')$. It is open in $t$ if and only if $\rho$ is open in $t$ and $\rho'$ is open in $t\at\rho$, and then $t\at(\rho\rho')=(t\at\rho)\at\rho'$. \Cref{lem:open} holds for routes as well.
+
+\begin{definition}\label{def:link}
+Let $a$ and $b$ be terms and let $\rho$ be a route. We write $a\leads{\rho}b$ and say that $\rho$ \emph{leads from $a$ to $b$} if the following three conditions hold.
+\begin{enumerate}[label=\textup{(L\arabic*)},leftmargin=3em]
+\item If $\rho$ is open in a reduct $t$ of $a$, then $t\at\rho$ is a reduct of $b$.
+\item There is an $n$ such that $\rho$ is open in $F^n(a)$.
+\item There is a reduct $t$ of $a$ in which $\rho$ is open and $t\at\rho=b$.
+\end{enumerate}
+We say that $\rho$ is \emph{blocked} at $a$ if $\rho$ is not open in any reduct of $a$.
+\end{definition}
+
+The first condition says that $\rho$ never leads to anything wrong. The second says that $\rho$ will be open sooner or later in every order that proceeds in rounds. The third says that one can open $\rho$ and leave $b$ untouched. It is needed only for the nondeterministic machines in \cref{sec:nondet}.
+
+\begin{lemma}\label{lem:compose}
+If $a\leads{\rho}b$ and $b\leads{\rho'}b'$, then $a\leads{\rho\rho'}b'$. If $a\leads{\rho}b$ and $\rho'$ is blocked at $b$, then $\rho\rho'$ is blocked at $a$.
+\end{lemma}
+\begin{proof}
+Let $\rho\rho'$ be open in a reduct $t$ of $a$. Then $t\at\rho$ is a reduct of $b$ in which $\rho'$ is open. So $\rho'$ is not blocked at $b$, and if $b\leads{\rho'}b'$, then $t\at(\rho\rho')=(t\at\rho)\at\rho'$ is a reduct of $b'$. This proves the second statement and (L1).
+
+For (L2) let $\rho$ be open in $s=F^m(a)$ and let $\rho'$ be open in $F^n(b)$. Then $b\red s\at\rho$ by (L1). \Cref{lem:yardstick} yields $F^n(b)\red F^n(s\at\rho)=F^n(s)\at\rho$. So $\rho'$ is open in $F^n(s)\at\rho$, and $\rho\rho'$ is open in $F^{m+n}(a)$.
+
+For (L3) take a reduct $t$ of $a$ with $t\at\rho=b$ and a reduct $s$ of $b$ with $s\at\rho'=b'$. Put $s$ in place of $t\at\rho$ in $t$.
+\end{proof}
+
+Most of our links come from short reductions in which there is no choice.
+
+\begin{lemma}\label{lem:forced}
+Let $a=a_0\to a_1\to\cdots\to a_n=l\,r$, where $l$ is dark. For $i<n$ let $a_i$ contain exactly one redex, and let the left child of $a_i$ not be dark. Then $a\leads{\L}l$ and $a\leads{\R}r$.
+\end{lemma}
+\begin{proof}
+The reducts of $a$ are $a_0,\dots,a_{n-1}$ and the reducts of $l\,r$. The paths $\L$ and $\R$ are not open in the former. So (L1) follows from \cref{eq:reducts}. By definition $F^n(a)=l\,r$. This gives (L2) and (L3).
+\end{proof}
+
+We call the steps of such a reduction \emph{forced}. Note that a term with a normal reduct is not dark. In the reductions below this is how one sees that the left child is not dark.
+
+\subsection{Pairs, cells and gates}\label{sec:pairs}
+From now on we write
+\[
+  [a,b]=\Sc\,a\,b,\qquad\text{so that}\qquad[a,b]\,x\to(a\,x)(b\,x).
+\]
+The term $[a,b]$ is normal if $a$ and $b$ are normal. We call a term $a$ \emph{hot} if $a\,x$ is dark for every term $x$. Let
+\begin{align*}
+  \ell&=[[[[\Sc,\Sc],\Sc],\Sc],\Sc], & \cell(u)&=[\Sc\,c,\Sc\,u], & G_0&=[\Sc,\Sc\,c],\\
+  c&=[\ell,\Sc], & \pack{K,H}&=[c,[K,H]], & G_1&=[\Sc\,c,\Sc\,c].
+\end{align*}
+We call $\cell(u)$ the \emph{cell} of $u$, and $G_0$ and $G_1$ the \emph{closed} and the \emph{open gate}. Note that $G_1=\cell(c)$.
+
+\begin{lemma}\label{lem:hot}
+The term $\ell$ is hot. If $a$ is hot, then $[a,b]$ is hot for every $b$. For every $u$ the cell $\cell(u)$ is hot.
+\end{lemma}
+\begin{proof}
+By \cref{lem:algebra} we have $\chi(\ell)=23$, and so $\ell\,x$ is dark for every $x$. If $a$ is hot, then $[a,b]\,x$ has the reduct $(a\,x)(b\,x)$, which is dark by (D2). So $[a,b]\,x$ is dark by (D1). In particular $c$ is hot. For arbitrary $u$ and $x$ we have
+\begin{equation}\label{eq:cell}
+  \cell(u)\,x\;\to\;[c,x]\,[u,x]\;\to\;\bigl(c\,[u,x]\bigr)\bigl(x\,[u,x]\bigr),
+\end{equation}
+and the last term is dark, since $c$ is hot.
+\end{proof}
+
+\begin{lemma}\label{lem:basic}
+Let $a,b,u,x,K,H$ be normal, and let $a$ and $K$ be hot.
+\begin{enumerate}
+\item $[a,b]\,x\leads{\L}a\,x$ and $[a,b]\,x\leads{\R}b\,x$.
+\item $\cell(u)\,x\leads{\R}x\,[u,x]$.
+\item $\pack{K,H}\,x\leads{\R\L}K\,x$ and $\pack{K,H}\,x\leads{\R\R}H\,x$.
+\item $G_1\,[K,H]\leads{\R\L}K\,\pack{K,H}$.
+\item $G_1\,x\leads{\R}x\,[c,x]$, but the path $\R$ is blocked at $G_0\,x$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) and (b) follow from \cref{lem:forced}. Since all parts are normal, the only redex in $[a,b]\,x$ is the whole term, and the same holds for the first two terms in \cref{eq:cell}. Their left children have the form $\Sc\,p\,q$ and are not dark, but $a\,x$ and $c\,[u,x]$ are dark. For (c) use (a) twice. The first half of (e) is (b) for $u=c$. For (d) let $y=[K,H]$. By (e) and (a) we have
+\[
+  G_1\,y\leads{\R}y\,[c,y]\leads{\L}K\,[c,y]\qquad\text{and}\qquad[c,y]=\pack{K,H}.
+\]
+For the second half of (e) note that $G_0\,x\to[x,[c,x]]$, and that this reduct is normal. The left children of these two terms are $[\Sc,\Sc\,c]$ and $\Sc\,x$. They are not dark by (D3), so $\R$ is not open.
+\end{proof}
+
+So a gate decides whether something is visible. An open gate, applied to $[K,H]$, hands over $K$, and it hands it over together with an argument that contains both $K$ and $H$. This is how a command found in a table gets access to the state of the computation.
+
+\section{Looking up a table}\label{sec:tables}
+Fix a path $\sigma$ and put $r=\R\sigma$. We call $r$ a \emph{segment}.
+
+\emph{Wires.} For a path $w$ and a term $a$ let $W_w(a)$ be defined by
+\[
+  W_\eps(a)=a,\qquad W_{\L w}(a)=[W_w(a),c],\qquad W_{\R w}(a)=[c,W_w(a)].
+\]
+If $a$ is normal and hot, then so is $W_w(a)$, and by \cref{lem:basic}\,(a)
+\begin{equation}\label{eq:wire}
+  W_w(a)\,x\leads{w}a\,x\qquad\text{for all normal }x.
+\end{equation}
+
+\emph{Strips.} For words of bits let $Z_\sigma(\eps)=c$ and $Z_\sigma(b\zeta)=[[c,G_b],W_\sigma(Z_\sigma(\zeta))]$, where $b\in\{0,1\}$. Strips are normal and hot. For normal $x$ we get
+\begin{equation}\label{eq:strip}
+  Z_\sigma(b\zeta)\,x\leads{\L\R}G_b\,x,\qquad Z_\sigma(b\zeta)\,x\leads{r}Z_\sigma(\zeta)\,x
+\end{equation}
+from \cref{lem:basic}\,(a) and \cref{eq:wire}. So the path $r^g\,\L\R$ leads to gate number $g$, counted from $0$. We write $1_k$ for the word of $N$ bits whose only $1$ is in place $k$, where $0\leq k<N$. The number $N$ is fixed.
+
+\emph{Tables.} Let $K_0,\dots,K_{N-1}$ be normal and hot. We put
+\[
+  \Row_i=W_{r^{N-i}}(\cell(K_i)),\qquad \Tab_\sigma(K_0,\dots,K_{N-1})=[\Row_0,[\Row_1,\dots,[\Row_{N-1},\ell]\dots]].
+\]
+This term is again normal and hot. Its rows are found at the paths $\R^i\L$.
+
+\emph{Keys.} We say that a normal term $H$ \emph{shows $k$ along $\sigma$} if
+\begin{equation}\label{eq:shows}
+  H\,[K,H]\leads{\sigma}Z_\sigma(1_k)\,[K,H]\qquad\text{for all normal }K.
+\end{equation}
+The reader tests row $i$ by means of the path
+\[
+  \port_i^\sigma=\R^i\L\;r^{N+1}\;\L\R\R\L.
+\]
+After $\R^i\L$ this path is the same for all rows, and it does not depend on the key.
+
+\begin{lemma}\label{lem:table}
+Let $H$ be normal and let it show $k$ along $\sigma$. Then
+\[
+  \Tab_\sigma(K_0,\dots,K_{N-1})\,H\leads{\port_k^\sigma}K_k\,\pack{K_k,H},
+\]
+and $\port_i^\sigma$ is blocked at $\Tab_\sigma(K_0,\dots,K_{N-1})\,H$ for all $i\neq k$.
+\end{lemma}
+\begin{proof}
+Let $0\leq i<N$ and $y=[K_i,H]$. Let $b=1$ if $i=k$, and $b=0$ otherwise. We follow the path $\port_i^\sigma$ step by step.
+\begin{align*}
+  \Tab_\sigma(K_0,\dots,K_{N-1})\,H
+  &\leads{\R^i\L}\Row_i\,H &&\text{by \cref{lem:basic}\,(a)}\\
+  &\leads{r^{N-i}}\cell(K_i)\,H &&\text{by \cref{eq:wire}}\\
+  &\leads{\R}H\,y &&\text{by \cref{lem:basic}\,(b)}\\
+  &\leads{\sigma}Z_\sigma(1_k)\,y &&\text{by \cref{eq:shows}}\\
+  &\leads{r^i\L\R}G_b\,y &&\text{by \cref{eq:strip}.}
+\end{align*}
+Because of $\R\sigma=r$ this makes $(N-i)+1+i=N+1$ segments, so the path up to here is $\R^i\L\,r^{N+1}\,\L\R$. If $i=k$, then $b=1$, and by \cref{lem:basic}\,(d) the path $\R\L$ leads from $G_1\,y$ to $K_k\,\pack{K_k,H}$. If $i\neq k$, then $b=0$, and $\R$ is blocked at $G_0\,y$ by \cref{lem:basic}\,(e). Now apply \cref{lem:compose}.
+\end{proof}
+
+Note that the other commands do become visible, but at other depths. In row $i$ the open gate hands over $K_i$ at depth $N-i+1+k$. A reader that looks for commands everywhere would find all of them. Our reader looks only at depth $N+1$, and there it finds only the right one (\cref{fig:table}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=11.5mm,y=8mm,every node/.style={font=\footnotesize}]
+  \fill[pale] (3.55,.55) rectangle (4.45,-3.35);
+  \node[black!60,anchor=east] at (.55,.25) {depth in segments};
+  \foreach \d in {1,...,6} \node[black!60] at (\d,.25) {\d};
+  \foreach \i in {0,1,2} {
+    \node[anchor=east] at (.3,{-.55-.95*\i}) {row \i};
+    \draw[black!60] (.6,{-.55-.95*\i}) -- ({6-\i},{-.55-.95*\i});
+    \foreach \g in {0,1,2} {
+      \ifnum\g=1
+        \node[draw=ink,fill=ink,text=white,minimum width=9.6mm,inner sep=2.5pt,text height=1.4ex,text depth=.3ex] at ({4-\i+\g},{-.55-.95*\i}) {open};
+      \else
+        \node[draw=black!60,fill=white,text=black!70,minimum width=9.6mm,inner sep=2.5pt,text height=1.4ex,text depth=.3ex] at ({4-\i+\g},{-.55-.95*\i}) {closed};
+      \fi}
+    \pgfmathtruncatemacro{\last}{3-\i}
+    \foreach \d in {1,...,\last} \fill[black!60] (\d,{-.55-.95*\i}) circle (1.3pt);}
+  \node[ink] at (4,-3.7) {the reader looks here};
+\end{tikzpicture}
+\caption{The table for $N=3$ and the key $k=1$. Every row sees the same strip of three gates, of which gate $1$ is open. Row $i$ is preceded by $3-i$ dummy segments (dots). At depth $N+1=4$ only row $1$ has an open gate.}\label{fig:table}
+\end{figure}
+
+\section{A Turing machine as a term}\label{sec:machine}
+
+\subsection{The tape as two lists}
+We first treat a deterministic machine. In state $q$ on the symbol $g$ it goes to state $q'$, writes $g'$ and moves in the direction $d'$, where $(q',g',d')=\delta(q,g)$. The machine never stops. We store the direction $d$ of its last move together with its state. At the start $d$ is the direction to the right.
+
+The tape is described by two lists of symbols. The \emph{front} list $X$ begins with the symbol under the head and continues in the direction $d$. The \emph{back} list $Y$ begins with the symbol next to the head on the other side and continues in the opposite direction. The lists are finite, and all symbols beyond their ends are blank. Let $\tl(X)$ be the list $X$ without its first symbol, where $\tl(\eps)=\eps$. If the machine writes $g'$ and moves in the direction $d'$, then the new lists are
+\begin{equation}\label{eq:lists}
+\begin{aligned}
+  X'&=\tl(X), & Y'&=g'\,Y, &&\text{if $d'=d$ (the machine goes \emph{straight}),}\\
+  X'&=Y, & Y'&=g'\,\tl(X), &&\text{if $d'\neq d$ (the machine \emph{turns}).}
+\end{aligned}
+\end{equation}
+
+\subsection{Records}
+A \emph{mark} is a pair $m=(q,d)$ of a state and a direction. A \emph{record} is one of the following: $\zero$, or $\nil_m$, or $\cons_m(g,t)$, or $\straight_m(g,u,v)$, or $\turn_m(g,u,v)$, where $m$ is a mark, $g$ is a symbol, and $t,u,v$ are records. Every record $u$ stands for a list:
+\begin{gather*}
+  \List(\zero)=\List(\nil_m)=\eps,\qquad \List(\straight_m(g,u,v))=g\,\List(v),\\
+  \List(\cons_m(g,t))=g\,\List(t),\qquad \List(\turn_m(g,u,v))=g\,\tl(\List(u)).
+\end{gather*}
+The first three kinds are used to write down the input. The last two are made by the machine. If $u$ and $v$ are records for the front and the back list before a step, then by \cref{eq:lists} one of $\straight_m(g',u,v)$ and $\turn_m(g',u,v)$ is a record for the back list after the step. No old record is changed. The new one contains both.
+
+We also need a record $\tl(u)$ for the list $\tl(\List(u))$. Let $t^\circ=t$ if $\List(t)\neq\eps$, and $t^\circ=\zero$ otherwise. We put
+\begin{equation}\label{eq:tail}
+\begin{gathered}
+  \tl(\zero)=\tl(\nil_m)=\zero,\qquad \tl(\straight_m(g,u,v))=v^\circ,\\
+  \tl(\cons_m(g,t))=t^\circ,\qquad \tl(\turn_m(g,u,v))=\tl(u).
+\end{gathered}
+\end{equation}
+Then $\List(\tl(u))=\tl(\List(u))$. Let $e(u)=1$ if this list is empty, and $e(u)=0$ otherwise. By induction, $e(u)=1$ if and only if $\tl(u)=\zero$.
+
+The \emph{tag} of a record consists of four things: its kind ($\zero$, $\nil$, $\cons$, $\straight$ or $\turn$), its mark, its first symbol $g$, and the bit $e(u)$. Mark and symbol can be missing. There are
+\[
+  N=5\,(2|Q|+1)(|\Gamma|+1)\cdot2
+\]
+possible tags. We number them from $0$ to $N-1$ and use a tag and its number interchangeably.
+
+If the record $w=\straight_m(g',u,v)$ or $w=\turn_m(g',u,v)$ is written in a step from $u$ and $v$, then its tag is determined by the tags of $u$ and $v$. Indeed, the mark of $v$ gives $q$ and $d$. The symbol of $u$ gives $g$, where a missing symbol is a blank. From $(q',g',d')=\delta(q,g)$ we get the kind, the mark $m=(q',d')$ and the symbol $g'$. If the machine goes straight, then $e(w)=1$ if and only if $v$ has no symbol. If it turns, then $e(w)=e(u)$. So there is a function $\nextop$ on pairs of tags with
+\[
+  \tagop(w)=\nextop(\tagop(u),\tagop(v)).
+\]
+If the second tag has no mark, let the value of $\nextop$ be $\tagop(\zero)$. This case does not occur in a computation.
+
+\subsection{Headers}
+Every record carries a header that makes its tag visible in three ways. Let
+\[
+  \beta=\L\L\L,\qquad \varphi=\R\R\R\R\L\L\R\L.
+\]
+Let $n_0=\Sc$ and $n_{k+1}=\Sc\,n_k$. For a tag $k$ and a bit $z$ we define the \emph{header}
+\[
+  J(k,z)=[\,Z_\beta(1_k),\,[\,Z_\varphi(1_k),\,[\,Z_\eps(\lit(k,z)),\,\Sc\,n_k\,]\,]\,].
+\]
+The first two strips show the tag to two tables, one for the back record and one for the front record. The word $\lit(k,z)$ consists of the eight bits in \cref{tab:lamps}. They say which of the lamps will be lit that guide the reader. The unary number $n_k$ is used only to read off a configuration in \cref{sec:nondet}. Headers are normal and hot.
+
+\begin{table}[ht]
+\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.13\textwidth}*{8}{>{\centering\arraybackslash}p{.081\textwidth}}@{}}
+\toprule
+bit & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+is 1 if and only if the kind in $k$ is & $\nil$ or $\cons$ & neither $\nil$ nor $\cons$ & $\nil$ or $\cons$ & $\straight$ & $\turn$ & $\turn$ & not $\turn$ and $z=1$ & not $\turn$ and $z=0$\\
+\bottomrule
+\end{tabular}
+\caption{The bits of $\lit(k,z)$.}\label{tab:lamps}
+\end{table}
+
+\subsection{Commands that write}
+For terms $a$, $b$ and $J$ let
+\begin{gather*}
+  \feed(a,b)=[\Sc\,b,a],\qquad \make=[[\Sc\,\Sc,\Sc\,(\Sc\,c)],\Sc\,(\Sc\,c)],\\
+  \pput(J)=\feed(\Sc\,J,\feed(\Sc,\make)).
+\end{gather*}
+
+\begin{lemma}\label{lem:put}
+Let $J$ and $z$ be normal, let $J$ be hot, and let $s=[J,z]$. Then $\pput(J)$ is normal and hot, and
+\[
+  \pput(J)\,z\leads{\L\L\R\L}s\,\cell(s).
+\]
+\end{lemma}
+\begin{proof}
+First let $b$ be hot. Then $\feed(a,b)$ is hot, because for every $x$
+\begin{equation}\label{eq:feed}
+  \feed(a,b)\,x\;\to\;[b,x]\,(a\,x)\;\to\;\bigl(b\,(a\,x)\bigr)\bigl(x\,(a\,x)\bigr),
+\end{equation}
+and the last term is dark. If $a$, $b$, $x$ and $a\,x$ are normal, then these two steps are forced, and so the path $\L$ leads from $\feed(a,b)\,x$ to $b\,(a\,x)$.
+
+Now let $y$ be any term and $n=\Sc\,(\Sc\,c)\,y$. Then
+\begin{equation}\label{eq:make}
+\begin{aligned}
+  \make\,y\;&\to\;\bigl([\Sc\,\Sc,\Sc\,(\Sc\,c)]\,y\bigr)\,n\;\to\;\bigl(\Sc\,\Sc\,y\,n\bigr)\,n\\
+  &\to\;[n,y\,n]\,n\;\to\;(n\,n)\bigl(y\,n\,n\bigr).
+\end{aligned}
+\end{equation}
+Here $n=[\Sc\,c,y]$ is hot, since $n\,x\to[c,x](y\,x)\to(c\,(y\,x))(x\,(y\,x))$ and $c$ is hot. So the last term in \cref{eq:make} is dark, and $\make$ is hot. Hence $\feed(\Sc,\make)$ and $\pput(J)$ are hot. They are clearly normal.
+
+Now we follow the path. With $a=\Sc\,J$ we have $a\,z=\Sc\,J\,z=s$, and with $a=\Sc$ we have $a\,s=\Sc\,s$. These terms are normal, so
+\[
+  \pput(J)\,z\leads{\L}\feed(\Sc,\make)\,s\leads{\L}\make\,y\qquad\text{with }y=\Sc\,s.
+\]
+For this $y$ we get $n=[\Sc\,c,\Sc\,s]=\cell(s)$. The four steps in \cref{eq:make} are forced, because $y$, $n$ and $y\,n=[s,n]$ are normal. Moreover $s$ is hot, because $J$ is. So we get
+\[
+  \make\,y\leads{\R}y\,n\,n=[s,n]\,n\leads{\L}s\,n=s\,\cell(s)
+\]
+from \cref{lem:forced} and \cref{lem:basic}\,(a).
+\end{proof}
+
+\subsection{The encoding}\label{sec:encoding}
+Now we put everything together. For tags $i$ and $j$ let $e(i)$ be the last component of $i$, and let
+\begin{align*}
+  K_{ij}&=\pput\bigl(J(\nextop(i,j),e(i))\bigr), & T&=\Tab_\beta(B_0,\dots,B_{N-1}),\\
+  B_j&=\Tab_\varphi(K_{0j},\dots,K_{N-1,j}), & L&=[T,\cell(\enc\zero)]\quad\text{with}\quad\enc\zero=[J(\tagop(\zero),0),\Sc].
+\end{align*}
+So $T$ is a table with two keys. The first is the tag $j$ of the back record, the second is the tag $i$ of the front record. We call $L$ the \emph{library}. The other records are encoded as follows.
+\begin{equation}\label{eq:enc}
+\begin{aligned}
+  \enc{\nil_m}&=[J(k,0),[L,\cell(\enc\zero)]],\qquad \enc{\cons_m(g,t)}=[J(k,0),[L,\cell(\enc t)]],\\
+  \enc w&=[J(k,e(u)),E(u,v)]\quad\text{for }w=\straight_m(g,u,v)\text{ and }w=\turn_m(g,u,v),
+\end{aligned}
+\end{equation}
+where $k$ is the tag of the record on the left. For $i=\tagop(u)$ and $j=\tagop(v)$ we put
+\[
+  H(u,v)=[\enc v,[\enc v,[\enc u,\cell(\enc v)]]],\qquad E(u,v)=\pack{K_{ij},\pack{B_j,H(u,v)}}.
+\]
+All these terms are normal, and $\enc u$ is hot for every record $u$. The definition is not circular: headers depend only on tags, commands on headers, tables on commands, and the encoding of a record on the encodings of the records it contains.
+
+A pair $(u,v)$ of records is represented by the term $\cell(\enc u)\,\cell(\enc v)$. We call it the \emph{call} of $(u,v)$.
+
+\section{One step of the machine}\label{sec:step}
+
+\subsection{The program of the reader}
+The reader has to find its way from the call of one configuration to the call of the next. It works in eight modes, and in each mode it can choose between the routes listed in \cref{tab:program}. The lamps are the paths
+\[
+  \lambda_i=\L\;\R\R\L\;\R^i\;\L\R\R\qquad(0\leq i\leq7).
+\]
+We say that $(\mu,a)$ \emph{leads to} $(\nu,b)$ and write $(\mu,a)\vdash(\nu,b)$ if one of the routes of mode $\mu$, with the next mode $\nu$, leads from $a$ to $b$ and all other routes of mode $\mu$ are blocked at $a$. We write $\vdash^*$ for any number of such steps.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+mode & lamp & path & next mode & where the path leads\\
+\midrule
+$\mode{call}$ & & $\R\R\R\R\L$ & $\mode{library}$ & the back record\\\addlinespace[2pt]
+$\mode{library}$ & $\lambda_0$ & $\R\L\L$ & $\mode{outer}$ & the table $T$\\
+ & $\lambda_1$ & $\R^5\L$ & $\mode{library}$ & an older back record\\\addlinespace[2pt]
+$\mode{outer}$ & & $\port^\beta_j$\quad$(0\leq j<N)$ & $\mode{inner}$ & the table $B_j$\\\addlinespace[2pt]
+$\mode{inner}$ & & $\port^\varphi_i$\quad$(0\leq i<N)$ & $\mode{write}$ & the command $K_{ij}$\\\addlinespace[2pt]
+$\mode{write}$ & & $\L\L\R\L$ & $\mode{next}$ & the new back record\\\addlinespace[2pt]
+$\mode{next}$ & $\lambda_5$ & $\R^8$ & $\mode{call}$ & the next call\\
+ & $\lambda_6$ & $\R^5\L$ & $\mode{blank}$ & the old back record\\
+ & $\lambda_7$ & $\R^7\L$ & $\mode{tail}$ & the old front record\\\addlinespace[2pt]
+$\mode{blank}$ & $\lambda_0$ & $\R\L\R$ & $\mode{call}$ & the next call\\
+ & $\lambda_1$ & $\R^5\L$ & $\mode{blank}$ & an older back record\\\addlinespace[2pt]
+$\mode{tail}$ & $\lambda_2$ & $\R\R$ & $\mode{call}$ & the next call\\
+ & $\lambda_3$ & $\R^8$ & $\mode{call}$ & the next call\\
+ & $\lambda_4$ & $\R^7\L$ & $\mode{tail}$ & an older front record\\
+\bottomrule
+\end{tabular}
+\caption{The program of the reader. It depends only on the number $N$ of tags.}\label{tab:program}
+\end{table}
+
+\subsection{Moving between records}
+\begin{lemma}\label{lem:lamp}
+Let $s=[J(k,z),E]$ and $x$ be normal, and let $0\leq i\leq7$. If bit $i$ of $\lit(k,z)$ is $1$, then the route $(\{\lambda_i\},\R)$ leads from $s\,x$ to $E\,x$. If it is $0$, then $\lambda_i$ is blocked at $s\,x$.
+\end{lemma}
+\begin{proof}
+Let $J=J(k,z)$, and let $b$ be bit $i$ of $\lit(k,z)$. By \cref{lem:basic}\,(a) and \cref{eq:strip}
+\[
+  s\,x\leads{\L}J\,x\leads{\R\R\L}Z_\eps(\lit(k,z))\,x\leads{\R^i\L\R}G_b\,x.
+\]
+If $b=0$, then $\R$ is blocked at $G_0\,x$, and so $\lambda_i$ is blocked at $s\,x$. If $b=1$, then $\lambda_i$ leads from $s\,x$ to $x\,[c,x]$, by \cref{lem:basic}\,(e). So $\lambda_i$ is open in $F^n(s\,x)$ for some $n$. The path $\R$ leads from $s\,x$ to $E\,x$. This gives (L1) and (L2) for the route $(\{\lambda_i\},\R)$. For (L3) contract $s\,x\to(J\,x)(E\,x)$ and then reduce only the left child until $\lambda_i$ is open.
+\end{proof}
+
+We call $v$ \emph{grounded} if $v=\nil_m$, or $v=\cons_m(g,t)$, or $v=\straight_m(g,u',v')$ or $v=\turn_m(g,u',v')$ with $v'$ grounded. So one reaches a nil or a cons if one goes from $v$ to older and older back records.
+
+\begin{lemma}\label{lem:move}
+Let $x$ be normal.
+\begin{enumerate}
+\item If $v$ is grounded, then $(\mode{library},\enc v\,x)\vdash^*(\mode{outer},T\,x)$ and $(\mode{blank},\enc v\,x)\vdash^*(\mode{call},\cell(\enc\zero)\,x)$.
+\item If $e(u)=0$, then $(\mode{tail},\enc u\,x)\vdash^*(\mode{call},\cell(\enc{\tl(u)})\,x)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first note where the parts of $E(u,v)$ are. By \cref{lem:basic}\,(c) the path $\R\R\R\R$ leads from $E(u,v)\,x$ to $H(u,v)\,x$. By \cref{lem:basic}\,(a) we have
+\[
+  H(u,v)\,x\leads{\L}\enc v\,x,\qquad H(u,v)\,x\leads{\R\R\L}\enc u\,x,\qquad H(u,v)\,x\leads{\R\R\R}\cell(\enc v)\,x.
+\]
+Let $w=\straight_m(g,u,v)$ or $w=\turn_m(g,u,v)$. Together with \cref{lem:lamp} this gives the following three links from $\enc w\,x$, each provided that bit $i$ in the header of $\enc w$ is $1$.
+\begin{equation}\label{eq:back}
+  \enc w\,x\leads{(\{\lambda_i\},\R^5\L)}\enc v\,x,\qquad
+  \enc w\,x\leads{(\{\lambda_i\},\R^7\L)}\enc u\,x,\qquad
+  \enc w\,x\leads{(\{\lambda_i\},\R^8)}\cell(\enc v)\,x.
+\end{equation}
+
+(a) We use induction on $v$. Let $v$ be a nil or a cons. Then lamp $\lambda_0$ is lit and $\lambda_1$ is blocked. We have $\enc v=[J,[L,\cell(\enc t)]]$ for some $t$, and $L=[T,\cell(\enc\zero)]$ is hot. So \cref{lem:lamp} and \cref{lem:basic}\,(a) lead to $L\,x$ along $\R\L$, and then to $T\,x$ along $\L$ and to $\cell(\enc\zero)\,x$ along $\R$. Now let $v=\straight_m(g,u',v')$ or $v=\turn_m(g,u',v')$. Then $\lambda_0$ is blocked and $\lambda_1$ is lit. By \cref{eq:back} we get to $\enc{v'}\,x$ in the same mode. Since $v'$ is grounded, the induction hypothesis applies.
+
+(b) We use induction on $u$. Because of $e(u)=0$, the record $u$ is neither $\zero$ nor a nil. If $u=\cons_m(g,t)$, then $\tl(u)=t$. Only $\lambda_2$ is lit among $\lambda_2$, $\lambda_3$ and $\lambda_4$, and $\R\R$ leads to $\cell(\enc t)\,x$. If $u=\straight_m(g,u',v')$, then $\tl(u)=v'$. Only $\lambda_3$ is lit, and $\R^8$ leads to $\cell(\enc{v'})\,x$ by \cref{eq:back}. If $u=\turn_m(g,u',v')$, then $\tl(u)=\tl(u')$ and $e(u')=e(u)=0$. Only $\lambda_4$ is lit, and $\R^7\L$ leads to $\enc{u'}\,x$ in the same mode. Now use the induction hypothesis.
+\end{proof}
+
+\subsection{The step}
+We say that a pair $(u,v)$ of records \emph{represents} a configuration if $v$ is grounded, the mark of $v$ consists of the state and of the direction of the last move, and $\List(u)$ and $\List(v)$ are the front and the back list, possibly up to blanks at their ends. In mode $\mode{call}$ the reader also wants to know the tag of the back record. For this it has the paths
+\[
+  \theta_j=\R\R\R\R\L\;\L\L\;(\R\beta)^j\;\L\R\R\qquad(0\leq j<N).
+\]
+
+\begin{proposition}\label{prop:step}
+Let $(u,v)$ represent a configuration, let $(q,d)$ be the mark of $v$, and let $(q',g',d')=\delta(q,g)$, where $g$ is the first symbol of $\List(u)$ or a blank. Let $m=(q',d')$ and
+\begin{align*}
+  u'&=\tl(u), & v'&=\straight_m(g',u,v) &&\text{if }d'=d,\\
+  u'&=v, & v'&=\turn_m(g',u,v) &&\text{if }d'\neq d.
+\end{align*}
+Then $(u',v')$ represents the next configuration, and
+\[
+  (\mode{call},\,\cell(\enc u)\,\cell(\enc v))\;\vdash^*\;(\mode{call},\,\cell(\enc{u'})\,\cell(\enc{v'})).
+\]
+Moreover, for $j=\tagop(v)$ the path $\theta_j$ leads from $\cell(\enc u)\,\cell(\enc v)$ to some term, and for $j\neq\tagop(v)$ it is blocked at $\cell(\enc u)\,\cell(\enc v)$.
+\end{proposition}
+\begin{proof}
+The first statement follows from \cref{eq:lists} and \cref{eq:tail}, and $v'$ is grounded because $v$ is. Let $i=\tagop(u)$ and $j=\tagop(v)$. We abbreviate
+\[
+  s=\cell(\enc v),\qquad h=[\enc u,s],\qquad h'=[\enc v,h],\qquad H=[\enc v,h']=H(u,v).
+\]
+By \cref{lem:basic}\,(a) and (b) we have the links
+\begin{equation}\label{eq:call}
+  \cell(\enc u)\,s\leads{\R}s\,h\leads{\R}h\,h'\leads{\R}s\,h'\leads{\R}h'\,H\leads{\L}\enc v\,H.
+\end{equation}
+In the second step, for example, $\cell(\enc v)\,h$ leads to $h\,[\enc v,h]=h\,h'$. So the way through mode $\mode{call}$ leads to $\enc v\,H$ in mode $\mode{library}$. Since $v$ is grounded, \cref{lem:move}\,(a) takes us to $T\,H$ in mode $\mode{outer}$.
+
+\emph{The two tables.} The term $H$ shows $j$ along $\beta=\L\L\L$. Indeed, for $y=[K,H]$ with normal $K$ we have
+\[
+  H\,y\leads{\L}\enc v\,y\leads{\L}J\,y\leads{\L}Z_\beta(1_j)\,y,
+\]
+where $J$ is the header of $\enc v$. By \cref{lem:table} we get from $T\,H$ to $B_j\,H_1$ with $H_1=\pack{B_j,H}$, and the other ports are blocked. The term $H_1$ shows $i$ along $\varphi=\R\R\R\R\L\L\R\L$, because for $y=[K,H_1]$ we have
+\[
+  H_1\,y\leads{\R\R}H\,y\leads{\R\R\L}\enc u\,y\leads{\L}J\,y\leads{\R\L}Z_\varphi(1_i)\,y,
+\]
+where $J$ is now the header of $\enc u$. By \cref{lem:table} we get from $B_j\,H_1$ to $K_{ij}\,\pack{K_{ij},H_1}=K_{ij}\,E(u,v)$ in mode $\mode{write}$, and the other ports are blocked.
+
+\emph{The new record.} We have $\tagop(v')=\nextop(i,j)$. So $K_{ij}=\pput(J(\tagop(v'),e(u)))$, and by \cref{eq:enc}
+\[
+  [J(\tagop(v'),e(u)),E(u,v)]=\enc{v'}.
+\]
+Therefore \cref{lem:put} leads us to $\enc{v'}\,\cell(\enc{v'})$ in mode $\mode{next}$. Let $x=\cell(\enc{v'})$. We have arrived at $\enc{v'}\,x$ and are looking for $\cell(\enc{u'})\,x$.
+
+\emph{The next front record.} If the machine turns, then only $\lambda_5$ is lit among $\lambda_5$, $\lambda_6$ and $\lambda_7$. By \cref{eq:back} the path $\R^8$ leads to $\cell(\enc v)\,x$, and $u'=v$. If it goes straight and $e(u)=1$, then only $\lambda_6$ is lit. We get to $\enc v\,x$ in mode $\mode{blank}$ and, by \cref{lem:move}\,(a), to $\cell(\enc\zero)\,x$. And $u'=\tl(u)=\zero$. If it goes straight and $e(u)=0$, then only $\lambda_7$ is lit. We get to $\enc u\,x$ in mode $\mode{tail}$ and, by \cref{lem:move}\,(b), to $\cell(\enc{\tl(u)})\,x$.
+
+\emph{The tag.} By \cref{eq:call} and \cref{eq:strip} the path $\R\R\R\R\L\,\L\L\,(\R\beta)^{j'}\L\R$ leads from the call to $G_1\,H$ if $j'=j$, and to $G_0\,H$ otherwise. Now use \cref{lem:basic}\,(e).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize}]
+  \node[full] (A) at (0,0) {$\cell(\enc u)\,\cell(\enc v)$};
+  \node[box] (B) at (4.6,0) {$\enc v\,H$};
+  \node[box] (C) at (9.8,0) {$T\,H$};
+  \node[box] (D) at (9.8,-1.6) {$B_j\,\pack{B_j,H}$};
+  \node[box] (E) at (4.6,-1.6) {$K_{ij}\,E(u,v)$};
+  \node[box] (F) at (0,-1.6) {$\enc{v'}\,\cell(\enc{v'})$};
+  \node[full] (G) at (0,-3.2) {$\cell(\enc{u'})\,\cell(\enc{v'})$};
+  \draw[flow] (A) -- node[above]{$\mode{call}$} (B);
+  \draw[flow] (B) -- node[above]{$\mode{library}$} (C);
+  \draw[flow] (C) -- node[right,align=left]{$\mode{outer}$: table $T$,\\key $j=\tagop(v)$} (D);
+  \draw[flow] (D) -- node[above]{$\mode{inner}$: table $B_j$,} node[below]{key $i=\tagop(u)$} (E);
+  \draw[flow] (E) -- node[above]{$\mode{write}$} (F);
+  \draw[flow] (F) -- node[right]{$\mode{next}$, and $\mode{blank}$ or $\mode{tail}$: find the next front record} (G);
+\end{tikzpicture}
+\caption{One step of the machine. Each arrow stands for one or more links and shows the modes of the reader. Everywhere on the way exactly one route can be open.}\label{fig:step}
+\end{figure}

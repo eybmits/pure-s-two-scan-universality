@@ -1,0 +1,217 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+The combinator $\Sc$ has a single reduction rule,
+\begin{equation}\label{eq:S}
+  \Sc\,x\,y\,z\;\to\;x\,z\,(y\,z).
+\end{equation}
+Together with $\Kc\,x\,y\to x$ it forms combinatory logic, which goes back to Schönfinkel~\cite{schoenfinkel} and can compute whatever a Turing machine can compute. This paper is about $\Sc$ alone.
+
+There are things that it cannot do. The rule copies $z$ and deletes nothing, so a term never gets smaller, and $\Kc$ cannot be expressed by $\Sc$~\cite{vatan}. Moreover, Waldmann~\cite{waldmann} showed that one can decide whether an $\Sc$-term has a normal form. A computation by $\Sc$ therefore cannot announce its result by coming to a halt. In 2021 Wolfram~\cite{wolfram} asked whether $\Sc$ on its own is computation universal nevertheless, and offered a prize for the answer.
+
+The question is meant in the sense that is usual for systems that run forever. An \emph{encoder} writes a program and its input as an initial term. The term evolves by rule~\cref{eq:S} alone. A \emph{detector} notices that the result is there, and a \emph{decoder} reads it. The encoder, the detector and the decoder must not be capable of universal computation themselves. Otherwise they could do the work, and $\Sc$ would only watch.
+
+So every claim that $\Sc$ is universal has to answer one objection. Is it $\Sc$ that computes, or is it something around $\Sc$? \emph{We show that $\Sc$ is universal, and that nothing around it can be doing the computing.}
+
+\subsection{The answer}\label{sec:answer}
+Here is what we prove, in words. The precise statements are in \cref{sec:results}.
+
+\emph{Deterministic computation} (\cref{thm:one}). There is one finite automaton $D$ that labels a tree from the leaves to the root and then follows one path down. For every computable partial function $f$ on binary words there is a way to write each word $x$ as a term $A_x$, which replaces every letter of $x$ by a fixed block. Let $A_x$ evolve by parallel innermost reduction, so that in every round all redexes are contracted that contain no other redex. If $f(x)$ is defined, then $D$ reads $f(x)$ from some term of the evolution. If $f(x)$ is undefined, then $D$ reads nothing from any term of the evolution.
+
+This holds in a strong form. The reader $D$ can be fixed before the instructions of the simulated machine are known. Whatever redexes are contracted and in whatever order, $D$ never reads a wrong answer, and an answer that can be read once can be read forever after. And every order that proceeds in rounds, each of which contracts a maximal set of disjoint redexes, produces the answer after a number of rounds that does not depend on the choices.
+
+\emph{Nondeterministic computation} (\cref{thm:three}). For every nondeterministic Turing machine there is a term $A$ whose reducts display finite parts of the computation tree of the machine. No reduct displays anything false, nothing that is displayed is ever lost, every growing sequence of finite parts is displayed along some reduction, and the contractions that reveal exactly one new configuration correspond to the transitions of the machine. Finite automata that know nothing about the instructions of the machine can check what a term displays. A term must be allowed to display several configurations at once. Since $\Sc$-reduction is confluent, nothing like this is possible if a term displays only one (\cref{thm:four}).
+
+\emph{Undecidability.} There is a regular set of trees for which no algorithm decides whether the evolution of a given term ever meets it (\cref{cor:two}). For the set of normal forms this is decidable, by Waldmann's theorem.
+
+\subsection{Only \texorpdfstring{$\Sc$}{S} can be doing the computing}\label{sec:only}
+Three things surround the evolving term: the encoder, the order of reduction, and the reader, which is detector and decoder in one. If $\Sc$ did not do the computing in \cref{thm:one}, then one of them would have to do it. Wolfram's announcement~\cite{wolfram} demands that the encoder, the detector and the decoder are too weak for that. It makes no such demand on the order of reduction. We go one step further and rule out the order as well.
+
+\emph{The encoder} replaces each letter of the input by a fixed block. It puts a fixed word in front and a word at the end that depends only on $f$. If $f$ is a universal function, then this word is fixed as well, and the program is a part of the input.
+
+\emph{The order} is standard parallel reduction. No controller looks at the term and selects the next step, and the order knows nothing about the program, the input or the reader. It need not be chosen with care either. In every order of reduction, what the reader finds is correct and permanent, and every order that proceeds in rounds leads to the result. An order that neglects a part of the term forever can miss the result, for example leftmost outermost reduction (\cref{sec:onebyone}).
+
+\emph{The reader} is one finite automaton for all functions, and it always halts. It is fixed before the instructions of the simulated machine are known, and it serves all machines with the same states, labels and symbols (addendum to \cref{thm:one}). The instructions are only in the term. The reader knows how to find its way from one record of the machine to the next (\cref{tab:program}), and which states announce a letter or the end of the result.
+
+\emph{A control experiment.} One might still suspect that a finite automaton can find more in a growing term than $\Sc$ has put there. So let us keep the order, admit every finite automaton, and exchange only the rule. If we take a rule that only copies whole subterms, such as $\Sc\to\Sc\,\Sc$, then for every finite automaton one can decide whether the evolution of a given term ever reaches a term that the automaton accepts (\cref{prop:five}). So no such rule is universal in this sense, whichever automaton is used. For $\Sc$ there is an automaton for which this is undecidable. So growth, this order and a finite automaton are not enough. The rule has to do more than copy, as $\Sc\,x\,y\,z\to x\,z\,(y\,z)$ does.
+
+\subsection{How this answers the question as it was posed}\label{sec:fit}
+The announcement leaves open which definition of universality is the right one, and it discusses a strong and a weaker one. \Cref{tab:readings} goes through its points one by one and says what we prove about each of them.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.41\textwidth}@{\hspace{1.2em}}>{\raggedright\arraybackslash}p{.52\textwidth}@{}}
+\toprule
+What the announcement asks for & What this paper provides\\
+\midrule
+The encoder is not universal. & It replaces each letter by a fixed block and adds a fixed beginning and an end that depends only on $f$, see~\cref{eq:code}.\\\addlinespace[4pt]
+The detector and the decoder are not universal, and one can show that they always halt. & Both are done by one finite automaton $D$, the same for all $f$. It always halts, after a number of steps that is at most linear in the size of the term (\cref{sec:automata}). It is fixed before the instructions of the simulated machine are known (addendum to \cref{thm:one}).\\\addlinespace[4pt]
+\emph{Weaker definition.} Some order of evaluation carries out any given deterministic computation. & \cref{thm:one}, for one order that is fixed in advance, parallel innermost reduction. The same holds for parallel outermost reduction and for all other orders that proceed in rounds.\\\addlinespace[4pt]
+Detector and decoder work on some or on all branches of the multiway system. & \cref{thm:one}\,(a): they are never wrong, on any branch. \cref{thm:one}\,(c): they succeed on every cofinal branch (\cref{sec:terms}). On other branches they can miss the result (\cref{sec:onebyone}).\\\addlinespace[4pt]
+\emph{Strong definition.} The multiway system of $\Sc$ emulates that of a nondeterministic Turing machine. & \cref{thm:three}, in the sense of its statements (a) to (e). Finite automata check what a term displays. \cref{thm:four} shows that a term has to display several configurations at once.\\\addlinespace[4pt]
+\emph{Best case.} There is Wolfram Language code for a compiler that turns a given Turing machine into an initial term, and for the detector and the decoder. & The package in \cref{app:wolfram} contains all of this (\cref{sec:program}). The theorems have a written proof and a proof in Lean~4 (\cref{sec:formal}).\\
+\bottomrule
+\end{tabular}
+\caption{The question and the answer. The \emph{multiway system} of a term consists of all its reducts and all contractions between them.}\label{tab:readings}
+\end{table}
+
+Two remarks on the scope of these results. First, universality in the weaker sense is \cref{thm:one} alone. It does not depend on how one reads the word ``emulates'' in the strong definition. Second, some order of evaluation has to be chosen. The announcement does not prescribe one. The simplest orders that work here are parallel innermost and parallel outermost reduction. An order that contracts one redex at a time works if it always contracts an innermost redex and leaves none out forever. It can fail if it neglects some part of the term forever. For our terms leftmost outermost reduction, one redex at a time, is such an order (\cref{sec:onebyone}).
+
+\emph{Earlier solutions.} The main theorems of the earlier preprints that we know of~\cite{filin,jofre}, beginning with Filin's of 14 September 2026, use a finite controller to select each contraction. A further theorem of Filin needs no controller, but there the detector is a polynomial-time checker and not a finite automaton. To our knowledge, our submission of 25 November 2026~\cite{baumann} was the first to prove universality under a standard order of reduction, without such a controller and with a finite automaton as the detector. The present paper strengthens that result. There the automaton checks the rules of a universal machine, and the theorem is about parallel innermost reduction alone. Here the reader is fixed before the rules of the machine, what it reads is correct in every order of reduction, and nondeterministic machines are treated as well. \Cref{sec:related} compares all solutions that we know of.
+
+\subsection{How it works}\label{sec:how}
+Write $[a,b]$ for $\Sc\,a\,b$. Then $[a,b]\,x\to(a\,x)(b\,x)$, so a pair hands its argument to both components. Suppose that $a\,x$ can never turn into a term of the form $\Sc\,p\,q$. Then $(a\,x)(b\,x)$ will never be a redex. Its two halves stay where they are and evolve side by side, independently of each other, forever. We call such an application protected. A nested pair applied to $x$ turns into a tree of protected applications, and the argument arrives at every component (\cref{fig:pair}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=10mm,y=9.5mm]
+  \node[box] (l) at (-3.6,-.95) {$[a_0,[a_1,[a_2,a_3]]]\;x$};
+  \draw[flow] (-1.35,-.95) -- node[above,font=\footnotesize]{three steps} (.75,-.95);
+  \node[dot] (r) at (3.4,0) {};
+  \node[dot] (s) at (4.4,-.95) {};
+  \node[dot] (t) at (5.4,-1.9) {};
+  \node[full] (a) at (2.4,-.95) {$a_0\,x$};
+  \node[full] (b) at (3.4,-1.9) {$a_1\,x$};
+  \node[full] (c) at (4.4,-2.85) {$a_2\,x$};
+  \node[full] (d) at (6.4,-2.85) {$a_3\,x$};
+  \begin{scope}[ink,semithick,every node/.style={font=\footnotesize,black!60}]
+  \draw (r) -- node[above left=-2pt]{$\L$} (a); \draw (r) -- node[above right=-2pt]{$\R$} (s);
+  \draw (s) -- node[above left=-2pt]{$\L$} (b); \draw (s) -- node[above right=-2pt]{$\R$} (t);
+  \draw (t) -- node[above left=-2pt]{$\L$} (c); \draw (t) -- node[above right=-2pt]{$\R$} (d);
+  \end{scope}
+\end{tikzpicture}
+\caption{A nested pair hands its argument to all components. If $a_0$, $a_1$ and $a_2$ are suitable, the four subterms on the right stay at the places $\L$, $\R\L$, $\R\R\L$ and $\R\R\R$ forever.}\label{fig:pair}
+\end{figure}
+
+So $\Sc$ works like a table in which all entries are looked up at the same time. The right entry is there, but so are all the wrong ones, and since nothing is ever deleted they stay. The automaton must find the right entry without knowing the key.
+
+This is the main device of the paper. A table has rows $0,\dots,N-1$, and row $i$ contains a command $K_i$. The key $k$ is stored as a strip of $N$ gates, of which only gate $k$ is open. All rows see the same strip, but row $i$ sees it from a distance: $N-i$ dummy segments come first. So gate $g$ is found at depth $N-i+1+g$ in row $i$, and the open gate is found at depth $N-i+1+k$. This is equal to $N+1$ if and only if $i=k$ (\cref{fig:table}). The automaton looks at depth $N+1$ in every row, for every key, and finds an open gate in row $k$ and nowhere else. What comes through this gate is the command $K_k$, applied to a package that contains the whole current state of the computation.
+
+The rest is bookkeeping. A Turing machine is represented by two records, one for each side of its tape. Records are never changed. In each step the machine looks up a command in a table with two keys, one for each record, and the command writes a new record that contains the two old ones. The automaton finds its way back to an old record by means of a few gates in the header of each record.
+
+\subsection{How to read this paper}
+\Cref{sec:results} contains the definitions and the results. The proof of \cref{thm:one} takes up \cref{sec:protected,sec:links,sec:tables,sec:machine,sec:step,sec:proofone}, about eleven pages. \Cref{sec:nondet} proves \cref{thm:three}, and \cref{sec:limits} proves the two remaining results. The proofs are complete. The key step is a single table lookup (\cref{lem:table}). Apart from induction on finite trees and words, we use the existence of a universal Turing machine and one finite calculation, the check of a $35\times35$ multiplication table (\cref{lem:algebra}). \Cref{tab:notation} lists the notation that is used throughout.
+
+Independently of the written proof, all results of \cref{sec:results} have been verified in Lean~4. \Cref{sec:check} says how to repeat this. \Cref{app:program,app:wolfram} contain programs for the encoder, the evolution and the automaton, in Python and in the Wolfram Language.
+
+\begin{table}[ht]
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$I(t)$ & the term after one round of parallel innermost reduction & \cref{sec:terms}\\
+$D(t)$ & the word that the reader $D$ reads from $t$ & \cref{sec:automata}\\
+$t\at p$ & the subterm of $t$ at the end of the path $p$ & \cref{sec:paths}\\
+$F(t)$ & the yardstick with which all reductions are compared & \cref{sec:yardstick}\\
+$a\leads{\rho}b$ & the route $\rho$ leads from $a$ to $b$ & \cref{def:link}\\
+$[a,b]$, $\cell(u)$ & the pair $\Sc\,a\,b$, and the cell of $u$ & \cref{sec:pairs}\\
+$G_0$, $G_1$ & the closed and the open gate & \cref{sec:pairs}\\
+$Z_\sigma(\zeta)$, $\Tab_\sigma$ & a strip of gates, and a table & \cref{sec:tables}\\
+$\enc u$ & the term that encodes the record $u$ & \cref{sec:encoding}\\
+$\cell(\enc u)\,\cell(\enc v)$ & the \emph{call} that represents a configuration & \cref{sec:encoding}\\
+\bottomrule
+\end{tabular}
+\caption{Notation, and where it is introduced.}\label{tab:notation}
+\end{table}
+
+\section{Definitions and results}\label{sec:results}
+
+\subsection{Terms and reduction}\label{sec:terms}
+Terms are built from the constant $\Sc$ by application: $\Sc$ is a term, and if $a$ and $b$ are terms, then $(a\,b)$ is a term. We omit parentheses to the left, so $a\,b\,c$ means $((a\,b)\,c)$. A term is a binary tree whose leaves are all $\Sc$. We call $a$ the left child and $b$ the right child of $a\,b$. The \emph{code} of a term is the binary word given by
+\[
+  \code(\Sc)=0,\qquad \code(a\,b)=1\,\code(a)\,\code(b).
+\]
+
+A \emph{redex} is a term of the form $\Sc\,a\,b\,x$. To \emph{contract} an occurrence of a redex $\Sc\,a\,b\,x$ in a term means to replace it by $a\,x\,(b\,x)$. We write $t\to u$ if $u$ arises from $t$ by contracting one redex, anywhere in $t$, and $t\red u$ if $u$ arises from $t$ by finitely many contractions, possibly none. In the second case $u$ is a \emph{reduct} of $t$. A term without redexes is \emph{normal}.
+
+Two occurrences of redexes are disjoint if neither contains the other. A \emph{round} contracts a maximal set of pairwise disjoint redexes all at once. If the term is normal, a round changes nothing. The two usual ways to choose the set are \emph{parallel innermost} reduction, which contracts all redexes that contain no other redex, and \emph{parallel outermost} reduction, which contracts all redexes that are contained in no other redex. We write $I(t)$ for the result of one round of parallel innermost reduction. A reduction $t\red u$ \emph{contains $n$ rounds} if it consists of $n$ rounds and of any further contractions before, between and after them. A sequence $t_0\red t_1\red t_2\red\cdots$ is a \emph{cofinal} reduction from $t_0$ if every reduct of $t_0$ reduces to some $t_i$. The standard example is Gross--Knuth reduction, which contracts all redexes of $t_i$ together with their copies on the way to $t_{i+1}$ \cite[Section~13.2]{barendregt}.
+
+\subsection{Finite automata on terms}\label{sec:automata}
+A \emph{finite tree automaton} has finitely many labels, a label for $\Sc$, and a table that gives a label for every pair of labels. It labels all subterms of a term from the leaves to the root, where the label of $a\,b$ is the table entry for the labels of $a$ and $b$. A set of terms is \emph{regular} if there is a finite tree automaton such that the label of $t$ determines whether $t$ is in the set~\cite{tata}.
+
+A \emph{finite reader} $D$ consists of a finite tree automaton and a finite control. Given a term $t$, the automaton first labels all subterms of $t$. Then the control starts at the root, in a fixed state. What it does next depends only on its state and on the label of the subterm where it is. It fails, or it stops, or it moves to the left or right child, changes its state and writes at most one bit. It also fails if it tries to move down from a leaf. If the control stops, then $D(t)$ is the word that it has written. If it fails, then $D(t)$ is undefined. So a finite reader passes once over the term and then follows a single path, and it always halts, after a number of steps that is at most linear in the size of $t$.
+
+If $D$ is a finite reader and $\lang$ is a regular set of words, then the set of all terms $t$ with $D(t)\in\lang$ is regular. To see this, let a finite automaton for $\lang$ read the bits while $D$ writes them. For a term $t$ let $g_t$ be the function that gives, for each state of the control and each state of the word automaton, the state of the word automaton at the end if the control starts at the root of $t$, or says that the control fails. There are finitely many functions of this kind, and $g_{a\,b}$ is determined by $g_a$, $g_b$ and the label of $a\,b$. So a finite tree automaton can compute $g_t$. In particular, the set of terms for which $D$ is defined is regular.
+
+\subsection{Deterministic computation}\label{sec:det}
+\begin{theorem}\label{thm:one}
+There are a finite reader $D$ and words $a,d_0,d_1\in\words$ with the following property. A partial function $f$ from $\words$ to $\words$ is computable if and only if there is a word $b\in\words$ such that for every $x=x_1\cdots x_m\in\words$ the word
+\begin{equation}\label{eq:code}
+  a\,d_{x_1}d_{x_2}\cdots d_{x_m}\,b
+\end{equation}
+is the code of a term $A_x$ for which
+\begin{equation}\label{eq:main}
+  D(I^n(A_x))=y\ \text{ for some } n\geq0\quad\Longleftrightarrow\quad f(x)=y\qquad(y\in\words).
+\end{equation}
+If $f$ is computable, then $b$ can be chosen such that the following holds as well, for all $x$.
+\begin{enumerate}
+\item If $A_x\red t$ and $D(t)=y$, then $f(x)=y$, and $D(u)=y$ for all reducts $u$ of $t$.
+\item If $f(x)=y$, then there is a number $N$ such that $D(t)=y$ for every term $t$ that is reached from $A_x$ by a reduction containing at least $N$ rounds.
+\item If $f(x)=y$, then along every cofinal reduction from $A_x$ the reader $D$ has the value $y$ from some term on.
+\end{enumerate}
+\end{theorem}
+
+Only the constant word $b$ depends on $f$. The encoder \cref{eq:code} replaces letters by blocks and adds a beginning and an end. The detector and the decoder are the finite reader $D$, the same for all $f$.
+
+In statement (b) the choice of the redexes is free in every round. Parallel innermost and parallel outermost reduction are two special cases. Reductions that contract one innermost redex after the other are covered too, if no innermost redex is left out forever. In such a reduction an innermost redex stays as it is until it is contracted. So the contractions of all innermost redexes of the first term can be moved to the beginning, where they form a round, and one can go on in this way.
+
+One can also keep $b$ fixed and make the program a part of the input. To do so, apply the theorem to a universal function $f$, which takes a program and an input, written as one binary word $x$. Then the encoder, the rule, the order of reduction and the reader are all fixed once and for all.
+
+\Cref{thm:one} does not say what the reader knows about the machine that computes $f$. It need not know any instruction of this machine, and this can be made precise. A \emph{deterministic machine} has a finite set $Q$ of states, a finite set $\Gamma$ of symbols that contains a blank $\blank$, and for each state and each symbol an instruction. An instruction gives a new state, a symbol to write, and a direction, left or right. The tape is infinite in both directions. To start the machine on a word $x\in\Gamma^*$ in a given state means to write $x$ on an otherwise blank tape and to put the head on the first symbol of $x$, or on a blank if $x$ is empty. Let every state carry one of the four labels $\cdot$, $0$, $1$, $\#$. We say that the machine \emph{announces} the word $y\in\words$ if the labels of the states that it goes through, from the start state on and with all dots left out, begin with $y\,\#$.
+
+\begin{addendum}
+Let $Q$ be a finite set of states, each with one of the four labels, and let $\Gamma$ be a finite set of symbols with a blank. There is one finite reader $D$ for all deterministic machines with the states $Q$ and the symbols $\Gamma$, whatever their instructions are. For every such machine and every start state there are words $a,b\in\words$ and $d_g\in\words$ $(g\in\Gamma)$ such that for every $x=x_1\cdots x_m\in\Gamma^*$ the word \cref{eq:code} is the code of a term $A_x$ for which \textup{(a)}, \textup{(b)} and \textup{(c)} hold if ``$f(x)=y$'' means that the machine, started on $x$, announces $y$.
+\end{addendum}
+
+So the reader is fixed before the instructions are known. The instructions are a part of the term, and whatever is done with them is done by contractions. In \cref{sec:proofone} we prove the addendum and derive \cref{thm:one} from it by means of a universal machine.
+
+\begin{corollary}\label{cor:two}
+There is a regular set $\mathcal A$ of terms for which the following two problems are undecidable. Given a term $t$, is there an $n\geq0$ with $I^n(t)\in\mathcal A$? Given a term $t$, does $t$ have a reduct in $\mathcal A$?
+\end{corollary}
+
+If $\mathcal A$ is the set of normal terms, both problems are decidable by Waldmann's theorem~\cite{waldmann}, since a term that has a normal form reaches it in every order of reduction~\cite{starlings}. If $\mathcal A$ is finite, they are decidable as well, because a contraction never makes a term smaller. The word problem for $\Sc$, which asks whether two given terms are convertible, is a different question. It is open \cite[Question~30]{starlings}.
+
+\subsection{Nondeterministic computation}\label{sec:nondetresults}
+From now on a \emph{machine} has for each state and each symbol two instructions, numbered $0$ and $1$, which may be equal. Otherwise it is defined like a deterministic machine. A \emph{configuration} consists of a state and of the tape as it is seen from the head. For a configuration $y$ let $M_b(y)$ be the configuration after instruction $b\in\{0,1\}$. We write $y\xrightarrow{b}M_b(y)$ and call this a \emph{transition} of $M$.
+
+Fix a start state and a word $x$ over $\Gamma$. Let $y_\eps$ be the configuration in which $M$ is started on $x$, and let $y_{wb}=M_b(y_w)$ for $w\in\words$ and $b\in\{0,1\}$. The \emph{computation tree} of $M$ on $x$ is the infinite binary tree whose vertices are the words $w\in\words$, where $w$ carries the label $y_w$. A \emph{part} of this tree is a finite set of vertices that contains $\eps$ and with every vertex $wb$ also the vertex $w$, together with the labels of its vertices.
+
+\begin{theorem}\label{thm:three}
+Let $Q$ and $\Gamma$ be finite sets with $Q\neq\emptyset$ and $\blank\in\Gamma$. There is a map $V$ that assigns to every term a finite binary tree whose vertices are labelled with configurations, and that has the following two properties.
+
+\emph{Finite automata can check what $V$ shows.} For every regular set $\lang\subseteq\words$ and every state $q\in Q$, the set of all terms $t$ for which $V(t)$ has a vertex $w\in\lang$ whose label has the state $q$ is regular.
+
+\emph{$V$ shows the computation trees of all machines.} For every machine $M$ with states $Q$ and symbols $\Gamma$ and for every start state there are binary words $a$, $a'$ and $d_g$ $(g\in\Gamma)$ such that for every $x=x_1\cdots x_m\in\Gamma^*$ the word $a\,d_{x_1}\cdots d_{x_m}\,a'$ is the code of a term $A$ with the following properties. Let $\tree$ be the computation tree of $M$ on $x$.
+\begin{enumerate}
+\item If $t$ is a reduct of $A$, then $V(t)$ is a part of $\tree$.
+\item If $A\red t\red u$, then $V(t)\subseteq V(u)$.
+\item For all parts $\prt_0\subseteq\prt_1\subseteq\prt_2\subseteq\cdots$ of $\tree$ there are a reduction $A=t_0\to t_1\to t_2\to\cdots$ and numbers $n_0<n_1<n_2<\cdots$ with $V(t_{n_i})=\prt_i$ for all $i$. Each $V(t_{j+1})$ has at most one vertex more than $V(t_j)$.
+\item Let $y$ and $z$ be configurations and $b\in\{0,1\}$. Then $y$ is reachable from $y_\eps$ and $y\xrightarrow{b}z$ is a transition of $M$ if and only if there are reducts $t\to u$ of $A$ and a word $w$ such that $wb$ is the only vertex of $V(u)$ that is not in $V(t)$, the label of $w$ in $V(t)$ is $y$, and the label of $wb$ in $V(u)$ is $z$.
+\item For every $w\in\words$ there is a number $N$ such that $w$ is a vertex of $V(t)$ for every $t$ that is reached from $A$ by a reduction containing at least $N$ rounds. Along every cofinal reduction $t_0\red t_1\red\cdots$ from $A$ the word $w$ is a vertex of $V(t_i)$ for all sufficiently large $i$.
+\end{enumerate}
+\end{theorem}
+
+The map $V$ depends neither on the instructions of $M$ nor on $x$, and it does not do the computing. For the states in the labels the first property makes sure of that. To see this, let $M$ be a universal Turing machine whose two instructions are always equal, and let $q$ be a state that it enters exactly when it has finished. A finite automaton can check whether $V(t)$ has a vertex whose label has the state $q$. By (a) and (e) some reduct of $A$ passes this check if and only if $M$ finishes, and no algorithm can decide this. So it is the reduction of $A$ that computes. Finite readers can also read the tapes in the labels, as we show in \cref{sec:check-V}, but this is not a part of the theorem.
+
+The reducts of $A$ and the contractions between them form the multiway system of $A$. Seen through $V$, it carries the multiway system of $M$ in the following sense. Nothing is false and nothing is lost, by (a) and (b). Every way in which the knowledge of $\tree$ can grow does occur, by (c). And the edges at which exactly one vertex appears correspond to the transitions of $M$, by (d). At every other edge either nothing changes or several vertices appear at once. The latter can happen if one part of the term has been reduced ahead of the others. By (c) it can always be avoided. If the two instructions are always equal, then $M$ is deterministic, and all vertices of the same length have the same label.
+
+\subsection{Two limits}\label{sec:twolimits}
+A nondeterministic machine can make choices that exclude each other forever. Let \emph{Latch} be the machine with states $0,1,2$ and with $\blank$ as its only symbol that starts in state $0$, whose instruction $b\in\{0,1\}$ leads from state $0$ to state $1+b$, and which never leaves the states $1$ and $2$. (Its head always moves to the right.) Recall that a relation $\to$ on a set $X$ is \emph{confluent} if $a\red b$ and $a\red c$ imply that there is a $d$ with $b\red d$ and $c\red d$. The reduction of $\Sc$-terms is confluent, and so is the reduction of terms built from $\Sc$ and $\Kc$ \cite{barendregt,starlings}.
+
+\begin{theorem}\label{thm:four}
+Let $\to$ be a confluent relation on a set $X$, let $A\in X$, and let $D$ be a partial function from $X$ to the configurations of Latch. Then the following three statements are not all true.
+\begin{enumerate}
+\item Both configurations that Latch reaches from its start in one step are of the form $D(t)$ with $A\red t$.
+\item If $A\red t$, then there is a $u$ with $t\red u$ for which $D(u)$ is defined.
+\item If $A\red t\red u$ and if $D(t)$ and $D(u)$ are defined, then Latch can get from $D(t)$ to $D(u)$.
+\end{enumerate}
+\end{theorem}
+
+So \cref{thm:three} cannot be improved to a statement in which each term stands for a single configuration. This has nothing to do with the weakness of $\Sc$, since it is also true for $\Sc$ and $\Kc$ together. The proof in \cref{sec:prooffour} works in the same way for every machine that can reach two configurations from which it cannot reach a common one.
+
+The second limit is the control experiment of \cref{sec:only}. Could the reader and the order of reduction do the computing, and could $\Sc$ be a mere supplier of material? If so, other rules that let terms grow should do as well. A \emph{copying rule} is given by a finite tree automaton, by some of its labels, which we call active, and for every active label $\alpha$ by a finite tree $P_\alpha$ whose leaves are $\Sc$ or holes, with at least one hole. A subterm $s$ with an active label $\alpha$ is replaced by the tree $P_\alpha$ with a copy of the whole of $s$ in every hole. An example is the rule $\Sc\to\Sc\,\Sc$. One round of \emph{parallel innermost replacement} treats all active subterms in this way that have no active proper subterm.
+
+\begin{proposition}\label{prop:five}
+Let $R$ be one round of parallel innermost replacement for a copying rule, and let $\mathcal A$ be a regular set of terms. Then the set of all terms $t$ with $R^n(t)\in\mathcal A$ for some $n\geq0$ is regular. In particular it is decidable.
+\end{proposition}
+
+By \cref{cor:two} the same question is undecidable for $\Sc$. In contrast to a copying rule, \cref{eq:S} takes a redex apart and puts the pieces together in a new way.

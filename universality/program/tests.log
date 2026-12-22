@@ -1,0 +1,9 @@
+Lemma 6: all 42 875 instances of the identity and the other statements hold.
+Lemma 14: 250 random reductions of whole terms with at most 4 rows. Only the port of the
+  key opens.
+Example 1: D finds the successor of all 30 words of length 1 to 4.
+24 machines with 3 inputs each: state and tape are right after each of 14 steps,
+  and in every mode exactly one route opens.
+6 machines, 4 steps, 5 kinds of reduction: all right, and never later than under F.
+9 machines with two instructions: all vertices of length at most 4 have the right labels.
+  For 36 random parts a term was reached that displays exactly this part.

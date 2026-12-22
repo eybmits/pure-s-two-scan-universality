@@ -1,0 +1,31 @@
+Example 1. The successor of x = 111.
+tags N = 440  commands = 193600
+leaves = 123568563607  different subterms besides S = 609638
+steps, label, visible for all n >=
+  0  .  434
+  1  0  7296
+  2  0  13572
+  3  0  19857
+  4  1  26304
+  5  #  32527
+D(I^n(A)) for n = 32526, 32527, 325270: None 0001 0001
+D(I^n(A_empty)) for n = 325270: None
+The same reader, but instructions that exchange 0 and 1, and again x = 111.
+D(I^n(A)) for n = 26415, 26416, 264160: None 000 000
+Example 2. Write the choice b and move to the right.
+tags N = 90
+leaves = 953241473  different subterms besides S = 26877
+length of w, number of vertices, all visible for all n >=
+  1  2  1314
+  2  4  2625
+  3  8  3947
+  4  16  5281
+  5  32  6627
+  6  64  7985
+vertices of length at most 6 displayed by I^7985(A): 127
+each word stands on its own tape: True
+the same for n = 7984: 125
+The machines 0, 1 and 2 of SExamples.wls, to compare with the Wolfram Language package.
+leaves = 735369889  (state, visible after round): (1, 130) (2, 1766)
+leaves = 3288965267  (state, visible after round): (1, 186) (1, 2568) (2, 4812)
+leaves = 5828309193  (state, visible after round): (1, 242) (2, 3454) (1, 6345) (1, 9193) (2, 12253) (1, 15035) (1, 18173) (2, 21267) (2, 24224) (1, 27154) (1, 30032) (1, 33099) (1, 36218) (2, 39332) (1, 42168) (1, 45315) (2, 48466) (2, 51449) (2, 54504) (1, 57629)

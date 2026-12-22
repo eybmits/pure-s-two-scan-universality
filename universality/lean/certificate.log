@@ -1,0 +1,28 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+342 source files, SHA-256 of their list of checksums 4046dd0f42a79529812f3e22063f0455f75bc906075d9eca7e72da9675574131
+SHA-256 49bab0230c98db67871eae0ae853d0298db0a991ecae4d953a2f3dd68f93f993  StandardSpec.lean
+SHA-256 1a1037f9235dabd2c84cf3191de3b301caa2711f3b6bf64f6c0a7648eb00ae86  MainSpec.lean
+SHA-256 3145cf155cba6b05190fdd87ab723e613d4de977357009a9761f6499dedb79d9  MainTheorems.lean
+built MainTheorems from its sources: Build completed successfully (1124 jobs).
+dependency mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+dependency plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+dependency LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+dependency importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+dependency proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+dependency aesop 4a174c490d8707121c4a9290800489f105d85e07
+dependency Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+dependency batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+dependency Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+StandardS.theorem1: axioms Classical.choice, Quot.sound, propext
+StandardS.addendum: axioms Classical.choice, Quot.sound, propext
+StandardS.corollary2: axioms Classical.choice, Quot.sound, propext
+StandardS.theorem3: axioms Classical.choice, Quot.sound, propext
+StandardS.theorem4: axioms Classical.choice, Quot.sound, propext
+StandardS.proposition5: axioms Classical.choice, Quot.sound, propext
+StandardS.orders: axioms propext
+StandardS.reader_regular: axioms Classical.choice, Quot.sound, propext
+StandardS.confluence: axioms Quot.sound, propext
+leanchecker --fresh MainTheorems: no errors
+export of the nine results: 60095052 bytes, SHA-256 15c575d297771fe257280bd8c5c1a0b8583efafc58f3c9fea1164aafbe81d4db
+nanoda_bin 0.4.19: Checked 11115 declarations with no errors
+All checks passed.

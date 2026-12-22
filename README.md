@@ -1,4 +1,14 @@
-# Pure S computation under standard parallel reduction
+# The S combinator is computation universal
+
+**Markus Baumann** · **[Read the paper](universality/S_combinator_universal.pdf)** · [Guide to this version](universality/README.md) · [Statements in Lean](recursive-emulation/formal/MainSpec.lean) · [Certificate](universality/lean/certificate.log)
+
+The combinator S has one reduction rule, `S x y z → x z (y z)`. The paper proves that S alone is computation universal, which answers the question that Stephen Wolfram asked in 2021. In this construction nothing around S can be doing the computing. The encoder replaces letters by fixed blocks, the order is standard parallel reduction without a controller, and one finite automaton, which is fixed before the instructions of the simulated machine are known, reads the results of all computations. All results of Section 2 are verified in Lean 4.
+
+Start with [universality/README.md](universality/README.md). Everything below this line describes the earlier versions, which are kept unchanged.
+
+---
+
+## Earlier version: Pure S computation under standard parallel reduction
 
 **Markus Baumann** · [Read the paper](recursive-emulation/referee/main.pdf) · [Inspect the Lean specification](recursive-emulation/formal/StandardSpec.lean) · [Download the three-paper package](recursive-emulation/Pure_S_Universality_with_Lean.zip) · [GitHub checks](https://github.com/eybmits/pure-s-two-scan-universality/actions/workflows/proof.yml)
 

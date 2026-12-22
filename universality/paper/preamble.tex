@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=28mm,right=28mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{mathtools,amssymb,amsthm,aliascnt,microtype,booktabs,array,enumitem,listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\definecolor{ink}{RGB}{31,78,121}
+\definecolor{pale}{RGB}{220,230,241}
+\usepackage[colorlinks,allcolors=ink]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={The S combinator is computation universal},pdfauthor={Markus Baumann},
+  pdfsubject={Wolfram S Combinator Challenge},pdfkeywords={S combinator, combinatory logic, computation universality, tree automata, multiway systems}}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sharedthm}[2]{\newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}}
+\sharedthm{corollary}{Corollary}
+\sharedthm{proposition}{Proposition}
+\sharedthm{lemma}{Lemma}
+\newtheorem*{addendum}{Addendum to Theorem 1}
+\theoremstyle{definition}
+\sharedthm{definition}{Definition}
+\crefname{equation}{}{}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{definition}{Definition}{Definitions}
+\setlist[enumerate]{label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt,topsep=3pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+
+% Terms and paths
+\newcommand{\Sc}{\mathsf S}
+\newcommand{\Kc}{\mathsf K}
+\renewcommand{\L}{\mathsf L}
+\newcommand{\R}{\mathsf R}
+\newcommand{\cell}{\mathsf C}
+\newcommand{\pack}[1]{\langle #1\rangle}
+\newcommand{\red}{\to^{*}}
+\newcommand{\leads}[1]{\xRightarrow{\;#1\;}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\words}{\{0,1\}^{*}}
+\newcommand{\tree}{\mathcal T}
+\newcommand{\prt}{\mathcal P}
+\newcommand{\lang}{\mathcal W}
+\newcommand{\blank}{\square}
+\newcommand{\enc}[1]{\widehat{#1}}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\nil}{\mathsf{nil}}
+\newcommand{\cons}{\mathsf{cons}}
+\newcommand{\straight}{\mathsf{straight}}
+\newcommand{\turn}{\mathsf{turn}}
+\newcommand{\mode}[1]{\mathsf{#1}}
+\newcommand{\feed}{\mathsf{feed}}
+\newcommand{\make}{\mathsf{make}}
+\newcommand{\pput}{\mathsf{put}}
+\DeclareMathOperator{\code}{code}
+\DeclareMathOperator{\List}{list}
+\DeclareMathOperator{\tl}{tl}
+\DeclareMathOperator{\tagop}{tag}
+\DeclareMathOperator{\nextop}{next}
+\DeclareMathOperator{\Tab}{Tab}
+\DeclareMathOperator{\Row}{Row}
+\DeclareMathOperator{\port}{port}
+\DeclareMathOperator{\lit}{lit}
+\newcommand{\acts}{\mathbin{*}}
+\newcommand{\at}{\mathord{@}}
+
+\newcommand{\repo}{https://github.com/eybmits/pure-s-two-scan-universality}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\lstset{basicstyle=\ttfamily\fontsize{7.6}{8.9}\selectfont,columns=fullflexible,keepspaces=true,
+  showstringspaces=false,upquote=true}
+\lstdefinestyle{wolfram}{morecomment=[n]{(*}{*)},commentstyle=\color{black!60}}
+\lstdefinestyle{lean}{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  frame=lines,framesep=6pt,rulecolor=\color{ink},literate=
+  {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1
+  {∈}{{$\in$}}1 {≥}{{$\geq$}}1 {ℕ}{{$\mathbb N$}}1}
+
+\tikzset{
+  box/.style={draw=ink,rounded corners=2pt,inner sep=4pt,font=\small},
+  full/.style={box,fill=pale},
+  flow/.style={-{Stealth[length=5pt]},semithick},
+  dot/.style={circle,fill=ink,inner sep=1.2pt}}
